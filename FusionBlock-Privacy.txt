@@ -1,11 +1,11 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.11.29.0039
+! Version: 2026.11.29.1349
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
-! ===== 例外规则 (857) =====
+! ===== 例外规则 (858) =====
 
 @@|http://r.i.ua/s?*&p*&l$image,domain=swordmaster.org
 @@||1.1.1.1/cdn-cgi/trace$xmlhttprequest,domain=myair.resmed.com|one.one.one.one
@@ -152,6 +152,7 @@
 @@||cdn.deviceinf.com^$domain=etail.market
 @@||cdn.engagement.coremedia.cloud^$domain=flytap.com
 @@||cdn.evgnet.com/beacon/homedepotofcainc/engage/scripts/evergage.min.js$script,domain=homedepot.ca
+@@||cdn.evgnet.com/beacon/pvrltd/pvr_prod/scripts/evergage.min.js$script,domain=inoxmovies.com
 @@||cdn.facil-iti.app/tags/faciliti-tag.min.js$script,domain=apec.fr|kyoto.travel
 @@||cdn.getblueshift.com/blueshift.js$script,domain=rentcafe.com
 @@||cdn.heapanalytics.com^$script,domain=libertymutual.com
@@ -865,7 +866,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52419) =====
+! ===== 网络规则 (52423) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -6153,6 +6154,7 @@
 ||ahuvjy.design-market.fr^
 ||ahzqgr.au-sonpo.co.jp^
 ||ahzygy.thesteelshop.com^
+||ai-watch.live/__l5e/trackevents
 ||ai.idg.se^
 ||ai.mist.com^
 ||ai.net.anwalt.de^
@@ -19449,6 +19451,7 @@
 ||gog-statics.com/js/frontpagelogintracking-$script,domain=gog.com
 ||gog-statics.com/js/loginTracking-$script,domain=gog.com
 ||gogaej.momastore.jp^
+||gogoanime.is/anclytic-ajax
 ||gogofunding.actonservice.com^
 ||gogovapps.actonservice.com^
 ||goingup.com^$third-party
@@ -23509,6 +23512,7 @@
 ||kroger.com/clickstream/
 ||kropka.onet.pl^
 ||krskux.newhaircaps.com.br^
+||krushmedia.com^$third-party
 ||krxd.net^
 ||ksamarketing.sedgwick.com^
 ||kspotson.de^
@@ -52851,6 +52855,7 @@
 ||youborafds01.com^
 ||youboranqs01.com^
 ||youcandrawanything.com^
+||yougamma.com^
 ||youjizzlive.com/api/metrics
 ||youku.com/log/
 ||youle55.com^$third-party
@@ -53309,7 +53314,7 @@ ncbi.nlm.nih.gov#%#//scriptlet('set-constant', 'ncbi.sg.ping', 'noopFunc')
 usaa.com#%#//scriptlet('cookie-remover', 'GPC', '1', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
-! ===== 未解析 (3558) =====
+! ===== 未解析 (3559) =====
 
 $csp=child-src 'none'; frame-src 'self' *; worker-src 'none',domain=fileone.tv|theappguruz.com
 $csp=child-src 'none'; frame-src *; worker-src 'none',domain=thepiratebay.org|vidoza.net
@@ -53422,6 +53427,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 .getsendmail.com/p/$image
 .gif?Log=
 .gif?mpe=*&mpn=
+.gif?puid=
 .gif?stat=open
 .goodwell18.com/track/
 .google-analytics.com/
