@@ -1,7 +1,7 @@
 ! Title: FusionBlock Whitelist
 ! Description: 白名单 = uBlock Unbreak + AdGuard / EasyList 官方过滤器的内嵌例外。只放行，不拦截。
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.11.30.1427
+! Version: 2026.12.01.0451
 ! Expires: 1 days
 ! License: Unbreak 部分归 uBlock Origin 团队（GPLv3），其余归 AdGuard / EasyList
 @@||awstrack.me/*auth.coindesk.com$doc,popup
@@ -3243,6 +3243,7 @@
 @@||content.pouet.net/avatars/adx.gif$image,~third-party
 @@||content.s8bbs.com/ad/bbs/*.jpg
 @@||content.s8bbs.com/ad/bbs/*.jpg
+@@||content.st^$generichide
 @@||content.viralize.tv/player/$stealth,domain=automoto.it|moto.it
 @@||convergeict.com^$stealth=dpi
 @@||conversion.im/images/icons/google-adwords.png
@@ -3654,6 +3655,7 @@
 @@||exoclick.com$domain=imgdino.com
 @@||exoclick.com/iframe.php?*=2596969&$domain=jav777.cc|jav777.xyz
 @@||exoclick.com/iframe.php?*=2596969&$domain=jav777.cc|jav777.xyz
+@@||exoidol.space/$stealth=referrer,domain=vidbasic.top
 @@||exosrv.com/video-slider.js$domain=xfreehd.com
 @@||experienceleague.adobe.com^$~third-party
 @@||explainxkcd.com/wiki/images/$image,~third-party
@@ -3682,7 +3684,6 @@
 @@||faiusr.com^$image,stealth=referrer
 @@||fak.xxx^$stealth=ip
 @@||fakt.pl/*srcc=$stealth=referrer
-@@||familyhandyman.com$generichide
 @@||fang.com/stats/clickm2011.js
 @@||fang.com/stats/clickm2011.js
 @@||fangcloud.com^$generichide
@@ -5214,7 +5215,7 @@
 @@||mid.ru^$stealth=ip
 @@||mil.by^$stealth=dpi
 @@||milfnut.net/pop.js
-@@||milfzr.com^$generichide! Checksum: XCFj1bzEFaQm4/TlJc11Pw
+@@||milfzr.com^$generichide! Checksum: +vzlpcgtLwCc0Wq1zh1IJQ
 @@||minecraftbuildinginc.com/wp-content/themes/*/js/advertisement.js
 @@||mingle.kijiji.ca/api/ads/
 @@||minigame.aeriagames.jp/*/ae-tpgs-$~third-party
@@ -6985,7 +6986,7 @@
 @@||viu.tv^$generichide
 @@||vivo.bg/gpt.js
 @@||vivo.sx^$generichide
-@@||vixcloud.co/embed/$stealth=referrer
+@@||vixcloud.*/embed/$stealth=referrer
 @@||vjs.zencdn.net/*/video-js.css
 @@||vk.com/*.php?__query=$document
 @@||vk.com/ads?$popup,domain=vk.com
@@ -7033,6 +7034,7 @@
 @@||wargaming.net^$stealth=3p-cookie
 @@||warpwire.com/AD/
 @@||watch.globaltv.com^$generichide
+@@||watchnow7.space^$generichide
 @@||wavepc.pl/wp-content/*-500x100.png$image,~third-party
 @@||wd.adcolony.com^|$app=com.jellybtn.cashkingmobile
 @@||web-ads.pulse.weatherbug.net/api/ads/targeting/$domain=weatherbug.com

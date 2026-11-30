@@ -1,13 +1,13 @@
 == 输入
-   域名规则 97405 / 路径规则 15851 / 例外 11292 / 元素隐藏 75287 / 未解析 9746
-   载入阶段：{'重复行': 53067, '超长丢弃': 35, 'scriptlet未映射': 4, 'scriptlet转换': 9}
+   域名规则 98015 / 路径规则 15858 / 例外 11296 / 元素隐藏 75339 / 未解析 9747
+   载入阶段：{'重复行': 53397, '超长丢弃': 35, 'scriptlet未映射': 4, 'scriptlet转换': 9}
 
 == 优化
-   祖先覆盖   -2613
-   修饰符冗余  -639
+   祖先覆盖   -2721
+   修饰符冗余  -642
    微信保护   -6
    危险宽泛   -4
-   合计删除 3262，保留 109994（97.1%）
+   合计删除 3373，保留 110500（97.0%）
 
 == 样例
    [修饰符冗余]
@@ -38,17 +38,17 @@
       ||badjs.weixinbridge.com^
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
-   appsflyersdk.com                           8519 条
-   cloudfront.net                             561 条
-   a.run.app                                  416 条
-   com.102.122.2o7.net                        406 条
+   appsflyersdk.com                           8533 条
+   cloudfront.net                             562 条
+   a.run.app                                  417 条
+   com.102.122.2o7.net                        407 条
    112.2o7.net                                350 条
    aws-prd.net                                291 条
    goatcounter.com                            283 条
    goasrv.com                                 270 条
-   goaserv.com                                257 条
+   goaserv.com                                258 条
    web.app                                    210 条
-   vivoglobal.com                             208 条
+   vivoglobal.com                             207 条
    cname.ebis.ne.jp                           203 条
    go-static.info                             200 条
    firebaseapp.com                            193 条
