@@ -1,13 +1,13 @@
 == 输入
-   域名规则 98015 / 路径规则 15858 / 例外 11296 / 元素隐藏 75339 / 未解析 9747
-   载入阶段：{'重复行': 53397, '超长丢弃': 35, 'scriptlet未映射': 4, 'scriptlet转换': 9}
+   域名规则 98542 / 路径规则 15875 / 例外 11295 / 元素隐藏 75363 / 未解析 9751
+   载入阶段：{'重复行': 53577, '超长丢弃': 35, 'scriptlet未映射': 4, 'scriptlet转换': 9}
 
 == 优化
-   祖先覆盖   -2721
-   修饰符冗余  -642
+   祖先覆盖   -2694
+   修饰符冗余  -649
    微信保护   -6
    危险宽泛   -4
-   合计删除 3373，保留 110500（97.0%）
+   合计删除 3353，保留 111064（97.1%）
 
 == 样例
    [修饰符冗余]
@@ -21,9 +21,9 @@
       ||xhvideo.saawsedge.com^   <-已由 ||saawsedge.com^ 覆盖
       ||desk.unlesscool.com^   <-已由 ||unlesscool.com^ 覆盖
       ||xml.pops.gg^   <-已由 ||pops.gg^ 覆盖
+      ||config.htplayground.com^   <-已由 ||htplayground.com^ 覆盖
       ||warp.media.net^   <-已由 ||media.net^ 覆盖
       ||cf.adxcel.com^   <-已由 ||adxcel.com^ 覆盖
-      ||sat.fevilsor5.net^   <-已由 ||fevilsor5.net^ 覆盖
    [危险宽泛]
       ||xyz^$third-party,xmlhttprequest,domain=usescarlet.com
       ||[::]^$third-party,domain=~0.0.0.0|~127.0.0.1|~[::1]|~[::]|~local|~localhost
@@ -38,18 +38,18 @@
       ||badjs.weixinbridge.com^
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
-   appsflyersdk.com                           8533 条
-   cloudfront.net                             562 条
-   a.run.app                                  417 条
-   com.102.122.2o7.net                        407 条
-   112.2o7.net                                350 条
+   appsflyersdk.com                           8537 条
+   cloudfront.net                             561 条
+   com.102.122.2o7.net                        426 条
+   a.run.app                                  416 条
+   112.2o7.net                                353 条
+   goatcounter.com                            309 条
    aws-prd.net                                291 条
-   goatcounter.com                            283 条
    goasrv.com                                 270 条
-   goaserv.com                                258 条
+   goaserv.com                                257 条
    web.app                                    210 条
    vivoglobal.com                             207 条
    cname.ebis.ne.jp                           203 条
    go-static.info                             200 条
    firebaseapp.com                            193 条
-   at-o.net                                   151 条
+   at-o.net                                   152 条

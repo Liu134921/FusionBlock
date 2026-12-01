@@ -1,7 +1,7 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.01.0451
+! Version: 2026.12.01.2231
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -868,7 +868,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52426) =====
+! ===== 网络规则 (52430) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -10968,6 +10968,7 @@
 ||cdn.drda.io/scripts/analytics/
 ||cdn.eaec.fpfis.tech.ec.europa.eu^
 ||cdn.fonts.net/t/1.css?
+||cdn.gff.network/rum.js
 ||cdn.gov.cfigroup.com/webmon/s/source/webmon/$domain=weather.gov
 ||cdn.jp1media.com/js/v1/dmp.min.js
 ||cdn.jsdelivr.net/gh/bmhtech07/adTorch/js/collect.min.js$script,domain=propanefitness.com
@@ -16610,6 +16611,8 @@
 ||eresmas.net^$third-party
 ||ergrbp.hobidunya.com^
 ||ericdraken.com/a/$script
+||erizun.suedostschweiz.ch/e/
+||erizun.suedostschweiz.ch/i/
 ||ermiph.petermanningnyc.com^
 ||eroar.lionsclubs.org^
 ||eropuru.com/plugin/tracking/
@@ -48295,6 +48298,7 @@
 ||tracking.wao.ne.jp^
 ||tracking.waterfrontmedia.com^
 ||tracking.webtradecenter.com^
+||tracking.wellhub.com^
 ||tracking.wettfreunde.net^
 ||tracking.winecoolerdirect.com^
 ||tracking.wisepops.com^
