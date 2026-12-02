@@ -1,7 +1,7 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.01.2231
+! Version: 2026.12.02.2135
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -868,7 +868,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52430) =====
+! ===== 网络规则 (52435) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -10987,6 +10987,8 @@
 ||cdn.prod.euid.eu^
 ||cdn.ravm.tv^
 ||cdn.reverso.net/rumjs/
+||cdn.rvohealth.com/cohesion/
+||cdn.rvohealth.com/preamp/api/v1/decisions
 ||cdn.seonintelligence.com^
 ||cdn.signalfx.com/o11y-gdi-rum/
 ||cdn.skypack.dev/uuid
@@ -19605,6 +19607,7 @@
 ||grafana.net/collect/
 ||grainmass.com^
 ||gramcaptain.com^
+||grammarbaby.com^
 ||grande.actonservice.com^
 ||grandfatherguitar.com^
 ||grandkingdom.com^
@@ -30392,6 +30395,7 @@
 ||naver.com/mcollector/
 ||naver.net/wcslog.js
 ||navfja.answear.hu^
+||navi.rvohealth.com/rum?
 ||navigation-timing.meinestadt.de^
 ||navigator-analytics.tweakwise.com^
 ||navigator.io^$third-party
@@ -37532,6 +37536,7 @@
 ||siteimproveanalytics.com^$third-party
 ||siteimproveanalytics.io^$third-party
 ||siteintercept.allegiancetech.com^
+||siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php
 ||sitel.actonservice.com^
 ||sitelabweb.com^$third-party
 ||sitelytics.tech^$third-party
@@ -53323,7 +53328,7 @@ ncbi.nlm.nih.gov#%#//scriptlet('set-constant', 'ncbi.sg.ping', 'noopFunc')
 usaa.com#%#//scriptlet('cookie-remover', 'GPC', '1', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
-! ===== 未解析 (3554) =====
+! ===== 未解析 (3555) =====
 
 $csp=child-src 'none'; frame-src 'self' *; worker-src 'none',domain=fileone.tv|theappguruz.com
 $csp=child-src 'none'; frame-src *; worker-src 'none',domain=thepiratebay.org|vidoza.net
@@ -54354,6 +54359,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /cogi-etracker.js
 /coherentpath.link/o/*$image
 /cohesion-latest.min.js
+/cohesion-tpo.min.js
 /cohesion/xs2.html
 /coinhive.min.js
 /coinimp-cache/*
