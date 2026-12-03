@@ -1,7 +1,7 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.02.2135
+! Version: 2026.12.04.0153
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -868,7 +868,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52435) =====
+! ===== 网络规则 (52450) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -6361,6 +6361,7 @@
 ||alltypo.com^
 ||alluringbucket.com^
 ||allvideometrika.com^
+||allycode.com^
 ||allycoop.com^
 ||almalasers.actonservice.com^
 ||almamedia.fi^*/scroll-monitor.min.js
@@ -8070,6 +8071,7 @@
 ||app.optus.com.au^
 ||app.osubeavers.com^
 ||app.ouicsport.fr^
+||app.overcentric.com/api/events
 ||app.ovloop.com^
 ||app.owlsports.com^
 ||app.owners.hilton.com^
@@ -8690,6 +8692,7 @@
 ||asset.d5techs.com/script/utm.min.js
 ||assets.9gtb.com^
 ||assets.adobedtm.com/extensions/*/AppMeasurement$script,domain=medscape.com|skinny.co.nz
+||assets.alicdn.com/g/awsc/fireyejs/$script,domain=chat.qwen.ai
 ||assets.aliexpress-media.com/g/AWSC/*/collina.js$script,domain=aliexpress.com|aliexpress.us
 ||assets.aliexpress-media.com/g/AWSC/*/fireyejs.js$script,domain=aliexpress.com|aliexpress.us
 ||assets.aliexpress-media.com/g/awsc/webumid/
@@ -9494,6 +9497,7 @@
 ||beacon.webpresence.work^
 ||beacon.wikia-services.com^
 ||beaconcdn.qq.com^
+||beacons-wbd.mediamelon.com^
 ||beacons.ai/api/next_api/rta_v1/
 ||beacons.digital.disneyadvertising.com^
 ||beacons.mediamelon.com^
@@ -9736,6 +9740,7 @@
 ||birdsend.co/assets/static/js/pixel/
 ||birdsend.email/pixel
 ||birdsend.net/pixel
+||birdskeeper.com^
 ||birthdaybelief.com^
 ||bis.org/metrics/web.gif?
 ||biscuitbox.net^
@@ -9993,6 +9998,7 @@
 ||bookoff.co.jp/assets/js/ac/tag-analyze.js
 ||bookoffonline.co.jp/files/inc_js/ac/
 ||bookoffonline.co.jp/files/tracking/
+||bookroadtest.com^
 ||booktopia.com.au/Ns7aBMIv/init.js
 ||bookwalker.jp/custom/unitag/
 ||bookwalker.jp/ex/browser-viewer/unitag_bv.js
@@ -11776,6 +11782,7 @@
 ||cnzz.com/stat.
 ||cnzz.com^$third-party
 ||cnzz.net^$third-party
+||coachingalerts.com^
 ||coalkitchen.com^
 ||coalmerchants.com^
 ||coastersim.com^
@@ -12488,6 +12495,7 @@
 ||cookiejar.atea.no^
 ||cookieless.tech^$third-party
 ||cookies-adobe.kbc.be^
+||cookies-data.onetrust.io/cfw/cmp/v1/session
 ||cookies-sfs.siemens.com^
 ||cookies.ec4u.com^
 ||cookies.engage.russellinvestments.com^
@@ -14273,6 +14281,7 @@
 ||dengarden.com/.api/admiral
 ||deno.com/i/
 ||denpjz.jamesedition.com^
+||dentrib.com^
 ||denver.thexlife.co^
 ||deovr.com/api_logs/
 ||dep-x.com^$third-party
@@ -14954,6 +14963,7 @@
 ||doda.jp/DodaFront/Html/js/dodaPrime_pc_aaTag.js
 ||doda.jp/resources/dcfront/js/usrclkTracking.js
 ||dodgebugs.com^
+||doeeyeddear.com^
 ||dogbedscentral.com^$redirect=noopjs,script
 ||dogcollarfavourbluff.com^
 ||doh.cq0.co^
@@ -37518,6 +37528,7 @@
 ||sitebro.com^$third-party
 ||sitebro.de^$third-party
 ||sitebro.net^$third-party
+||sitebuilderanalytics.com^$third-party
 ||sitecat.eset.com^
 ||sitecat.troweprice.com^
 ||sitecatalyst.pts.se^
@@ -41931,6 +41942,7 @@
 ||sst.colemanfurniture.com^
 ||sst.cooperativa.cl^
 ||sst.fdiintelligence.com^
+||sst.koelewijn.nl^
 ||sst.leroymerlin.pl^
 ||sst.shopware.com^
 ||sst.vrijopnaam.nl^
@@ -42327,6 +42339,8 @@
 ||startrekk.flaconi.de^
 ||startrekk.flaconi.fr^
 ||startrekk.flaconi.pl^
+||startuphub.ai/api/discover/track
+||startuphub.ai/api/track/
 ||starwinmedia.com^
 ||starzplay.com/resources/js/analytics.js
 ||stas.outbrain.com^
@@ -49440,6 +49454,7 @@
 ||unidays.world^$third-party,domain=~myunidays.com
 ||unifiedwfo.verintsystemsinc.com^
 ||unifilabs.actonservice.com^
+||unifybots.com^$domain=tweaktown.com
 ||unifyintent.com/analytics/
 ||uninterestedquarter.com^
 ||uniqodo.com^$third-party
@@ -53306,7 +53321,7 @@
 ||zzqyxd.smartpozyczka.pl^
 ||zzsqqx.shopjapan.co.jp^
 
-! ===== 元素隐藏 (19) =====
+! ===== 元素隐藏 (20) =====
 
 ###cxense-recs-in-article
 ##.embed-responsive-trendmd
@@ -53325,6 +53340,7 @@ foxnews.com#%#//scriptlet('set-constant', 'admrlWpJsonP', 'emptyObj')
 mustar.meitetsu.co.jp##body[style="opacity: 0;"]:style(opacity: 1 !important;)
 ncbi.nlm.nih.gov#%#//scriptlet('set-constant', 'ncbi.sg', '{}')
 ncbi.nlm.nih.gov#%#//scriptlet('set-constant', 'ncbi.sg.ping', 'noopFunc')
+tweaktown.com#%#//scriptlet('abort-current-inline-script', 'decodeURI', 'QS02')
 usaa.com#%#//scriptlet('cookie-remover', 'GPC', '1', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
