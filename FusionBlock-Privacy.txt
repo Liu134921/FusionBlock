@@ -1,7 +1,7 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.04.0153
+! Version: 2026.12.04.2105
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -868,7 +868,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52450) =====
+! ===== 网络规则 (52457) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -11783,6 +11783,7 @@
 ||cnzz.com^$third-party
 ||cnzz.net^$third-party
 ||coachingalerts.com^
+||coachingprep.com^
 ||coalkitchen.com^
 ||coalmerchants.com^
 ||coastersim.com^
@@ -12819,6 +12820,7 @@
 ||crmmetrixwris.com^$third-party
 ||crmonline.actonservice.com^
 ||crocetta.viessmann.it^
+||crochetboxes.com^
 ||crochetdivas.com^
 ||crookedcreature.com^
 ||crossees.com^
@@ -20447,6 +20449,7 @@
 ||hubpd.com^$third-party
 ||hubrus.com^$third-party
 ||hubspot.com/analytics/
+||hubspot.com/api/usage-logging/
 ||hubspot.com/collected-forms/$xmlhttprequest,domain=confection.io
 ||hubspot.com/cs/loader-v2.js
 ||hubspot.com/img/trackers/
@@ -31815,6 +31818,7 @@
 ||orhdev.com^
 ||oribi.io^$third-party
 ||orientedargument.com^
+||origami-web-visitors.com^$third-party
 ||origin-smetrics.go365.com^
 ||origin-target.humana.com^
 ||origin.www.images.2.forms.healthcare.philips.com^
@@ -34510,6 +34514,7 @@
 ||renaultbankdirekt.efscle.com^
 ||renderbetter.net^$third-party
 ||rent.mgrc.com^
+||rentecdirect.com/lib/rentec/analytics
 ||rentinfinity.com^
 ||rentinfrared.com^
 ||renting.aldautomotive.es^
@@ -35120,6 +35125,7 @@
 ||run.app/events$domain=imgur.com|worldstar.com|worldstarhiphop.com
 ||run.app/events-receiver/get-web-event
 ||run.app/metrics/
+||run.app/tag.js
 ||run.app/track.js
 ||runconverge.com^$third-party
 ||rup5.destinia.ru^
@@ -45267,6 +45273,7 @@
 ||tel.telegraaf.nl^
 ||telamoncom.actonservice.com^
 ||tele2.actonservice.com^
+||telegram.org/pxl
 ||telegraph.prd.api.max.com^
 ||telem.sre.gopuff.com^
 ||telemetric.dk^$third-party
@@ -53344,7 +53351,7 @@ tweaktown.com#%#//scriptlet('abort-current-inline-script', 'decodeURI', 'QS02')
 usaa.com#%#//scriptlet('cookie-remover', 'GPC', '1', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
-! ===== 未解析 (3555) =====
+! ===== 未解析 (3558) =====
 
 $csp=child-src 'none'; frame-src 'self' *; worker-src 'none',domain=fileone.tv|theappguruz.com
 $csp=child-src 'none'; frame-src *; worker-src 'none',domain=thepiratebay.org|vidoza.net
@@ -53475,6 +53482,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 .inxserver.com/transparent.gif
 .jp/pv?
 .jp/static/js/track.js
+.js?analyticsCommon=
 .js?id=GTM-
 .js?tg=$~third-party
 .keap-link003.com/$image
@@ -54525,6 +54533,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /detm-container-hdr.js
 /dg_measurement_protocol.js
 /dh-analytics-prod/*
+/didomi-unblocker.min.js
 /diffuser.js
 /digital-data-enrichment.min.js
 /discourse-fingerprint_
@@ -55602,6 +55611,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /pixel.modern.js
 /pixel.track
 /pixel/email/*$image
+/pixel/ndp.js
 /pixel/nvrwe?
 /pixel/sbs?
 /pixel/view?
