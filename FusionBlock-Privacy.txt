@@ -1,7 +1,7 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.04.2105
+! Version: 2026.12.05.0659
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -654,7 +654,7 @@
 @@||rollbar.com^*/rollbar.min.js$domain=rollingstone.com|variety.com|wwd.com
 @@||rt.rtoaster.jp^$image,domain=ec-store.net
 @@||rtoaster.jp/Rtoaster.js$domain=peachjohn.co.jp|satofull.jp
-@@||rtoaster.jp^$script,domain=cecile.co.jp|ec-store.net|jreastmall.com|lexus.jp|melonbooks.co.jp|nitori-net.jp
+@@||rtoaster.jp^$script,domain=cecile.co.jp|ec-store.net|jreastmall.com|lexus.jp|melonbooks.co.jp|nishikawa1566.com|nitori-net.jp
 @@||rtr-vesti.ru/pvc_cdn/js/stat.js$domain=player.vgtrk.com
 @@||rudaw.net/images/pixel.gif$~third-party
 @@||s-microsoft.com/mscc/statics/$script,domain=microsoft.com
@@ -868,7 +868,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52457) =====
+! ===== 网络规则 (52460) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -6366,6 +6366,7 @@
 ||almalasers.actonservice.com^
 ||almamedia.fi^*/scroll-monitor.min.js
 ||almondbuns.com^
+||almostunited.com^
 ||alocdn.com^$third-party
 ||alohamiles.com^
 ||alongwindedguy.com^
@@ -9747,6 +9748,7 @@
 ||bisko.mall.tv^
 ||bismetrics.experian.com^
 ||bison.actonservice.com^
+||bisontanks.com^
 ||bit.beformance.com^
 ||bit.ly/stats?
 ||bitcdp.ru/tracker/
@@ -10777,6 +10779,7 @@
 ||cannonchange.com^
 ||canopylabs.com^$third-party
 ||canstockphoto.com/server.php?rqst=track
+||cantpass.com^
 ||canva.com/_ajax/ae/createBatch
 ||canva.com/gtg/
 ||canvasandsocks.com^
@@ -53351,7 +53354,7 @@ tweaktown.com#%#//scriptlet('abort-current-inline-script', 'decodeURI', 'QS02')
 usaa.com#%#//scriptlet('cookie-remover', 'GPC', '1', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
-! ===== 未解析 (3558) =====
+! ===== 未解析 (3557) =====
 
 $csp=child-src 'none'; frame-src 'self' *; worker-src 'none',domain=fileone.tv|theappguruz.com
 $csp=child-src 'none'; frame-src *; worker-src 'none',domain=thepiratebay.org|vidoza.net
@@ -55618,7 +55621,6 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /pixel/visit?
 /pixel2.gif?
 /pixel?cid=
-/pixel?clientId=
 /pixel?tag=
 /pixelNew.js
 /pixel_V2.js

@@ -1,7 +1,7 @@
 ! Title: FusionBlock Ads
 ! Description: 广告拦截主列表：合并 AdGuard 官方三件 + EasyList China + HaGeZi Light + 217heidai + xinggsf，已去重化简，关键服务误杀已体检
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.04.2105
+! Version: 2026.12.05.0659
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -11298,7 +11298,7 @@
 @@||zxzja.com:*/Cloud/Down/$subdocument,stealth=referrer
 @@||zxzja.com:*/player-$subdocument,stealth=referrer
 
-! ===== 网络规则 (117191) =====
+! ===== 网络规则 (117291) =====
 
 http://www.ads.$third-party
 https://*.*/?$script,third-party,header=link:/<https:\/\/googleads\.g\.doubleclick\.net>;/,domain=nanai.tw|foodieteller.com|candylife.tw|uptogo.com.tw|pokemonhubs.com|free.com.tw|daybuy.tw
@@ -13007,6 +13007,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||1kigte-cdn-settings.appsflyersdk.com^
 ||1kigte-inapps.appsflyersdk.com^
 ||1kigte-launches.appsflyersdk.com^
+||1kinl35iw8ry5umobcien7z9e64vb.cfd^
 ||1knhg4mmq.de^
 ||1ko8eg0c4.com^
 ||1kx.in^
@@ -13488,6 +13489,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||26img.com/nnn2/accd.js
 ||26io4qnxz.com^
 ||26q4nn691.de^
+||26tyv74gw6oe7cbl.rest^
 ||26yj3wme9q.com^
 ||27.p7b3f8ykff6ecm7wt1kmx6ikro4u7q.cyou^
 ||272dd850-1tkscuog.cname.ebis.ne.jp^
@@ -14749,7 +14751,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||4pcp5e2w7i.com^
 ||4pksuw-cdn-settings.appsflyersdk.com^
 ||4pksuw-launches.appsflyersdk.com^
-||4plaisirs.com^
 ||4pornhd.com/nb/
 ||4ppj7n846t.com^
 ||4pqlpibcjom1tbf331nz.rest^
@@ -15141,7 +15142,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||5blngp-cdn-settings.appsflyersdk.com^
 ||5blngp-conversions.appsflyersdk.com^
 ||5bpajgg436.com^
-||5bs4y5e7.xyz^
 ||5btekl14.de^
 ||5bybyqjzl.com^
 ||5c4367ff-jngsetpd.cname.ebis.ne.jp^
@@ -17495,7 +17495,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||aaxads.com^
 ||aaxdetect.com^$third-party
 ||aaxggkj.com^
-||ab-eo.com^
 ||ab-log.datahou.se^
 ||ab.cnbanbao.com^
 ||ab.dns-finder.com^
@@ -18124,6 +18123,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||activity.fiverr.com^
 ||activity.newlook.com^
 ||actoemgb.com^
+||actordensfidessa.cfd^
 ||actoys.net/index.php?m=poster&
 ||actoys.net/js/beitou.js
 ||actoys.net/statics/js/index/ad.js
@@ -19742,7 +19742,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||adnz.co^
 ||ado35vj3i.com^
 ||adobe-metrics.zionsbank.com^
-||adobe-photoshop-crack.com^
 ||adobe.com/td_redirect.html$popup
 ||adobe.io/system/log
 ||adobe.io/web/v1/metrics
@@ -19928,7 +19927,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||adroitexpectations.com^
 ||adroitirresponsibleshoes.com^
 ||adroitswarmcultural.com^
-||adrolays.de^
 ||adroll.com^
 ||adrop.io^
 ||adrotate.de^
@@ -21323,6 +21321,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||adserver-load-balancer-449180619.us-east-1.elb.amazonaws.com^
 ||adserver-part-794439753.us-east-1.elb.amazonaws.com^
 ||adserver-prod.wolterskluwer.pl^
+||adserver-prod2-alb-924808160.us-east-1.elb.amazonaws.com^
 ||adserver-pub1-1063714433.ap-southeast-1.elb.amazonaws.com^
 ||adserver-pub1-272401888.us-east-1.elb.amazonaws.com^
 ||adserver-pub1-272492606.eu-central-1.elb.amazonaws.com^
@@ -22047,7 +22046,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||advertisingbanners.com^
 ||advertisingbox.com^
 ||advertisingexcavator.com^
-||advertisingsympathize.com^
 ||advertjunction.com^
 ||advertlets.com^
 ||advertlineadge.hit.gemius.pl^
@@ -22385,6 +22383,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||aetherandearthliving.com^
 ||aetherhub.b-cdn.net/images/zones/
 ||aetios.shop^
+||aeufuaehfiuehfuhfw.top^
 ||aeupsn-attr.appsflyersdk.com^
 ||aeupsn-cdn-settings.appsflyersdk.com^
 ||aeupsn-conversions.appsflyersdk.com^
@@ -22896,6 +22895,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ahsolqaw.in^
 ||ahtcwbfctgvnk.site^
 ||ahtjhe1bka.com^
+||ahtxpxfxjv.com^
 ||ahui123.cn^
 ||ahuys.net/Runtime/js/
 ||ahuys.net/sys
@@ -22932,13 +22932,23 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||aickw1c4w.com^
 ||aiclaude.jp^
 ||aiclk.com^
+||aicountly.academy^
+||aicountly.app^
+||aicountly.cloud^
+||aicountly.dev^
 ||aicountly.email^
+||aicountly.info^
+||aicountly.net^
+||aicountly.online^
+||aicountly.support^
+||aicountly.tech^
 ||aicryelrhhwya.space^
 ||aidata.io^
 ||aidbp.ca^
 ||aide-centre.fr^
 ||aidennapus.qpon^
 ||aidfni7yk0.com^
+||aidiscountly.com^
 ||aidocs.uz^
 ||aidspectacle.com^
 ||aidsvc.netflix.com^
@@ -22973,7 +22983,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||aimatch.com^
 ||aimerce.ai^
 ||aimg.fc2.com^
-||aimging.com^
 ||aimingfactory.com^
 ||aimingincompetence.com^
 ||aimportfoliosquid.com^
@@ -23258,6 +23267,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||akku-laden.at^
 ||akkusnotebook.at^
 ||aklamator.com^
+||aklhuzbcqwogt.online^
 ||aklvbooruyymz.website^
 ||akm-img-a-in.tosshub.com/sites/test/budget_2023/$domain=indiatoday.in
 ||akm-img-a-in.tosshub.com/sites/test/ipl/2022/index.html$domain=indiatoday.in
@@ -23940,6 +23950,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||amazon-adsystem.com^
 ||amazon-pago.shop^
 ||amazon-pay.shop^
+||amazon-shopaa.shop^
 ||amazon.com/1/aiv-web-player/1/OE^
 ||amazon.com/1/events/$domain=~aws.amazon.com
 ||amazon.com/aan/
@@ -24841,7 +24852,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||analytics-ph.amondo.com^
 ||analytics-phi-nfl.yinzcam.com^
 ||analytics-pit-nfl.yinzcam.com^
-||analytics-plausible.portal.gov.bd^
 ||analytics-posthog.hasura-app.io^
 ||analytics-prd-tagging-app001.azurewebsites.net^
 ||analytics-premierleague-com-1931585862.eu-west-2.elb.amazonaws.com^
@@ -25758,7 +25768,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||analytics.cinemapp.com^
 ||analytics.cinemaspathegaumont.com^
 ||analytics.cinevo.vip^
-||analytics.cinex.lol^
 ||analytics.cintybay.com^
 ||analytics.circleback.ai^
 ||analytics.circuitsonline.net^
@@ -27159,7 +27168,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||analytics.kontokonfigurator.com^
 ||analytics.konvertika.com^
 ||analytics.konviva.com.br^
-||analytics.konzolko.si^
 ||analytics.kopfkunst.net^
 ||analytics.kopro.net^
 ||analytics.koreosusu.me^
@@ -30219,7 +30227,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||anymanager.io^
 ||anymedia.lv^
 ||anymind360.com^
-||anymorehopper.com^
 ||anyporn.com/aa/
 ||anyporn.com/aa/$xmlhttprequest,redirect-rule=nooptext
 ||anyporn.com/aa/s/s/su.php$redirect=nooptext
@@ -30477,6 +30484,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||api-sr.eu.amplitude.com^
 ||api-statist.tinkoff.ru^
 ||api-stg.ensonhaber.com^
+||api-taboola.com^
 ||api-v*.soundcloud.com/audio-ads?
 ||api-v2.shareitgames.com^
 ||api-v3.findify.io/v3/feedback
@@ -31364,7 +31372,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||aqphfgh.cc^
 ||aqpkokeeyyncfl.com^
 ||aqrgcuvyfzfrw.website^
-||aqslujcrohco.in^
 ||aqsoxbwa.in^
 ||aqtracker.com^
 ||aqu61vxb4.com^
@@ -31443,6 +31450,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||arbocontext.ro^
 ||arborcomm.com.au^
 ||arborerplanful.shop^$popup
+||arborssarongoilman.cyou^
 ||arc-matomo.wpi.edu^
 ||arc.io^$third-party
 ||arc.msn.com/*/api/selection?placement=*upsell
@@ -31765,6 +31773,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ascentlitigateunsaved.com^
 ||asciansjalopy.qpon^
 ||asciticlargy.click^
+||ascparord.in^
 ||ascpqnj-oam.global.ssl.fastly.net^
 ||asda.com/px/PX1UGLZTko/init.js
 ||asdfix.com^
@@ -32252,6 +32261,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||atmtd.com^
 ||atnzgchtjbers.online^
 ||ato.tooopen.com^
+||atochaicones.com^
 ||atodutiz.xyz^
 ||atofsegchckii.space^
 ||atokyonews.com^
@@ -32553,7 +32563,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||authanalysis.com^
 ||authbe.sec.intl.miui.com^
 ||authedwebmine.cz^$third-party,domain=~webmine.cz
-||authentic-criticism.com^
 ||authentics.de^
 ||authentification-dsp2.fr^
 ||authognu.com^$popup
@@ -32871,6 +32880,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||awifi.cn^$third-party
 ||awigkovfqfjkb.website^
 ||awin1.com/cshow.php$third-party
+||awiuarlbuveqb.website^
 ||awjvkqtpixelu.space^
 ||awlatdaxts.in^
 ||awltovhc.com^
@@ -33328,6 +33338,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||b7pya8-pia.appsflyersdk.com^
 ||b7sw62.pingshu8.xyz^
 ||b7yy.com/ad/
+||b7zyb7coycfouw.cfd^
 ||b80wsvgkfc.com^
 ||b8aerk-cdn-settings.appsflyersdk.com^
 ||b8aerk-launches.appsflyersdk.com^
@@ -33750,6 +33761,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||banma.com/get_ad/
 ||banma.com/js/adi.js
 ||banma.com/statics/scripts/common/dialogAdJs.js
+||bannacksubfeu.cyou^
 ||bannedbook.org/bnews/bnews-tab.html$third-party
 ||banner*.kinogo.by^
 ||banner-api.grouphfm.com/banner/
@@ -34851,6 +34863,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||bestfreetube.xxx/tmp/
 ||bestfungamestoday.com^
 ||bestgirlsjourneys.com^
+||bestgugo.xyz^
 ||bestgugo2.xyz^
 ||besthacks.info^
 ||besthitsnow.com^
@@ -35701,6 +35714,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||bjsrestaurantsdev.112.2o7.net^
 ||bjsvp*.space^
 ||bjsxt.com/statics/js/bjsxt/js.js
+||bjtbftnsaffhh.online^
 ||bjteqhtjpoxpi.site^
 ||bjtetgljthqlf.space^
 ||bjtlukksnzrlb.space^
@@ -36592,7 +36606,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||boutmewasobea.org^
 ||bouygues-batiment-il-de-france.fr^
 ||bouyguesconstruction-ouvrages.fr^
-||bouzechoby.net^
 ||bov-signin.firebaseapp.com^
 ||boveso.com^
 ||bovinetimingunsaddle.com^
@@ -36826,6 +36839,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||braunschweiger-zeitung.de/stats/
 ||bravealto.com^
 ||bravecalculator.com^
+||bravecoral.com^
 ||bravedkarren.com^
 ||bravefork.com^
 ||braveglobal.tv^
@@ -37099,6 +37113,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||browser-http-intake.logs.datadoghq.eu^
 ||browser-intake-*-datadoghq.com^
 ||browser-intake-datadoghq.eu.intern.schreinereistumpf.de^
+||browser-intake-datadoghq.online^
 ||browser-intake-ddog-gov.com^
 ||browser-sdk-fr.heytapmobile.com^
 ||browser-sdk-in.heytapmobile.com^
@@ -37357,6 +37372,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||bug.hr/ads/
 ||bugabooreynard.top^
 ||bugaruche.com^
+||buggedsnuggly.com^
 ||buggingshovesthatch.cfd^
 ||buggishbecomeme.org^
 ||buggykinoosdogfish.cyou^
@@ -37587,7 +37603,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||butynewoofell.com^
 ||butyrhopers.com^
 ||butytimberland.com^
-||buvhtest-analytics.mosua.ru^
 ||buvuwqbhfsmzf.site^
 ||buwal.uni-wuppertal.de^
 ||buwik3-cdn-settings.appsflyersdk.com^
@@ -38011,6 +38026,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||c1exchange.com^
 ||c1jd1e-conversions.appsflyersdk.com^
 ||c1km4.com/mobile/app.js
+||c1mk1oe9jo3hz2hp.rest^
 ||c1qm3mg41.com^
 ||c1qxcd-cdn-settings.appsflyersdk.com^
 ||c1qxcd-conversions.appsflyersdk.com^
@@ -38187,6 +38203,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||cacheserve.*/promodisplay/
 ||cacheserve.*/promodisplay?
 ||cachinafalters.cyou^
+||cachoustalls.cyou^
 ||cacklegrievingtank.com^
 ||caclick.baidu.com^
 ||cactus.jd.com^
@@ -38265,6 +38282,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||caixin.com/s?z=
 ||caiyunapp.com/lingoCloud/banner/home-bottom-banner.
 ||cajcpnmhhqbjp.website^
+||cajlyseoojoxc.website^
 ||cajolergenesis.click^
 ||cakesinventory.com^
 ||cakmzschaasdf.space^
@@ -39990,6 +40008,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||cfjump.com^
 ||cfliving.com.102.122.2o7.net^
 ||cfmbroselispers.cyou^
+||cfmprzuecwysj.space^
 ||cfngncvzumazd.space^
 ||cfo.stats.cegedim.cloud^
 ||cfparequest.pcpartpicker.com/api/event
@@ -40670,7 +40689,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||cibptyzwua.in^
 ||cicerupscrewlagers.qpon^
 ||cichlidcorkedunhood.cfd^
-||cicmurtoohez.com^
 ||cidb5rr2t.com^
 ||ciderscautery.com^
 ||cidersnanga.com^
@@ -41434,6 +41452,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||clmbtech.com^
 ||clmm.win^
 ||clmmandkbvlto.space^
+||clncmuylcjgzb.online^
 ||clnmetrics.cisco.com^
 ||clnnusgbmqhnr.space^
 ||clnqcnqldrfts.site^
@@ -42612,6 +42631,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||competitionpropose.com^
 ||competitoor.com/analytics/
 ||compiledonatevanity.com^
+||compingfoxlike.shop^
 ||complainguyseaweed.com^
 ||complement88.com^
 ||complementnickel.com^
@@ -43504,6 +43524,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||coylycaptate.com^
 ||coynyebodock.cfd^
 ||coyoalumins.com^
+||coyolparkassleekit.cfd^
 ||coyoteshell.com^
 ||coysbrandi.com^
 ||coywadlw9r.com^
@@ -43963,11 +43984,13 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||crohnaio.click^
 ||croiseebrusque.cfd^
 ||croisesfasciae.com^
+||crommecantalagrumps.cfd^
 ||croni.site^
 ||cronozen.com^
 ||crookedchange.com^
 ||crooks-taylor.com^
 ||croppasmotter.com^
+||croppiegonofs.click^
 ||cropstablier.cfd^
 ||cross-a.net^
 ||cross-promo-provider.easybrain.com^
@@ -44228,6 +44251,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||csudgirlnnkir.space^
 ||csuhhkjxvlaub.space^
 ||csvhwubije.web.app^
+||csvwyeccedtbf.online^
 ||csvyx6-launches.appsflyersdk.com^
 ||cswilliamsburg.com^
 ||cswucjjocezjm.online^
@@ -45297,6 +45321,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||d3oq85vya4e39p.cloudfront.net^
 ||d3ou4areduq72f.cloudfront.net^
 ||d3owq2fdwtdp2j.cloudfront.net^
+||d3p0gayswgyxdw.cloudfront.net^
 ||d3p260grk3npik.cloudfront.net^
 ||d3pk1qkob3uzgp.cloudfront.net^
 ||d3pkntwtp2ukl5.cloudfront.net^
@@ -45509,6 +45534,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||daffodilfrost.mobi^
 ||daffodilrock.mobi^
 ||daffyhazan.com^
+||daftarfilles.shop^
 ||daftarsituspoker.net^
 ||daftpage.com^
 ||daftporn.com/nb_
@@ -45609,6 +45635,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||dalld.xyz^
 ||dalleeclats.com^
 ||dalmatinskiportal.hr/*/baneri/
+||daloqvkiw.in^
 ||daltonmills.org^
 ||daltontrail.com^
 ||damagedadvice.com^
@@ -46296,6 +46323,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||davidyurman.edge.nc0.co^
 ||daviik.iad-03.braze.com^
 ||davita.com/-/media/davita/project/kidneycare/blocks/moms_meals.ashx
+||davitsasin.rest^
 ||dawac.com^
 ||dawanda.com/widget/
 ||dawber.org^
@@ -46792,7 +46820,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||deitmer.info^
 ||deixislathen.click^
 ||deja.com^
-||dejectedineptvary.com^
 ||dejure.org/cgi-bin/sitzung.fcgi?
 ||dek-d.com^*/analytic.js
 ||dek-plausible.lf1.cuni.cz^
@@ -47134,6 +47161,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||dev.visualwebsiteoptimizer.com^
 ||dev2pub.com^
 ||devaesia.goatcounter.com^
+||devahplmilzvu.website^
 ||devaluequalmrelative.com^
 ||devanture.com.sg^
 ||devapp.it/wordpress/wp-content/uploads/*-300x250.
@@ -47635,6 +47663,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||dinecare.org^
 ||dinepalli.com^
 ||dinernicknamestopwatch.com^
+||dineticageist.rest^
 ||ding-a-ling-tel.com^
 ||dingbu.bj.bcebos.com^
 ||dingdangsheji.com^*/%E5%9B%BE%E6%80%AA%E5%85%BD
@@ -47986,7 +48015,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||djygwf-cdn-settings.appsflyersdk.com^
 ||djygwf-inapps.appsflyersdk.com^
 ||djygwf-launches.appsflyersdk.com^
-||djymrgceujiml.website^
 ||djyokoo.com^
 ||dk-ad-lgsmartad-com.aws-prd.net^
 ||dk-info-lgsmartad-com.aws-prd.net^
@@ -48457,7 +48485,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||dollishreman.com^
 ||dollphoin.site^
 ||dollycasino.com^
-||dollyspreadingbeer.com^
 ||dolohen.com^
 ||doloj.ru^
 ||dolosehoggism.click^
@@ -50466,6 +50493,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||edomz.com^
 ||edonhisdhi.com^
 ||edpzlobrjxsyk.online^
+||edqsizacepmtz.space^
 ||edrakiber.com^
 ||edrqe7-cdn-settings.appsflyersdk.com^
 ||edrqe7-inapps.appsflyersdk.com^
@@ -50987,6 +51015,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||elgvhc-cdn-settings.appsflyersdk.com^
 ||elgvhc-launches.appsflyersdk.com^
 ||elidesevetideinverts.cyou^
+||elidesidantpercent.cyou^
 ||eliehabib.com^
 ||eliexpress.fr^
 ||eliezerpmsa.com^
@@ -51230,6 +51259,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||empressleak.biz/script.js
 ||empressleak.biz/wp-content/uploads/2017/10/newskin.jpg
 ||emprisebuccatecappy.cyou^
+||empty-player.com^
 ||emrld.ltd/collect
 ||emrldtp.cc^
 ||ems-stats1.ems-app.com^
@@ -51551,6 +51581,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||eontappetito.com^$popup
 ||eontent.streamplay.to/apv.hh?$important
 ||eoof.net/PicZone/qzgg
+||eooqgmeyshwkm.site^
 ||eooqsugwlovxh.site^
 ||eoqemxfhvbqpe.space^
 ||eoredi.com^
@@ -51593,6 +51624,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||epiccash.com^
 ||epicclicks.net^
 ||epicgameads.com^
+||epicgameshubham.com^
 ||epicgfs.com/pocoloco_epic.js
 ||epiciergrogger.cyou^
 ||epicshow.net^
@@ -51619,6 +51651,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||epitaphzoner.com^
 ||epizoanvick.rest^
 ||epkaw.easycard.com.tw/resource/advertisement/*.jpg$app=com.easycard.wallet
+||epkcadlnmofbt.website^
 ||epkxaxxrzmutq.website^
 ||epl.paypal-communication.com^$script
 ||eplukorxrmfvy.site^
@@ -52030,6 +52063,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||etfstream.com/api/analytics/
 ||etfstream.com/api/proxy/get-search-sponsor
 ||eth.llamarpc.com^
+||ethanxiu-hk.com^
 ||ethecityonata.com^
 ||etherasocialpharma.com^
 ||ethereum-mixer.com^
@@ -52822,6 +52856,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||exitexchange.com^
 ||exitfuel.com^
 ||exitintel.com^
+||exitlocat.cyou^
 ||exitmonitor.com^
 ||exitusboxtreemapper.cfd^
 ||exixgn-cdn-settings.appsflyersdk.com^
@@ -54541,7 +54576,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||fir-8da4d.firebaseapp.com^
 ||fircokqe.com^
 ||fireanalytics.firestream.to^
-||firearmclear.com^
 ||firebase.googleapis.com^$domain=terabox.fun
 ||firebaseinstallations.googleapis.com^$domain=terabox.fun
 ||firebaseio.com/promo_view.json
@@ -56383,6 +56417,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||fwlyluvwhurli.space^
 ||fwme7x2l8czfghmf9x.cyou^
 ||fwmrm.net^
+||fwnvfwpa.com^
 ||fwovjoomvhbpf.website^
 ||fwpgug-cdn-settings.appsflyersdk.com^
 ||fwpgug-launches.appsflyersdk.com^
@@ -56423,6 +56458,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||fxdppnfcsgqlq.online^
 ||fxdptwiqspttp.online^
 ||fxdxpwtuvqtfl.site^
+||fxeludoiwsbzi.space^
 ||fxewupiyppjkg.website^
 ||fxgate.baidu.com^
 ||fxihzcmnuktrm.online^
@@ -57016,7 +57052,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||gapt.hit.gemius.pl^
 ||gapwadfcmeilz.space^
 ||gar-tech.com^
-||garagetactics.com^
 ||garaz.cz/*/static/js/ssp.js
 ||garbageshallotsnowiness.com^
 ||garbcougars.cfd^
@@ -57037,6 +57072,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||garlicice.store^
 ||garmentclimbinghotel.com^
 ||garo.hit.gemius.pl^
+||garoberat.cyou^
 ||garotas.info^
 ||garotedsemilog.cyou^
 ||garrafaspotted.com^
@@ -57873,6 +57909,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||gghheo-inapps.appsflyersdk.com^
 ||gghheo-launches.appsflyersdk.com^
 ||gghheo-skadsdk.appsflyersdk.com^
+||gghkxilzfu.com^
 ||ggiscozcogsga.online^
 ||ggjqa8-attr.appsflyersdk.com^
 ||ggjqa8-cdn-settings.appsflyersdk.com^
@@ -57899,7 +57936,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ggqzajrzxqzie.space^
 ||ggs.myzaker.com^
 ||ggsaffiliates.com^
-||ggsfq.xyz^
+||ggsfq.xyz^$third-party
 ||ggtp-1255424916.cos.ap-chengdu.myqcloud.com^
 ||ggtraf.com^
 ||ggtyxk-adrevenue.appsflyersdk.com^
@@ -57907,6 +57944,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ggtyxk-inapps.appsflyersdk.com^
 ||ggtyxk-launches.appsflyersdk.com^
 ||gguphuaatdwtd.online^
+||ggvanidbisewg.online^
 ||ggvbrxgpcuijg.online^
 ||ggvcdwhgsmhvn.online^
 ||ggw.gusuwang.com^
@@ -58176,6 +58214,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||gjigle.com^
 ||gjk1sc9o2.com^
 ||gjmfjknlclosi.online^
+||gjogvvpsf.biz^
 ||gjqtsjmz1f.com^
 ||gjrductkrhkny.site^
 ||gjslm.com^
@@ -58422,6 +58461,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||gloriamfob.qpon^
 ||glorifynucleitripping.com^
 ||gloriousacorn.com^
+||gloriousalder.com^
 ||gloriousberry.info^
 ||gloriousberry.pro^
 ||gloriousflooring.com^
@@ -58441,6 +58481,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||glowing.com/unilog
 ||glowinghoney.mobi^
 ||glowingnews.com^
+||glowingstream.com^
 ||glowtanager.click^
 ||glozedcozen.cyou^
 ||glqmnlrtncjni.website^
@@ -58579,7 +58620,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||gnla02081qp.com^
 ||gnla02091qp.com^
 ||gnlmaqgvmwbkk.space^
-||gnmogrbqfalhe.space^
 ||gnomonsgashly.com^
 ||gnpqqrcdkzefx.website^
 ||gnpzciyryovft.site^
@@ -58758,7 +58798,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||godiciardstia.com^
 ||godkc.com^
 ||godlesscourieradmirable.com^
-||godlessgirlsmoothly.com^
 ||godloveme.cn^
 ||godot-ai-telemetry-pudmurzsnq-uw.a.run.app^
 ||godot-ai-telemetry-v2-pudmurzsnq-uw.a.run.app^
@@ -59172,6 +59211,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||govtannul.cyou^
 ||govzzpzvfwctr.site^
 ||gowanhoises.com^
+||gowanslased.rest^
 ||gowapgo.com^
 ||gowatchit.com/analytics.js
 ||gowatchit.com^*/tracking/
@@ -60021,6 +60061,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||gsk802051hh.com^
 ||gsk802061hh.com^
 ||gskdvmmxf.firebaseapp.com^
+||gskill.cfd^
 ||gslb.hpplay.cn^
 ||gslozndcnlvvi.site^
 ||gsmarena.com/adjs.php$script,important
@@ -60622,6 +60663,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||gwyers.goatcounter.com^
 ||gx2bwe-gcdsdk.appsflyersdk.com^
 ||gxbr.cnzz.com^
+||gxbzhhvumlzrx.online^
 ||gxco96vpjfm5thllbo.cfd^
 ||gxdowell.cn^
 ||gxdsnfidsgquz.website^
@@ -60982,7 +61024,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hailiixvvazmt.site^
 ||hainailoggy.com^
 ||haircapbigram.cyou^
-||hairdressergraduate.com^
 ||hairifqueery.com^
 ||hairsromance.com^
 ||hairstyles-galaxy.com^
@@ -61961,6 +62002,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hfdqmmjkagyps.site^
 ||hfexsmwarseeu.space^
 ||hffwxt.com^
+||hfgrhaczrhyet.site^
 ||hfhtwg-adrevenue.appsflyersdk.com^
 ||hfhtwg-attr.appsflyersdk.com^
 ||hfhtwg-cdn-settings.appsflyersdk.com^
@@ -62122,7 +62164,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hicloud.com^$app=free.tube.premium.advanced.tuber
 ||hiconversion.com^
 ||hicpm10.com^$popup
-||hicuci2f9bd.net^
 ||hidblnahtgbid.site^
 ||hidden.gogoceleb.com^
 ||hide-my-ip.com/promo/
@@ -62499,6 +62540,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hmai.jp^
 ||hmama.tv/wp-content/custom_assets/jwplayer/*/vast.js
 ||hmc-analytics-v2-awpnx.ondigitalocean.app^
+||hmck55llt6pfl9n3bxyhgzhufv1.rest^
 ||hmdwkducpuclm.online^
 ||hmeoauratefzm.site^
 ||hmg-handelsblatt-com-cddc.at-o.net^
@@ -62689,6 +62731,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||homecredit1.com^
 ||homedepot.ca/mr/thd-ca-prod.js
 ||homedepot.ca/webmetrics/collect
+||homedjupon.click^
 ||homeforsaleincalgary.ca^
 ||homegate.ch/g/collect?
 ||homegymsupply.co.uk^
@@ -62729,6 +62772,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hongyingbbs.com/jj/
 ||honkeybatavi.cfd^
 ||honkinggaut.com^
+||honorable-panic.com^
 ||honorata-skarbek.com^
 ||honorsearch-dra.hiboard.hihonorcloud.com^
 ||honorsearch-drcn.hiboard.hihonorcloud.com^
@@ -63197,6 +63241,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hspehbhzddotk.online^
 ||hsrdkt.com^
 ||hss-analytics.telekom.de^
+||hssecqwjfflcg.online^
 ||hssucl-cdn-settings.appsflyersdk.com^
 ||hssucl-conversions.appsflyersdk.com^
 ||hssucl-inapps.appsflyersdk.com^
@@ -63466,7 +63511,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hunchbackconebelfry.com^
 ||hunde-maulkorb-store.de^
 ||hundeliebling.com^
-||hundredshands.com^
 ||hundredthslickstarboard.com^
 ||hung.ch^
 ||hungryrise.com^$popup
@@ -63617,6 +63661,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hwukut-dlsdk.appsflyersdk.com^
 ||hwukut-inapps.appsflyersdk.com^
 ||hwukut-launches.appsflyersdk.com^
+||hwuwbmjetohwl.online^
 ||hwxpgtjqooywi.space^
 ||hwzfit-cdn-settings.appsflyersdk.com^
 ||hwzfit-conversions.appsflyersdk.com^
@@ -63708,12 +63753,12 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hyklujfryizpf.online^
 ||hykrgpxkuhgnm.site^
 ||hyl-zh.lentor.net^
+||hyllusmilleriddt.cfd^
 ||hylrncjzgdtgi.site^
 ||hymmrhjrbtvqa.website^
 ||hynpvkrwdyyaj.website^
 ||hyostotqriagm.site^
 ||hyoswaxrtfvq.com^
-||hypbgxfmlelgi.website^
 ||hypebeast.com/firebase-messaging-sw.js
 ||hypehuddle.com^
 ||hypelab.com^
@@ -64499,7 +64544,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||idv.st/dns/bar.htm
 ||idvd.su^
 ||idvlixheiccfd.space^
-||idwibtoptfuyu.online^
 ||idx.m.hub.sandai.net^
 ||idxffl-cdn-settings.appsflyersdk.com^
 ||idxffl-launches.appsflyersdk.com^
@@ -64722,6 +64766,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||iheaven.us^
 ||iherb.com/VtidNbtC/init.js
 ||ihexgyvuqgizp.space^
+||ihfxao.com^
 ||ihg.com/logging/
 ||ihhmh.com/mg/show
 ||ihhuyvugv.com^
@@ -65222,6 +65267,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||imd2qu-launches.appsflyersdk.com^
 ||imdb.com/_json/getads/
 ||imdb.com/api/_ajax/metrics/
+||imdnniftcncee.website^
 ||imdns.hpplay.cn^
 ||imecvabtszpnz.space^
 ||imedia.cz^
@@ -66384,6 +66430,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||intobuddy.com^
 ||intonedarvos.cfd^
 ||intonedric.cyou^
+||intonesberthsparamid.cyou^
 ||intopicmedia.com^
 ||intothespirits.com^
 ||intoupload.com/images/StartDownload.gif
@@ -66409,7 +66456,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||inturnscommot.rest^
 ||inturnsmanager.cfd^
 ||intusepretry.rest^
-||inuexrwlzqgib.site^
 ||inukubou.com^
 ||inumbreonr.com^$popup
 ||inuvi.com^
@@ -66875,6 +66921,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||isqrunylbxfpp.space^
 ||israelicoelome.com^
 ||israelmybeloved.com^
+||isrqowalzkdzf.site^
 ||iss.shopimind.com^
 ||isseidemark.cyou^
 ||isso.com.cn/club/adv
@@ -67222,7 +67269,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||iy0keh7qj7.com^
 ||iyavmv-gcdsdk.appsflyersdk.com^
 ||iyazotbnfrqoy.site^
-||iyazpfzfzkuux.online^
 ||iybordpmxdrno.online^
 ||iyes.youku.com^
 ||iyf.tv/a/$xmlhttprequest
@@ -67284,6 +67330,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||izjdri-cdn-settings.appsflyersdk.com^
 ||izjdri-skadsdk.appsflyersdk.com^
 ||izkgl35mq.com^
+||izkgpsqkkhnqr.online^
 ||izkqhibvcdssv.online^
 ||izkzzhiyxnm.com^
 ||izlenzi.com^
@@ -67447,7 +67494,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||jaghomeimprovement.com^
 ||jagledam.com/js/ad-placement.js
 ||jagoiklan.com^
-||jahfkjha.cfd^
 ||jahnscpa.com^
 ||jahwgcaskcxdl.space^
 ||jailedliplet.qpon^
@@ -67730,6 +67776,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||jcde.site^
 ||jcfeniizigntw.space^
 ||jcgqxfpckqbxyh.com^
+||jcieycddarkfo.space^
 ||jcisqdxpskkzp.online^
 ||jcleml-cdn-settings.appsflyersdk.com^
 ||jcleml-conversions.appsflyersdk.com^
@@ -68331,6 +68378,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||jndqqw-cdn-settings.appsflyersdk.com^
 ||jndqqw-launches.appsflyersdk.com^
 ||jndszs.com^
+||jnekoiingpfvr.website^
 ||jnes2uutqu.com^
 ||jnevszkswuwat.site^
 ||jnhffeitzaycd.online^
@@ -69096,7 +69144,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||jw7mps-launches.appsflyersdk.com^
 ||jwalf.com^
 ||jwbhywjlseajy.site^
-||jwbpurggzrdks.online^
 ||jwegptdhydbhd.space^
 ||jwestzlioaqo.com^
 ||jwf8lxo7b.com^
@@ -69201,7 +69248,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||jyrich.com^
 ||jyrkylmqqqpla.space^
 ||jyrsodzdvjhtv.space^
-||jyspetufrjtgu.online^
 ||jyvlcf-cdn-settings.appsflyersdk.com^
 ||jyvlcf-inapps.appsflyersdk.com^
 ||jyvlcf-launches.appsflyersdk.com^
@@ -70111,6 +70157,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||kidnappingjeep.com^
 ||kidnappingpickcupcake.com^
 ||kidrobotgames.com^
+||kidscollage128.live^
 ||kidsfondaco.cyou^
 ||kidsworldshoes.com^
 ||kiees.cn/img/
@@ -70299,6 +70346,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||kjetdxtcammhc.com^
 ||kjewt01aa.com^
 ||kjfhenoqfyfljo.com^
+||kjfsjmnsylvys.space^
 ||kjgfkogotgdfg.site^
 ||kjhymfqncmjwo.site^
 ||kjitkhmrqxhmz.online^
@@ -70668,8 +70716,8 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||koolearn.com/zt/poster_js/$domain=~www.koolearn.com
 ||koorae.live^
 ||koowo.com^
-||kopdexupjkcvn.website^
 ||kopetaweedle.com^
+||kophsrubs.rest^
 ||koppermuller-markt.de^
 ||kopszingani.qpon^
 ||koptn2-cdn-settings.appsflyersdk.com^
@@ -70748,6 +70796,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||kphr9g-launches.appsflyersdk.com^
 ||kpjhskjidjiwy.space^
 ||kpjpu8m6p9bj685b7ijlewh7bb4o4q2v.cfd^
+||kpjxzrynvrkkd.online^
 ||kpkqvqjvypgog.site^
 ||kpmediagaua.hit.gemius.pl^
 ||kpnacrabkhcbq.site^
@@ -70801,7 +70850,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||kqvztydluxgxh.online^
 ||kqwasjwamgotq.website^
 ||kqyemarketplace.com^
-||kqylpubfzskzy.online^
 ||kqzfufmmrzdox.space^
 ||kqzopzbcmjduw.space^
 ||kqzsblwa.com^
@@ -70857,6 +70905,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||krx18.com/ads/adsblockx.js
 ||krx18.com/ads/banra.html
 ||krx18.com/wp-content/uploads/*.gif^$image,domain=krx18.com
+||krxjzjiunbazz.website^
 ||kryptono.exchange^
 ||krzkasckoqvad.site^
 ||ks-p2p.pull.yximgs.com^
@@ -71120,7 +71169,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||kvsjya-cdn-settings.appsflyersdk.com^
 ||kvskvclkziqne.online^
 ||kvsosyysxmdwd.site^
-||kvtubkjuolzqw.site^
 ||kvuhjqx6-analytics.convkit.com^
 ||kvwssal.icu^
 ||kvxc7buwv3.com^
@@ -71172,13 +71220,13 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||kwrxjobcqfnne.website^
 ||kwrxrq-cdn-settings.appsflyersdk.com^
 ||kwserving.com^
+||kwstzeefyfachq.com^
 ||kwtflfslfpzku.site^
 ||kwxpnnljzuwop.site^
 ||kwxytrygpcmxu.space^
 ||kwyiknngshfhg.site^
 ||kx.linkupwongara.cfd^
 ||kxagafbuiefbk.site^
-||kxavvtejzvurn.site^
 ||kxbeco-attr.appsflyersdk.com^
 ||kxbeco-cdn-settings.appsflyersdk.com^
 ||kxbeco-conversions.appsflyersdk.com^
@@ -71300,7 +71348,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||kznuodtvjuirx.site^
 ||kzouzvisztpxs.site^
 ||kzpupydlgkqfv.site^
-||kzrhfywjpmebz.online^
 ||kzssg2-cdn-settings.appsflyersdk.com^
 ||kzssg2-conversions.appsflyersdk.com^
 ||kzssg2-dlsdk.appsflyersdk.com^
@@ -72372,7 +72419,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||lfov.net^
 ||lfpghkucwgmvn.space^
 ||lfqvgmphn.com^
-||lfsnsremkyvxk.space^
 ||lfstmedia.com^
 ||lftw3i7d5.com^
 ||lfv8zk.ru^
@@ -73010,6 +73056,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||livew.l.qq.com^
 ||livewebbs2pcdn.msstatic.com^
 ||livewebstats.dk^
+||livewweb.click^
 ||livexscores.com/rekban.php
 ||livexxx.me^
 ||livezilla.net^
@@ -73177,7 +73224,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||llvpn.one^
 ||llxads.com^
 ||llxjrt.icu^
-||llxuksutghlty.online^
 ||llyjwpmbhzuwe.website^
 ||lm.ijq.tv^
 ||lm1.tuliu.com^
@@ -73207,7 +73253,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||lmiutil.com^$third-party
 ||lmjswz.com^
 ||lmlmvip.com^
-||lmnracceunkmg.online^
 ||lmouywaaussjy.website^
 ||lmpvjicjvvfuyhefmggs.com^
 ||lmqduqzuqzjbs.space^
@@ -73316,6 +73361,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||loan-quick-online.com^
 ||loanedcylices.cfd^
 ||loanersethenesvelumen.cyou^
+||loaninlams.click^
 ||lobatedpellety.qpon^
 ||lobe.scv.public.sse-prod-eks-euw1.futureplc.engineering^
 ||lobefintinklecleaved.cyou^
@@ -74238,7 +74284,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||lousoozi.net^
 ||louxoxo.com^
 ||lovablyablymilted.cfd^
-||love-fit.jp^
 ||love-letter.info^
 ||love-money.de^
 ||love-romancejunction.com^
@@ -75200,7 +75245,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||macawsfitlycymrite.qpon^
 ||maccy.org^
 ||macd.cn/macd-topads.html
-||macduggalstore.com^
 ||macfans.org/vip/
 ||macgyverintl.com^
 ||machb.org^
@@ -75960,6 +76004,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||materiel.net/r/$image
 ||mateti.net^
 ||mathads.com^
+||mathcurranossify.cyou^
 ||mathematics34.com^
 ||mathematikos.goatcounter.com^
 ||mathenea.com^
@@ -76501,7 +76546,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||matomo.cl-bergmann.de^
 ||matomo.clairefontaine.com^
 ||matomo.clapkey.com^
-||matomo.clatronic.de^
 ||matomo.clearfacts.be^
 ||matomo.clearmedia.be^
 ||matomo.cleed.com^
@@ -79311,6 +79355,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||meimei-movie.com^
 ||mein-organizer.de^
 ||mein-thermenwartung.at^
+||meindregyppo.com^
 ||meine-herkunft.de^
 ||meingartenwelt.com^
 ||meiotussive.com^
@@ -79396,7 +79441,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||mentallyissue.com^
 ||mentimeter.com/performance-metrics
 ||mentionideablit.com^
-||mentionintellect.com^
 ||mentorsframerkhu.cyou^
 ||mentorsticks.com^
 ||menujupenta.site^
@@ -79441,7 +79485,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||merequartz.com^
 ||mergedlava.com^
 ||mergerindirect.com^
-||meritvainlydarn.com^
 ||merklesearch.com/merkle_track.js
 ||mermenrouelle.com^
 ||merosspondee.cfd^
@@ -81146,6 +81189,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||miluwo.com^
 ||milvinepsalter.com^
 ||mima.club/tuijian/speedtest/
+||mimblesonglet.rest^
 ||mimetakpngubp.site^
 ||mimg.127.net/m/lb/img/inboxBottom/$image
 ||mimg.127.net/m/lb/img/leftNavBottom/$image
@@ -81415,7 +81459,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||mjpauup21.com^
 ||mjpwanvakwyslm.com^
 ||mjsiytfcohpuh.site^
-||mjsxifzcskktl.website^
 ||mjttspamobkjs.space^
 ||mjucj37g2f298h22mg7n9tx9vc.rest^
 ||mjursnb.com^
@@ -81508,6 +81551,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||mlfzxpeyfebpw.space^
 ||mlibxnfwpglpv.site^
 ||mlidoneebhsjy.online^
+||mlisppwofddht.site^
 ||mliyokonw.com^
 ||mlkbjce.com^
 ||mlksis.com^
@@ -82604,6 +82648,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||msv53-sh-mortar.mschosting.com^
 ||mswigs.net^
 ||mszqqxjvmgtst.website^
+||mszxaubsojbxja.com^
 ||mt-ad-lgsmartad-com.aws-prd.net^
 ||mt-api.itpub.cloud^
 ||mt.42srdf.com^
@@ -83196,6 +83241,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||myomnistar.com^
 ||myopenpass.com/v1/api/telemetry/event
 ||myoslydhwqeuw.online^
+||myoyujauhsxzo.online^
 ||myp1p.eu/js/sun.js
 ||myp1p.eu/pup/
 ||myp9641qbjcmjogyv9fvic.cfd^
@@ -83316,7 +83362,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||myyssxljcljxh.website^
 ||myzontloos.cyou^
 ||mz-ad-lgsmartad-com.aws-prd.net^
-||mz.stubspelk.qpon^
 ||mz.unity3d.com^
 ||mzamin.com/advert/
 ||mzaprkzksjutg.site^
@@ -83521,6 +83566,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||nahnoji.cz^
 ||nahobvowdlk.in^
 ||nahoororyza.cyou^
+||nahzkyxziecbc.website^
 ||naincornumesses.cyou^
 ||nairaland.com/vertipics/
 ||nairapp.com^
@@ -84821,6 +84867,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||noahicformerindiges.qpon^
 ||noahwire.com^
 ||noanailartandbeauty.com^
+||nobbiermamelon.com^
 ||nobbutsnicker.rest^
 ||nobeta.com.br^
 ||nobleazalea.com^
@@ -84909,6 +84956,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||nonlivetalak.cyou^
 ||nonpdrm.com^
 ||nonreligiousbible.com^
+||nonsuchwaywode.rest^
 ||nontonx.com^$replace=/!results\.bait \|\| !results\.rum \|\| !results\.recaptcha/!1/,document
 ||nontonx.com^$replace=/if \(!+Object\.values.*?return (Boolean\(false\)|!true);/return true;/,document
 ||nontonx.com^$replace=/if \(!.+\(\)\) return;//,document
@@ -85504,6 +85552,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||nxm8pq-cdn-settings.appsflyersdk.com^
 ||nxm8pq-conversions.appsflyersdk.com^
 ||nxm8pq-inapps.appsflyersdk.com^
+||nxneapdunwbnx.website^
 ||nxnfaqkrtfaus.space^
 ||nxnotxlsztppn.site^
 ||nxpgtqjxxrcdm.online^
@@ -85657,6 +85706,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||o19x3k-launches.appsflyersdk.com^
 ||o19x3k-pia.appsflyersdk.com^
 ||o1fhfeu6qa.com^
+||o1k24yedr3.com^
 ||o2.cz^*-ga_o2cz_bundle.js?
 ||o2.pl^$replace=/(<VAST[\s\S]*?>)[\s\S]*<\/VAST>/\$1<\/VAST>/,xmlhttprequest,other,~script
 ||o2.pl^$replace=/(<VAST[\s\S]*?>)[\s\S]*<\/VAST>/\$1<\/VAST>/,xmlhttprequest,other,~script,domain=~poczta.o2.pl
@@ -86016,7 +86066,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||od6992uotl.com^
 ||oda.markitondemand.com^
 ||odalrevaursartu.net^$popup
-||odbaxshtnupip.website^
 ||odbmumtgzryff.online^
 ||odbyrzbelsqwl.online^
 ||odc-ctrl.dacia.fr^
@@ -86118,6 +86167,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||oeya.com^$domain=myptt.cc
 ||of-bo.com^
 ||of-results.com^
+||of224usrpq.com^
 ||of384py2xt.com^
 ||ofbbkeaf.in^
 ||ofdigrnikzqvp.space^
@@ -86180,6 +86230,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ofmxgg-inapps.appsflyersdk.com^
 ||ofmxgg-launches.appsflyersdk.com^
 ||ofmxtlbgqp.com^
+||ofnbaixikdyqt.site^
 ||ofoltekbn.com^
 ||ofpagrfix.in^
 ||ofqsfkuuazohs.space^
@@ -86232,6 +86283,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ogiesk-register.appsflyersdk.com^
 ||ogioglfzpbfnr.online^
 ||ogivalacknow.cfd^
+||ogizpanii.com^
 ||ogjdslumrsqnm.site^
 ||ogjybrolzwrhf.online^
 ||ogjyss-cdn-settings.appsflyersdk.com^
@@ -86334,6 +86386,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||oipuun-conversions.appsflyersdk.com^
 ||oipuun-inapps.appsflyersdk.com^
 ||oipuun-launches.appsflyersdk.com^
+||oisiimpyffnro.online^
 ||oit9wnhrp.com^
 ||oita-press.co.jp/js2020/analytics.js
 ||oitvjyajssmre.space^
@@ -87662,6 +87715,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||otpi0g-dlsdk.appsflyersdk.com^
 ||otpi0g-launches.appsflyersdk.com^
 ||otqrunduqtcu.in^
+||otspcufwir.in^
 ||otszkitzjwork.site^
 ||ott.cibntv.net/*/ad/*.ts?ccode=$xmlhttprequest,domain=v.youku.com
 ||ottadvisors.com^
@@ -87743,6 +87797,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||outbrain.map.fastly.net^
 ||outbrainimg.com^
 ||outbuymangers.cyou^
+||outbuzzhistiemonied.cyou^
 ||outcameteinds.shop^
 ||outcomes.net^
 ||outdobankmen.com^
@@ -87811,6 +87866,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||overbigkarch.qpon^
 ||overboard27.com^
 ||overcervix.rest^
+||overclock.net/js/california/dist/adShieldEdgeCacheABExp.
 ||overclockers.co.uk/KitGuru/similarArticle?sku=$domain=kitguru.net
 ||overcoat55.top^
 ||overconfidentfood.com^
@@ -87831,6 +87887,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||oversea-nebula-in.heytapmobi.com^
 ||oversea-nebula-sg.heytapmobi.com^
 ||overseas01-client-report.honkaiimpact3.com^
+||overseawull.cfd^
 ||oversee.net^
 ||oversizedsixtieswiry.com^
 ||oversleepwilling.com^
@@ -87967,6 +88024,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||oyksoft.com/show/b.
 ||oylerhof.de^
 ||oylgklds.win^
+||oylof7t7515yquk9ufm8.rest^
 ||oyo4d.com^
 ||oyotfncssiyfn.online^
 ||oysdzwzivk.com^
@@ -88608,7 +88666,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||parenting.pl^$replace=/(^.{1\,150}\(\{).*?"bunch".*?"bidRequestId".*(}\);)/\$1\$2/,script
 ||parenting.pl^$replace=/(aabv\d[\s\S]*?.=\(\)=>).===.(\,)/\$1{return}\$2/,script
 ||parenting.pl^$replace=/^var wp_gaf_rv[\s\S]*?\n.*"spin".*"dfpConfig".*"slots?".*//,script
-||parentsminus.com^
 ||parentvizards.cyou^
 ||parergygrates.com^
 ||parfaitzorro.click^
@@ -89537,6 +89594,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||phandorra.com^
 ||phanmemshare.com^
 ||phanquang.vn^
+||phardain.xyz^
 ||pharm-discounter.com^
 ||pharm-store.com^
 ||pharmacal.com^
@@ -90781,6 +90839,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||planner.tiscali.it^
 ||planscul.com^
 ||plantationexhaust.com^
+||plantdahlia.com^
 ||plantedschism.cyou^
 ||plantsandpots.com^
 ||plantscafe.net^
@@ -91264,6 +91323,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||playershub.partners^
 ||playerswhisper.com^$popup
 ||playflowtech.com^
+||playfulbuffet.com^
 ||playfulglove.com^
 ||playfulharbor.info^
 ||playgama.com/ads/
@@ -91563,6 +91623,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||pointroll.com^
 ||points2shop.com^
 ||poiwtr.com^
+||pokableexarchs.com^
 ||pokazuwka.com/popu/
 ||poke10ve.com^
 ||poker-unique.com^
@@ -93092,7 +93153,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||psdeals.net/assets/js/google-ads.
 ||psdkeys.com/uploads/banner_
 ||psdovpvghfphju.com^
-||psedroostaul.net^
 ||psedwm.com^
 ||pseudoinionnewcal.cfd^
 ||pseudonowther.cyou^
@@ -96129,6 +96189,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||regnow.com^
 ||regor.iad-03.braze.com^
 ||regpole.com^
+||regretshansom.shop^
 ||regrettablewageralways.com^
 ||regrherve.cfd^
 ||regrippulespireas.cfd^
@@ -96792,6 +96853,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rfp.dspcdn.com/tags/*.html$domain=setn.com
 ||rfpx1.com^
 ||rfr0798655768.firebaseapp.com^
+||rfshgxppmwlrk.website^
 ||rft.gg/images/sponsors/
 ||rftjsuwyyzrjf.site^
 ||rftlseazrjgue.site^
@@ -96834,6 +96896,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rgw8ep-conversions.appsflyersdk.com^
 ||rgw8ep-launches.appsflyersdk.com^
 ||rgwsxtshgpjwp.online^
+||rgxbnnwjgyjcj.online^
 ||rgzmwa-cdn-settings.appsflyersdk.com^
 ||rgzmwa-conversions.appsflyersdk.com^
 ||rgzmwa-inapps.appsflyersdk.com^
@@ -96971,6 +97034,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rigill.com^
 ||rigorbummer.cyou^
 ||riilabmhzs.icu^
+||riilowasuc.icu^
 ||riju.com/pr/$domain=jpfans.com|jpseek.com
 ||rillekizil.cfd^
 ||rillingrhumb.cyou^
@@ -97143,6 +97207,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rlog.baifentan.com^
 ||rlogs.youdao.com^
 ||rlr1ubj9u.com^
+||rlrjrfmcgqakj.space^
 ||rltd.io/tags/
 ||rltkabrvuektj.online^
 ||rltkjzzgfsjyq.space^
@@ -97363,6 +97428,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||romancedaters.com^
 ||romancetime.jp^
 ||romancetrain.jp^
+||romanlyguatuso.com^
 ||romanticmaui.net^
 ||romdiscover.com^
 ||rome.api.flipkart.com/api/1/fdp
@@ -97530,6 +97596,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rpmgxvqlivica.site^
 ||rpnuhrsxgnhup.online^
 ||rpofsweden.se^
+||rpqmxkobtbydz.site^
 ||rps.hpplay.cn^
 ||rps1jn-cdn-settings.appsflyersdk.com^
 ||rps1jn-conversions.appsflyersdk.com^
@@ -97575,6 +97642,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rqvdgcvadpgag.space^
 ||rqxvfhoiigmow.space^
 ||rrd14g5o8n.com^
+||rrekpymu.in^
 ||rreuht-cdn-settings.appsflyersdk.com^
 ||rreuht-launches.appsflyersdk.com^
 ||rrfujqaqjegdc.space^
@@ -97623,11 +97691,13 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rsmuelfxhyrbh.website^
 ||rsppartners.com^
 ||rspro.xyz/wp-content/uploads/*/redotpay.webp
+||rsrgkzgjaoxwo.website^
 ||rsriezdmvjocq.com^
 ||rsrjauhfqfvxg.space^
 ||rsrldrnubehntu.com^
 ||rsrzfrzjvuzzr.website^
 ||rss-loader.com/interres/$subdocument,third-party
+||rstkhrkomwwnz.space^
 ||rstqbtoqrxbvpk.com^
 ||rstrix.com^
 ||rsvldnjmqivmx.site^
@@ -98104,6 +98174,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rumblerloiasis.com^
 ||rummyputout.click^
 ||rumoursacorn.com^
+||rumplydiaster.rest^
 ||rumsroots.com^
 ||rumstat-01.cdnvideo.ru^
 ||rumstat.cdnvideo.ru^
@@ -99235,7 +99306,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||saunazelt-shop.com^
 ||sausage34.com^
 ||sausagefaithfemales.com^
-||sausjlnmovyee.space^
 ||savamea.org^
 ||savantwaxwing.cyou^
 ||save-editor.com/b/in/ad/
@@ -100758,6 +100828,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||serverx16.online^
 ||servetag.com^
 ||servethis.com^
+||servetordinal.rest^
 ||servetraff.com^
 ||servg1.net^
 ||servh.net^
@@ -100791,7 +100862,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||service.webgoto.net/*?wAnalytics
 ||servicecut.meizu.com^
 ||servicefbhelpmeta.web.app^
-||servicejardina.com^
 ||servicelayer.king.com^
 ||servicepermisdeconduire.fr^
 ||services-analytics-112152972940.us-central1.run.app^
@@ -101021,6 +101091,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||sfsrch.com^
 ||sfstatic.net/build/js/basicMetricsTracking.
 ||sfstatic.net/build/js/chunk~propclick-js-main-js
+||sfsuwubtftphd.online^
 ||sftapi.com^
 ||sfumhmojnljka.online^
 ||sfumstxhanwui.online^
@@ -101947,7 +102018,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||sgtm.ruthschris.com^
 ||sgtm.saatva.com^
 ||sgtm.sadia.com.br^
-||sgtm.sagrotan.de^
 ||sgtm.sak.fi^
 ||sgtm.salewa.com^
 ||sgtm.samsoe.com^
@@ -102147,7 +102217,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||sgtm.vacanceselect.com^
 ||sgtm.valoo.fi^
 ||sgtm.varden.se^
-||sgtm.veet.fr^
 ||sgtm.veloretti.com^
 ||sgtm.velux.com.au^
 ||sgtm.velux.com^
@@ -102237,6 +102306,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||sgv5ii-cdn-settings.appsflyersdk.com^
 ||sgv5ii-conversions.appsflyersdk.com^
 ||sgv5ii-launches.appsflyersdk.com^
+||sgvgqtsivctfy.online^
 ||sgwhvbiqjoglx.site^
 ||sh-gtm.sstsimprosys.com^
 ||sh.sina.com.cn/iframe/522/
@@ -102678,6 +102748,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||sicilianelmondo.com/banner/
 ||sicilywring.com^
 ||sickleryamuns.com^
+||siclecharact.cfd^
 ||sicokix.com^
 ||sicurezza.me^
 ||sidebar-apps-eu.allawnos.com^
@@ -103296,6 +103367,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||sloghx-launches.appsflyersdk.com^
 ||sloghx-pia.appsflyersdk.com^
 ||slonik.ria.com^
+||slonkarunaclaret.cyou^
 ||slooshsnarer.com^
 ||slootz.io^
 ||slopedcharter.com^
@@ -105484,6 +105556,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||srrspa-gcdsdk.appsflyersdk.com^
 ||srrspa-inapps.appsflyersdk.com^
 ||srrspa-launches.appsflyersdk.com^
+||srta-prod-blue-beacon-1406921390.us-east-1.elb.amazonaws.com^
 ||srtb.msn.cn^
 ||srtb.msn.com^
 ||srtj.antutu.net^
@@ -105505,7 +105578,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||srvb1.com^
 ||srvd2204.com^
 ||srvgl.com^
-||srvhqcwtpzwyq.space^
 ||srvmath.com^
 ||srvpcn.com^
 ||srvqck27.com^
@@ -107574,6 +107646,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||staging-bam-cell.cell.nr-data.net^
 ||staging-bam.cell.nr-data.net^
 ||staging-bam.nr-data.net^
+||stailgouging.cyou^
 ||stainlesssteel.ru/counter.php?
 ||staircase59.com^
 ||stake.com/*&clickId=$document
@@ -107651,7 +107724,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||starnarrondi.cfd^
 ||starnews2day.com^
 ||starnnews.com/banner/
-||starpassing.com^
 ||starsbuildingweb.com^
 ||starseed.fr^
 ||starstrengthcultivated.com^
@@ -108926,6 +108998,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||steigenbergeraldau.122.2o7.net^
 ||steiner-vision-at.affex.org^
 ||steiner-vision-de.affex.org^
+||stelaewhittaw.com^
 ||stella-nova.click^
 ||stellarcoded.com^
 ||stelliescoffee.com^
@@ -108955,6 +109028,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||stethyclapt.cfd^
 ||stetic.com^
 ||steuertipps.de/scripts/tracking/
+||stevemadden.sa^
 ||steveshire.co.nz^
 ||steviajoists.rest^
 ||stfly.io/download.png
@@ -109344,6 +109418,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||stubbleestrange.com^
 ||stubborn80.top^
 ||stubhub.com/a/icph
+||stubspelk.qpon^
 ||studads.com^
 ||studeersnel.nl/27m703Hm/init.js
 ||studentloananalyzer.com^
@@ -109367,7 +109442,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||stuffdtrky.com^
 ||stuffedbeforehand.com^$popup
 ||stuffserve.me^
-||stughoamoono.net^
 ||stuins.com^
 ||stulip.org/static/js/header.js
 ||stumerickier.rest^
@@ -109427,6 +109501,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||subareamerels.cyou^
 ||subareawarfare.cyou^
 ||subaridanurias.click^
+||subbasebiggest.shop^
 ||subcellcapo.cfd^
 ||subdualparged.click^
 ||subduepaler.cyou^
@@ -109599,7 +109674,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||sunlitee.com^
 ||sunlong.net^
 ||sunmedia.tv^
-||sunmomo.me^
 ||sunnicate.com^
 ||sunnilygaiting.cfd^
 ||sunnwereass.com^
@@ -109827,7 +109901,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||svetserialu.*/assets/js/popads.js
 ||svetyivanrilski.com^
 ||svgcolor.com/assets/js/template/anti-block.js
-||svgkmgtnxbnno.online^
 ||svhw.cn^
 ||svi.online.sberbank.ru^
 ||svi5as-cdn-settings.appsflyersdk.com^
@@ -109872,6 +109945,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||swa.essent.nl^
 ||swa.gtimg.com/
 ||swa.st.com^
+||swackbrawned.com^
 ||swadesh.pl^
 ||swadev.112.2o7.net^
 ||swaegoagzuctm.website^
@@ -109906,7 +109980,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||swasc.kaufland.sk^
 ||swasc.stackit.cloud^
 ||swashapp.io^
-||swasthyahosptial.com^
 ||swatowbetokenganam.cfd^
 ||swaw.cn^
 ||swaymanlim.win^
@@ -111490,6 +111563,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||tcpl0p-conversions.appsflyersdk.com^
 ||tcpl0p-dlsdk.appsflyersdk.com^
 ||tcptest.cn/prod-api/web/adLinks/
+||tcs-mdr-collector-cloud-prod-downloads-art514.s3.amazonaws.com^
 ||tcsoxnjvhrizn.website^
 ||tcsqvqblsbsbl.online^
 ||tctm.co^
@@ -113509,6 +113583,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||tllsubjijyxqq.site^
 ||tlmtr.org^
 ||tlomdebs.com^
+||tlpxoimtqdhqcu.com^
 ||tlq8ufqddj.com^
 ||tlqndgnfgmeue.site^
 ||tlqupuhrjzuge.online^
@@ -114114,7 +114189,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||torbobit.net/js/analytics/
 ||tordarknetmarket2022.link^
 ||tordarkwebmarketlink.link^
-||tordarkwebmarketlink.shop^
 ||torguard.net/blog/wp-content/uploads/2019/10/PrivateMail-Neon-300x250.gif
 ||torhosting.net^
 ||toriimorwinery.com^
@@ -114384,6 +114458,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||tptd.niche-beauty.com.greylabeldelivery.com^
 ||tptd.nocibe.fr.greylabeldelivery.com^
 ||tptd.parfumdreams.de.greylabeldelivery.com^
+||tptwdfxhbflqr.space^
 ||tpumzufuycifk.space^
 ||tpunfpudxsgvs.online^
 ||tpush.html5.qq.com^
@@ -115301,7 +115376,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||tracking24.net^
 ||tracking3.vnncdn.net^
 ||trackingaa.hitachienergy.com^
-||trackingapi.foody.vn^
 ||trackingapi.kaufda.de^
 ||trackingapi.meinprospekt.de^
 ||trackingbr.zingplay.com^
@@ -116570,6 +116644,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||twinrdsyte.com^
 ||twinred.com^
 ||twipla-analytics.tum.de^
+||twiqestibfawp.website^
 ||twirkganzie.qpon^
 ||twiscarpintaslangue.cyou^
 ||twistboat.com^
@@ -116664,6 +116739,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||txtyuzhaiwu.com/astyle/wap.js
 ||txuiz8ko6y7h1nynkc2km81b.cfd^
 ||txutayo.com^
+||txvkvyqsgupzu.online^
 ||txvpfdmtsfmrm.site^
 ||txxx.com/api/input.php?
 ||txzqw.*/js/float.js
@@ -116933,6 +117009,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||uaid.vtwenty.com^
 ||uaimgzstvfekb.space^
 ||uajvun-cdn-settings.appsflyersdk.com^
+||uakilirdgnqqv.online^
 ||uapesu-cdn-settings.appsflyersdk.com^
 ||uapesu-launches.appsflyersdk.com^
 ||uaqiwadxmsniz.online^
@@ -117018,6 +117095,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ucenshxnmkguc.online^
 ||ucfesmtmlxouy.space^
 ||ucfiles.com^
+||ucgmhokxghmfd.online^
 ||ucgmznzpnance.space^
 ||ucgv24-cdn-settings.appsflyersdk.com^
 ||ucgv24-inapps.appsflyersdk.com^
@@ -117117,7 +117195,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||uevrhqra7u.com^
 ||uexkrmglcmebk.space^
 ||ueya0wo6m.com^
-||uezvxvkdkytwz.online^
 ||uf1hoa-cdn-settings.appsflyersdk.com^
 ||uf1hoa-launches.appsflyersdk.com^
 ||uf1scz-cdn-settings.appsflyersdk.com^
@@ -117274,6 +117351,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||uimserv.net^
 ||uintejnckluoy.online^
 ||uiovybajlrzec.space^
+||uiqwlcgtdquxx.site^
 ||uiqyuydt9t.com^
 ||uira.live/_next/image?url=%2Fadthing.gif
 ||uirfrlwjizqjo.site^
@@ -118287,6 +118365,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||unsoulxenyl.com^
 ||unspanrepunch.cyou^
 ||unspeakablepurebeings.com^
+||unspeedgreenly.cfd^
 ||unspeedsnuffer.com^
 ||unsplash.com/nmetrics
 ||unstackviands.com^
@@ -118316,6 +118395,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||untipsyunmoorflossie.cfd^
 ||untitled.dwstatic.com^
 ||untrimuncover.qpon^
+||unuqq49vqhwrvjxx9.cfd^
 ||unurnalgedo.click^
 ||unusuallypilgrim.com^
 ||unuyjbisppuep.online^
@@ -118375,6 +118455,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||upbeatmeadow.com^
 ||upbeatnature.com^
 ||upbeatpearl.com^
+||upbeatpuppy.com^
 ||upbeatspring.com^
 ||upbidshamer.cfd^
 ||upbindsswythe.com^
@@ -118616,6 +118697,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||urutumoet.com^
 ||uruwjzecxalwm.website^
 ||urvnduxksrtag.space^
+||urxozkjfrowiu.website^
 ||urzcdepq.com^
 ||urzpapzx.com^
 ||us-1.gladly.com^
@@ -118635,7 +118717,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||us-log.idoocloud.com^
 ||us-pub.dengage.com^
 ||us-rdx2-lgtvsdp-com.aws-prd.net^
-||us-report.gras.samsungdm.com^
 ||us-tracking.nextdoor.com^
 ||us.102.122.2o7.net^
 ||us.112.2o7.net^
@@ -118944,6 +119025,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||uusee.com^
 ||uutgblvypeoss.site^
 ||uuulailailai.com^
+||uuvcbzbbfpbxu.space^
 ||uuvuuxi7z.com^
 ||uuwkfikpnefdd.space^
 ||uuyfkmaacszat.space^
@@ -119075,6 +119157,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||uzdzxjgxitzwa.space^
 ||uzerly.net^
 ||uzerxgwtqanku.space^
+||uzexyakoewwxp.space^
 ||uzhrtuyij.com^
 ||uzhsqimcpjyjy.website^
 ||uzlycrnh.com^
@@ -119335,6 +119418,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||valueclickmedia.com^
 ||valuecommerce.com^$third-party
 ||valueendogen.com^
+||valuemedia-ltd.com^
 ||valuercogent.com^
 ||valuesmatter.com.au^
 ||valuesponsor.com^
@@ -120212,6 +120296,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||vikiporn.com/js/customscript.js
 ||vildnephila.qpon^
 ||villagetraitgarret.com^
+||villagybullion.cyou^
 ||villainoussession.com^
 ||villajoanna.goatcounter.com^
 ||villasmbuva.co.mz^
@@ -120253,6 +120338,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||vinted.nl/relay/events
 ||vinvest.122.2o7.net^
 ||vinylanswer.net^
+||violandtested.cfd^
 ||violationsyllable.com^
 ||violent-kiss.com^
 ||violentenclose.com^
@@ -120475,6 +120561,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||vjafhhklfzxpc.site^
 ||vjav.com/*.php?z=
 ||vjbeoxtxjpvis.space^
+||vjcgldwobwola.site^
 ||vjcstugdlkbbg.online^
 ||vjdciu.com^
 ||vjfsjdjhuckpzb.com^
@@ -120800,6 +120887,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||voyeurhit.com/ffpqvfaczp/
 ||voyeurhit.com/js/2704.js^
 ||voyeurhit.com^$third-party
+||voyltwfitsqwa.online^
 ||voyna-plemyon.ru^
 ||vp2.txxx.com^$badfilter
 ||vp21atrk.com^
@@ -120852,7 +120940,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||vpwdfzhcczwye.space^
 ||vpx4fmj4z6.com^
 ||vpxforgxmlezv.website^
-||vpxlsuxtvmhui.space^
 ||vpxyw6rbv3.com^
 ||vpy105341.com^
 ||vq0m9s-launches.appsflyersdk.com^
@@ -120866,6 +120953,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||vqbmxyzda.icu^
 ||vqbrvsizdcxzv.space^
 ||vqegwfgpmnrrc.site^
+||vqiecvvbqxjll.website^
 ||vqjsgdkkzaxxf.space^
 ||vqmlae-cdn-settings.appsflyersdk.com^
 ||vqmlae-launches.appsflyersdk.com^
@@ -121197,6 +121285,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||vyo19w-cdn-settings.appsflyersdk.com^
 ||vyo19w-launches.appsflyersdk.com^
 ||vyq5segjv.com^
+||vyqrvpjqrdvrv.space^
 ||vyrfjbhosbipb.space^
 ||vysr4o0eg.com^
 ||vytf0mqa0.com^
@@ -121516,6 +121605,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||walrusviolet.com^
 ||walter-larence.com^$popup
 ||walterfootball.com/images/draftkingsad.jpg
+||waltronhoar.com^
 ||waluty360.pl/images/walutomat_*.gif
 ||walx7u-cdn-settings.appsflyersdk.com^
 ||walx7u-gcdsdk.appsflyersdk.com^
@@ -121746,6 +121836,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||wbidr.com^
 ||wbilvnmool.com^
 ||wbkar038r.com^
+||wbkvaqjukrhqo.site^
 ||wbmbr16tt.com^
 ||wbofo915y.com^
 ||wboptim.online^
@@ -122164,6 +122255,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||webservis.gen.tr^
 ||webshark.pl^$third-party
 ||webshield.totalav.com^
+||webshopbuydiscountly.com^
 ||website-api.omni.fairprice.com.sg/api/tracking/
 ||website-telescope-vertical-analytics.eduzz.com^
 ||website.informer.com/img/sponsored.gif
@@ -122580,6 +122672,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||wgno.com^$domain=mytwintiers.com
 ||wgo.mmstat.com^
 ||wgpartner.com^$popup
+||wgpuztqgtniyh.online^
 ||wgs.wgs-static.com^
 ||wgtxtdheugybd.site^
 ||wgu58g-cdn-settings.appsflyersdk.com^
@@ -122619,7 +122712,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||whatsupp25.biz^
 ||whattomine.com/stats
 ||whaurstratus.com^
-||whautsis.com^
 ||whauvefilch.click^
 ||whazrm9wa.com^
 ||whbagbwohzeqn.space^
@@ -122876,6 +122968,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||wilmingtonwaterleaks.com^
 ||wilsonelser.edge.nc0.co^
 ||wilsonforminnesota.org^
+||wilted-rate.pro^
 ||wimbledon.com.102.122.2o7.net^
 ||wimswepwcmbbe.site^
 ||win-rtb2-eu.convergeselect.com^
@@ -123246,6 +123339,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||wojkdhedrwich.space^
 ||wojruugobqqsq.online^
 ||wojuqhuypu.com^
+||wojvodbihlkgk.space^
 ||wokowicapons.com^
 ||wol-user-analytics.infoplaza.workers.dev^
 ||wolaufie.com^
@@ -123322,6 +123416,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||wordads.co^
 ||wordandbrown.com.102.122.2o7.net^
 ||wordcount.im/js/ad.js
+||wordcountly.com.cdn.hstgr.net^
 ||wordcountly.com^
 ||wordego.com^
 ||wordfence.me^
@@ -123610,6 +123705,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||wsapi.master.live^
 ||wsbjknoa.com^
 ||wsclick.com^
+||wscyrqprfpndn.site^
 ||wsdpepznqkrzy.space^
 ||wsds.cn^
 ||wsezwshs.com^
@@ -123699,7 +123795,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||wtxvpmusxtsvr.online^
 ||wtymj6-cdn-settings.appsflyersdk.com^
 ||wtzjowlmeyigh.space^
-||wtzknfxggsnbb.site^
 ||wu2088-603.shop^
 ||wu3idhdqd.com^
 ||wu5pz8-cdn-settings.appsflyersdk.com^
@@ -124095,7 +124190,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||x-flirt.co^
 ||x-hd.video/vcrtlrvw/
 ||x-stat.de^
-||x-traceur.com^
 ||x-value.net^
 ||x.120ask.com^
 ||x.appbrain.com^
@@ -124305,6 +124399,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||xbtw.com^
 ||xbukaignsnyze.site^
 ||xbuqi.ihqm85jbqurbnr.cyou^
+||xbvytaiq.com^
 ||xbwyduczwyzkf.website^
 ||xbxroyjqtxget.site^
 ||xbylfjliltytf.space^
@@ -124375,6 +124470,8 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||xdcxjbptkyzol.space^
 ||xdeqcxwyepidj.space^
 ||xdf.cn/v4/js/leyus/
+||xdgrprgkebmbq.space^
+||xdguwdgqoquoh.website^
 ||xdhrvr.icu^
 ||xdisctracking.pw^$third-party
 ||xdisplay.site^
@@ -125263,6 +125360,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||xriahrofno.com^
 ||xrkbhl2cp.com^
 ||xrlyzeasryvbz.website^
+||xrmo8f2ji3ci4i.cfd^
 ||xrmrrucxbusts.site^
 ||xrnrplqcfmpxfg.com^
 ||xroeuwrqxugmz.space^
@@ -125381,6 +125479,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||xuehi.cn/reward/reward
 ||xuexi.hydcd.com^
 ||xuexila.com^*-xxl.js
+||xuezuffgvsaya.space^
 ||xuglajov.in^
 ||xuhehuan.com^
 ||xuiqgxgelvkxi.website^
@@ -126098,6 +126197,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||yes4biz.net^
 ||yesads.com^
 ||yesadvertising.com^
+||yesbsmubcjmzw.site^
 ||yescenter.com.ua^
 ||yesgwyn.com^
 ||yesky.com/s?z=
@@ -126213,6 +126313,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||yhkribbwbtepp.website^
 ||yhmeinv.com/mh/
 ||yhmoqnoouriky.online^
+||yhohlymykjtzh.website^
 ||yhsfsdv*.com^
 ||yhslqeecgm.com^
 ||yht7.com/web/assets/js/right.js
@@ -126365,7 +126466,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||yjzei0-launches.appsflyersdk.com^
 ||yjzei0-skadsdk.appsflyersdk.com^
 ||yjzei0-skadsdkless.appsflyersdk.com^
-||yjzy.cc^
 ||yk-ssp-ad.cp31.ott.cibntv.net^
 ||yk9t90dlfx.com^
 ||ykad-data.youku.com^
@@ -127705,7 +127805,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||zhongyi.ifeng.com/a/zt.js
 ||zhongyoo.com/img/js/tongji.js
 ||zhongyoo.com/shuju/
-||zhoutiphex.com^
 ||zhppxjstwhjko.online^
 ||zhteknutoy.com^
 ||zhuangxiu567.com^
@@ -127800,6 +127899,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||zizuhetwpahsv.site^
 ||zj5mqsb06x.com^
 ||zj7coeb5i.com^
+||zjckhnepvxyvt.website^
 ||zjedmeoqtthd.com^
 ||zjflf9epfe.com^
 ||zjhnzn.cn^
@@ -128492,7 +128592,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||zzz4.com/JS_AD/
 ||zzzyk.com/js/
 
-! ===== 元素隐藏 (75403) =====
+! ===== 元素隐藏 (75406) =====
 
 ###AC_ad
 ###AD_160
@@ -152054,8 +152154,6 @@ brazz-girls.com##[href^="/Site/Brazzers/"]
 brazz.org#%#//scriptlet('abort-current-inline-script', 'atob', 'popup')
 brazz.org#%#//scriptlet('prevent-window-open')
 brd24.pl###mvp-leader-wrap
-breaddad.com,babyledfeeding.com,redhousespice.com,thegirlinspired.com,cherryonmysundae.com,techjunkie.com,ootrandomizer.com,cookedandloved.com,gcaptain.com,insidethemagic.net,hungryenoughtoeatsix.com,healthyrecipesblogs.com,panlasangpinoy.com,esportstales.com,oilprice.com,stitchbyfay.com,riftdecks.com,cooktoria.com,guidingtech.com,411mania.com,wdio.com,kstp.com,kob.com,kaaltv.com,techwiser.com,osxdaily.com,cheerfulcook.com,nosidebar.com,theperfectloaf.com,gardenbetty.com,draftsim.com,itechguides.com,macobserver.com,rogerebert.com,mp1st.com,disneytouristblog.com,mtgdecks.net,farmersalmanac.com,thecookinchicks.com,bydeannyd.com,scam-detector.com,whattocooktoday.com,theforkedspoon.com,budgetbytes.com,fearlessdining.com,mamagourmand.com,rachaelsgoodeats.com,texanerin.com,thisvivaciouslife.com,letthemeatgfcake.com,bakerita.com,meaningfuleats.com,lazycatkitchen.com,chocolatecoveredkatie.com,thebigmansworld.com,sugarfreelondoner.com,electricteeth.com,ultrabookreview.com,glutenfreepalate.com,gadgetreview.com,fufuskitchen.com,awfulannouncing.com,biancazapatka.com,ladysavings.com,activewild.com,mexicoinmykitchen.com,naturallieplantbased.com,padresmission.com,mygluten-freekitchen.com,greatergood.com,alattefood.com,the5krunner.com,seasonedskilletblog.com,mealprepmanual.com,theeburgerdude.com,rainbowplantlife.com,myballard.com,joyusgarden.com,cakebycourtney.com,littlesweetbaker.com,lifestyleofafoodie.com,eatingonadime.com,bestfriendsforfrosting.com,cafedelites.com,thestayathomechef.com,bakerbynature.com,cookieandkate.com,modernhoney.com,prettysimplesweet.com,scientificallysweet.com,seededatthetable.com,courtneyssweets.com,biddytarot.com,sarahsvegankitchen.com,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,leafyplace.com,lfpress.com,almanac.com,wholesomeyum.com,wenthere8this.com,joyousapron.com,blesserhouse.com,czn.gg,starwarsunlimited.gg,playingmtg.com,nikke.gg,neverness.gg,bluearchive.gg,endfield.gg,cookierun.gg,dcworldscollide.gg,digimonzone.com,dragonball.gg,fabtcg.gg,lorcana.gg,marvelrivals.gg,marvelsnapzone.com,onepiece.gg,playingmtg.com,ptcgpocket.gg,riftbound.gg,shadowverse.gg,thebazaarzone.com,thecookingfoodie.com,freshbeanbakery.com,visualcapitalist.com,rdr2.org,kingshotcalculator.com,thebestideasforkids.com,elliott.org,damndelicious.net,dessertswithbenefits.com,cookingclassy.com,inkatrinaskitchen.com,creative-culinary.com,spatuladesserts.com,kitchennostalgia.com,cookincanuck.com,mykoreankitchen.com,vegrecipesofindia.com,spiceupthecurry.com,orchidbliss.com,feelgoodfoodie.net,deltiasgaming.com,broncosportforum.com,alldayidreamaboutfood.com,all-nationz.com,ontariofarmer.com,247wallst.com,notateslaapp.com,cybertruckownersclub.com,wnyt.com,epicgardening.com,davesgarden.com,savvygardening.com,lifeasastrawberry.com,cravingsofalunatic.com,olgasflavorfactory.com,tablefortwoblog.com,skinnytaste.com,louisianacookin.com,laurenfromscratch.com,easycheesyvegetarian.com,cleananddelicious.com,heynutritionlady.com,fooddoodles.com,southernplate.com,littlespoonfarm.com,sallysbakingaddiction.com,justataste.com,hearthookhome.com,beatthebudget.com,preventionrd.com,foodiecrush.com,allwaysdelicious.com,momontimeout.com,kitchentreaty.com,tastesbetterfromscratch.com,mynaturalfamily.com,pickyeaterblog.com,thelemonbowl.com,ambitiouskitchen.com,simplyquinoa.com,whiteonricecouple.com,cookiesandcups.com,inspiralized.com,momswithcrockpots.com,againstallgrain.com,howsweeteats.com,cookincanuck.com,hummusapien.com,healthygreenkitchen.com,thriftyfrugalmom.com,fedandfit.com,chelseasmessyapron.com,yourhomebasedmom.com,pressurecookingtoday.com,littlespicejar.com,dinnerthendessert.com,dessertnowdinnerlater.com,detoxinista.com,torontosun.com,parade.com,athlonsports.com,edmontonsun.com,canoe.com,driving.ca,vancouversun.com,spendwithpennies.com,saltandbaker.com,sporked.com,concertarchives.org,laurenslatest.com,muybuenoblog.com,handletheheat.com,paleomg.com,acouplecooks.com,101cookbooks.com,healthy-delicious.com,simple-nourished-living.com,ourbestbites.com,rachelcooks.com,giverecipe.com,healthynibblesandbits.com,sweetandsavorymeals.com,livingwellmom.com,theblondcook.com,wearychef.com,damndelicious.net,pcguide.com,micechat.com,thecafesucrefarine.com,realmenrealstyle.com,mmo-champion.com,nursefern.com,mtgsalvation.com,elliott.org,ohsweetbasil.com,mocoshow.com,thefpsreview.com,jaroflemons.com,russianmachineneverbreaks.com,appunwrapper.com,theimpulsivebuy.com,cruisehive.com,thurrott.com,twinsdaily.com,zhangcatherine.com,ministryofcurry.com,thewoksoflife.com,idownloadblog.com,thescranline.com,rachlmansfield.com,vincenzosplate.com,natashaskitchen.com,glutenfreeonashoestring.com,preppykitchen.com,starwarsunlimited.gg,theconsciousplantkitchen.com,archerytalk.com,gundamcard.gg,marvel.church,mamainastitch.com,myquietkitchen.com,anoregoncottage.com,twopeasandtheirpod.com,onceuponachef.com,currytrail.in,stephiecooks.com,iambaker.net,diethood.com,hot-thai-kitchen.com,grownandflown.com,thistlewoodfarms.com,thekoreanvegan.com,maangchi.com,whatgreatgrandmaate.com,365daysofbakingandmore.com,asweetpeachef.com,afarmgirlsdabbles.com,connoisseurusveg.com,veganricha.com,chefsavvy.com,julieblanner.com,overclock.net,pantrymama.com,joyfoodsunshine.com,sundaysuppermovement.com,gimmesomeoven.com,lexiscleankitchen.com,crockpotladies.com,kitchendivas.com,garminrumors.com,crayonsandcravings.com,dinneratthezoo.com,40plusstyle.com,andrewzimmern.com,anitalianinmykitchen.com,bromabakery.com,hannahmageerd.com,justagirlandherblog.com,machinelearningmastery.com,momsdish.com,pinchofyum.com,urbanfarmandkitchen.com,loveandlemons.com,mybakingaddiction.com,recipetineats.com,zenless.gg,prydwen.gg,jeepforum.com,ifish.net,frugalvillage.com,e46fanatics.com,corral.net,wutheringwaves.gg,umamusume.gg,traveler.gg,stardb.gg,snowbreak.gg,pokemontcgzone.com,moco.gg,lostsword.gg,honkai.gg,expedition33.gg,dotgg.gg,diablo4.gg,destiny2zone.com,iphoneincanada.ca,solveyourtech.com,favfamilyrecipes.com,spicysouthernkitchen.com,yourcupofcake.com,emilybites.com,dailydishrecipes.com,tidymom.net,thekitchenmagpie.com,thebestcakerecipes.com,amybakesbread.com,butternutbakeryblog.com,ballexclusives.com,runtothefinish.com,canonrumors.com,liliputing.com,simply-delicious-food.com,pipandebby.com,greensnchocolate.com,onionringsandthings.com,aheadofthyme.com,whipperberry.com,closetcooking.com,nutmegnanny.com,chumplady.com,laurafuentes.com,medievalists.net,therecipecritic.com,thefitchen.com,foodfaithfitness.com,kirbiecravings.com,umamigirl.com,simplywhisked.com,godairyfree.org,forkknifeswoon.com,makingthymeforhealth.com,premeditatedleftovers.com,justonecookbook.com,runningtothekitchen.com,halfbakedharvest.com,wellplated.com,platingsandpairings.com,foxeslovelemons.com,crunchycreamysweet.com,backforseconds.com,cookingclassy.com,brighteyedbaker.com,hoosierhomemade.com,entertainingwithbeth.com,tidefans.com,butterbeready.com,nourishedbynic.com,juliasalbum.com,fromvalerieskitchen.com,iamhomesteader.com,kdnuggets.com,androidheadlines.com,insider-gaming.com,juliescafebakery.com,ohsheglows.com,averiecooks.com,nomnompaleo.com,healthyfitnessmeals.com,redcurrantbakery.com,the-girl-who-ate-everything.com,stylegirlfriend.com,acedarspoon.com,addapinch.com,amandascookin.com,aprettylifeinthesuburbs.com,bakedbree.com,bakedbyrachel.com,barbarabakes.com,feastingathome.com,feedmephoebe.com,framedcooks.com,healthylittlefoodies.com,hungrypaprikas.com,ibreatheimhungry.com,littlesunnykitchen.com,melskitchencafe.com,mexicanfoodjournal.com,mountainmamacooks.com,mycolombianrecipes.com,neighborfoodblog.com,seededatthetable.com,shugarysweets.com,tasteandtellblog.com,thebakermama.com,theendlessmeal.com,thefoodieaffair.com,themediterraneandish.com,thewanderlustkitchen.com,whatjewwannaeat.com,gearpatrol.com,studyfinds.org,unefemme.net,hummingbirdhigh.com#%#//scriptlet('prevent-xhr', 'ads.adthrive.com')
-breaddad.com,babyledfeeding.com,redhousespice.com,thegirlinspired.com,cherryonmysundae.com,techjunkie.com,ootrandomizer.com,cookedandloved.com,gcaptain.com,insidethemagic.net,hungryenoughtoeatsix.com,healthyrecipesblogs.com,panlasangpinoy.com,esportstales.com,oilprice.com,stitchbyfay.com,riftdecks.com,cooktoria.com,guidingtech.com,411mania.com,wdio.com,kstp.com,kob.com,kaaltv.com,techwiser.com,osxdaily.com,cheerfulcook.com,nosidebar.com,theperfectloaf.com,gardenbetty.com,draftsim.com,itechguides.com,macobserver.com,rogerebert.com,mp1st.com,disneytouristblog.com,mtgdecks.net,farmersalmanac.com,thecookinchicks.com,bydeannyd.com,scam-detector.com,whattocooktoday.com,theforkedspoon.com,budgetbytes.com,fearlessdining.com,mamagourmand.com,rachaelsgoodeats.com,texanerin.com,thisvivaciouslife.com,letthemeatgfcake.com,bakerita.com,meaningfuleats.com,lazycatkitchen.com,chocolatecoveredkatie.com,thebigmansworld.com,sugarfreelondoner.com,electricteeth.com,ultrabookreview.com,glutenfreepalate.com,gadgetreview.com,fufuskitchen.com,awfulannouncing.com,biancazapatka.com,ladysavings.com,activewild.com,mexicoinmykitchen.com,naturallieplantbased.com,padresmission.com,mygluten-freekitchen.com,greatergood.com,alattefood.com,the5krunner.com,seasonedskilletblog.com,mealprepmanual.com,theeburgerdude.com,rainbowplantlife.com,myballard.com,joyusgarden.com,cakebycourtney.com,littlesweetbaker.com,lifestyleofafoodie.com,eatingonadime.com,bestfriendsforfrosting.com,cafedelites.com,thestayathomechef.com,bakerbynature.com,cookieandkate.com,modernhoney.com,prettysimplesweet.com,scientificallysweet.com,seededatthetable.com,courtneyssweets.com,biddytarot.com,sarahsvegankitchen.com,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,leafyplace.com,lfpress.com,almanac.com,wholesomeyum.com,wenthere8this.com,joyousapron.com,blesserhouse.com,czn.gg,starwarsunlimited.gg,playingmtg.com,nikke.gg,neverness.gg,bluearchive.gg,endfield.gg,cookierun.gg,dcworldscollide.gg,digimonzone.com,dragonball.gg,fabtcg.gg,lorcana.gg,marvelrivals.gg,marvelsnapzone.com,onepiece.gg,playingmtg.com,ptcgpocket.gg,riftbound.gg,shadowverse.gg,thebazaarzone.com,thecookingfoodie.com,freshbeanbakery.com,visualcapitalist.com,rdr2.org,kingshotcalculator.com,thebestideasforkids.com,elliott.org,damndelicious.net,dessertswithbenefits.com,cookingclassy.com,inkatrinaskitchen.com,creative-culinary.com,spatuladesserts.com,kitchennostalgia.com,cookincanuck.com,mykoreankitchen.com,vegrecipesofindia.com,spiceupthecurry.com,orchidbliss.com,feelgoodfoodie.net,deltiasgaming.com,broncosportforum.com,alldayidreamaboutfood.com,all-nationz.com,ontariofarmer.com,247wallst.com,notateslaapp.com,cybertruckownersclub.com,wnyt.com,epicgardening.com,davesgarden.com,savvygardening.com,lifeasastrawberry.com,cravingsofalunatic.com,olgasflavorfactory.com,tablefortwoblog.com,skinnytaste.com,louisianacookin.com,laurenfromscratch.com,easycheesyvegetarian.com,cleananddelicious.com,heynutritionlady.com,fooddoodles.com,southernplate.com,littlespoonfarm.com,sallysbakingaddiction.com,justataste.com,hearthookhome.com,beatthebudget.com,preventionrd.com,foodiecrush.com,allwaysdelicious.com,momontimeout.com,kitchentreaty.com,tastesbetterfromscratch.com,mynaturalfamily.com,pickyeaterblog.com,thelemonbowl.com,ambitiouskitchen.com,simplyquinoa.com,whiteonricecouple.com,cookiesandcups.com,inspiralized.com,momswithcrockpots.com,againstallgrain.com,howsweeteats.com,cookincanuck.com,hummusapien.com,healthygreenkitchen.com,thriftyfrugalmom.com,fedandfit.com,chelseasmessyapron.com,yourhomebasedmom.com,pressurecookingtoday.com,littlespicejar.com,dinnerthendessert.com,dessertnowdinnerlater.com,detoxinista.com,torontosun.com,parade.com,athlonsports.com,edmontonsun.com,canoe.com,driving.ca,vancouversun.com,spendwithpennies.com,saltandbaker.com,sporked.com,concertarchives.org,laurenslatest.com,muybuenoblog.com,handletheheat.com,paleomg.com,acouplecooks.com,101cookbooks.com,healthy-delicious.com,simple-nourished-living.com,ourbestbites.com,rachelcooks.com,giverecipe.com,healthynibblesandbits.com,sweetandsavorymeals.com,livingwellmom.com,theblondcook.com,wearychef.com,damndelicious.net,pcguide.com,micechat.com,thecafesucrefarine.com,realmenrealstyle.com,mmo-champion.com,nursefern.com,mtgsalvation.com,elliott.org,ohsweetbasil.com,mocoshow.com,thefpsreview.com,jaroflemons.com,russianmachineneverbreaks.com,appunwrapper.com,theimpulsivebuy.com,cruisehive.com,thurrott.com,twinsdaily.com,zhangcatherine.com,ministryofcurry.com,thewoksoflife.com,idownloadblog.com,thescranline.com,rachlmansfield.com,vincenzosplate.com,natashaskitchen.com,glutenfreeonashoestring.com,preppykitchen.com,starwarsunlimited.gg,theconsciousplantkitchen.com,archerytalk.com,gundamcard.gg,marvel.church,mamainastitch.com,myquietkitchen.com,anoregoncottage.com,twopeasandtheirpod.com,onceuponachef.com,currytrail.in,stephiecooks.com,iambaker.net,diethood.com,hot-thai-kitchen.com,grownandflown.com,thistlewoodfarms.com,thekoreanvegan.com,maangchi.com,whatgreatgrandmaate.com,365daysofbakingandmore.com,asweetpeachef.com,afarmgirlsdabbles.com,connoisseurusveg.com,veganricha.com,chefsavvy.com,julieblanner.com,overclock.net,pantrymama.com,joyfoodsunshine.com,sundaysuppermovement.com,gimmesomeoven.com,lexiscleankitchen.com,crockpotladies.com,kitchendivas.com,garminrumors.com,crayonsandcravings.com,dinneratthezoo.com,40plusstyle.com,andrewzimmern.com,anitalianinmykitchen.com,bromabakery.com,hannahmageerd.com,justagirlandherblog.com,machinelearningmastery.com,momsdish.com,pinchofyum.com,urbanfarmandkitchen.com,loveandlemons.com,mybakingaddiction.com,recipetineats.com,zenless.gg,prydwen.gg,jeepforum.com,ifish.net,frugalvillage.com,e46fanatics.com,corral.net,wutheringwaves.gg,umamusume.gg,traveler.gg,stardb.gg,snowbreak.gg,pokemontcgzone.com,moco.gg,lostsword.gg,honkai.gg,expedition33.gg,dotgg.gg,diablo4.gg,destiny2zone.com,iphoneincanada.ca,solveyourtech.com,favfamilyrecipes.com,spicysouthernkitchen.com,yourcupofcake.com,emilybites.com,dailydishrecipes.com,tidymom.net,thekitchenmagpie.com,thebestcakerecipes.com,amybakesbread.com,butternutbakeryblog.com,ballexclusives.com,runtothefinish.com,canonrumors.com,liliputing.com,simply-delicious-food.com,pipandebby.com,greensnchocolate.com,onionringsandthings.com,aheadofthyme.com,whipperberry.com,closetcooking.com,nutmegnanny.com,chumplady.com,laurafuentes.com,medievalists.net,therecipecritic.com,thefitchen.com,foodfaithfitness.com,kirbiecravings.com,umamigirl.com,simplywhisked.com,godairyfree.org,forkknifeswoon.com,makingthymeforhealth.com,premeditatedleftovers.com,justonecookbook.com,runningtothekitchen.com,halfbakedharvest.com,wellplated.com,platingsandpairings.com,foxeslovelemons.com,crunchycreamysweet.com,backforseconds.com,cookingclassy.com,brighteyedbaker.com,hoosierhomemade.com,entertainingwithbeth.com,tidefans.com,butterbeready.com,nourishedbynic.com,juliasalbum.com,fromvalerieskitchen.com,iamhomesteader.com,kdnuggets.com,androidheadlines.com,insider-gaming.com,juliescafebakery.com,ohsheglows.com,averiecooks.com,nomnompaleo.com,healthyfitnessmeals.com,redcurrantbakery.com,the-girl-who-ate-everything.com,stylegirlfriend.com,acedarspoon.com,addapinch.com,amandascookin.com,aprettylifeinthesuburbs.com,bakedbree.com,bakedbyrachel.com,barbarabakes.com,feastingathome.com,feedmephoebe.com,framedcooks.com,healthylittlefoodies.com,hungrypaprikas.com,ibreatheimhungry.com,littlesunnykitchen.com,melskitchencafe.com,mexicanfoodjournal.com,mountainmamacooks.com,mycolombianrecipes.com,neighborfoodblog.com,seededatthetable.com,shugarysweets.com,tasteandtellblog.com,thebakermama.com,theendlessmeal.com,thefoodieaffair.com,themediterraneandish.com,thewanderlustkitchen.com,whatjewwannaeat.com,gearpatrol.com,studyfinds.org,unefemme.net,hummingbirdhigh.com#%#//scriptlet('set-cookie', '__adblocker', 'false')
 breaddad.com,ootrandomizer.com,healthyrecipesblogs.com,rogerebert.com,thecookinchicks.com,bydeannyd.com,ultrabookreview.com,gamebanana.com,coolmathgames.com,biancazapatka.com,mexicoinmykitchen.com,advnture.com,avnetwork.com,bikeperfect.com,fitandwell.com,imore.com,itpro.com,laptopmag.com,tvtechnology.com,androidcentral.com,rainbowplantlife.com,joyusgarden.com,cinemablend.com,creativebloq.com,cyclingnews.com,cyclingweekly.com,decanter.com,digitalcameraworld.com,fourfourtwo.com,guitarworld.com,homesandgardens.com,idealhome.co.uk,kiplinger.com,livingetc.com,loudersound.com,marieclaire.co.uk,marieclaire.com,moneyweek.com,space.com,t3.com,theweek.co.uk,tomsguide.com,wallpaper.com,whathifi.com,whattowatch.com,whowhatwear.com,womanandhome.com,techradar.com,gamesradar.com,tomshardware.com,windowscentral.com,chunkbase.com,wetter.com,appunwrapper.com,iambaker.net,si.com,glutenfreeonashoestring.com,madaboutfood.co,galonamission.com,iheartnaptime.net,momontimeout.com,31daily.com,easydessertrecipes.com,dessertsonadime.com,skinnytaste.com,thehomesteadinghippy.com,intoindiegames.com,1lumen.com,wholesomeyum.com,yahoo.com,awellstyledlife.com,indianhealthyrecipes.com,stocktwits.com,sallysbakingaddiction.com#%#//scriptlet('abort-current-inline-script', 'document.createElement', '/html-load\.com|error-report\.com|if\(await eval/')
 breakbrunch.com##.content-container > a[href][rel="sponsored"] > img
 breakingbelizenews.com##.break-target
@@ -152227,6 +152325,7 @@ bt.com##.productcardverticalcontainer
 bt.dk#%#//scriptlet('prevent-fetch', 'gpt.js')
 bt.dk,berlingske.dk#%#//scriptlet('google-ima3')
 bt.no##.proaktiv-ad
+bt.no##div[class^="advertory-"]
 btbtt.me###wrapper2 > .width
 btc-echo.de##.btce-ad-mob
 btc.ms###inter_popup_modal
@@ -161701,6 +161800,7 @@ firefoxchina.cn,taoyitu.com##.float-banner
 fireliker.com#%#//scriptlet('remove-node-text', 'script', 'Ad Blocker')
 fireload.com#?#aside > .justify-center:has(> .adsbygoogle)
 fireload.com#@#.ads-mobile
+firestickhacks.com###fsh-home > div[style^="box-sizing: border-box; width: 100%; max-width:"]:has(> a[rel~="sponsored"])
 firesticktricks.com##.widget_search + section.widget
 firestream.site,stre4mpay.one,pooembed.eu,tpead.net,streamed.pk,bmovies.vip,sanet.st,yifysubtitles.ch,streamtape.com,streamtape.net,advertape.net,adblockeronstape.*,adblockplustape.*,adblockstreamtape.*,adblockstrtape.*,adblockstrtech.*,advertisertape.com,antiadtape.*,gettapeads.com,noblocktape.*,shavetape.*,stapadblockuser.*,stape.*,strcloud.*,streamadblocker.*,streamadblockplus.*,streamnoads.com,streamta.*,streamtapeadblock.*,streamtapeadblockuser.*,strtape.*,strtapeadblock.*,strtapeadblocker.*,strtapewithadblock.*,strtpe.*,tapeadsenjoyer.com,tapeadvertisement.com,tapeantiads.com,tapeblocker.com,tapelovesads.org,tapenoads.com,tapepops.com,tapewithadblock.org,watchadsontape.com,streamtape.*,wizja.cc,totalsportek.*,casthill.net,streamed.*,exposestrat.com,embedsports.top,nativesurge.net,yts.bz,yts.lt,yts.*,seir-sanduk.com,daddylive3.com,sterham.net,buffsports.io,soccerstreams7.com,loadvid.com,telewizjada.top,strumyk.net,ogladaj.in,istreameast.app,streamingnow.mov,watchug.to,primewire.tf,filecrypt.cc,veplay.top,colegialasdeverdad.*,flixrave.me,anime4i.com,cuttyy.com,daddyhd.com,daddylive.*,zavalise.com,wooflix.tv,yassflix.net,swipebreed.net,eurekaddl.lat,en.tgo-tv.xyz,miztv.shop,vidlink.pro,knaben.xyz,powstream.*,rojadirectaenvivo.pl,ext.to,capo4play.com,wawacity.cfd,1337x.to,zone-telechargement.*,redecanais.in,streameast.*,thestreameast.*,anroll.net,anarchy-stream.com,freckledine.net,buffstreams.app,sanet.lc,1stream.eu,dl-protect.link,extreme-down.*,eztvx.to,skidrowreloaded.com,streambucket.net,modsfire.com,official.nbabite.com#%#//scriptlet('abort-on-property-read', 'Adcash')
 firestream.to#%#//scriptlet('prevent-element-src-loading', 'script', 'googleapis.com/js/sdkloader/ima3.js')
@@ -163008,6 +163108,7 @@ frvr.com###frvr-takeover
 frvr.com##.advads-content
 frzyc.github.io##.go-ad-wrapper
 frzyc.github.io##[alt*="Banner"]
+fs3.site,ondemand.*,ondemand.st,ondemand.to,retrovault.ch,tossequip.net,thedaddy.li,dembed.st,up-4ever.net,frstream.life,strcsh.xyz,audioz.download,savefiles.com,missflight.net,grandemx.org,bembed.sbs,uqload.*,desicinema.se,dramavideo.se,torupload.com,stellar.rip,streame.center,totalsporteki.st,totalsportekhd.st,cricwatch.io,cricwatch.*,tennisonline.im,tennisonline.*,posamari.me,sportfusion.me,nbabox.*,nbabox.im,dartsstreams.me,soccerbox.st,soccerbox.*,thetvapp.plus,fbstream.is,fbstream.*,dollardescent.net,mappl.tv,lightflix.app,mapple.fun,mapple.*,embed.st,executeandship.com,embedindia.st,strikeout.im,strikeout.*,boxingbox.im,boxingbox.*,rugbybox.me,rugbybox.*,nflbox.sx,nflbox.*,f1live.me,f1live.*,www.viprow.lc,viprow.*,ninguno.cc,mmabox.me,mmabox.*,olympiclive.me,olympicweb.*,sportsonlinee.*,sportsonline.*,4k.beer,streamcash.to,anime.uniquestream.net,cine.su,nepu.*,vidzy.cc,fs16.lol,porneec.com,asiaflix.in,asiaflix.*,streamtape.com,yts.bz,yts.gg,yts.*,filecrypt.co,strumyk.*,powwideo.*,hornysimp.com,futemax.at,embdmstrplayer.com,pahe.ink,foulembeds.live,smksports.*,fileditchfiles.me,strumyk.cfd,dorawatch.one,streamingworld.xyz,streami.su,streamed.pk,streamed.*,visualnewshub.com,cloudnestra.com,cloudfam.io,thepibay.*,bypass.city,eztvx.to,ext.to,vidsrc.cc,sanet.st,yifysubtitles.ch,vinovo.to,livesporthub.shop,dstelemundo.site,7fractals.icu,epicplayplay.cfd,goalstreamer.shop,streameast7.com,buffztreamz.shop,rippleplay.shop,shd247.click,antenasport.top,gamestrend.net,exposestrat.com,embedsports.top,seir-sanduk.com,embedtv-5.icu,daddylive3.com,sterham.net,animeunity.*,vixcloud.*,buffsports.io,soccerstreams7.com,loadvid.com,telewizjada.top,ogladaj.in,istreameast.app,streamingnow.mov,watchug.to,primewire.tf,worldsports.si,filecrypt.cc,veplay.top,colegialasdeverdad.*,anime4i.com,cuttyy.com,puffytr.com,anizm.*,anizle.*#%#//scriptlet('abort-on-property-read', 'aclib')
 fsbot.xyz#%#//scriptlet('prevent-fetch', 'pagead2.googlesyndication.com')
 fsclzs.com###qvod
 fsdpp.cn##.sidebox > a > img
@@ -181877,7 +181978,6 @@ on4t.com#$#body { overflow: auto !important; }
 on4t.com#%#//scriptlet('prevent-setTimeout', '.offsetHeight === 0')
 on4t.com#@#.ad-container
 oncehelp.com#%#//scriptlet("prevent-window-open")
-ondemand.*,ondemand.st,ondemand.to,retrovault.ch,tossequip.net,thedaddy.li,dembed.st,up-4ever.net,frstream.life,strcsh.xyz,audioz.download,savefiles.com,missflight.net,grandemx.org,bembed.sbs,uqload.*,desicinema.se,dramavideo.se,torupload.com,stellar.rip,streame.center,totalsporteki.st,totalsportekhd.st,cricwatch.io,cricwatch.*,tennisonline.im,tennisonline.*,posamari.me,sportfusion.me,nbabox.*,nbabox.im,dartsstreams.me,soccerbox.st,soccerbox.*,thetvapp.plus,fbstream.is,fbstream.*,dollardescent.net,mappl.tv,lightflix.app,mapple.fun,mapple.*,embed.st,executeandship.com,embedindia.st,strikeout.im,strikeout.*,boxingbox.im,boxingbox.*,rugbybox.me,rugbybox.*,nflbox.sx,nflbox.*,f1live.me,f1live.*,www.viprow.lc,viprow.*,ninguno.cc,mmabox.me,mmabox.*,olympiclive.me,olympicweb.*,sportsonlinee.*,sportsonline.*,4k.beer,streamcash.to,anime.uniquestream.net,cine.su,nepu.*,vidzy.cc,fs16.lol,porneec.com,asiaflix.in,asiaflix.*,streamtape.com,yts.bz,yts.gg,yts.*,filecrypt.co,strumyk.*,powwideo.*,hornysimp.com,futemax.at,embdmstrplayer.com,pahe.ink,foulembeds.live,smksports.*,fileditchfiles.me,strumyk.cfd,dorawatch.one,streamingworld.xyz,streami.su,streamed.pk,streamed.*,visualnewshub.com,cloudnestra.com,cloudfam.io,thepibay.*,bypass.city,eztvx.to,ext.to,vidsrc.cc,sanet.st,yifysubtitles.ch,vinovo.to,livesporthub.shop,dstelemundo.site,7fractals.icu,epicplayplay.cfd,goalstreamer.shop,streameast7.com,buffztreamz.shop,rippleplay.shop,shd247.click,antenasport.top,gamestrend.net,exposestrat.com,embedsports.top,seir-sanduk.com,embedtv-5.icu,daddylive3.com,sterham.net,animeunity.*,vixcloud.*,buffsports.io,soccerstreams7.com,loadvid.com,telewizjada.top,ogladaj.in,istreameast.app,streamingnow.mov,watchug.to,primewire.tf,worldsports.si,filecrypt.cc,veplay.top,colegialasdeverdad.*,anime4i.com,cuttyy.com,puffytr.com,anizm.*,anizle.*#%#//scriptlet('abort-on-property-read', 'aclib')
 ondemandkorea.com###gnbAds
 ondemandkorea.com###program-list .ThumbnailLink ~ div[style^="grid-column:"]
 ondemandkorea.com##.swiper-wrapper #featured-banner
@@ -182076,6 +182176,7 @@ onmsft.com###zd-leaderboard
 onmsft.com##.inside-right-sidebar > div[data-pw-desk="sky_btf"]
 onmsft.com##div[data-pw-desk="med_rect_btf"]
 onmsft.com#?#.gb-grid-column > .gb-container .gb-inside-container > .gb-container:has(> .gb-inside-container > div[data-pw-desk="sky_atf"])
+onntvhacks.com##.entry > div[style^="background:"]:has(> p#onntv-vpn-heading)
 onoflix.com,onoflix.live#%#//scriptlet('json-prune', 'adScript')
 onroad.hu##.highlighted-banner
 onscreens.me##.mx-auto:has(> div[class*="250px"][class*="300px"])
@@ -183734,7 +183835,6 @@ pinshan.com##.b_taobao
 pinshan.com##.bea_adv2
 pinsystem.co.uk##.mh-sidebar > div[id^="enhancedtextwidget-"]
 pinterest.*###homefeed > div > div[data-test-id="max-width-container"] > div > div[role="list"] > div[role="listitem"]:has(> div[data-grid-item-idx] > div[data-pin-id] div[data-test-id="related-pins-name"])
-pinterest.*##[role="listitem"]:has(.rounding0_j.fullWidth_1f .subtle_1h.lineClamp_1q)
 pinterest.*##div[data-grid-item]:has([data-test-pin-id] [data-test-id^="one-tap-desktop"] > a[href^="http"][rel="nofollow"]):not(body > div)
 pinterest.*##div[role="listitem"]:has(div[data-test-id="related-pins-name"] > div[role="button"] > div + div > div[style="-webkit-line-clamp: 1;"]):not(:has(a[href*="/pin/"]))
 pinterest.*#$#body[style*="overflow: hidden;"] { overflow: auto !important; }
@@ -183747,6 +183847,7 @@ pinterest.*#%#//scriptlet('trusted-json-set', 'Object.defineProperty', '$.value.
 pinterest.*#?#div > div[style] > div[data-grid-item="true"]:has(div[data-test-pin-id] :is(span, a div[title]):contains(/Promoted\s*by|Promowane\s*przez|Sponsorisée\s*par|Рекламный\s*пин|Рекламодатель|Gesponsord\s*door|広告|Promocionado\s*por|Promovido\s*por/))
 pinterest.*#?#div > div[style] > div[data-grid-item="true"]:has(div[data-test-pin-id] a[rel] div[class][style] > div[class]:last-child:matches-css(before, content:/Promoted\s*by|Promowane\s*przez|Sponsorisée\s*par|Рекламный\s*пин|Рекламодатель|Gesponsord\s*door|広告|Promocionado\s*por|Promovido\s*por/))
 pinterest.com##[data-grid-item="true"]:has([data-test-id="pinrep-footer"] a[rel="nofollow"])
+pinterest.com##[role="listitem"]:has(.box_k[class^="box_k margin"] + [class^="box_k margin"] span[style="color: var(--sema-color-text-subtle);"])
 pinterest.com##a[href*="&epik="]
 pinterest.com##div[data-grid-item]:has([data-test-pin-id] [data-test-id^="one-tap-desktop"] > a[href^="http"][rel="nofollow"]):not(body > div)
 pinterest.com#?#div[data-grid-item]:has(a:contains(/(Ad|Sponsored|Sponsorisé|Gesponsert|Gesponsord|Promocionado|Patrocinado|Sponsorizzato|Sponsorowane|広告|贊助內容|赞助的 Pin 图|후원 핀|ממומן|قيد الدعم|Được tài trợ|प्रायोजित|স্পনসর করা|స్పాన్సర్ చేసారు|Спонсорований)[\u200B-\u200D\uFEFF]*$/))
@@ -196251,6 +196352,8 @@ toy-people.com##div[class^="ad_banner"]
 toy-people.com#?#[class^="google_more_reading_list"]:has(> .adsbygoogle)
 toy-people.com,league-funny.com##.bottomFixedBanner
 toy1972.hatenablog.com###entry-footer-primary-modules
+toyhabits.com,breaddad.com,babyledfeeding.com,redhousespice.com,thegirlinspired.com,cherryonmysundae.com,techjunkie.com,ootrandomizer.com,cookedandloved.com,gcaptain.com,insidethemagic.net,hungryenoughtoeatsix.com,healthyrecipesblogs.com,panlasangpinoy.com,esportstales.com,oilprice.com,stitchbyfay.com,riftdecks.com,cooktoria.com,guidingtech.com,411mania.com,wdio.com,kstp.com,kob.com,kaaltv.com,techwiser.com,osxdaily.com,cheerfulcook.com,nosidebar.com,theperfectloaf.com,gardenbetty.com,draftsim.com,itechguides.com,macobserver.com,rogerebert.com,mp1st.com,disneytouristblog.com,mtgdecks.net,farmersalmanac.com,thecookinchicks.com,bydeannyd.com,scam-detector.com,whattocooktoday.com,theforkedspoon.com,budgetbytes.com,fearlessdining.com,mamagourmand.com,rachaelsgoodeats.com,texanerin.com,thisvivaciouslife.com,letthemeatgfcake.com,bakerita.com,meaningfuleats.com,lazycatkitchen.com,chocolatecoveredkatie.com,thebigmansworld.com,sugarfreelondoner.com,electricteeth.com,ultrabookreview.com,glutenfreepalate.com,gadgetreview.com,fufuskitchen.com,awfulannouncing.com,biancazapatka.com,ladysavings.com,activewild.com,mexicoinmykitchen.com,naturallieplantbased.com,padresmission.com,mygluten-freekitchen.com,greatergood.com,alattefood.com,the5krunner.com,seasonedskilletblog.com,mealprepmanual.com,theeburgerdude.com,rainbowplantlife.com,myballard.com,joyusgarden.com,cakebycourtney.com,littlesweetbaker.com,lifestyleofafoodie.com,eatingonadime.com,bestfriendsforfrosting.com,cafedelites.com,thestayathomechef.com,bakerbynature.com,cookieandkate.com,modernhoney.com,prettysimplesweet.com,scientificallysweet.com,seededatthetable.com,courtneyssweets.com,biddytarot.com,sarahsvegankitchen.com,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,leafyplace.com,lfpress.com,almanac.com,wholesomeyum.com,wenthere8this.com,joyousapron.com,blesserhouse.com,czn.gg,starwarsunlimited.gg,playingmtg.com,nikke.gg,neverness.gg,bluearchive.gg,endfield.gg,cookierun.gg,dcworldscollide.gg,digimonzone.com,dragonball.gg,fabtcg.gg,lorcana.gg,marvelrivals.gg,marvelsnapzone.com,onepiece.gg,playingmtg.com,ptcgpocket.gg,riftbound.gg,shadowverse.gg,thebazaarzone.com,thecookingfoodie.com,freshbeanbakery.com,visualcapitalist.com,rdr2.org,kingshotcalculator.com,thebestideasforkids.com,elliott.org,damndelicious.net,dessertswithbenefits.com,cookingclassy.com,inkatrinaskitchen.com,creative-culinary.com,spatuladesserts.com,kitchennostalgia.com,cookincanuck.com,mykoreankitchen.com,vegrecipesofindia.com,spiceupthecurry.com,orchidbliss.com,feelgoodfoodie.net,deltiasgaming.com,broncosportforum.com,alldayidreamaboutfood.com,all-nationz.com,ontariofarmer.com,247wallst.com,notateslaapp.com,cybertruckownersclub.com,wnyt.com,epicgardening.com,davesgarden.com,savvygardening.com,lifeasastrawberry.com,cravingsofalunatic.com,olgasflavorfactory.com,tablefortwoblog.com,skinnytaste.com,louisianacookin.com,laurenfromscratch.com,easycheesyvegetarian.com,cleananddelicious.com,heynutritionlady.com,fooddoodles.com,southernplate.com,littlespoonfarm.com,sallysbakingaddiction.com,justataste.com,hearthookhome.com,beatthebudget.com,preventionrd.com,foodiecrush.com,allwaysdelicious.com,momontimeout.com,kitchentreaty.com,tastesbetterfromscratch.com,mynaturalfamily.com,pickyeaterblog.com,thelemonbowl.com,ambitiouskitchen.com,simplyquinoa.com,whiteonricecouple.com,cookiesandcups.com,inspiralized.com,momswithcrockpots.com,againstallgrain.com,howsweeteats.com,cookincanuck.com,hummusapien.com,healthygreenkitchen.com,thriftyfrugalmom.com,fedandfit.com,chelseasmessyapron.com,yourhomebasedmom.com,pressurecookingtoday.com,littlespicejar.com,dinnerthendessert.com,dessertnowdinnerlater.com,detoxinista.com,torontosun.com,parade.com,athlonsports.com,edmontonsun.com,canoe.com,driving.ca,vancouversun.com,spendwithpennies.com,saltandbaker.com,sporked.com,concertarchives.org,laurenslatest.com,muybuenoblog.com,handletheheat.com,paleomg.com,acouplecooks.com,101cookbooks.com,healthy-delicious.com,simple-nourished-living.com,ourbestbites.com,rachelcooks.com,giverecipe.com,healthynibblesandbits.com,sweetandsavorymeals.com,livingwellmom.com,theblondcook.com,wearychef.com,damndelicious.net,pcguide.com,micechat.com,thecafesucrefarine.com,realmenrealstyle.com,mmo-champion.com,nursefern.com,mtgsalvation.com,elliott.org,ohsweetbasil.com,mocoshow.com,thefpsreview.com,jaroflemons.com,russianmachineneverbreaks.com,appunwrapper.com,theimpulsivebuy.com,cruisehive.com,thurrott.com,twinsdaily.com,zhangcatherine.com,ministryofcurry.com,thewoksoflife.com,idownloadblog.com,thescranline.com,rachlmansfield.com,vincenzosplate.com,natashaskitchen.com,glutenfreeonashoestring.com,preppykitchen.com,starwarsunlimited.gg,theconsciousplantkitchen.com,archerytalk.com,gundamcard.gg,marvel.church,mamainastitch.com,myquietkitchen.com,anoregoncottage.com,twopeasandtheirpod.com,onceuponachef.com,currytrail.in,stephiecooks.com,iambaker.net,diethood.com,hot-thai-kitchen.com,grownandflown.com,thistlewoodfarms.com,thekoreanvegan.com,maangchi.com,whatgreatgrandmaate.com,365daysofbakingandmore.com,asweetpeachef.com,afarmgirlsdabbles.com,connoisseurusveg.com,veganricha.com,chefsavvy.com,julieblanner.com,overclock.net,pantrymama.com,joyfoodsunshine.com,sundaysuppermovement.com,gimmesomeoven.com,lexiscleankitchen.com,crockpotladies.com,kitchendivas.com,garminrumors.com,crayonsandcravings.com,dinneratthezoo.com,40plusstyle.com,andrewzimmern.com,anitalianinmykitchen.com,bromabakery.com,hannahmageerd.com,justagirlandherblog.com,machinelearningmastery.com,momsdish.com,pinchofyum.com,urbanfarmandkitchen.com,loveandlemons.com,mybakingaddiction.com,recipetineats.com,zenless.gg,prydwen.gg,jeepforum.com,ifish.net,frugalvillage.com,e46fanatics.com,corral.net,wutheringwaves.gg,umamusume.gg,traveler.gg,stardb.gg,snowbreak.gg,pokemontcgzone.com,moco.gg,lostsword.gg,honkai.gg,expedition33.gg,dotgg.gg,diablo4.gg,destiny2zone.com,iphoneincanada.ca,solveyourtech.com,favfamilyrecipes.com,spicysouthernkitchen.com,yourcupofcake.com,emilybites.com,dailydishrecipes.com,tidymom.net,thekitchenmagpie.com,thebestcakerecipes.com,amybakesbread.com,butternutbakeryblog.com,ballexclusives.com,runtothefinish.com,canonrumors.com,liliputing.com,simply-delicious-food.com,pipandebby.com,greensnchocolate.com,onionringsandthings.com,aheadofthyme.com,whipperberry.com,closetcooking.com,nutmegnanny.com,chumplady.com,laurafuentes.com,medievalists.net,therecipecritic.com,thefitchen.com,foodfaithfitness.com,kirbiecravings.com,umamigirl.com,simplywhisked.com,godairyfree.org,forkknifeswoon.com,makingthymeforhealth.com,premeditatedleftovers.com,justonecookbook.com,runningtothekitchen.com,halfbakedharvest.com,wellplated.com,platingsandpairings.com,foxeslovelemons.com,crunchycreamysweet.com,backforseconds.com,cookingclassy.com,brighteyedbaker.com,hoosierhomemade.com,entertainingwithbeth.com,tidefans.com,butterbeready.com,nourishedbynic.com,juliasalbum.com,fromvalerieskitchen.com,iamhomesteader.com,kdnuggets.com,androidheadlines.com,insider-gaming.com,juliescafebakery.com,ohsheglows.com,averiecooks.com,nomnompaleo.com,healthyfitnessmeals.com,redcurrantbakery.com,the-girl-who-ate-everything.com,stylegirlfriend.com,acedarspoon.com,addapinch.com,amandascookin.com,aprettylifeinthesuburbs.com,bakedbree.com,bakedbyrachel.com,barbarabakes.com,feastingathome.com,feedmephoebe.com,framedcooks.com,healthylittlefoodies.com,hungrypaprikas.com,ibreatheimhungry.com,littlesunnykitchen.com,melskitchencafe.com,mexicanfoodjournal.com,mountainmamacooks.com,mycolombianrecipes.com,neighborfoodblog.com,seededatthetable.com,shugarysweets.com,tasteandtellblog.com,thebakermama.com,theendlessmeal.com,thefoodieaffair.com,themediterraneandish.com,thewanderlustkitchen.com,whatjewwannaeat.com,gearpatrol.com,studyfinds.org,unefemme.net,hummingbirdhigh.com#%#//scriptlet('prevent-xhr', 'ads.adthrive.com')
+toyhabits.com,breaddad.com,babyledfeeding.com,redhousespice.com,thegirlinspired.com,cherryonmysundae.com,techjunkie.com,ootrandomizer.com,cookedandloved.com,gcaptain.com,insidethemagic.net,hungryenoughtoeatsix.com,healthyrecipesblogs.com,panlasangpinoy.com,esportstales.com,oilprice.com,stitchbyfay.com,riftdecks.com,cooktoria.com,guidingtech.com,411mania.com,wdio.com,kstp.com,kob.com,kaaltv.com,techwiser.com,osxdaily.com,cheerfulcook.com,nosidebar.com,theperfectloaf.com,gardenbetty.com,draftsim.com,itechguides.com,macobserver.com,rogerebert.com,mp1st.com,disneytouristblog.com,mtgdecks.net,farmersalmanac.com,thecookinchicks.com,bydeannyd.com,scam-detector.com,whattocooktoday.com,theforkedspoon.com,budgetbytes.com,fearlessdining.com,mamagourmand.com,rachaelsgoodeats.com,texanerin.com,thisvivaciouslife.com,letthemeatgfcake.com,bakerita.com,meaningfuleats.com,lazycatkitchen.com,chocolatecoveredkatie.com,thebigmansworld.com,sugarfreelondoner.com,electricteeth.com,ultrabookreview.com,glutenfreepalate.com,gadgetreview.com,fufuskitchen.com,awfulannouncing.com,biancazapatka.com,ladysavings.com,activewild.com,mexicoinmykitchen.com,naturallieplantbased.com,padresmission.com,mygluten-freekitchen.com,greatergood.com,alattefood.com,the5krunner.com,seasonedskilletblog.com,mealprepmanual.com,theeburgerdude.com,rainbowplantlife.com,myballard.com,joyusgarden.com,cakebycourtney.com,littlesweetbaker.com,lifestyleofafoodie.com,eatingonadime.com,bestfriendsforfrosting.com,cafedelites.com,thestayathomechef.com,bakerbynature.com,cookieandkate.com,modernhoney.com,prettysimplesweet.com,scientificallysweet.com,seededatthetable.com,courtneyssweets.com,biddytarot.com,sarahsvegankitchen.com,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,leafyplace.com,lfpress.com,almanac.com,wholesomeyum.com,wenthere8this.com,joyousapron.com,blesserhouse.com,czn.gg,starwarsunlimited.gg,playingmtg.com,nikke.gg,neverness.gg,bluearchive.gg,endfield.gg,cookierun.gg,dcworldscollide.gg,digimonzone.com,dragonball.gg,fabtcg.gg,lorcana.gg,marvelrivals.gg,marvelsnapzone.com,onepiece.gg,playingmtg.com,ptcgpocket.gg,riftbound.gg,shadowverse.gg,thebazaarzone.com,thecookingfoodie.com,freshbeanbakery.com,visualcapitalist.com,rdr2.org,kingshotcalculator.com,thebestideasforkids.com,elliott.org,damndelicious.net,dessertswithbenefits.com,cookingclassy.com,inkatrinaskitchen.com,creative-culinary.com,spatuladesserts.com,kitchennostalgia.com,cookincanuck.com,mykoreankitchen.com,vegrecipesofindia.com,spiceupthecurry.com,orchidbliss.com,feelgoodfoodie.net,deltiasgaming.com,broncosportforum.com,alldayidreamaboutfood.com,all-nationz.com,ontariofarmer.com,247wallst.com,notateslaapp.com,cybertruckownersclub.com,wnyt.com,epicgardening.com,davesgarden.com,savvygardening.com,lifeasastrawberry.com,cravingsofalunatic.com,olgasflavorfactory.com,tablefortwoblog.com,skinnytaste.com,louisianacookin.com,laurenfromscratch.com,easycheesyvegetarian.com,cleananddelicious.com,heynutritionlady.com,fooddoodles.com,southernplate.com,littlespoonfarm.com,sallysbakingaddiction.com,justataste.com,hearthookhome.com,beatthebudget.com,preventionrd.com,foodiecrush.com,allwaysdelicious.com,momontimeout.com,kitchentreaty.com,tastesbetterfromscratch.com,mynaturalfamily.com,pickyeaterblog.com,thelemonbowl.com,ambitiouskitchen.com,simplyquinoa.com,whiteonricecouple.com,cookiesandcups.com,inspiralized.com,momswithcrockpots.com,againstallgrain.com,howsweeteats.com,cookincanuck.com,hummusapien.com,healthygreenkitchen.com,thriftyfrugalmom.com,fedandfit.com,chelseasmessyapron.com,yourhomebasedmom.com,pressurecookingtoday.com,littlespicejar.com,dinnerthendessert.com,dessertnowdinnerlater.com,detoxinista.com,torontosun.com,parade.com,athlonsports.com,edmontonsun.com,canoe.com,driving.ca,vancouversun.com,spendwithpennies.com,saltandbaker.com,sporked.com,concertarchives.org,laurenslatest.com,muybuenoblog.com,handletheheat.com,paleomg.com,acouplecooks.com,101cookbooks.com,healthy-delicious.com,simple-nourished-living.com,ourbestbites.com,rachelcooks.com,giverecipe.com,healthynibblesandbits.com,sweetandsavorymeals.com,livingwellmom.com,theblondcook.com,wearychef.com,damndelicious.net,pcguide.com,micechat.com,thecafesucrefarine.com,realmenrealstyle.com,mmo-champion.com,nursefern.com,mtgsalvation.com,elliott.org,ohsweetbasil.com,mocoshow.com,thefpsreview.com,jaroflemons.com,russianmachineneverbreaks.com,appunwrapper.com,theimpulsivebuy.com,cruisehive.com,thurrott.com,twinsdaily.com,zhangcatherine.com,ministryofcurry.com,thewoksoflife.com,idownloadblog.com,thescranline.com,rachlmansfield.com,vincenzosplate.com,natashaskitchen.com,glutenfreeonashoestring.com,preppykitchen.com,starwarsunlimited.gg,theconsciousplantkitchen.com,archerytalk.com,gundamcard.gg,marvel.church,mamainastitch.com,myquietkitchen.com,anoregoncottage.com,twopeasandtheirpod.com,onceuponachef.com,currytrail.in,stephiecooks.com,iambaker.net,diethood.com,hot-thai-kitchen.com,grownandflown.com,thistlewoodfarms.com,thekoreanvegan.com,maangchi.com,whatgreatgrandmaate.com,365daysofbakingandmore.com,asweetpeachef.com,afarmgirlsdabbles.com,connoisseurusveg.com,veganricha.com,chefsavvy.com,julieblanner.com,overclock.net,pantrymama.com,joyfoodsunshine.com,sundaysuppermovement.com,gimmesomeoven.com,lexiscleankitchen.com,crockpotladies.com,kitchendivas.com,garminrumors.com,crayonsandcravings.com,dinneratthezoo.com,40plusstyle.com,andrewzimmern.com,anitalianinmykitchen.com,bromabakery.com,hannahmageerd.com,justagirlandherblog.com,machinelearningmastery.com,momsdish.com,pinchofyum.com,urbanfarmandkitchen.com,loveandlemons.com,mybakingaddiction.com,recipetineats.com,zenless.gg,prydwen.gg,jeepforum.com,ifish.net,frugalvillage.com,e46fanatics.com,corral.net,wutheringwaves.gg,umamusume.gg,traveler.gg,stardb.gg,snowbreak.gg,pokemontcgzone.com,moco.gg,lostsword.gg,honkai.gg,expedition33.gg,dotgg.gg,diablo4.gg,destiny2zone.com,iphoneincanada.ca,solveyourtech.com,favfamilyrecipes.com,spicysouthernkitchen.com,yourcupofcake.com,emilybites.com,dailydishrecipes.com,tidymom.net,thekitchenmagpie.com,thebestcakerecipes.com,amybakesbread.com,butternutbakeryblog.com,ballexclusives.com,runtothefinish.com,canonrumors.com,liliputing.com,simply-delicious-food.com,pipandebby.com,greensnchocolate.com,onionringsandthings.com,aheadofthyme.com,whipperberry.com,closetcooking.com,nutmegnanny.com,chumplady.com,laurafuentes.com,medievalists.net,therecipecritic.com,thefitchen.com,foodfaithfitness.com,kirbiecravings.com,umamigirl.com,simplywhisked.com,godairyfree.org,forkknifeswoon.com,makingthymeforhealth.com,premeditatedleftovers.com,justonecookbook.com,runningtothekitchen.com,halfbakedharvest.com,wellplated.com,platingsandpairings.com,foxeslovelemons.com,crunchycreamysweet.com,backforseconds.com,cookingclassy.com,brighteyedbaker.com,hoosierhomemade.com,entertainingwithbeth.com,tidefans.com,butterbeready.com,nourishedbynic.com,juliasalbum.com,fromvalerieskitchen.com,iamhomesteader.com,kdnuggets.com,androidheadlines.com,insider-gaming.com,juliescafebakery.com,ohsheglows.com,averiecooks.com,nomnompaleo.com,healthyfitnessmeals.com,redcurrantbakery.com,the-girl-who-ate-everything.com,stylegirlfriend.com,acedarspoon.com,addapinch.com,amandascookin.com,aprettylifeinthesuburbs.com,bakedbree.com,bakedbyrachel.com,barbarabakes.com,feastingathome.com,feedmephoebe.com,framedcooks.com,healthylittlefoodies.com,hungrypaprikas.com,ibreatheimhungry.com,littlesunnykitchen.com,melskitchencafe.com,mexicanfoodjournal.com,mountainmamacooks.com,mycolombianrecipes.com,neighborfoodblog.com,seededatthetable.com,shugarysweets.com,tasteandtellblog.com,thebakermama.com,theendlessmeal.com,thefoodieaffair.com,themediterraneandish.com,thewanderlustkitchen.com,whatjewwannaeat.com,gearpatrol.com,studyfinds.org,unefemme.net,hummingbirdhigh.com#%#//scriptlet('set-cookie', '__adblocker', 'false')
 toyokeizai.net###latest > div.articles-lists__item:has(> div[id^="div-gpt-ad-"])
 toyokeizai.net##.ad-bnr-top
 toyokeizai.net##.article-related__list > article.article-related__item:has(> div.ad-container)
