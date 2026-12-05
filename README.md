@@ -1,6 +1,6 @@
 # FusionBlock
 
-> 一套给 AdGuard 用的中文广告拦截规则：合并二十二份上游清单，隐私、钓鱼、骚扰元素、DNS 各取专用源，去掉重复和会误伤常用服务的规则，每八小时自动重建。
+> 一套给 AdGuard 用的中文广告拦截规则：合并二十八份上游清单，隐私、钓鱼、骚扰元素、DNS 各取专用源，去掉重复和会误伤常用服务的规则，每八小时自动重建。
 
 **文档：<https://liu134921.github.io/FusionBlock/>** · **仓库：<https://github.com/Liu134921/FusionBlock>**
 
@@ -104,9 +104,9 @@ GitHub Actions 每八小时跑一次构建（北京时间 08:00 / 16:00 / 次日
 
 ## 上游源
 
-二十二份上游 + 一份手写白名单：
+二十八份上游 + 一份手写白名单：
 
-- [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) — Base / Mobile / Chinese
+- [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) — Base / Mobile / Chinese / Social Media
 - [EasyList](https://easylist.to/) — 国际主规则
 - [EasyList China](https://github.com/easylist/easylistchina)
 - [EasyPrivacy](https://easylist.to/) — 隐私与追踪
@@ -121,6 +121,10 @@ GitHub Actions 每八小时跑一次构建（北京时间 08:00 / 16:00 / 次日
 - [Peter Lowe](https://pgl.yoyo.org/adservers/) — adservers
 - [malware-filter](https://gitlab.com/malware-filter/phishing-filter) — phishing
 - [anti-AD](https://github.com/privacy-protection-tools/anti-AD) — Extra-CN 与 DNS 包
+- [StevenBlack hosts](https://github.com/StevenBlack/hosts) — NextDNS 官方推荐组合成员
+- [ad-wars](https://github.com/jdlingyu/ad-wars) — 国内视频广告（NextDNS 推荐组合成员）
+- [tiuxo hosts](https://github.com/tiuxo/hosts) — 地区广告补充（NextDNS 推荐组合成员）
+- [Disconnect](https://disconnect.me/) — ads / malvertising，经 [nextdns/blocklists](https://github.com/nextdns/blocklists) 官方定义集接入
 
 本地重建要带 `GH_FALLBACK=1`，让托管在 GitHub 上的源自动走镜像：
 

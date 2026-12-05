@@ -1,10 +1,10 @@
 # 上游源
 
-二十二个源，一个清单。不手写规则，只做合并、去重、化简、体检。上游本身出问题，去对应项目反馈。
+二十八个源，一个清单。不手写规则，只做合并、去重、化简、体检。上游本身出问题，去对应项目反馈。
 
 | 来源 | 用于 |
 | --- | --- |
-| [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) | Base / Mobile / Chinese |
+| [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) | Base / Mobile / Chinese / Social Media |
 | [EasyList](https://easylist.to/) | 国际主规则 + China + EasyPrivacy |
 | [HaGeZi](https://github.com/hagezi/dns-blocklists) | DNS Blocklists · Light |
 | [217heidai](https://github.com/217heidai/adblockfilters) | adblockfilters |
@@ -17,6 +17,11 @@
 | [Peter Lowe](https://pgl.yoyo.org/adservers/) | adservers |
 | [malware-filter](https://gitlab.com/malware-filter/phishing-filter) | phishing |
 | [anti-AD](https://github.com/privacy-protection-tools/anti-AD) | Extra-CN 与 DNS 包 |
+| [StevenBlack hosts](https://github.com/StevenBlack/hosts) | NextDNS 官方推荐组合 · Ads |
+| [ad-wars](https://github.com/jdlingyu/ad-wars) | 国内视频广告 · Ads |
+| [tiuxo hosts](https://github.com/tiuxo/hosts) | 地区广告补充 · Ads |
+| [Disconnect](https://disconnect.me/) | ads / malvertising · Ads |
+| [nextdns/blocklists](https://github.com/nextdns/blocklists) | 官方定义集（上四行的来源依据） |
 
 ## 本地重建
 

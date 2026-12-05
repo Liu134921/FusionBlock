@@ -1,16 +1,24 @@
 # -*- coding: utf-8 -*-
 """
-FusionBlock 规则优化器 v3
+FusionBlock 规则优化器 v3.1
 =========================
-相对 v2 的三处改动，产物应当逐字节相同：
+相对 v2 的改动：
 
-1. 修正 exset 恒为空集的 bug —— 例外覆盖（@@ 豁免）此前从未真正执行过。
+1. (v3) 修正 exset 恒为空集的 bug —— 例外覆盖（@@ 豁免）此前从未真正执行过。
    load() 给例外规则打的 kind 只会是 'exc' / 'exc_path'，而 v2 筛的是 k == 'net'。
-2. 热路径加前缀预筛：hosts 行首字符必为 0/1/:，|| 规则必有 '||'，URL 规则必以 http 开头，
+2. (v3) 热路径加前缀预筛：hosts 行首字符必为 0/1/:，|| 规则必有 '||'，URL 规则必以 http 开头，
    元素隐藏必含 '#'。减少约六成正则调用。
-3. suffixes() 改用递推切片，不再 split+join 生成中间 list。
+3. (v3) suffixes() 改用递推切片，不再 split+join 生成中间 list。
 
-其余逻辑与 v2 完全一致。
+v3.1 新增（输入归一，不改 optimize() 删除逻辑）：
+4. hosts 行允许行尾注释（如 `127.0.0.1 a.com #-> 注释`），截断后重匹配。
+5. 纯域名列表直接可喂：`a.com` → `||a.com^`（域名归一）。
+6. 通配符 `*.a.com` → `||a.com^`（wildcard 归一）。注意这会把拦截范围扩到裸域，
+   HaGeZi 等 wildcard 格式语义即"域及其子域"，视为等价；报告中有样例可查。
+7. dnsmasq `address=/a.com/b.com/` → `||a.com^` `||b.com^`（dnsmasq 归一）。
+8. 纯 `#` 注释行 / 含空白且不是任何规则形态的行，计为「注释杂项」跳过，不再落入未解析段。
+
+优化与删除判定逻辑与 v3 完全一致。
 """
 import os
 import re
@@ -19,6 +27,8 @@ import collections
 from datetime import datetime, timezone, timedelta
 
 HOSTS_RE = re.compile(r'^(?:0\.0\.0\.0|127\.0\.0\.1|::1)\s+(\S+)\s*$')
+# 纯域名（已小写、去尾点）：至少一个点，标签字符合法，无路径/通配/修饰符
+BARE_DOMAIN_RE = re.compile(r'^(?:[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?\.)+[a-z]{2,}$')
 DOM_RE = re.compile(r'^\|\|([^\^/$|]+)\^(\$[^\s]*)?$')
 DOM_PATH_RE = re.compile(r'^\|\|([^\^/$|]+)([/^].*)$')
 URL_RE = re.compile(r'^[|]?https?://([^/^]+)')
@@ -117,6 +127,9 @@ def load(files, limit=None):
                 # v3: hosts 行首字符必然是 0 / 1 / :
                 if l[0] in '01:':
                     m = HOSTS_RE.match(l)
+                    # v3.1: 允许行尾注释（ad-wars 风格 `127.0.0.1 a.com #-> 注释`）
+                    if m is None and '#' in l:
+                        m = HOSTS_RE.match(l.split('#', 1)[0].rstrip())
                     if m:
                         d = m.group(1).lower().rstrip('.')
                         if d and '.' in d:
@@ -160,7 +173,33 @@ def load(files, limit=None):
                     else:
                         raw.append(l)
                 else:
-                    raw.append(l)
+                    # v3.1: 注释杂项 / 纯域名 / 通配符 / dnsmasq 归一
+                    if l[0] == '#' or ' ' in l or '\t' in l:
+                        stat['注释杂项'] += 1
+                        continue
+                    if l.startswith('*.'):
+                        cand, tag = [l[2:]], 'wildcard归一'
+                    elif l.startswith('address=/') and l.endswith('/'):
+                        cand, tag = l[9:-1].split('/'), 'dnsmasq归一'
+                    else:
+                        cand, tag = [l], '域名归一'
+                    forms = []
+                    for c in cand:
+                        c = c.lower().rstrip('.')
+                        if not BARE_DOMAIN_RE.match(c):
+                            forms = None
+                            break
+                        forms.append('||%s^' % c)
+                    if not forms:
+                        raw.append(l)
+                        continue
+                    for f in forms:
+                        if f in seen:
+                            stat['重复行'] += 1
+                            continue
+                        seen.add(f)
+                        stat[tag] += 1
+                        net.append(('net', f[2:-1], '', f))
 
                 n += 1
                 if limit and n >= limit:

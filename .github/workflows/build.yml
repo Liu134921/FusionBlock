@@ -28,9 +28,11 @@ jobs:
                  lists/xinggsf.txt \
                  lists/easylist.txt lists/adgk.txt lists/cjx_annoyance.txt \
                  lists/ublock_privacy.txt lists/oisd_small.txt \
+                 lists/stevenblack.txt lists/adwars.txt lists/tiuxo_ads.txt \
+                 lists/disconnect_ads.txt lists/disconnect_malvert.txt \
                  lists/unbreak.txt tools/whitelist.txt tools/cn_protect.txt \
             --name FusionBlock-Ads.txt --title 'FusionBlock Ads' \
-            --desc '广告拦截主列表：AdGuard官方三件 + EasyList + EasyList China + HaGeZi Light + 217heidai + xinggsf + ADgk + CJX + uBlock Privacy + OISD Small，已去重化简，关键服务误杀已体检' \
+            --desc '广告拦截主列表：AdGuard官方三件 + EasyList + EasyList China + HaGeZi Light + 217heidai + xinggsf + ADgk + CJX + uBlock Privacy + OISD Small + NextDNS推荐组合(StevenBlack/ad-wars/tiuxo) + Disconnect(ads/malvertising)，已去重化简，关键服务误杀已体检' \
             --outdir .
           python3 tools/optimize.py \
             --in lists/antiad.txt \
@@ -50,10 +52,10 @@ jobs:
           # —— v2 新增：国内服务实证保护，参与构建期例外覆盖 ——
           # —— v2 新增包 1：页面骚扰元素 ——
           python3 tools/optimize.py \
-            --in lists/fanboy_annoyance.txt lists/fanboy_cookie.txt \
+            --in lists/fanboy_annoyance.txt lists/fanboy_cookie.txt lists/adguard_social.txt \
                  lists/unbreak.txt tools/whitelist.txt tools/cn_protect.txt \
             --name FusionBlock-Annoyance.txt --title 'FusionBlock Annoyance' \
-            --desc '页面骚扰元素：Cookie横幅、订阅弹窗、社交按钮（Fanboy Annoyance + Cookie Monster）' \
+            --desc '页面骚扰元素：Cookie横幅、订阅弹窗、社交按钮（Fanboy Annoyance + Cookie Monster + AdGuard Social Media）' \
             --outdir .
           # —— v2 新增包 2：DNS 层加强（仅建议 AdGuard Home / AdGuard DNS 启用）——
           python3 tools/optimize.py \

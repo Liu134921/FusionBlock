@@ -4,7 +4,7 @@ layout: home
 hero:
   name: FusionBlock
   text: 把广告拦干净，不误伤微信。
-  tagline: 七份 AdGuard 过滤器，合并二十二份上游清单。去重、化简、把会误伤常用服务的规则单挑出来，再用四十二个关键域名过一遍体检。订阅之后，它每八小时自己重建。
+  tagline: 七份 AdGuard 过滤器，合并二十八份上游清单。去重、化简、把会误伤常用服务的规则单挑出来，再用四十二个关键域名过一遍体检。订阅之后，它每八小时自己重建。
   actions:
     - theme: brand
       text: 快速安装
@@ -19,7 +19,7 @@ hero:
 features:
   - title: 7 份过滤器
     details: Ads / Privacy / Phishing / Whitelist 建议全开，Annoyance、DNS 可选加强，Extra-CN 不建议。
-  - title: 22 个上游源
+  - title: 28 个上游源
     details: 不手写规则，只做合并、去重、等价化简。上游本身出问题，去对应项目反馈。
   - title: 88.8 万行规则
     details: 全部由 CI 生成，手改会在下次构建被覆盖。语法为 AdGuard / Adblock Plus。

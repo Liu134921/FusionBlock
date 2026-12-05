@@ -63,7 +63,20 @@ dl 'https://big.oisd.nl/'                                                       
 dl 'https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=0&mimetype=plaintext' yoyo.txt
 dl "${RAW}privacy-protection-tools/anti-AD/master/anti-ad-domains.txt"                         antiad_domains.txt
 
-echo '--- anti-AD 纯域名格式归一（optimize.py 只认 hosts 与 ||domain^ 两种写法）'
+echo '--- 新增源（2026-12-05 NextDNS 官方定义集，探活通过）'
+# NextDNS 官方推荐组合（nextdns/blocklists 的 nextdns-recommended），hosts 格式现成支持
+dl "${RAW}StevenBlack/hosts/master/hosts"                                                              stevenblack.txt
+dl "${RAW}jdlingyu/ad-wars/master/hosts"                                                               adwars.txt
+dl "${RAW}tiuxo/hosts/master/ads"                                                                      tiuxo_ads.txt
+# Disconnect 官方列表（纯域名格式，optimize.py v3.1 起直接支持）
+dl 'https://s3.amazonaws.com/lists.disconnect.me/simple_ad.txt'                                        disconnect_ads.txt
+dl 'https://s3.amazonaws.com/lists.disconnect.me/simple_malvertising.txt'                              disconnect_malvert.txt
+# AdGuard 官方社交过滤（NextDNS 定义集 adguard-social-media-filter，标准 AdGuard 格式）
+dl 'https://filters.adtidy.org/android/filters/4_optimized.txt'                                        adguard_social.txt
+# 不接：disconnect simple_tracking 仅 613B/38 行，低于拉取门槛且根域已被 EasyPrivacy 全覆盖
+# 不接：adguard-tracking-protection-filter 误杀风险高（拦功能型 API），与本项目「宁可少拦」原则冲突
+
+echo '--- anti-AD 纯域名格式归一（v3.1 后 optimize.py 可直接消化纯域名，此步保留兼容）'
 if [ -s lists/antiad_domains.txt ]; then
   grep -vE '^(#|$)' lists/antiad_domains.txt \
     | grep -vE '\||@@|##|\*|\^|\$|/' \
@@ -87,7 +100,8 @@ miss=0
 for f in adguard_base.txt adguard_mobile.txt adguard_chinese.txt easylistchina.txt \
          hagezi_light.txt heidai.txt antiad.txt EasyPrivacy.txt Phishing.txt xinggsf.txt unbreak.txt \
          easylist.txt adgk.txt cjx_annoyance.txt ublock_privacy.txt oisd_small.txt \
-         fanboy_annoyance.txt fanboy_cookie.txt adguard_dnsfilter.txt oisd_big.txt yoyo.txt antiad_norm.txt; do
+         fanboy_annoyance.txt fanboy_cookie.txt adguard_dnsfilter.txt oisd_big.txt yoyo.txt antiad_norm.txt \
+         stevenblack.txt adwars.txt tiuxo_ads.txt disconnect_ads.txt disconnect_malvert.txt adguard_social.txt; do
   [ -s "lists/$f" ] || { echo "缺 $f"; miss=$((miss+1)); }
 done
 [ "$miss" -eq 0 ] || { echo "缺失 $miss 个，中止"; exit 1; }

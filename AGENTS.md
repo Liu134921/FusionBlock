@@ -48,15 +48,17 @@ check_domains.py  ── *-CHECK.txt 体检
 reports/ 归拢 → 仅有 diff 时 git commit "auto build <UTC>" → push
 ```
 
-产物的上游组合写在 `build.yml` 里，不在脚本里。当前口径（2026-11-28 实测扩充后）：
+产物的上游组合写在 `build.yml` 里，不在脚本里。当前口径（2026-12-05 接入 NextDNS 官方定义集后）：
 
-- `Ads` ← adguard_base / adguard_mobile / adguard_chinese / easylistchina / hagezi_light / heidai / xinggsf **+ easylist / adgk / cjx_annoyance / ublock_privacy / oisd_small**
-- `Annoyance` ← **fanboy_annoyance + fanboy_cookie**（新增包，元素隐藏为主）
-- `DNS` ← **adguard_dnsfilter + oisd_big + yoyo + antiad_norm**（新增包，仅推荐 AdGuard Home / DNS）
+- `Ads` ← adguard_base / adguard_mobile / adguard_chinese / easylistchina / hagezi_light / heidai / xinggsf + easylist / adgk / cjx_annoyance / ublock_privacy / oisd_small **+ stevenblack / adwars / tiuxo_ads / disconnect_ads / disconnect_malvert（2026-12-05，均出自 nextdns/blocklists 官方定义集）**
+- `Annoyance` ← fanboy_annoyance + fanboy_cookie **+ adguard_social（2026-12-05，AdGuard 官方社交过滤）**（元素隐藏为主）
+- `DNS` ← adguard_dnsfilter + oisd_big + yoyo + antiad_norm（仅推荐 AdGuard Home / DNS）
 - `Privacy` ← EasyPrivacy
 - `Phishing` ← Phishing（malware-filter）
 - `Extra-CN` ← antiad
 - `Whitelist` ← whitelist.txt + unbreak + 上述各源的 `@@`
+
+NextDNS 定义集里明确**不接**的：`simple_tracking`（仅 613B/38 行，低于拉取门槛且根域被 EasyPrivacy 全覆盖）、`adguard-tracking-protection-filter`（拦功能型 API，误杀风险高，与「宁可少拦」原则冲突）、`meta`（按公司整墙，超出广告拦截范畴）。
 
 拉下来**只为取 `@@`** 的源：`unbreak`。完整源清单以 `fetch_ci.sh` 为准，不要在文档里另抄一份数字——它会漂。
 
@@ -139,12 +141,7 @@ python3 tools/check_domains.py FusionBlock-Ads.txt
    head -3 t.tmp                    # 肉眼确认不是 HTML 错误页
    ```
 
-2. **判断格式**：`optimize.py` 只认两种写法 —— hosts 格式（`0.0.0.0 domain`）和 `||domain^`。纯域名列表（如 `anti-AD` 的 `anti-ad-domains.txt`）会整份掉进"未解析"段，等于白拉。归一方式：
-
-   ```bash
-   grep -vE '^(#|$)' lists/antiad_domains.txt | grep -vE '\||@@|##|\*|\^|\$|/' \
-     | awk '{print "||"tolower($0)"^"}' > lists/antiad_norm.txt
-   ```
+2. **判断格式**：`optimize.py` v3.1 起直接消化四种写法 —— hosts 格式（`0.0.0.0 domain`，含行尾注释）、`||domain^`、纯域名（`a.com`）、通配符（`*.a.com`）与 dnsmasq（`address=/a.com/b.com/`），纯 `#` 注释行自动跳过。`lists/antiad_norm.txt` 的 awk 预归一链路保留兼容，新源**不需要**再做预处理。注意通配符归一会把拦截范围扩到裸域（HaGeZi wildcard 语义即"域及子域"，视为等价），报告里有样例可查。
 
 3. 判断该进哪个包：含 `##` 元素隐藏的进 `Annoyance`；纯域名/DNS 层的进 `DNS`；混合的内容规则才进 `Ads`。**不要为了"合并"把 DNS 层大列表塞进 Ads** —— AdGuard DNS Filter 单份 4.8 MB / 19.7 万条，混进去会让手机端加载体积翻倍，且对浏览器扩展毫无用处。
 4. 加进 `fetch_ci.sh`（走 `dl` + `mirror`）与 `build.yml` 对应包的 `--in`，并把文件名同步加进 `fetch_ci.sh` 末尾的缺失检查清单。
