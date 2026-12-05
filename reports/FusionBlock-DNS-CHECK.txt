@@ -4,15 +4,13 @@
 == 严重：整个域名被拦 (0)
    无
 
-== 关注：有子域被拦且不像广告 (18)
+== 关注：有子域被拦且不像广告 (22)
    [微信] weixin.qq.com  <- 1
         ||aedns.weixin.qq.com^
    [微信] weixin.qq.com.cn  <- 1
         ||dns.weixin.qq.com.cn^
    [QQ] qzone.qq.com  <- 1
         ||mapp.qzone.qq.com^
-   [支付宝] alipay.com  <- 1
-        ||openmonitor.alipay.com^
    [淘宝天猫] taobao.com  <- 57
         ||accscdn.m.taobao.com^
         ||acookie.taobao.com^
@@ -40,10 +38,9 @@
         ||rtlog3-applog-hl.amemv.com^
         ||rtlog3-applog-lf.amemv.com^
         ||rtlog3-applog-lq.amemv.com^
-   [网易云] music.163.com  <- 6
-        ||clientlog.music.163.com^
-        ||clientlog3.music.163.com^
-        ||clientlogdep.music.163.com^
+   [网易云] music.163.com  <- 2
+        ||netapm.music.163.com^
+        ||sentry.music.163.com^
    [网易云] 126.net  <- 15
         ||android.push.126.net^
         ||iadmusicmat.music.126.net^
@@ -60,7 +57,28 @@
         ||api.open.oppomobile.com^
         ||dc.oppomobile.com^
         ||httpdns.ocloud.oppomobile.com^
+   [小米] mi.com  <- 9
+        ||a.hl.mi.com^
+        ||d.g.mi.com^
+        ||migc.g.mi.com^
+   [小米] xiaomi.com  <- 56
+        ||a.market.xiaomi.com^
+        ||abtest.mistat.xiaomi.com^
+        ||api.installer.xiaomi.com^
+   [小米] xiaomi.net  <- 4
+        ||lxcdn.dl.files.xiaomi.net^
+        ||mlog.search.xiaomi.net^
+        ||sec.resource.xiaomi.net^
+   [vivo] vivo.com  <- 1
+        ||bhwkju.vivo.com^
+   [vivo] vivo.com.cn  <- 15
+        ||brandadsstatic.vivo.com.cn^
+        ||browser.vivo.com.cn^
+        ||dsplog-adnet.vivo.com.cn^
 
-== 轻微：只拦了广告类子域 (0)
-   无
+== 已知功能域：日志/监控网关特征 (1)
+   [支付宝] alipay.com  子域 4 个
+
+== 轻微：只拦了广告类子域 (1)
+   [荣耀] honor.com  子域 1 个
 

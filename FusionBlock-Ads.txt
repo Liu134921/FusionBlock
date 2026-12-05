@@ -1,7 +1,7 @@
 ! Title: FusionBlock Ads
 ! Description: 广告拦截主列表：AdGuard官方三件 + EasyList + EasyList China + HaGeZi Light + 217heidai + xinggsf + ADgk + CJX + uBlock Privacy + OISD Small + NextDNS推荐组合(StevenBlack/ad-wars/tiuxo) + Disconnect(ads/malvertising)，已去重化简，关键服务误杀已体检
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.05.1317
+! Version: 2026.12.05.1335
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -12694,7 +12694,7 @@
 @@||zxzja.com:*/Cloud/Down/$subdocument,stealth=referrer
 @@||zxzja.com:*/player-$subdocument,stealth=referrer
 
-! ===== 网络规则 (189726) =====
+! ===== 网络规则 (189730) =====
 
 http://www.ads.$third-party
 https://*.*/?$script,third-party,header=link:/<https:\/\/googleads\.g\.doubleclick\.net>;/,domain=nanai.tw|foodieteller.com|candylife.tw|uptogo.com.tw|pokemonhubs.com|free.com.tw|daybuy.tw
@@ -47401,6 +47401,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||bengaldoppio.cfd^
 ||bengbeng.com^
 ||bengkalisinfo.com^
+||benignjatoindic.cfd^
 ||beniluuxen.com^
 ||benimreklam.com^
 ||benjamingroff.com/uploads/images/ads/
@@ -126786,6 +126787,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||nhiwyubasvwub.site^
 ||nhjaykjwizofa.online^
 ||nhjqpcb.com^
+||nhjsmvztzklno.website^
 ||nhkrj77nug2eey.cyou^
 ||nhlrzf.icu^
 ||nhn.dk^
@@ -149684,6 +149686,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rotabanner.kulichki.net^
 ||rotapost.ru^
 ||rotarb.bid^
+||rotasheathy.click^
 ||rotate4all.com^
 ||rotate5url.com^
 ||rotateme.ru^
@@ -150795,6 +150798,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ruggersnevome.com^
 ||rugiomyh2vmr.com^
 ||rugncn.ifeng.com^
+||rugosaaidman.click^
 ||rugosediactin.qpon^
 ||rugpowerfully.com^
 ||ruguoapp.com^$domain=aixiaoju.com

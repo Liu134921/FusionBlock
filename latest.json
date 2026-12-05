@@ -1,0 +1,45 @@
+{
+ "version": "2026.12.05.1335",
+ "files": {
+  "Ads": {
+   "lines": 292869,
+   "mb": 10.61
+  },
+  "Privacy": {
+   "lines": 56914,
+   "mb": 1.43
+  },
+  "Phishing": {
+   "lines": 40573,
+   "mb": 1.87
+  },
+  "Whitelist": {
+   "lines": 7324,
+   "mb": 0.41
+  },
+  "Annoyance": {
+   "lines": 67002,
+   "mb": 2.72
+  },
+  "DNS": {
+   "lines": 365554,
+   "mb": 8.23
+  },
+  "Extra-CN": {
+   "lines": 100674,
+   "mb": 2.13
+  }
+ },
+ "check": {
+  "Ads": {
+   "severe": 0,
+   "watch": 20,
+   "known_func": 1
+  },
+  "DNS": {
+   "severe": 0,
+   "watch": 22,
+   "known_func": 1
+  }
+ }
+}

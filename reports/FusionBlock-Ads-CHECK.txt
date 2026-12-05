@@ -1,14 +1,12 @@
 体检对象: FusionBlock-Ads.txt
-纯域名拦截 170474 个 / 路径类规则 18785 条（路径类不参与判定）
+纯域名拦截 170478 个 / 路径类规则 18785 条（路径类不参与判定）
 
 == 严重：整个域名被拦 (0)
    无
 
-== 关注：有子域被拦且不像广告 (16)
+== 关注：有子域被拦且不像广告 (20)
    [微信] weixin.qq.com  <- 1
         ||wetelemetry.weixin.qq.com^
-   [支付宝] alipay.com  <- 1
-        ||openmonitor.alipay.com^
    [淘宝天猫] taobao.com  <- 42
         ||accscdn.m.taobao.com^
         ||acookie.taobao.com^
@@ -38,10 +36,10 @@
         ||rtlog3-applog-hl.amemv.com^
         ||rtlog3-applog-lf.amemv.com^
         ||rtlog3-applog-lq.amemv.com^
-   [网易云] music.163.com  <- 8
-        ||clientlog.music.163.com^
-        ||clientlog3.music.163.com^
-        ||clientlogdep.music.163.com^
+   [网易云] music.163.com  <- 4
+        ||ipv4.music.163.com^
+        ||ipv6.music.163.com^
+        ||netapm.music.163.com^
    [网易云] 126.net  <- 11
         ||iadmusicmat.music.126.net^
         ||iadmusicmatvideo.music.126.net^
@@ -62,7 +60,30 @@
         ||dc.oppomobile.com^
         ||httpdns.ocloud.oppomobile.com^
         ||httpdns.push.oppomobile.com^
+   [小米] mi.com  <- 42
+        ||a.hl.mi.com^
+        ||api.jr.mi.com^
+        ||at.tv.global.mi.com^
+   [小米] xiaomi.com  <- 67
+        ||a.market.xiaomi.com^
+        ||api.d.xiaomi.com^
+        ||api.developer.xiaomi.com^
+   [小米] xiaomi.net  <- 9
+        ||api.device.xiaomi.net^
+        ||api.g.micloud.xiaomi.net^
+        ||app.chat.xiaomi.net^$third-party
+   [vivo] vivo.com.cn  <- 16
+        ||appstore-trace-h5sdk.vivo.com.cn^
+        ||az.appstore.vivo.com.cn^
+        ||brandadsstatic.vivo.com.cn^
+   [荣耀] hihonor.com  <- 6
+        ||apm-ap.yun.hihonor.com^
+        ||apm-eu.yun.hihonor.com^
+        ||apm-ru.yun.hihonor.com^
 
-== 轻微：只拦了广告类子域 (0)
-   无
+== 已知功能域：日志/监控网关特征 (1)
+   [支付宝] alipay.com  子域 4 个
+
+== 轻微：只拦了广告类子域 (1)
+   [vivo] vivo.com  子域 2 个
 
