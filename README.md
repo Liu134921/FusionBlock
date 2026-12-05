@@ -187,3 +187,5 @@ npm run docs:build    # 产物在 docs/.vitepress/dist
 脚本部分 MIT，见 [LICENSE](LICENSE)。规则本身不主张著作权，版权归各上游作者。
 
 本仓库只做合并、去重、化简和体检。发现某条规则本身有问题，也欢迎去上游反馈。
+
+文档站配色来自 [Catppuccin](https://github.com/catppuccin/catppuccin)（Mocha / Latte）；文档站的 VitePress 重构与 NextDNS 源接入由 Trae Agent（GLM-5.3-Flash）协助完成。

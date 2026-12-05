@@ -77,7 +77,7 @@ export default defineConfig({
       }
     },
     footer: {
-      message: '规则由 CI 生成，请勿手改产物文件',
+      message: '规则由 CI 生成，请勿手改产物文件 · 主题配色 Catppuccin',
       copyright: '脚本部分 MIT · 规则版权归各上游作者'
     }
   }
