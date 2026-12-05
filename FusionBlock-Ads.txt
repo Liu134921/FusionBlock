@@ -1,7 +1,7 @@
 ! Title: FusionBlock Ads
 ! Description: 广告拦截主列表：AdGuard官方三件 + EasyList + EasyList China + HaGeZi Light + 217heidai + xinggsf + ADgk + CJX + uBlock Privacy + OISD Small + NextDNS推荐组合(StevenBlack/ad-wars/tiuxo) + Disconnect(ads/malvertising)，已去重化简，关键服务误杀已体检
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.05.2014
+! Version: 2026.12.06.0050
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -12694,7 +12694,7 @@
 @@||zxzja.com:*/Cloud/Down/$subdocument,stealth=referrer
 @@||zxzja.com:*/player-$subdocument,stealth=referrer
 
-! ===== 网络规则 (191345) =====
+! ===== 网络规则 (191417) =====
 
 http://www.ads.$third-party
 https://*.*/?$script,third-party,header=link:/<https:\/\/googleads\.g\.doubleclick\.net>;/,domain=nanai.tw|foodieteller.com|candylife.tw|uptogo.com.tw|pokemonhubs.com|free.com.tw|daybuy.tw
@@ -13518,6 +13518,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||1000fapvids.online^
 ||1000hillscarentals.com^
 ||1000hires.com^
+||1000lakesminnesota.com^
 ||1000lashes.com^
 ||1000mg.jp/ad_com1.php
 ||1000mk.com^
@@ -20832,7 +20833,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||a.airqualitydaily.com^
 ||a.ajkelra.com^
 ||a.allfastincome.cc^
-||a.allureanews.com^
 ||a.alttextlab.com^
 ||a.am7srv.com^
 ||a.amd.com^
@@ -23195,7 +23195,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ad.cmvideo.cn^
 ||ad.cnr.cn^
 ||ad.com^
-||ad.comoba.com^
 ||ad.cooks.com^
 ||ad.coontx.com^
 ||ad.cosp.jp^
@@ -32679,6 +32678,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||alludereschedule.com^
 ||alludesexptl.cyou^
 ||alludeunreasonablecupid.com^
+||allureanews.com^
 ||allureddefenceculets.cfd^
 ||alluredscrout.com^
 ||allurefaintest.com^
@@ -32988,6 +32988,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||alxsite.com^
 ||alxwrd.goatcounter.com^
 ||alyfdrzipjquz.online^
+||alypacqfieinz.website^
 ||alypinehubbly.cyou^
 ||alypw.com/zb_users/plugin/ZF_tanchuang/
 ||alyqervan.org^
@@ -40145,6 +40146,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||angularbufferattraction.com^
 ||angularpoppyrobbing.com^
 ||angularsg.com^
+||angulusbarfly.cfd^
 ||angzmbiordhen.site^
 ||anh.24h.com.vn^
 ||anhaengerkreuter.com^
@@ -42412,6 +42414,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||arabweb.biz^
 ||arachescrag.cyou^
 ||arachgale.store^
+||arachnet.cloud^
 ||aragcapitalecto.com^
 ||araigaccor.store^
 ||arakfactory.com^
@@ -43893,6 +43896,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||atwebpages.com^
 ||atwhiqmah.in^
 ||atwi.pl^
+||atwitchtalisay.com^
 ||atwola.com^
 ||atwpnsdqxrmfx.site^
 ||aty.cp45.ott.cibntv.net^
@@ -44051,6 +44055,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||augjpylkuftku.online^
 ||augplqr.in^
 ||augur.io^
+||augurersoilure.space^
 ||auguschios.store^
 ||august15download.com^
 ||auhbnxculyrbh.space^
@@ -46663,6 +46668,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||bb2.ifeng.com^
 ||bb2a5f24b3.com^
 ||bb2c68869a.com^
+||bb2fi7yr2fvt6mry.rest^
 ||bb2k0pq1vf.com^
 ||bb2r.com^
 ||bb3d97785c.com^
@@ -46842,6 +46848,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||bcjbwo-launches.appsflyersdk.com^
 ||bcjbwo-register.appsflyersdk.com^
 ||bckbhadz.com^
+||bckbjfywyvlzm.space^
 ||bckvfjsm.shop^
 ||bcliksupersale.com^
 ||bclogin-check.com^
@@ -47085,6 +47092,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||bduwesnxbmmjq.site^
 ||bdvcnxgolgaft.website^
 ||bdvmetricas.banvenez.com.ve^
+||bdvtvhacbwfzx.online^
 ||bdwafx.com^
 ||bdwahasy.com^
 ||bdwblog.eastmoney.com^
@@ -49381,6 +49389,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||bland-outcome.pro^
 ||blandinvestment.pro^
 ||blandlyfurze.com^
+||blandlyunboxed.cyou^
 ||blandusaxis.digital^
 ||blandusedge.digital^
 ||blank080227.shop^
@@ -50240,6 +50249,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||boldworthimarion.com^
 ||bolecdn.com/button/txt.js
 ||bolerocolyumhalm.cfd^
+||boleticchartssalvage.cfd^
 ||boleticexilerstroked.qpon^
 ||boleto-uno.mx^
 ||bolgspot.com^
@@ -50410,6 +50420,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||books555.com^
 ||bookshelf07.com^
 ||bookshelfcomplaint.com^
+||bookstoreforbiddeceive.com^
 ||booksyfellersfilea.cyou^
 ||booktakeaway.com^
 ||booktiturel.com^
@@ -52561,6 +52572,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||bwkgaqbgo.com^
 ||bwknpebhbfyvv.online^
 ||bwkqrlkhscfzh.website^
+||bwkxuqyqowlji.site^
 ||bwlfhhnlsvljs.online^
 ||bwliycjojqize.online^
 ||bwlnnrdsqondjy.com^
@@ -52612,12 +52624,14 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||bxflacvuc.com^
 ||bxfvaugytecwq.online^
 ||bxg68.com^
+||bxgxdcdnvons.com^
 ||bxhnfmijbikzg.space^
 ||bxhnjzyusvery.website^
 ||bxkhoojkyzdbn.website^
 ||bxkhuffkbmxln.space^
 ||bxlojkworooqyh.com^
 ||bxlooftejvbac.website^
+||bxmkvqftjfvvs.website^
 ||bxmns.com^
 ||bxmyyupyexyci.space^
 ||bxnahnmshiwps.online^
@@ -56754,6 +56768,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||checkstat.nl^
 ||checkvim.com^
 ||checkyoursubscription.com^
+||cheechoups.net^
 ||cheekchoppergaily.com^
 ||cheekybranding.com^
 ||cheekymarket.shop^
@@ -56797,6 +56812,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||chekistirredcotman.cfd^
 ||chekmybilliosab9876chekmyinvof-0b53ab.netlify.app^
 ||chekrilsoumpoab.net^$popup
+||chelaepentrit.click^
 ||chelick.net^
 ||chelseapoland.com/images/baner_vita_chelsea.jpg
 ||chelseapoland.com/images/noinn.png
@@ -61324,6 +61340,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||coral.prod.diks.fi^
 ||coralcanarydepend.com^
 ||coralcrumbdazzler.cyou^
+||coralrainbow.biz^
 ||coralrimed.cfd^
 ||coralsoothingcontribute.com^
 ||coralutile.shop^
@@ -66939,6 +66956,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||dazzl.vip^
 ||dazzler.liquidus.net^
 ||dazzling-bed.pro^
+||dazzlingalmond.biz^
 ||dazzlingbass.com^
 ||dazzlingbonnet.biz^
 ||dazzlingdelay.com^
@@ -69635,6 +69653,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||divedsurprisinglythermometer.com^
 ||divekcl7q9fxi.cloudfront.net^
 ||divellense.com^
+||divellictuate.com^
 ||divendary.com^
 ||diverecollection.com^
 ||divergent59.com^
@@ -69770,6 +69789,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||djsrp.com^
 ||djtciijwpgrxx.online^
 ||djtifbpdu.com^
+||djtrwjhlz.com^
 ||djucew6ul1t0k.cloudfront.net^
 ||djuf7jb483wz1.cloudfront.net/p/l.jpg
 ||djugoogs.com^
@@ -73244,7 +73264,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||e-serviceparts.info^
 ||e-shop.rvrcstore.com^
 ||e-stat.huya.com^
-||e-tabs.com^
 ||e-taekwang.com^
 ||e-tailwebstores.com/accounts/default1/banners/
 ||e-traffix.de^
@@ -74855,6 +74874,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ejidokalis.cfd^
 ||ejieban.com^
 ||ejihhtgvjeglq.online^
+||ejitmssx-rk.icu^
 ||ejiwvof.icu^
 ||ejjdin.com/img/one_bank.gif
 ||ejjjkil2121.gimmeporn.xyz^
@@ -76664,7 +76684,8 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||esitadimlar.com^
 ||eskarsunleavesmokier.cyou^
 ||eskhnlhqqspju.website^
-||eskimi.com^
+||eskimi.com^$popup
+||eskimi.com^$third-party
 ||eskom.shop^
 ||eslanto.com^
 ||eslay.xyz.fozzyhost.com^
@@ -77936,6 +77957,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||exalted-engineering.com^
 ||exaltedlucy.com^
 ||exaltedsleep.com^
+||examchallah.com^
 ||examinationdisturb.com^
 ||examiuzzol.casa^
 ||exampleshake.com^
@@ -78123,6 +78145,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||exmehozpxtyuu.site^
 ||exmoo.com/js/ad-position/
 ||exmycalnvqolp.site^
+||exnczzlqxaflb.site^
 ||exnesstrack.com^$popup
 ||exnesstrack.net^
 ||exnjcnevsflrf.space^
@@ -81464,6 +81487,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||fixingcreepingstarter.com^
 ||fixionmedia.com^
 ||fixiontousche.cfd^
+||fixkpvxyxq.com^
 ||fixontrium-soft.com^
 ||fixpsemfjmejn.online^
 ||fixtures.onet.pl/desktop/superbetWidget/$domain=fakt.pl
@@ -84021,6 +84045,8 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||funniestpins.com^
 ||funny-blind.com^
 ||funny-tooth.com^
+||funnycocoa.biz^
+||funnycocoa.info^
 ||funnyjunk.com/site/js/extra/pre
 ||funnyreign.com^
 ||funnyvot.com^
@@ -84185,6 +84211,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||fuybwvvhmdtrh.website^
 ||fuyviz.com^
 ||fuz.cc^$third-party
+||fuzcmdwyweksk.website^
 ||fuzljyclpqlbv.online^
 ||fuzmqfcndgbbw.online^
 ||fuztodqflkbtc.site^
@@ -84500,7 +84527,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||fzomznhnpgxee.website^
 ||fzoypgornqpef.online^
 ||fzpchome.com/txt/$script
-||fzpress.com.cn^
 ||fzqfoil.cn^
 ||fzsibfirjxbto.website^
 ||fzsiogoewtktx.site^
@@ -85779,6 +85805,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||gdzieonline.pl^
 ||gdzrozskajiuk.space^
 ||ge-ad-lgsmartad-com.aws-prd.net^
+||ge3ig2ptp7bz2t.cfd^
 ||ge99lo1z2.com^
 ||geageo-adrevenue.appsflyersdk.com^
 ||geageo-conversions.appsflyersdk.com^
@@ -86334,6 +86361,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||getsmartyapp.com^
 ||getsolarscooters.shop^
 ||getsolarwarehousesa.shop^
+||getsozoaque.xyz^
 ||getspecialgifts.com^
 ||getspellbox.com^
 ||getsquirrel.co^
@@ -87229,6 +87257,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||glittercases.net^
 ||glittering-draft.pro^
 ||glitzytracery.qpon^
+||gljlekpufjpqi.site^
 ||gljurlzpsrfip.space^
 ||glkadcvafpqhe.online^
 ||glkjcdxmnjssm.online^
@@ -87975,6 +88004,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||gogdik-launches.appsflyersdk.com^
 ||goggl.com^
 ||goggle.com^
+||goghdkznvolsv.com^
 ||gogoanime.me/zenny/
 ||gogocdn.net^
 ||gogonews.club^
@@ -89380,6 +89410,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||greygrid.net^$popup
 ||greylagbact.com^
 ||greyrockevolux-app.com^
+||greyscassenaoutsift.cyou^
 ||greystonemodevo.com^
 ||greystrider.com^
 ||greystripe.com^
@@ -91248,7 +91279,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hanaa.cn^
 ||hanabishi.net^
 ||hananokai.tv^
-||hanbrewery.com^
 ||hancomad.com^
 ||handbagcom.skimlinks.com^
 ||handbooksnapped.com^
@@ -92699,6 +92729,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hgtzz.com^
 ||hgusler.com^
 ||hgvigqjolbnnt.store^
+||hgxoeazbktwxn.online^
 ||hgyaneeqozbcd.website^
 ||hgynqdriwnebq.online^
 ||hgyouxi.com/data/hgyouxiad/
@@ -94347,6 +94378,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hphuwa-register.appsflyersdk.com^
 ||hpilzison-r.online^
 ||hpiojmhtsxdvy.site^
+||hpioqrjfyas.in^
 ||hpixajguwomwn.online^
 ||hpixuuwaonifa.site^
 ||hpjdwjldynrfm.online^
@@ -94804,7 +94836,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hub5pnc.sandai.net^
 ||hub5u.sandai.net^
 ||hubailinks.com^
-||hubapi.my.id^
 ||hubbingdjuka.qpon^
 ||hubble.netease.com^
 ||hubbytelephonedetermine.com^
@@ -94915,6 +94946,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hull.sgaas.net^
 ||hulledbubinga.com^
 ||hulloedunregal.cfd^
+||hulmovvkhsyrp.website^
 ||hulu.com/metricsconfig
 ||huluads.info^
 ||huluxia.com^$domain=m.imomoe.la
@@ -98688,6 +98720,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||infectiontuition.com^
 ||infectiousmedia.com^
 ||infeebasr.com^$popup
+||infeeddumbcow.com^
 ||infeltcrestal.com^
 ||inferbrevityoption.com^
 ||inferclick.com^$third-party
@@ -103108,6 +103141,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||jpwwqujvnoskd.site^
 ||jpwxjnyomybsx.website^
 ||jpwzbglshulfq.space^
+||jpyrimwfrmnxo.website^
 ||jpysvip.net/ad/
 ||jpzbjh.icu^
 ||jpzdaanhktgiu.online^
@@ -103941,6 +103975,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||jvxzqiwzgxglg.website^
 ||jvying.com^
 ||jvytfjxamlfkr.online^
+||jvzajwjobwotl.space^
 ||jvzlvdsnlcbhd.online^
 ||jvzoo.com/assets/widget/
 ||jvzsgtjkewhfu.website^
@@ -105480,6 +105515,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||kguvnnjbznanx.online^
 ||kgvhlxcevwbsb.space^
 ||kgvuhnihhxiyf.site^
+||kgwjvxldsiwjc.website^
 ||kgzfmbpkbydoj.online^
 ||kh-ad-lgsmartad-com.aws-prd.net^
 ||kh.suno.vn^
@@ -106042,6 +106078,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||klarofonds.com^
 ||klarvoinsights.store^
 ||klasykavod.pl^
+||klausacrity.cyou^
 ||klaushydra.com^
 ||klavipregio.com^
 ||klaviyo.com/onsite/js/sentry.
@@ -109203,7 +109240,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||lerester.com^
 ||leroi-johnny-casino.fr^
 ||leroj.elitegol.tv^
-||leroylerlin.fr^
 ||leroymerln.fr^
 ||leroymrlin.fr^
 ||les-bagatelles.fr^
@@ -110970,6 +111006,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||lmwljv-cdn-settings.appsflyersdk.com^
 ||lmwlzjoq.com^
 ||lmxnthoobcznvu.com^
+||lmxpdhhtkjkvs.site^
 ||lmzuqfelmvtab.space^
 ||lmzvd06-matomo-webfe1.srv.mwn.de^
 ||lmzvrkojtjxae.site^
@@ -112497,7 +112534,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||loop.bengali-sex-video.com^
 ||loopaautomate.com^
 ||loopcalsplods.cfd^
-||loopearplugsosterreich.com^
 ||loopholeswebdesign.co.uk^
 ||loopme.biz^
 ||loopme.com^
@@ -113372,6 +113408,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||luxuryloo-ai.com^
 ||luyouxia.net^
 ||luyten-98c.com^
+||luyzofinhczmd.space^
 ||luzavero.shop^
 ||luzendavrix.shop^
 ||luzmedreza.com^
@@ -113681,6 +113718,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||lyusuwiuwhwtl.online^
 ||lyvootnkgwxkq.online^
 ||lywfwxeexwcwc.online^
+||lywgyielfwijeu.rest^
 ||lywuyxazjxmbt.site^
 ||lywvsgeducubsrhcufgq.com^
 ||lywww.com/data/js.php?id=
@@ -114433,6 +114471,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||mahatroo.com^
 ||mahendrachemicals.com^
 ||mahfrwpkcnjcv.space^
+||mahilumqtqeeg.space^
 ||mahimanipalhospitals.com^
 ||mahimeta.com^
 ||mahindrainsurance.com^
@@ -122003,6 +122042,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||mezir1nm.xyz^
 ||mezmerband.com^
 ||mezquitashery.com^
+||mezuzasuna.shop^
 ||mezzaringa.casa^
 ||mf-massoterapia.it^
 ||mf.uk38mhbj7hlehg2.cyou^
@@ -123760,6 +123800,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||moirwat.lovable.app^
 ||moistmagne.store^
 ||moisturelibellous.com^
+||moiugzcbeoyyy.space^
 ||moiykbqna.com^
 ||moja-ostroleka.pl//uploads/banery/
 ||moja-ostroleka.pl/a-many
@@ -125969,6 +126010,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||myredvest-analytics-lowesportal.axisapps.io^
 ||myreferer.com^
 ||myreqdcompany.com^
+||myroaster.xyz^
 ||myrogers-dashboard-signin.net^
 ||myroitracking.com^$third-party
 ||myrpoluowphmic.com^
@@ -126972,7 +127014,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ncnew.space^
 ||ncnqvqyekbvno.site^
 ||ncnwmwomz.com^
-||ncobakaw.in^
 ||ncom.dk^
 ||ncore.ink^
 ||ncorecc.me^
@@ -129987,6 +130028,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||nvlteojdxnwmp.online^
 ||nvmkozixnjkwg.website^
 ||nvmrtixasylwt.online^
+||nvms9000.su^
 ||nvobrvcxjhcbm.online^
 ||nvozrkcclawcy.site^
 ||nvpartnerspromo.com^
@@ -130872,6 +130914,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ocbwmegh.in^
 ||occasional-draft.pro^
 ||occasionforfeitarray.com^
+||occaspapered.click^
 ||occiputspeiss.cfd^
 ||occluseduluth.cfd^
 ||occnqs-adrevenue.appsflyersdk.com^
@@ -132623,6 +132666,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||onlain-multiki.ru/config.json
 ||onlayusages.com^
 ||onlbj963woqc15t.rest^
+||onlepypygmy.click^
 ||onlex.de/_counter.php
 ||onlidex.com^
 ||onlinadverts.com^
@@ -135383,7 +135427,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||pakawandonnee.com^
 ||pakbanners.com^$third-party
 ||pakbs.org^
-||paket-sendungsverfolgung.com^
 ||pakistantanners.org^
 ||pakistanwiki.com/assets/jquery/jquery-3.2.min.js
 ||pakkumised.ee^
@@ -135400,6 +135443,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||palandokenmedya.com^
 ||palankyurok.com^
 ||palarformel.com^
+||palatablebath.pro^
 ||palateonce.com^
 ||palatinpus.store^
 ||palazzogrimani.org^
@@ -137460,6 +137504,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||phoenixnewtimes.com/phoenix/xandr/apnads.js
 ||phoenixyacca.shop^
 ||phognult.com^
+||phojpirkmivux.space^
 ||phone-calling-card.exnet.su^
 ||phonearena.com/_track.php
 ||phonearena.com/js/ops/taina.js
@@ -139074,6 +139119,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||pkfgxpgftniet.online^
 ||pkfrlllofjhhx.site^
 ||pkfvfrnzcposg.online^
+||pkghnvgiutvuc.online^
 ||pkhottoqai.com^
 ||pkia.fr^
 ||pkiigvaxvcsqe.online^
@@ -140128,6 +140174,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||playwire.com^
 ||playzee.fr^
 ||playzip.com/static/js/abcd.js
+||plboidbbqmxfa.website^
 ||plbpzwoxisdwb.website^
 ||plbqsafhuanug.com^
 ||plbusiness.samsung.com^
@@ -141689,6 +141736,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||potphx.com^
 ||potreroxenyl.cfd^
 ||potsdamer-stadtplan.com/t.gif
+||potseeshi.net^
 ||potskolu.net^$popup
 ||potslascivious.com^
 ||potsypardine.qpon^
@@ -142856,6 +142904,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||profolan.pl^
 ||profollow.com/form/
 ||profoundshaken.com^
+||profpteibpnqf.online^
 ||profumodilibriecannella.com^
 ||profuse-wind.pro^
 ||profusesupport.com^
@@ -145205,6 +145254,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||qhdlz.net/ssyyss/m.js
 ||qhdlz.net/uploads/glxs/980x120.jpg
 ||qhdzljxsb.cn^
+||qhfavakbvvvwc.site^
 ||qhfgcgylczzdq.website^
 ||qhfndhrhdcump.site^
 ||qhfydjxsuseid.space^
@@ -146353,6 +146403,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||quietleafgarden.com^
 ||quietlythough.com^
 ||quietnight.info^
+||quietspoon.biz^
 ||quietwindpath.com^
 ||quietyellowday.com^
 ||quigo.com^
@@ -146496,7 +146547,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||quyvsapyouffy.space^
 ||quyxwohgpxsue.online^
 ||quzidmjcoawar.site^
-||quzvujanb.in^
 ||qv.kbxukt3mmjflj7vj3t74gw73t.cyou^
 ||qv9oio-cdn-settings.appsflyersdk.com^
 ||qv9oio-conversions.appsflyersdk.com^
@@ -147194,6 +147244,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||raggedtwinheadmaster.com^
 ||raggerdough.com^
 ||raggrambul.store^
+||raghuenjamb.cyou^
 ||raglanyakking.com^
 ||raglassofrum.cc^
 ||ragnaar.us^
@@ -147209,6 +147260,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rahinlesime.pro^
 ||rahrcumhbyxrm.space^
 ||rai-amp-telemetry-ingestion.azurewebsites.net^
+||raiachytroibops.cfd^
 ||raialyoum.com/images/adarabi.jpg
 ||raialyoum.com/images/adenglish.jpg
 ||raibblzfnoctm.space^
@@ -151410,6 +151462,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rrttupskvzued.online^
 ||rrvllvxqfobil.site^
 ||rrvzwokfyhwzd.space^
+||rrxkyswvpxxwz.site^
 ||rrxqryhjgsmcf.space^
 ||rrxzhpheqaprva.com^
 ||rrxzvejfrjtij.space^
@@ -151836,7 +151889,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rtb-uswest.rnkclkres.com^
 ||rtb-uswest.voisetech.com^
 ||rtb.adxsenmeng.com^
-||rtb.allureanews.com^
 ||rtb.appbid.com^
 ||rtb.appintop.com^
 ||rtb.com.ru^
@@ -152614,6 +152666,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rwhxz.space^
 ||rwhyrlb8r2.com^
 ||rwilwcovop.icu^
+||rwipoobfobwun.site^
 ||rwjbdrzrqgsrf.space^
 ||rwjfbjhktsftpe.com^
 ||rwk7fnqxfzbxnwvn2nzub.viyr17ibxj6h96.cyou^
@@ -152638,6 +152691,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rwrtub-conversions.appsflyersdk.com^
 ||rwrtub-gcdsdk.appsflyersdk.com^
 ||rwtraqur.com^
+||rwtsdjiik.com^
 ||rwtzv9ehv.com^
 ||rwuccrtjgbwll.site^
 ||rwupvdrxiaeyk.online^
@@ -152971,7 +153025,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||s.afxwa.com^
 ||s.agava.ru^
 ||s.aimg.sk/zive_symfony/build/article-adblock*.js
-||s.allureanews.com^
 ||s.am7srv.com^
 ||s.ameriprisestats.com^
 ||s.arclk.net^
@@ -157371,7 +157424,6 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||sgtm.cheddars.com^
 ||sgtm.chemistwarehouse.com.au^
 ||sgtm.chetu.com^
-||sgtm.cillitbang.de^
 ||sgtm.cincinnatichildrens.org^
 ||sgtm.cingolanibikeshop.com^
 ||sgtm.claybom.com.br^
@@ -169324,6 +169376,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||sturgeon.patentfamily.com^
 ||sturgeon.petjeaf.net^
 ||sturypjhxnna.com^
+||stussy-berlin.de^
 ||stuttercarrydoorbell.com^
 ||stuttgarter-nachrichten.de/cre-1.0/tracking/device.js
 ||stvbiopr.net^
@@ -175375,6 +175428,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||tileswan.cmcm.com^
 ||tilido.com^
 ||tillequal.com^
+||tillersdartosungrave.cfd^
 ||tillersembulkkarma.qpon^
 ||tillertag-a.akamaihd.net^
 ||tillingcuckold.com^
@@ -176793,6 +176847,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||toquetfirkin.cfd^
 ||tor-marketplace.com^
 ||torajapalaced.com^
+||torarymor.world^
 ||torassquegs.qpon^
 ||toravelysai.org^
 ||toravelysai.tech^
@@ -184964,6 +185019,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||utrack.hexun.com^
 ||utraff.com^
 ||utriculcagefulblabber.cfd^
+||utriculsalsolaratbag.cfd^
 ||utrocaadrboym.space^
 ||uts.104.com.tw^
 ||uts.auction.co.kr^
@@ -185518,6 +185574,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||v84tz11w7.com^
 ||v85ps46o4.com^
 ||v8fjvv9o3.com^
+||v8g2tfgntjwwn5hmtwb5y16.cfd^
 ||v8guincho.com.br^
 ||v8j1rkai1.com^
 ||v8tb0o-cdn-settings.appsflyersdk.com^
@@ -187336,6 +187393,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||vingrad.ru^
 ||vingtunascitestroolie.cyou^
 ||vinguiden.com^
+||vinhuktflbhtz.online^
 ||vinit.cloud^
 ||vinkelvej12.dk^
 ||vinlam.goatcounter.com^
@@ -187863,6 +187921,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||viwjmqbtib.com^
 ||vixee.ai/*/vixee-ad-
 ||vixenlive.com/api/metrics
+||vixenlychikee.click^
 ||vixentrance.com^
 ||vixnuvew.com^
 ||vixtfpxoqqibk.space^
@@ -188115,6 +188174,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||vms.bluebillywig.com^
 ||vmstifxxthege.online^
 ||vmszxzvk.mysecondchancechurch.com^
+||vmtkqtpjuitbv.space^
 ||vmtrypsvjakyl.space^
 ||vmuid.com^
 ||vmvps.com/aoyohost-com-bann
@@ -188496,6 +188556,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||vpipi.com^
 ||vpjaqzbf.com^
 ||vpjontna.com^
+||vpjptjsvtlpuf.site^
 ||vpjtwxpnlrjqt.online^
 ||vpjzefvydxeuz.site^
 ||vpkxxhloef.w3iyciznevej29fuwncw7o.cyou^
@@ -188811,6 +188872,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||vtrk.dv.tech^
 ||vtrrvqbcptsis.space^
 ||vtrtl.de^
+||vtsjebdiuvaiq.online^
 ||vtskinv.sbs^
 ||vtsnr.xyz^
 ||vtsufsdkrzthc.space^
@@ -188953,6 +189015,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||vuosclhphpmob.site^
 ||vupload.duowan.com^
 ||vups6x-launches.appsflyersdk.com^
+||vuptarazma.in^
 ||vupulse.com^
 ||vurafsquzd.in^
 ||vural-electronic.com^
@@ -192239,10 +192302,12 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||wjiecpxldjbea.space^
 ||wjieeshauugup.website^
 ||wjirnevntjlfn.space^
+||wjjdgthkjgijy.site^
 ||wjkjigxhegfss.online^
 ||wjmallard.goatcounter.com^
 ||wjmghujaluysu.online^
 ||wjnidjxjkingy.website^
+||wjnvdqkjmphsd.space^
 ||wjopvkcozzxif.online^
 ||wjqernneeknag.space^
 ||wjrgpoblcwefi.space^
@@ -192282,6 +192347,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||wkhimxmzsixtd.website^
 ||wkhylvrpjvaih.online^
 ||wkiwbzibawekt.online^
+||wkjomefpqnngq.online^
 ||wkjwumtex3.com^
 ||wkkfypqwrmgud.online^
 ||wklavox.com^
@@ -192541,6 +192607,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||wo30sg1orn.com^
 ||wo685.com^
 ||wo6h5tx8w.com^
+||woaglulipsud.net^
 ||woaidu.org/images/20180802/3.jpg
 ||woaiiwo.com^
 ||woaldskathode.com^
@@ -193316,6 +193383,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||wst.witt-weiden.de^
 ||wstats.ageverif.com^
 ||wstats.click^
+||wstats.cyou^
 ||wstats.porndig.com^
 ||wstats.slashed.cloud^
 ||wstats.top^
@@ -200168,6 +200236,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||yjvfvqdaexlah.site^
 ||yjvyixarcwhfy.site^
 ||yjwajohilqxia.online^
+||yjwueilusfjac.website^
 ||yjxacc-cdn-settings.appsflyersdk.com^
 ||yjxacc-conversions.appsflyersdk.com^
 ||yjxacc-launches.appsflyersdk.com^
@@ -200848,6 +200917,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||yqocbixitiqnc.space^
 ||yqodrnkoyvkal.online^
 ||yqopmxeyoaveu.online^
+||yqorjainadzwy.site^
 ||yqpuovhhsfuun.website^
 ||yqqgdgdphyqqn.online^
 ||yqqtpkrelitip.space^
@@ -201947,6 +202017,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||zchfzbgaozhle.space^
 ||zchot.com/images/jiaoyou
 ||zcijuefwiulzc.online^
+||zciwsgpszgitr.website^
 ||zckfjcotzjdty.space^
 ||zckrgmaxknzyn.site^
 ||zckrpismjyqvj.site^
@@ -203589,6 +203660,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ztosxitodpymn.website^
 ||ztpsapgmajlex.site^
 ||ztqfswmhcjuca.online^
+||ztqwwkcdzbbtr.website^
 ||ztqxee-skadsdkless.appsflyersdk.com^
 ||ztqxksahputnq.website^
 ||ztrack.net^
