@@ -21,10 +21,10 @@ features:
     details: Ads / Privacy / Phishing / Whitelist 建议全开，Annoyance、DNS 可选加强，Extra-CN 不建议。
   - title: 28 个上游源
     details: 不手写规则，只做合并、去重、等价化简。上游本身出问题，去对应项目反馈。
-  - title: 88.8 万行规则
+  - title: 93.1 万行规则
     details: 全部由 CI 生成，手改会在下次构建被覆盖。语法为 AdGuard / Adblock Plus。
   - title: 8 小时自动重建
-    details: 订阅地址固定，内容自己更新。最近一次构建 2026.12.05.1152，严重误杀 0 项。
+    details: 订阅地址固定，内容自己更新。最近一次构建 2026.12.05.1317，严重误杀 0 项。
 ---
 
 ## 拦什么

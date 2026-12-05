@@ -8,8 +8,8 @@
   title="广告拦截"
   pill="建议开"
   tone="ok"
-  desc="主列表，26.1 万行。横幅、开屏、贴片，元素隐藏也在里面。"
-  meta="260,810 行 · 10.5 MB"
+  desc="主列表，29.3 万行。横幅、开屏、贴片，元素隐藏也在里面。"
+  meta="292,865 行 · 10.6 MB"
   name="FusionBlock Ads"
   url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Ads.txt"
 />
@@ -19,7 +19,7 @@
   pill="建议开"
   tone="ok"
   desc="基于 EasyPrivacy。统计埋点、跨站追踪脚本。"
-  meta="56,916 行 · 1.5 MB"
+  meta="56,914 行 · 1.4 MB"
   name="FusionBlock Privacy"
   url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Privacy.txt"
 />
@@ -29,7 +29,7 @@
   pill="建议开"
   tone="ok"
   desc="基于 malware-filter。仿冒登录页、诈骗域名。"
-  meta="40,573 行 · 2.0 MB"
+  meta="40,573 行 · 1.9 MB"
   name="FusionBlock Phishing"
   url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Phishing.txt"
 />
@@ -39,7 +39,7 @@
   pill="必加 · 优先级最高"
   tone="warn"
   desc="例外规则，只放行不拦截。含 uBlock Unbreak、官方内嵌例外，以及经 DNS/HTTP 实证的国内服务保护。"
-  meta="7,324 条 · 425 KB"
+  meta="7,324 条 · 416 KB"
   name="FusionBlock Whitelist"
   url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Whitelist.txt"
 />
@@ -51,7 +51,7 @@
   pill="可选"
   tone="mute"
   desc="Cookie 横幅、订阅弹窗、社交按钮、底部固定条。以元素隐藏为主。"
-  meta="56,192 行 · 2.2 MB"
+  meta="67,002 行 · 2.7 MB"
   name="FusionBlock Annoyance"
   url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Annoyance.txt"
 />
@@ -61,7 +61,7 @@
   pill="仅 AdGuard Home"
   tone="mute"
   desc="AdGuard DNS Filter、OISD Big、Peter Lowe、anti-AD 的域名层合并。手机端别加，体积会拖慢加载。"
-  meta="365,457 行 · 8.6 MB"
+  meta="365,554 行 · 8.2 MB"
   name="FusionBlock DNS"
   url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-DNS.txt"
 />

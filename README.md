@@ -26,17 +26,17 @@
 
 | 文件 | 内容 | 规模 | 建议 |
 |---|---|---|---|
-| `FusionBlock-Ads.txt` | 广告拦截主列表，含元素隐藏 | 26.1 万行 / 10.5 MB | 建议开 |
-| `FusionBlock-Privacy.txt` | 隐私与追踪（EasyPrivacy） | 5.7 万行 / 1.5 MB | 建议开 |
-| `FusionBlock-Phishing.txt` | 钓鱼、仿冒登录页 | 4.1 万行 / 2.0 MB | 建议开 |
-| `FusionBlock-Whitelist.txt` | 例外规则，只放行不拦截 | 7,324 条 / 425 KB | **必开** |
-| `FusionBlock-Annoyance.txt` | Cookie 横幅、订阅弹窗、社交按钮 | 5.6 万行 / 2.2 MB | 可选 |
-| `FusionBlock-DNS.txt` | DNS 层域名拦截 | 36.5 万行 / 8.6 MB | 仅 AdGuard Home |
-| `FusionBlock-Extra-CN.txt` | anti-AD 单独打包 | 10.1 万行 / 2.2 MB | 不建议 |
+| `FusionBlock-Ads.txt` | 广告拦截主列表，含元素隐藏 | 29.3 万行 / 10.6 MB | 建议开 |
+| `FusionBlock-Privacy.txt` | 隐私与追踪（EasyPrivacy） | 5.7 万行 / 1.4 MB | 建议开 |
+| `FusionBlock-Phishing.txt` | 钓鱼、仿冒登录页 | 4.1 万行 / 1.9 MB | 建议开 |
+| `FusionBlock-Whitelist.txt` | 例外规则，只放行不拦截 | 7,324 条 / 416 KB | **必开** |
+| `FusionBlock-Annoyance.txt` | Cookie 横幅、订阅弹窗、社交按钮 | 6.7 万行 / 2.7 MB | 可选 |
+| `FusionBlock-DNS.txt` | DNS 层域名拦截 | 36.6 万行 / 8.2 MB | 仅 AdGuard Home |
+| `FusionBlock-Extra-CN.txt` | anti-AD 单独打包 | 10.1 万行 / 2.1 MB | 不建议 |
 
 白名单是当过滤器订阅加的，不用手动往用户规则里粘。它只放行、不拦截，内容来自 uBlock 的 Unbreak、AdGuard 与 EasyList 官方内嵌例外，外加经 DNS/HTTP 实证的国内服务保护（`tools/cn_protect.txt`）。
 
-`FusionBlock-DNS.txt` 不要加到手机上——36 万行、8.6 MB，只会拖慢加载，而且它的绝大部分内容和 `Ads.txt` 里的域名层规则重复。它面向的是 AdGuard Home 这类在路由器或 NAS 上跑的场景。
+`FusionBlock-DNS.txt` 不要加到手机上——36 万行、8.2 MB，只会拖慢加载，而且它的绝大部分内容和 `Ads.txt` 里的域名层规则重复。它面向的是 AdGuard Home 这类在路由器或 NAS 上跑的场景。
 
 ## 安装
 
@@ -48,7 +48,7 @@
 4. 如果你之前叠了别的列表，建议只留这几份生效，叠太多是误杀的主要来源
 5. 重启一次 AdGuard，让它重建索引
 
-首次加载 10 MB 的列表会卡几秒，AdGuard 建完缓存之后就正常了。
+首次加载 11 MB 的列表会卡几秒，AdGuard 建完缓存之后就正常了。
 
 ### AdGuard Home
 
