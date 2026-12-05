@@ -4,6 +4,10 @@
 
 **文档：<https://liu134921.github.io/FusionBlock/>** · **仓库：<https://github.com/Liu134921/FusionBlock>**
 
+[![Build FusionBlock](https://github.com/Liu134921/FusionBlock/actions/workflows/build.yml/badge.svg)](https://github.com/Liu134921/FusionBlock/actions/workflows/build.yml)
+[![最新构建](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLiu134921%2FFusionBlock%2Fmain%2Flatest.json&label=%E6%9C%80%E6%96%B0%E6%9E%84%E5%BB%BA&query=%24.version)](https://liu134921.github.io/FusionBlock/dev/report.html)
+[![严重误杀](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLiu134921%2FFusionBlock%2Fmain%2Flatest.json&label=%E4%B8%A5%E9%87%8D%E8%AF%AF%E6%9D%80&query=%24.check.Ads.severe&color=green)](https://liu134921.github.io/FusionBlock/dev/report.html)
+
 ## 这是什么
 
 不是从零写规则，而是把一直在维护的公开源合到一起：去掉重复的、去掉被父域规则完全覆盖的、把会拦掉整个后缀的宽泛规则单独处理，再补一份「别拦我」的白名单。合并逻辑与代码约定见 [AGENTS.md](AGENTS.md)。
@@ -92,7 +96,7 @@ https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/mai
 https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-DNS.txt
 ```
 
-要用 GitHub 原地址的话，把前缀 `https://gh-proxy.org/` 去掉即可。
+要用 GitHub 原地址的话，把前缀 `https://gh-proxy.org/` 去掉即可。如果 `gh-proxy.org` 暂时不可用，可临时换用其他加速前缀（如 `https://ghfast.top/`、`https://gh-proxy.com/`），可信度自行斟酌。
 
 ## 更新
 
@@ -100,7 +104,7 @@ GitHub Actions 每八小时跑一次构建（北京时间 08:00 / 16:00 / 次日
 
 每次构建会在 `reports/` 留下报告，写明载入时合并掉了多少重复、化简删了多少条、以及 42 个关键域名的体检结果。
 
-工作流支持手动触发（`workflow_dispatch`），但没有配 `push` 触发——改完 `tools/` 需要在 Actions 页面点一次 Run workflow 才会验证。
+工作流由定时（`schedule`）、手动（`workflow_dispatch`）和 push 触发——`tools/` 或工作流本身有改动推到 main 时自动重建验证，并在构建前跑一遍规则单元测试（`tests/`）。
 
 ## 上游源
 

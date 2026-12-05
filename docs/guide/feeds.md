@@ -67,5 +67,5 @@
 />
 
 ::: tip 用 GitHub 原地址
-把前缀 `https://gh-proxy.org/` 去掉即可。
+把前缀 `https://gh-proxy.org/` 去掉即可。如果加速站暂时不可用，可临时换用其他前缀（如 `https://ghfast.top/`、`https://gh-proxy.com/`），可信度自行斟酌。
 :::

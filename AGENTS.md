@@ -31,6 +31,8 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 | `tools/whitelist.txt` | 白名单头部与手写例外 | 人 |
 | `tools/cn_protect.txt` | 经 DNS/HTTP 实证的国内服务保护例外 | 人，每条都要有证据 |
 | `.github/workflows/build.yml` | 构建流程、各产物的上游组合、提交推送 | 人 |
+| `tests/` | optimize.py 回归测试（等价化简语义 + 格式归一） | 人 |
+| `latest.json` | 最新构建摘要（版本/规模/体检），供徽章与文档站报告页读取 | **CI only** |
 | `FusionBlock-*.txt` | 产物 | **CI only** |
 | `reports/` | 构建报告 | **CI only** |
 | `docs/` | VitePress 文档站源码，`deploy-docs.yml` 构建发布到 Pages | 人 |
@@ -39,11 +41,15 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 ## Build Pipeline
 
 ```
+pytest tests/     ── 规则回归测试，三种触发（定时/手动/push tools/**）都先跑
+   ↓
 fetch_ci.sh       ── 拉上游到 lists/（已 gitignore）
    ↓
 optimize.py       ── 各产物 + 各 -REPORT.txt
    ↓              白名单 = tools/whitelist.txt + unbreak 的 @@ + AdGuard/EasyList 内嵌 @@ + cn_protect
 check_domains.py  ── *-CHECK.txt 体检
+   ↓
+latest.json       ── 构建摘要（版本/规模/体检计数），供徽章与文档站 /dev/report 读取
    ↓
 reports/ 归拢 → 仅有 diff 时 git commit "auto build <UTC>" → push
 ```
@@ -92,6 +98,12 @@ FB_STAMP=$(TZ=Asia/Shanghai date +%Y.%m.%d.%H%M) python3 tools/optimize.py \
 
 ```bash
 python3 tools/check_domains.py FusionBlock-Ads.txt
+```
+
+回归测试（改 `optimize.py` / `check_domains.py` 前后必跑，CI 三种触发也会先跑）：
+
+```bash
+python3 -m pytest tests/ -q
 ```
 
 调试参数：`--dry` 只打印报告不写文件；`--limit N` 每个输入只读前 N 行，适合快速试跑。
@@ -222,7 +234,7 @@ exset = {d for k, d, m, l in exc if k == 'net' and m == ''}   # ← 恒为空集
 - **报告里的"保留 N 条"只统计网络规则（net）**，不含例外、元素隐藏、未解析。写"总行数"不能用它，以 `wc -l` / `stat -c%s` 为准。
 - **纯域名列表源必须预处理**，否则整份掉进"未解析"段（见 Adding an Upstream Source 第 2 步）。
 - **`##` 元素隐藏规则不参与体检判定**，`check_domains.py` 会直接跳过它们，所以 Annoyance 包的体检数字没有参考意义。
-- **`check_domains.py` 的 `ADWORD` 正则要求关键词落在词首或点后**（`(^|\.)(ad|stat|track|log|…)`），所以 `clientlog`、`openmonitor`、`loggw` 这类词中嵌入的日志域会被误报为"关注"。这是脚本启发式的固有局限，不是真的误杀。
+- **`check_domains.py` 的 `ADWORD` 是段前缀启发式**（`(^|\.)(ad|stat|track|log|…)`），词中嵌入关键词的国内厂商日志/监控网关（`clientlog` / `openmonitor` / `loggw` 这类）由 `FUNC_RE` 单列「已知功能域」，不再混进关注/轻微误导读者。KEY 已覆盖 OPPO 系 + 小米 / vivo / 荣耀。
 - **`DANGER` 是硬编码小集合**，覆盖不了新的宽泛写法；`check_domains.py` 的 `KEY` 里"系统服务"目前只有 OPPO 系（`oplus` / `coloros` / `heytapmobi` / `heytap` / `oppomobile`），小米、vivo、荣耀的域没进体检 —— 加国产源时要顺手补。
 - **环境里没有 `dig` / `nslookup` / `whois`**，`dnspython` 因镜像 403 装不上。DNS 查询一律走 DoH + `curl`，IP 归属走 `ip-api.com`。
 

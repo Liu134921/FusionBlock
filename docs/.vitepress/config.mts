@@ -36,6 +36,7 @@ export default defineConfig({
         items: [
           { text: '工作原理', link: '/dev/engine' },
           { text: '上游源', link: '/dev/upstreams' },
+          { text: '最新构建报告', link: '/dev/report' },
           { text: '开发与贡献', link: '/dev/contribute' }
         ]
       },

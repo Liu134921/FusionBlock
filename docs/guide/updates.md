@@ -15,7 +15,7 @@ git commit        → 只在有 diff 时提交
 
 ## 触发方式
 
-只配了定时（`schedule`）和手动（`workflow_dispatch`），**没有 push 触发**。改完 `tools/` 要去 Actions 页面点一次 Run workflow 才会验证。
+定时（`schedule`）、手动（`workflow_dispatch`）和 push 三种触发——`tools/` 或工作流本身有改动推到 main 时自动重建验证，构建前会先跑规则单元测试（`tests/`）。
 
 ## 订阅端
 

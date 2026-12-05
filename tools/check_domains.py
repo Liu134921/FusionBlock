@@ -29,12 +29,18 @@ KEY = {
     '网易云': ['music.163.com', '126.net'],
     '高德地图': ['amap.com'],
     '系统服务': ['oplus.com', 'coloros.com', 'heytapmobi.com', 'heytap.com', 'oppomobile.com'],
+    '小米': ['mi.com', 'xiaomi.com', 'xiaomi.net'],
+    'vivo': ['vivo.com', 'vivo.com.cn'],
+    '荣耀': ['honor.com', 'hihonor.com'],
     '支付': ['tenpay.com', 'unionpay.com'],
 }
 ADWORD = re.compile(
     r'(^|\.)(ad|ads|advert|adserver|adservice|stat|stats|track|tracker|log|logs|report|'
     r'analytics|ana|ping|beacon|click|monitor|metric|promo|marketing|mkt|sdk|event|'
     r'collect|crash|trace|gdt)', re.I)
+# 国内厂商日志/监控网关特征：词中嵌入 adword 关键词的功能域（clientlog 等），
+# 单列「已知功能域」，不再混进关注/轻微让人误读
+FUNC_RE = re.compile(r'clientlog|openmonitor|loggw|metriclog|logproxy|logcollection', re.I)
 
 HOSTS_RE = re.compile(r'^(?:0\.0\.0\.0|127\.0\.0\.1|::1)\s+(\S+)\s*$')
 DOM_RE = re.compile(r'^\|\|([^\^/$|]+)\^(\$[^\s]*)?$')
@@ -83,7 +89,7 @@ def main():
                % (len(doms), len(pathy)))
     out.append('')
 
-    severe, watch, minor = [], [], []
+    severe, watch, minor, known_func = [], [], [], []
     for svc, hosts in KEY.items():
         for h in hosts:
             parts = h.split('.')
@@ -95,11 +101,14 @@ def main():
                 continue
             subs = [d for d in doms if d.endswith('.' + h)]
             if subs:
-                non = [d for d in subs if not ADWORD.search(d)]
-                adv = [d for d in subs if ADWORD.search(d)]
+                func = [d for d in subs if FUNC_RE.search(d)]
+                non = [d for d in subs if d not in func and not ADWORD.search(d)]
+                adv = [d for d in subs if d not in func and ADWORD.search(d)]
                 if non:
                     lines = [l for d, l in plain if d in non][:3]
                     watch.append((svc, h, len(non), lines))
+                elif func:
+                    known_func.append((svc, h, len(func)))
                 elif adv:
                     minor.append((svc, h, len(adv)))
 
@@ -119,6 +128,7 @@ def main():
 
     dump('严重：整个域名被拦', severe)
     dump('关注：有子域被拦且不像广告', watch)
+    dump('已知功能域：日志/监控网关特征', known_func, with_lines=False)
     dump('轻微：只拦了广告类子域', minor, with_lines=False)
 
     txt = '\n'.join(out)
