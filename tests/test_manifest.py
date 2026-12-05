@@ -32,8 +32,8 @@ def test_every_referenced_source_is_declared():
     for pkg, p in d['packages'].items():
         for ref in p.get('sources', []) + p.get('exception_sources', []):
             assert ref in known, '包 %s 引用了未声明的源 %s' % (pkg, ref)
-        if 'base' in p:
-            assert p['base'] in d['inputs'], '包 %s 的 base 必须是仓库内输入' % pkg
+        for b in p.get('bases', []):
+            assert b in d['inputs'], '包 %s 的 base 必须是仓库内输入' % pkg
 
 
 def test_no_source_is_fetched_but_unused():
@@ -98,9 +98,17 @@ def test_whitelist_package_wellformed():
     wl = [p for p in d['packages'].values() if p.get('builder') == 'whitelist']
     assert len(wl) == 1, '白名单包应当只有一个'
     argv = man('whitelist-args', 'Whitelist')
-    assert argv[0] == '--out' and argv[2] == '--base'
-    assert argv[3] == d['inputs'][wl[0]['base']]['file']
-    assert argv[4] == '--from' and len(argv) > 5
+    # 形如 --out <产物> (--base <手写例外路径>)*，不再捞任何上游 @@
+    assert argv[0] == '--out' and argv[1] == 'FusionBlock-Whitelist.txt'
+    pairs = argv[2:]
+    assert '--from' not in pairs, '白名单不再从上游捞 @@，exception_sources 应删掉'
+    assert pairs.count('--base') * 2 == len(pairs)
+    base_files = [pairs[i + 1] for i, v in enumerate(pairs) if v == '--base']
+    assert base_files == [d['inputs'][b]['file'] for b in wl[0]['bases']]
+    for f in base_files:
+        with open(os.path.join(ROOT, f), encoding='utf-8') as fh:
+            assert all(l.startswith(('!', '@@')) or not l.strip()
+                       for l in fh), '%s 里混进了拦截规则' % f
 
 
 def test_derived_recipes_reference_declared_source():

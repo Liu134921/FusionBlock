@@ -38,8 +38,8 @@
   title="白名单"
   pill="必加 · 优先级最高"
   tone="warn"
-  desc="例外规则，只放行不拦截。含 uBlock Unbreak、官方内嵌例外，以及经 DNS/HTTP 实证的国内服务保护。"
-  meta="7,324 条 · 416 KB"
+  desc="只装手写例外：通用白名单 + 经 DNS/HTTP 实证的国内服务保护。各拦截列表自带的例外在各自列表里，不在这里重复。后续误杀修复也从这份下发。"
+  meta="十几条 · <0.1 MB"
   name="FusionBlock Whitelist"
   url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Whitelist.txt"
 />

@@ -55,7 +55,9 @@ pytest tests/     ── 回归测试，三种触发（定时/手动/push tools/
 fetch_ci.sh       ── 按 manifest.json 拉上游到 lists/（已 gitignore），缺源即中止
    ↓
 build.sh          ── optimize.py 出六个包 + -REPORT.txt；whitelist.py 出白名单
-   ↓              白名单 = tools/data/whitelist.txt + unbreak 的 @@ + AdGuard/EasyList 内嵌 @@
+   ↓              白名单 = tools/data/whitelist.txt + cn_protect（都是手写例外）。
+                  各拦截列表自带的 @@（unbreak、AdGuard/EasyList 内嵌）由
+                  optimize.py 写进各自列表的「例外规则」段，白名单不复制
 check_domains.py  ── *-CHECK.txt 体检（哪些包跑，由 manifest 的 check 字段决定）
    ↓
 write_latest.py   ── 构建摘要（版本/规模/体检计数），供徽章与文档站 /dev/report 读取

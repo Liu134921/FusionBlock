@@ -114,9 +114,12 @@ def main():
     elif cmd == 'whitelist-args':
         pkg = sys.argv[2]
         p = pkgs[pkg]
-        argv = ['--out', out_name(pkg), '--base', man['inputs'][p['base']]['file']]
-        argv += ['--from'] + [os.path.join(LISTS, srcs[r]['file'])
-                              for r in p['exception_sources']]
+        argv = ['--out', out_name(pkg)]
+        for b in p['bases']:
+            argv += ['--base', man['inputs'][b]['file']]
+        if p.get('exception_sources'):
+            argv += ['--from'] + [os.path.join(LISTS, srcs[r]['file'])
+                                  for r in p['exception_sources']]
         emit(argv)
 
     elif cmd == 'builder':

@@ -95,9 +95,8 @@
     },
     "Whitelist": {
       "builder": "whitelist",
-      "comment": "只放行不拦截。base 头部 + unbreak 的 @@ + AdGuard/EasyList 官方内嵌例外",
-      "base": "whitelist",
-      "exception_sources": ["unbreak", "adguard_base", "adguard_mobile", "adguard_chinese", "easylistchina"]
+      "comment": "只放行不拦截。只装手写例外（通用白名单 + cn_protect 实证保护）。各拦截列表自带的 @@（unbreak、AdGuard/EasyList 内嵌）由 optimize.py 写进各自列表的「例外规则」段，不在这里复制",
+      "bases": ["whitelist", "cn_protect"]
     }
   },
 
