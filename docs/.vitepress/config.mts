@@ -4,15 +4,19 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'FusionBlock',
   description:
-    '合并二十二份上游清单的中文 AdGuard 广告拦截规则：等价化简、误杀体检、每八小时自动重建。',
+    '合并二十八份上游清单的中文 AdGuard 广告拦截规则：等价化简、误杀体检、每八小时自动重建。',
   base: '/FusionBlock/',
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/FusionBlock/favicon.svg' }],
+    // 图标换过一次（旧版是 F 字）。浏览器对 favicon 缓存极粘，链接带版本号强制刷新
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/FusionBlock/favicon.svg?v=2' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/FusionBlock/favicon-32.png?v=2' }],
+    ['link', { rel: 'icon', type: 'image/x-icon', href: '/FusionBlock/favicon.ico?v=2' }],
+    ['link', { rel: 'apple-touch-icon', href: '/FusionBlock/apple-touch-icon.png?v=2' }],
     ['meta', { name: 'theme-color', content: '#1e1e2e' }]
   ],
   ignoreDeadLinks: false,
   themeConfig: {
-    logo: '/favicon.svg',
+    logo: '/favicon.svg?v=2',
     nav: [
       { text: '指南', link: '/guide/install', activeMatch: '/guide/' },
       { text: '订阅地址', link: '/guide/feeds' },
