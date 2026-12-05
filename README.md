@@ -147,10 +147,20 @@ FusionBlock-*.txt      成品规则（七份）
 reports/               构建报告与体检报告
 tools/                 合并、化简、体检、构建脚本
 tools/cn_protect.txt   经实证的国内服务保护例外
-.github/workflows/     自动构建
+.github/workflows/     自动构建 + 文档站部署
 assets/                赞赏码
-docs/                  文档站（GitHub Pages）
+docs/                  文档站（VitePress 源码，部署到 GitHub Pages）
 ```
+
+本地预览 / 构建文档站：
+
+```bash
+npm install
+npm run docs:dev      # 开发预览
+npm run docs:build    # 产物在 docs/.vitepress/dist
+```
+
+文档站由 `deploy-docs.yml` 在 `docs/` 变更时自动构建发布；仓库 Settings → Pages 的 Source 需选 **GitHub Actions**。
 
 ## 遇到问题
 

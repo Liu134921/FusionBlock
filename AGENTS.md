@@ -33,8 +33,8 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 | `.github/workflows/build.yml` | 构建流程、各产物的上游组合、提交推送 | 人 |
 | `FusionBlock-*.txt` | 产物 | **CI only** |
 | `reports/` | 构建报告 | **CI only** |
-| `docs/index.html` | GitHub Pages 介绍页，订阅按钮与复制地址在此 | 人 |
-| `docs/enhance.user.js` | 配套用户脚本 | 人 |
+| `docs/` | VitePress 文档站源码，`deploy-docs.yml` 构建发布到 Pages | 人 |
+| `docs/public/enhance.user.js` | 配套用户脚本（构建后随站点发布） | 人 |
 
 ## Build Pipeline
 
