@@ -141,7 +141,7 @@ onMounted(() => {
 }
 .oc-btn.solid {
   background: var(--vp-c-brand-1);
-  color: #04120b;
+  color: #1e1e2e;
 }
 .oc-btn.solid:hover {
   filter: brightness(1.08);

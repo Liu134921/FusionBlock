@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="FusionBlock">
   <style>
-    .bg{fill:#4f6238}
-    .fg{fill:#ffffff}
-    @media (prefers-color-scheme: dark){
-      .bg{fill:#9ac97f}
-      .fg{fill:#15200e}
+    /* Catppuccin Mocha 为默认，浅色系统切 Latte */
+    .back{fill:none;stroke:#6c7086;stroke-width:2.4}
+    .front{fill:#a6e3a1}
+    @media (prefers-color-scheme: light){
+      .back{stroke:#8c8fa1}
+      .front{fill:#40a02b}
     }
   </style>
-  <rect class="bg" width="32" height="32" rx="8"/>
-  <path class="fg" d="M11 7.5h11.5v4.4H15.4v3.8h6.1v4.4h-6.1v5.4H11z"/>
+  <rect class="back" x="4.5" y="4.5" width="14" height="14" rx="4"/>
+  <rect class="front" x="12.5" y="12.5" width="15" height="15" rx="4"/>
 </svg>

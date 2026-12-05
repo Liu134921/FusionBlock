@@ -138,9 +138,14 @@ async function copy() {
   background: transparent;
 }
 .pill.warn {
-  border-color: rgba(255, 180, 84, 0.4);
-  color: #ffb454;
-  background: rgba(255, 180, 84, 0.08);
+  border-color: rgba(223, 142, 29, 0.4);
+  color: #df8e1d;
+  background: rgba(223, 142, 29, 0.08);
+}
+.dark .pill.warn {
+  border-color: rgba(249, 226, 175, 0.4);
+  color: #f9e2af;
+  background: rgba(249, 226, 175, 0.08);
 }
 .sub-desc {
   margin: 8px 0 0;
@@ -186,7 +191,7 @@ async function copy() {
 }
 .sub-btn.solid {
   background: var(--vp-c-brand-1);
-  color: #04120b;
+  color: #1e1e2e;
 }
 .sub-btn.solid:hover {
   filter: brightness(1.08);

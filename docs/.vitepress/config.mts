@@ -8,7 +8,7 @@ export default defineConfig({
   base: '/FusionBlock/',
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/FusionBlock/favicon.svg' }],
-    ['meta', { name: 'theme-color', content: '#0a0c0b' }]
+    ['meta', { name: 'theme-color', content: '#1e1e2e' }]
   ],
   ignoreDeadLinks: false,
   themeConfig: {
