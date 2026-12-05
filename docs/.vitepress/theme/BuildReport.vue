@@ -1,15 +1,15 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import { latest } from './useLatest'
 
 const data = ref(null)
 const failed = ref(false)
 
 onMounted(async () => {
-  try {
-    const r = await fetch('/FusionBlock/latest.json', { cache: 'no-cache' })
-    if (!r.ok) throw new Error(String(r.status))
-    data.value = await r.json()
-  } catch (e) {
+  const d = await latest()
+  if (d) {
+    data.value = d
+  } else {
     failed.value = true
   }
 })

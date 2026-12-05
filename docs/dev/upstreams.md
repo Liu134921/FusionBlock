@@ -1,6 +1,8 @@
 # 上游源
 
-二十八个源，一个清单。不手写规则，只做合并、去重、化简、体检。上游本身出问题，去对应项目反馈。
+不手写规则，只做合并、去重、化简、体检。上游本身出问题，去对应项目反馈。
+
+源清单只有一份：[`tools/manifest.json`](https://github.com/Liu134921/FusionBlock/blob/main/tools/manifest.json)。下表只是"都来自谁"的索引，逐条地址和分组以 manifest 为准。
 
 | 来源 | 用于 |
 | --- | --- |
@@ -28,7 +30,9 @@
 国内网络必须带 `GH_FALLBACK=1`，否则托管在 GitHub 上的源全部 000：
 
 ```bash
-GH_FALLBACK=1 bash tools/fetch_ci.sh
+GH_FALLBACK=1 bash tools/fetch_ci.sh   # 拉上游到 lists/
+bash tools/build.sh                    # 出七份产物 + 体检 + 归拢 reports/
+python3 -m pytest tests/ -q            # 化简语义与 manifest 一致性回归
 ```
 
-完整源清单以 [tools/fetch_ci.sh](https://github.com/Liu134921/FusionBlock/blob/main/tools/fetch_ci.sh) 为准，文档里不另抄数字——它会漂。
+要单独看一个包会怎么化简：`bash tools/build.sh --dry Ads`。完整源清单以 [tools/manifest.json](https://github.com/Liu134921/FusionBlock/blob/main/tools/manifest.json) 为准，文档里不另抄数字——它会漂。

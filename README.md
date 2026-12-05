@@ -20,13 +20,13 @@
 
 拦：网页横幅、App 开屏、视频贴片、统计埋点、跨站追踪、Cookie 横幅、已知的钓鱼和诈骗域名。
 
-不拦：微信、支付宝、淘宝、京东、B 站、抖音、网易云、高德这些常用服务的正常请求。每次构建前拿 42 个关键域名撞一遍，哪个子域被拦会写进报告。
+不拦：微信、支付宝、淘宝、京东、B 站、抖音、网易云、高德这些常用服务的正常请求。每次构建前拿近五十个关键域名撞一遍，哪个子域被拦会写进报告。
 
 不适用：Clash、Surge、Quantumult、hosts 这类工具。这里是 AdGuard / Adblock Plus 语法（`||域名^`、`@@` 例外、`##` 元素隐藏），导进上面那些工具不会报错，但也不会有任何效果。
 
 ## 文件
 
-七份产物，全部由 CI 生成，**手改会在下次构建被覆盖**。
+七份产物，全部由 CI 生成，**手改会在下次构建被覆盖**。下表规模是最近一次构建的数，实时值看 [报告页](https://liu134921.github.io/FusionBlock/dev/report.html)（数据源就是仓库根目录的 `latest.json`）。
 
 | 文件 | 内容 | 规模 | 建议 |
 |---|---|---|---|
@@ -38,7 +38,7 @@
 | `FusionBlock-DNS.txt` | DNS 层域名拦截 | 36.6 万行 / 8.2 MB | 仅 AdGuard Home |
 | `FusionBlock-Extra-CN.txt` | anti-AD 单独打包 | 10.1 万行 / 2.1 MB | 不建议 |
 
-白名单是当过滤器订阅加的，不用手动往用户规则里粘。它只放行、不拦截，内容来自 uBlock 的 Unbreak、AdGuard 与 EasyList 官方内嵌例外，外加经 DNS/HTTP 实证的国内服务保护（`tools/cn_protect.txt`）。
+白名单是当过滤器订阅加的，不用手动往用户规则里粘。它只放行、不拦截，内容来自 uBlock 的 Unbreak、AdGuard 与 EasyList 官方内嵌例外，外加经 DNS/HTTP 实证的国内服务保护（`tools/data/cn_protect.txt`）。
 
 `FusionBlock-DNS.txt` 不要加到手机上——36 万行、8.2 MB，只会拖慢加载，而且它的绝大部分内容和 `Ads.txt` 里的域名层规则重复。它面向的是 AdGuard Home 这类在路由器或 NAS 上跑的场景。
 
@@ -102,7 +102,7 @@ https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/mai
 
 GitHub Actions 每八小时跑一次构建（北京时间 08:00 / 16:00 / 次日 00:00，实际会晚几分钟到半小时），把上游拉下来重新合并、化简、体检，然后提交。订阅地址不用变，AdGuard 会按列表头部声明的 `Expires: 7 days` 自己来取。
 
-每次构建会在 `reports/` 留下报告，写明载入时合并掉了多少重复、化简删了多少条、以及 42 个关键域名的体检结果。
+每次构建会在 `reports/` 留下报告，写明载入时合并掉了多少重复、化简删了多少条、以及关键域名的体检结果。
 
 工作流由定时（`schedule`）、手动（`workflow_dispatch`）和 push 触发——`tools/` 或工作流本身有改动推到 main 时自动重建验证，并在构建前跑一遍规则单元测试（`tests/`）。
 
@@ -133,7 +133,8 @@ GitHub Actions 每八小时跑一次构建（北京时间 08:00 / 16:00 / 次日
 本地重建要带 `GH_FALLBACK=1`，让托管在 GitHub 上的源自动走镜像：
 
 ```bash
-GH_FALLBACK=1 bash tools/fetch_ci.sh
+GH_FALLBACK=1 bash tools/fetch_ci.sh   # 拉上游
+bash tools/build.sh                    # 出七份产物 + 体检 + 归拢报告
 ```
 
 ## 可选：增强脚本
@@ -151,13 +152,21 @@ https://liu134921.github.io/FusionBlock/enhance.user.js
 ## 仓库结构
 
 ```
-FusionBlock-*.txt      成品规则（七份）
+FusionBlock-*.txt      成品规则（七份，订阅地址即此路径，不要移动）
+latest.json            最新构建摘要（徽章与报告页读它）
 reports/               构建报告与体检报告
-tools/                 合并、化简、体检、构建脚本
-tools/cn_protect.txt   经实证的国内服务保护例外
-.github/workflows/     自动构建 + 文档站部署
-assets/                赞赏码
+tools/
+  manifest.json        上游地址 + 每个产物流包含哪些源（加源只改这一处）
+  fetch_ci.sh          按 manifest 拉上游
+  build.sh             按 manifest 出全部产物 + 体检
+  optimize.py          合并 / 去重 / 等价化简
+  check_domains.py     关键服务体检
+  whitelist.py         白名单装配
+  data/                人工维护的输入：whitelist.txt、cn_protect.txt
+tests/                 规则回归测试
 docs/                  文档站（VitePress 源码，部署到 GitHub Pages）
+.github/workflows/     自动构建 + 文档站部署（构建口径在 tools/，这里只管触发与提交）
+assets/                赞赏码
 ```
 
 本地预览 / 构建文档站：

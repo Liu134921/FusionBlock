@@ -6,18 +6,24 @@
 
 | 路径 | 作用 |
 | --- | --- |
-| `tools/fetch_ci.sh` | 上游地址表，任一拉不到就整体中止 |
+| `tools/manifest.json` | 上游地址 + 每个产物流包含哪些源，**加源只改这一处** |
+| `tools/fetch_ci.sh` | 按 manifest 拉上游，任一拉不到就整体中止 |
+| `tools/build.sh` | 按 manifest 出七份产物 + 跑体检 + 归拢 `reports/` |
 | `tools/optimize.py` | 合并 / 去重 / 化简器 |
+| `tools/ruleformat.py` | 规则行格式判别，构建与体检共用 |
+| `tools/whitelist.py` | 白名单装配 |
 | `tools/check_domains.py` | 关键服务体检 |
-| `tools/whitelist.txt` | 白名单头部与手写例外 |
-| `tools/cn_protect.txt` | 经实证的国内服务保护 |
-| `.github/workflows/build.yml` | 构建流程与产物组合 |
+| `tools/write_latest.py` | 生成 `latest.json` |
+| `tools/data/whitelist.txt` | 白名单头部与手写例外 |
+| `tools/data/cn_protect.txt` | 经实证的国内服务保护 |
+| `tests/` | 回归测试，CI 构建前先跑 |
+| `.github/workflows/build.yml` | 触发与提交，构建口径不在这里 |
 | `docs/` | 这个文档站（VitePress 源码） |
 
 ## 三条硬约束
 
-- 加源要同时改 `fetch_ci.sh` 和 `build.yml` 的 `--in`，只改一处等于白拉。
-- 白名单里只能有 `@@`，出现拦截规则就是 bug。
+- 加/换上游只改 `tools/manifest.json`。拉取清单、缺失检查、各包的输入组合都从它推导，漏配会被 `tests/test_manifest.py` 在构建前挡住。
+- 白名单里只能有 `@@`，出现拦截规则就是 bug —— `tools/whitelist.py` 会直接失败退出。
 - 改 `optimize.py` 前先读仓库根目录的 [AGENTS.md](https://github.com/Liu134921/FusionBlock/blob/main/AGENTS.md)，删除判定的顺序不能动。
 
 ## 本地预览文档站

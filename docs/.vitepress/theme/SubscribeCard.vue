@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
+import { latest } from './useLatest'
 
 const props = defineProps({
   title: { type: String, required: true },
@@ -7,6 +8,7 @@ const props = defineProps({
   // ok=建议开 warn=必加 mute=可选
   tone: { type: String, default: 'ok' },
   desc: { type: String, default: '' },
+  // 静态兜底值；页面加载到 latest.json 后会被真实数字顶掉
   meta: { type: String, default: '' },
   url: { type: String, required: true },
   // abp:subscribe 的 title 参数
@@ -16,6 +18,18 @@ const props = defineProps({
 const isMobile = ref(false)
 const copied = ref(false)
 let timer = null
+
+// 从订阅地址里认出包名（FusionBlock-Ads.txt -> Ads），去 latest.json 查真实规模
+const pkg = computed(() => (props.url.match(/FusionBlock-(.+)\.txt/) || [])[1] || '')
+const liveMeta = ref('')
+onMounted(async () => {
+  const d = await latest()
+  const f = d && d.files && d.files[pkg.value]
+  if (f) {
+    liveMeta.value = f.lines.toLocaleString('en-US') + ' 行 · ' + f.mb + ' MB'
+  }
+})
+const metaText = computed(() => liveMeta.value || props.meta)
 
 const abpUrl = computed(
   () =>
@@ -79,7 +93,7 @@ async function copy() {
       <span v-if="pill" class="pill" :class="tone">{{ pill }}</span>
     </div>
     <p v-if="desc" class="sub-desc">{{ desc }}</p>
-    <p v-if="meta" class="sub-meta">{{ meta }}</p>
+    <p v-if="metaText" class="sub-meta">{{ metaText }}</p>
     <div class="sub-url">{{ url }}</div>
     <div class="sub-acts">
       <a v-if="isMobile" class="sub-btn solid" :href="abpUrl">一键添加</a>

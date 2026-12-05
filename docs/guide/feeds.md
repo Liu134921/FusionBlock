@@ -8,7 +8,7 @@
   title="广告拦截"
   pill="建议开"
   tone="ok"
-  desc="主列表，29.3 万行。横幅、开屏、贴片，元素隐藏也在里面。"
+  desc="主列表。横幅、开屏、贴片，元素隐藏也在里面。"
   meta="292,865 行 · 10.6 MB"
   name="FusionBlock Ads"
   url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Ads.txt"

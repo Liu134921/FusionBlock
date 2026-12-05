@@ -5,9 +5,9 @@
 ## 一次构建
 
 ```
-fetch_ci.sh       → 22 份上游落到 lists/
+fetch_ci.sh       → 按 tools/manifest.json 拉上游落到 lists/
 optimize.py       → 各产物 + 构建报告
-check_domains.py  → 42 个关键域名体检
+check_domains.py  → 关键服务体检
 git commit        → 只在有 diff 时提交
 ```
 
