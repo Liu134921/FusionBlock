@@ -16,6 +16,9 @@ import re
 import sys
 import os
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ruleformat import HOSTS_RE, DOM_RE, DOM_PATH_RE, URL_RE, norm_host
+
 KEY = {
     '微信': ['weixin.qq.com', 'weixinbridge.com', 'servicewechat.com', 'wxs.qq.com',
              'wx.qq.com', 'wechat.com', 'weixin.qq.com.cn', 'mmsns.qpic.cn',
@@ -42,11 +45,6 @@ ADWORD = re.compile(
 # 单列「已知功能域」，不再混进关注/轻微让人误读
 FUNC_RE = re.compile(r'clientlog|openmonitor|loggw|metriclog|logproxy|logcollection', re.I)
 
-HOSTS_RE = re.compile(r'^(?:0\.0\.0\.0|127\.0\.0\.1|::1)\s+(\S+)\s*$')
-DOM_RE = re.compile(r'^\|\|([^\^/$|]+)\^(\$[^\s]*)?$')
-DOM_PATH_RE = re.compile(r'^\|\|([^\^/$|]+)([/^].*)$')
-URL_RE = re.compile(r'^[|]?https?://([^/^]+)')
-
 
 def load_rules(path):
     """返回 [(domain, line, is_plain)]，is_plain=True 表示拦整个域及子域"""
@@ -59,19 +57,19 @@ def load_rules(path):
             continue
         m = HOSTS_RE.match(l)
         if m:
-            d = m.group(1).lower().rstrip('.')
+            d = norm_host(m.group(1))
             if '.' in d:
                 plain.append((d, '||%s^' % d))
             continue
         m = DOM_RE.match(l)
         if m:
             mods = m.group(2) or ''
-            d = m.group(1).lower().rstrip('.')
+            d = norm_host(m.group(1))
             (pathy if 'domain=' in mods else plain).append((d, l))
             continue
         m = DOM_PATH_RE.match(l)
         if m:
-            pathy.append((m.group(1).lower().rstrip('.'), l))
+            pathy.append((norm_host(m.group(1)), l))
             continue
         m = URL_RE.match(l)
         if m and '.' in m.group(1):

@@ -14,6 +14,11 @@ on:
 permissions:
   contents: write
 
+# 构建口径全部在 tools/ 里：
+#   tools/manifest.json  上游地址 + 每个产物流包含哪些源（加源只改这一个文件）
+#   tools/fetch_ci.sh    按 manifest 拉上游，缺源即中止
+#   tools/build.sh       按 manifest 出七份产物 + 跑关键服务体检 + 归拢 reports/
+#   tools/write_latest.py 生成 latest.json
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,109 +34,10 @@ jobs:
         run: bash tools/fetch_ci.sh
 
       - name: Build lists
-        run: |
-          export FB_STAMP=$(TZ=Asia/Shanghai date +%Y.%m.%d.%H%M)
-          echo "构建版本 $FB_STAMP"
-          python3 tools/optimize.py \
-            --in lists/adguard_base.txt lists/adguard_mobile.txt lists/adguard_chinese.txt \
-                 lists/easylistchina.txt lists/hagezi_light.txt lists/heidai.txt \
-                 lists/xinggsf.txt \
-                 lists/easylist.txt lists/adgk.txt lists/cjx_annoyance.txt \
-                 lists/ublock_privacy.txt lists/oisd_small.txt \
-                 lists/stevenblack.txt lists/adwars.txt lists/tiuxo_ads.txt \
-                 lists/disconnect_ads.txt lists/disconnect_malvert.txt \
-                 lists/unbreak.txt tools/whitelist.txt tools/cn_protect.txt \
-            --name FusionBlock-Ads.txt --title 'FusionBlock Ads' \
-            --desc '广告拦截主列表：AdGuard官方三件 + EasyList + EasyList China + HaGeZi Light + 217heidai + xinggsf + ADgk + CJX + uBlock Privacy + OISD Small + NextDNS推荐组合(StevenBlack/ad-wars/tiuxo) + Disconnect(ads/malvertising)，已去重化简，关键服务误杀已体检' \
-            --outdir .
-          python3 tools/optimize.py \
-            --in lists/antiad.txt \
-            --name FusionBlock-Extra-CN.txt --title 'FusionBlock Extra CN' \
-            --desc '国内加强包：基于 anti-AD，误杀较多，默认不建议启用' \
-            --outdir .
-          python3 tools/optimize.py \
-            --in lists/EasyPrivacy.txt \
-            --name FusionBlock-Privacy.txt --title 'FusionBlock Privacy' \
-            --desc '隐私追踪拦截：基于 EasyPrivacy，已去重化简' \
-            --outdir .
-          python3 tools/optimize.py \
-            --in lists/Phishing.txt \
-            --name FusionBlock-Phishing.txt --title 'FusionBlock Phishing' \
-            --desc '钓鱼站点拦截：基于 malware-filter phishing' \
-            --outdir .
-          # —— v2 新增：国内服务实证保护，参与构建期例外覆盖 ——
-          # —— v2 新增包 1：页面骚扰元素 ——
-          python3 tools/optimize.py \
-            --in lists/fanboy_annoyance.txt lists/fanboy_cookie.txt lists/adguard_social.txt \
-                 lists/unbreak.txt tools/whitelist.txt tools/cn_protect.txt \
-            --name FusionBlock-Annoyance.txt --title 'FusionBlock Annoyance' \
-            --desc '页面骚扰元素：Cookie横幅、订阅弹窗、社交按钮（Fanboy Annoyance + Cookie Monster + AdGuard Social Media）' \
-            --outdir .
-          # —— v2 新增包 2：DNS 层加强（仅建议 AdGuard Home / AdGuard DNS 启用）——
-          python3 tools/optimize.py \
-            --in lists/adguard_dnsfilter.txt lists/oisd_big.txt lists/yoyo.txt lists/antiad_norm.txt \
-                 lists/unbreak.txt tools/whitelist.txt tools/cn_protect.txt \
-            --name FusionBlock-DNS.txt --title 'FusionBlock DNS' \
-            --desc 'DNS层加强拦截：AdGuard DNS Filter + OISD Big + Peter Lowe + anti-AD，建议仅 AdGuard Home/DNS 启用' \
-            --outdir .
-          cp tools/whitelist.txt FusionBlock-Whitelist.txt
-          # 只取例外规则，Unbreak 里的拦截规则不进白名单
-          grep '^@@' lists/unbreak.txt >> FusionBlock-Whitelist.txt
-          # 上游过滤器自带的例外（AdGuard / EasyList 官方维护）
-          cat lists/adguard_base.txt lists/adguard_mobile.txt lists/adguard_chinese.txt lists/easylistchina.txt \
-            | grep '^@@' | sort -u >> FusionBlock-Whitelist.txt
-          awk '!seen[$0]++' FusionBlock-Whitelist.txt > .w && mv .w FusionBlock-Whitelist.txt
-          sed -i "s/^! Version: .*/! Version: $FB_STAMP/" FusionBlock-Whitelist.txt
-
-      - name: Check key services
-        run: |
-          python3 tools/check_domains.py FusionBlock-Ads.txt
-          python3 tools/check_domains.py FusionBlock-DNS.txt
-
-      - name: Collect reports
-        run: |
-          mkdir -p reports
-          mv -f ./*-REPORT.txt ./*-CHECK.txt reports/ 2>/dev/null || true
-          ls -l
+        run: bash tools/build.sh
 
       - name: Write latest.json
-        run: |
-          python3 - <<'PY'
-          import json, os, re
-
-          def stamp_of(name):
-              with open(name, encoding='utf-8') as fh:
-                  for line in fh:
-                      m = re.match(r'! Version: (.+)', line)
-                      if m:
-                          return m.group(1).strip()
-              return ''
-
-          def count_lines(path):
-              with open(path, encoding='utf-8', errors='ignore') as fh:
-                  return sum(1 for _ in fh)
-
-          def check_counts(f):
-              txt = open(f, encoding='utf-8').read()
-              sev = re.search(r'== 严重.*?\((\d+)\)', txt)
-              wat = re.search(r'== 关注.*?\((\d+)\)', txt)
-              fun = re.search(r'== 已知功能域.*?\((\d+)\)', txt)
-              to_int = lambda m: int(m.group(1)) if m else None
-              return dict(severe=to_int(sev), watch=to_int(wat), known_func=to_int(fun))
-
-          data = {'version': stamp_of('FusionBlock-Ads.txt'), 'files': {}, 'check': {}}
-          for n in ['Ads', 'Privacy', 'Phishing', 'Whitelist', 'Annoyance', 'DNS', 'Extra-CN']:
-              p = 'FusionBlock-%s.txt' % n
-              data['files'][n] = {
-                  'lines': count_lines(p),
-                  'mb': round(os.path.getsize(p) / 1048576, 2),
-              }
-          for n in ['Ads', 'DNS']:
-              data['check'][n] = check_counts('reports/FusionBlock-%s-CHECK.txt' % n)
-          with open('latest.json', 'w', encoding='utf-8') as fh:
-              json.dump(data, fh, ensure_ascii=False, indent=1)
-          print(open('latest.json', encoding='utf-8').read())
-          PY
+        run: python3 tools/write_latest.py
 
       - name: Commit
         run: |

@@ -1,0 +1,14 @@
+# 全仓库统一 LF，防止上游拉下来的 CRLF 混进产物
+* text=auto eol=lf
+
+# CI 产物：订阅地址已发布，路径固定、禁止手改。
+# linguist-generated 让 GitHub 默认折叠，-diff 避免 10 MB 文件把 PR 页面刷爆。
+FusionBlock-*.txt  linguist-generated=true -diff
+reports/*.txt      linguist-generated=true -diff
+latest.json        linguist-generated=true
+
+# 文档站产物与字体
+docs/.vitepress/dist/ linguist-generated=true
+*.woff2 binary
+*.png   binary
+*.ico   binary

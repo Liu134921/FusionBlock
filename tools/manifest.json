@@ -1,0 +1,116 @@
+{
+  "_comment": [
+    "唯一事实源：上游地址、本地文件名、每个产物包吃哪些源，全在这里。",
+    "tools/fetch_ci.sh 与 tools/build.sh 都读它，加源只改这一处。",
+    "字段：url=上游地址（raw.githubusercontent.com 会被 mirror() 处理）；file=lists/ 下落盘名；",
+    "      local=仓库内输入文件（不下载）；derived=由其它源预处理得到；required=false 表示允许为空。"
+  ],
+
+  "sources": {
+    "adguard_base":       {"url": "https://filters.adtidy.org/android/filters/2_optimized.txt", "file": "adguard_base.txt", "group": "原有源"},
+    "adguard_mobile":     {"url": "https://filters.adtidy.org/android/filters/11_optimized.txt", "file": "adguard_mobile.txt", "group": "原有源"},
+    "adguard_chinese":    {"url": "https://filters.adtidy.org/android/filters/224_optimized.txt", "file": "adguard_chinese.txt", "group": "原有源"},
+    "easylistchina":      {"url": "https://easylist-downloads.adblockplus.org/easylistchina.txt", "file": "easylistchina.txt", "group": "原有源"},
+    "hagezi_light":       {"url": "raw://hagezi/dns-blocklists/main/adblock/light.txt", "file": "hagezi_light.txt", "group": "原有源"},
+    "heidai":             {"url": "raw://217heidai/adblockfilters/main/rules/adblockfilters.txt", "file": "heidai.txt", "group": "原有源"},
+    "xinggsf":            {"url": "raw://xinggsf/Adblock-Plus-Rule/master/rule.txt", "file": "xinggsf.txt", "group": "原有源"},
+    "unbreak":            {"url": "raw://uBlockOrigin/uAssets/master/filters/unbreak.txt", "file": "unbreak.txt", "group": "原有源", "note": "只为取 @@ 例外"},
+    "antiad":             {"url": "raw://privacy-protection-tools/anti-AD/master/anti-ad-adguard.txt", "file": "antiad.txt", "group": "原有源"},
+    "EasyPrivacy":        {"url": "https://easylist.to/easylist/easyprivacy.txt", "file": "EasyPrivacy.txt", "group": "原有源"},
+    "Phishing":           {"url": "https://malware-filter.gitlab.io/malware-filter/phishing-filter-ag.txt", "file": "Phishing.txt", "group": "原有源"},
+
+    "easylist":           {"url": "https://easylist-downloads.adblockplus.org/easylist.txt", "file": "easylist.txt", "group": "内容规则"},
+    "adgk":               {"url": "raw://banbendalao/ADgk/master/ADgk.txt", "file": "adgk.txt", "group": "内容规则"},
+    "cjx_annoyance":      {"url": "raw://cjx82630/cjxlist/master/cjx-annoyance.txt", "file": "cjx_annoyance.txt", "group": "内容规则"},
+    "ublock_privacy":     {"url": "raw://uBlockOrigin/uAssets/master/filters/privacy.txt", "file": "ublock_privacy.txt", "group": "内容规则"},
+    "oisd_small":         {"url": "https://small.oisd.nl/", "file": "oisd_small.txt", "group": "内容规则"},
+
+    "fanboy_annoyance":   {"url": "https://secure.fanboy.co.nz/fanboy-annoyance.txt", "file": "fanboy_annoyance.txt", "group": "骚扰元素"},
+    "fanboy_cookie":      {"url": "https://secure.fanboy.co.nz/fanboy-cookiemonster.txt", "file": "fanboy_cookie.txt", "group": "骚扰元素"},
+    "adguard_social":     {"url": "https://filters.adtidy.org/android/filters/4_optimized.txt", "file": "adguard_social.txt", "group": "骚扰元素"},
+
+    "adguard_dnsfilter":  {"url": "https://filters.adtidy.org/extension/ublock/filters/15.txt", "file": "adguard_dnsfilter.txt", "group": "DNS 层"},
+    "oisd_big":           {"url": "https://big.oisd.nl/", "file": "oisd_big.txt", "group": "DNS 层"},
+    "yoyo":               {"url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=0&mimetype=plaintext", "file": "yoyo.txt", "group": "DNS 层"},
+    "antiad_domains":     {"url": "raw://privacy-protection-tools/anti-AD/master/anti-ad-domains.txt", "file": "antiad_domains.txt", "group": "DNS 层", "required": false, "note": "中间产物，只用于生成 antiad_norm"},
+
+    "stevenblack":        {"url": "raw://StevenBlack/hosts/master/hosts", "file": "stevenblack.txt", "group": "NextDNS 推荐组合"},
+    "adwars":             {"url": "raw://jdlingyu/ad-wars/master/hosts", "file": "adwars.txt", "group": "NextDNS 推荐组合"},
+    "tiuxo_ads":          {"url": "raw://tiuxo/hosts/master/ads", "file": "tiuxo_ads.txt", "group": "NextDNS 推荐组合"},
+    "disconnect_ads":     {"url": "https://s3.amazonaws.com/lists.disconnect.me/simple_ad.txt", "file": "disconnect_ads.txt", "group": "NextDNS 推荐组合"},
+    "disconnect_malvert": {"url": "https://s3.amazonaws.com/lists.disconnect.me/simple_malvertising.txt", "file": "disconnect_malvert.txt", "group": "NextDNS 推荐组合"}
+  },
+
+  "derived": {
+    "antiad_norm": {
+      "file": "antiad_norm.txt",
+      "from": "antiad_domains",
+      "shell": "grep -vE '^(#|$)' \"$SRC\" | grep -vE '\\||@@|##|\\*|\\^|\\$|/' | awk '{print \"||\"tolower($0)\"^\"}' > \"$OUT\""
+    }
+  },
+
+  "inputs": {
+    "whitelist":  {"file": "tools/data/whitelist.txt"},
+    "cn_protect": {"file": "tools/data/cn_protect.txt"}
+  },
+
+  "packages": {
+    "Ads": {
+      "builder": "optimize",
+      "title": "FusionBlock Ads",
+      "desc": "广告拦截主列表：AdGuard官方三件 + EasyList + EasyList China + HaGeZi Light + 217heidai + xinggsf + ADgk + CJX + uBlock Privacy + OISD Small + NextDNS推荐组合(StevenBlack/ad-wars/tiuxo) + Disconnect(ads/malvertising)，已去重化简，关键服务误杀已体检",
+      "sources": ["adguard_base", "adguard_mobile", "adguard_chinese", "easylistchina", "hagezi_light", "heidai", "xinggsf", "easylist", "adgk", "cjx_annoyance", "ublock_privacy", "oisd_small", "stevenblack", "adwars", "tiuxo_ads", "disconnect_ads", "disconnect_malvert", "unbreak", "whitelist", "cn_protect"],
+      "check": true
+    },
+    "Extra-CN": {
+      "builder": "optimize",
+      "title": "FusionBlock Extra CN",
+      "desc": "国内加强包：基于 anti-AD，误杀较多，默认不建议启用",
+      "sources": ["antiad"]
+    },
+    "Privacy": {
+      "builder": "optimize",
+      "title": "FusionBlock Privacy",
+      "desc": "隐私追踪拦截：基于 EasyPrivacy，已去重化简",
+      "sources": ["EasyPrivacy"]
+    },
+    "Phishing": {
+      "builder": "optimize",
+      "title": "FusionBlock Phishing",
+      "desc": "钓鱼站点拦截：基于 malware-filter phishing",
+      "sources": ["Phishing"]
+    },
+    "Annoyance": {
+      "builder": "optimize",
+      "title": "FusionBlock Annoyance",
+      "desc": "页面骚扰元素：Cookie横幅、订阅弹窗、社交按钮（Fanboy Annoyance + Cookie Monster + AdGuard Social Media）",
+      "sources": ["fanboy_annoyance", "fanboy_cookie", "adguard_social", "unbreak", "whitelist", "cn_protect"]
+    },
+    "DNS": {
+      "builder": "optimize",
+      "title": "FusionBlock DNS",
+      "desc": "DNS层加强拦截：AdGuard DNS Filter + OISD Big + Peter Lowe + anti-AD，建议仅 AdGuard Home/DNS 启用",
+      "sources": ["adguard_dnsfilter", "oisd_big", "yoyo", "antiad_norm", "unbreak", "whitelist", "cn_protect"],
+      "check": true
+    },
+    "Whitelist": {
+      "builder": "whitelist",
+      "comment": "只放行不拦截。base 头部 + unbreak 的 @@ + AdGuard/EasyList 官方内嵌例外",
+      "base": "whitelist",
+      "exception_sources": ["unbreak", "adguard_base", "adguard_mobile", "adguard_chinese", "easylistchina"]
+    }
+  },
+
+  "dead_sources_note": [
+    "easylist-downloads.adblockplus.org/easylist-cookie.txt   404（已改名，用 fanboy-cookiemonster 替代）",
+    "filters.adtidy.org/extension/adguard-android/filters/15.txt   404（DNS filter 在 ublock 目录下）",
+    "urlhaus.abuse.ch/downloads/hostfile/                     410 Gone（官方已下线该导出）",
+    "raw.../hagezi/dns-blocklists/main/adblock/normal.txt     404（目录结构调整，light 仍可用）",
+    "raw.../jiekouAD/jiekouAD/master/jiekouAD.txt             404",
+    "raw.../halflife/list/master/ad-filter.txt                404",
+    "raw.../uBlockOrigin/uAssets/master/filters/annoyances.txt 仅 417B，是索引文件不是规则",
+    "nextdns 定义集里不接：disconnect simple_tracking（仅 613B/38 行，低于门槛且根域被 EasyPrivacy 全覆盖）",
+    "nextdns 定义集里不接：adguard-tracking-protection-filter（拦功能型 API，误杀风险高）",
+    "nextdns 定义集里不接：meta（按公司整墙，超出广告拦截范畴）"
+  ]
+}

@@ -19,20 +19,20 @@ v3.1 新增（输入归一，不改 optimize() 删除逻辑）：
 8. 纯 `#` 注释行 / 含空白且不是任何规则形态的行，计为「注释杂项」跳过，不再落入未解析段。
 
 优化与删除判定逻辑与 v3 完全一致。
+
+v3.2（仅结构调整，逻辑不变）：判别正则移到 ruleformat.py，与 check_domains.py 共用；
+各产物的上游组合从 build.yml 移到 tools/manifest.json，由 tools/build.sh 驱动。
 """
 import os
 import re
+import sys
 import argparse
 import collections
 from datetime import datetime, timezone, timedelta
 
-HOSTS_RE = re.compile(r'^(?:0\.0\.0\.0|127\.0\.0\.1|::1)\s+(\S+)\s*$')
-# 纯域名（已小写、去尾点）：至少一个点，标签字符合法，无路径/通配/修饰符
-BARE_DOMAIN_RE = re.compile(r'^(?:[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?\.)+[a-z]{2,}$')
-DOM_RE = re.compile(r'^\|\|([^\^/$|]+)\^(\$[^\s]*)?$')
-DOM_PATH_RE = re.compile(r'^\|\|([^\^/$|]+)([/^].*)$')
-URL_RE = re.compile(r'^[|]?https?://([^/^]+)')
-COS_RE = re.compile(r'##|#@#|#\$#|#%#|#\?#')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ruleformat import (HOSTS_RE, DOM_RE, DOM_PATH_RE, URL_RE, COS_RE,
+                        BARE_DOMAIN_RE, norm_host)
 
 DANGER = {'xyz', 'click', 'cfd', 'today', '*', '[::]', '[::ffff:b2a2:ecde]'}
 KEEP_ON_IMPORTANT = ('important',)
@@ -131,7 +131,7 @@ def load(files, limit=None):
                     if m is None and '#' in l:
                         m = HOSTS_RE.match(l.split('#', 1)[0].rstrip())
                     if m:
-                        d = m.group(1).lower().rstrip('.')
+                        d = norm_host(m.group(1))
                         if d and '.' in d:
                             l = '||%s^' % d
                             stat['hosts归一'] += 1
@@ -156,13 +156,13 @@ def load(files, limit=None):
                     if m:
                         kind = 'exc' if is_exc else 'net'
                         (exc if is_exc else net).append(
-                            (kind, m.group(1).lower().rstrip('.'), m.group(2) or '', l))
+                            (kind, norm_host(m.group(1)), m.group(2) or '', l))
                     else:
                         m = DOM_PATH_RE.match(body)
                         if m:
                             kind = 'exc_path' if is_exc else 'path'
                             (exc if is_exc else net).append(
-                                (kind, m.group(1).lower().rstrip('.'), '', l))
+                                (kind, norm_host(m.group(1)), '', l))
                         else:
                             raw.append(l)
                 elif body.startswith('http') or body.startswith('|http'):
@@ -185,7 +185,7 @@ def load(files, limit=None):
                         cand, tag = [l], '域名归一'
                     forms = []
                     for c in cand:
-                        c = c.lower().rstrip('.')
+                        c = norm_host(c)
                         if not BARE_DOMAIN_RE.match(c):
                             forms = None
                             break
