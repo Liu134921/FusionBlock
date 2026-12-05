@@ -1,7 +1,7 @@
 ! Title: FusionBlock Ads
 ! Description: 广告拦截主列表：AdGuard官方三件 + EasyList + EasyList China + HaGeZi Light + 217heidai + xinggsf + ADgk + CJX + uBlock Privacy + OISD Small + NextDNS推荐组合(StevenBlack/ad-wars/tiuxo) + Disconnect(ads/malvertising)，已去重化简，关键服务误杀已体检
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.05.1939
+! Version: 2026.12.05.2014
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -12694,7 +12694,7 @@
 @@||zxzja.com:*/Cloud/Down/$subdocument,stealth=referrer
 @@||zxzja.com:*/player-$subdocument,stealth=referrer
 
-! ===== 网络规则 (191335) =====
+! ===== 网络规则 (191345) =====
 
 http://www.ads.$third-party
 https://*.*/?$script,third-party,header=link:/<https:\/\/googleads\.g\.doubleclick\.net>;/,domain=nanai.tw|foodieteller.com|candylife.tw|uptogo.com.tw|pokemonhubs.com|free.com.tw|daybuy.tw
@@ -53675,6 +53675,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||camaieur.fr^
 ||camailwhickerruddles.cyou^
 ||camaligraia.cyou^
+||camansiborane.cyou^
 ||camascorvus.cyou^
 ||camassmastic.com^
 ||cambaddies.com^$third-party
@@ -59011,6 +59012,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||cmvrclicks000.com^
 ||cmweb.ilike.alibaba.com^
 ||cmxsw.com/sz/
+||cmxtbxbynqi.com^
 ||cmxzphdsqqyqa.site^
 ||cmytuok.top^
 ||cmyvivsamx.in^
@@ -63231,6 +63233,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ctifociotnerp.site^
 ||ctinsider.com/413gkwMT/init.js
 ||ctirhpp.com^
+||ctivhrirkajdq.website^
 ||ctjdmar.com^
 ||ctjdwm.com^
 ||ctjhzfsbktyos.website^
@@ -79721,6 +79724,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||fcufqr-skadsdk.appsflyersdk.com^
 ||fcufqr-skadsdkless.appsflyersdk.com^
 ||fcuggvyfcvxfg.website^
+||fcugvxzvrbmcp.website^
 ||fcuzoswetczks.site^
 ||fcv12vtiolbs.cfd^
 ||fcvtezfmexnfw8im66btwx.cfd^
@@ -93451,6 +93455,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hmmjtuwoseygq.space^
 ||hmmob.com^
 ||hmmqhojegaupl.website^
+||hmnjkndesffag.online^
 ||hmobmnw4yhxkq71.cyou^
 ||hmonghotties.com^
 ||hmooclcwehbec.online^
@@ -140783,6 +140788,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||polaris5-normal-xh.zijieapi.com^
 ||polaris5-normal-zb.zijieapi.com^
 ||polarisandpine.com^
+||polarisuaupe.com^
 ||polarjs.net/apiJS.php
 ||polarmobile.com^
 ||polarnbryze.lovable.app^
@@ -148413,6 +148419,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||redirects.coldhardcash.com^
 ||redirects.us^
 ||redirectshare.com^
+||redirectthisclick.com^
 ||redirectvoluum.com^
 ||redirhub.top^
 ||redisdoc.com^
@@ -183810,6 +183817,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||unkemptbirth.com^
 ||unkfrqeoymzbw.online^
 ||unkindpendulum.com^
+||unkissquohogs.com^
 ||unkistoutput.qpon^
 ||unknown47.top^
 ||unknowncheats.me/forum/images/ez^
@@ -191635,6 +191643,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||whopping-click.com^
 ||whoppngzrzsyz.online^
 ||whorledebbets.cyou^
+||whorlekiddush.com^
 ||whorltheines.cfd^
 ||whorlyoclock.cyou^
 ||whortsiddat.com^
@@ -193355,6 +193364,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||wtbhopinrcyex.site^
 ||wtbismfbo.com^
 ||wtbtop.cn^
+||wtdjaquuyfeae.space^
 ||wtdshzjdlppil.online^
 ||wtdttepdbcpnx.site^
 ||wtecxkvphukpwe.com^
