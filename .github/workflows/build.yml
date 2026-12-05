@@ -26,8 +26,11 @@ jobs:
             --in lists/adguard_base.txt lists/adguard_mobile.txt lists/adguard_chinese.txt \
                  lists/easylistchina.txt lists/hagezi_light.txt lists/heidai.txt \
                  lists/xinggsf.txt \
+                 lists/easylist.txt lists/adgk.txt lists/cjx_annoyance.txt \
+                 lists/ublock_privacy.txt lists/oisd_small.txt \
+                 lists/unbreak.txt tools/whitelist.txt tools/cn_protect.txt \
             --name FusionBlock-Ads.txt --title 'FusionBlock Ads' \
-            --desc '广告拦截主列表：合并 AdGuard 官方三件 + EasyList China + HaGeZi Light + 217heidai + xinggsf，已去重化简，关键服务误杀已体检' \
+            --desc '广告拦截主列表：AdGuard官方三件 + EasyList + EasyList China + HaGeZi Light + 217heidai + xinggsf + ADgk + CJX + uBlock Privacy + OISD Small，已去重化简，关键服务误杀已体检' \
             --outdir .
           python3 tools/optimize.py \
             --in lists/antiad.txt \
@@ -44,6 +47,21 @@ jobs:
             --name FusionBlock-Phishing.txt --title 'FusionBlock Phishing' \
             --desc '钓鱼站点拦截：基于 malware-filter phishing' \
             --outdir .
+          # —— v2 新增：国内服务实证保护，参与构建期例外覆盖 ——
+          # —— v2 新增包 1：页面骚扰元素 ——
+          python3 tools/optimize.py \
+            --in lists/fanboy_annoyance.txt lists/fanboy_cookie.txt \
+                 lists/unbreak.txt tools/whitelist.txt tools/cn_protect.txt \
+            --name FusionBlock-Annoyance.txt --title 'FusionBlock Annoyance' \
+            --desc '页面骚扰元素：Cookie横幅、订阅弹窗、社交按钮（Fanboy Annoyance + Cookie Monster）' \
+            --outdir .
+          # —— v2 新增包 2：DNS 层加强（仅建议 AdGuard Home / AdGuard DNS 启用）——
+          python3 tools/optimize.py \
+            --in lists/adguard_dnsfilter.txt lists/oisd_big.txt lists/yoyo.txt lists/antiad_norm.txt \
+                 lists/unbreak.txt tools/whitelist.txt tools/cn_protect.txt \
+            --name FusionBlock-DNS.txt --title 'FusionBlock DNS' \
+            --desc 'DNS层加强拦截：AdGuard DNS Filter + OISD Big + Peter Lowe + anti-AD，建议仅 AdGuard Home/DNS 启用' \
+            --outdir .
           cp tools/whitelist.txt FusionBlock-Whitelist.txt
           # 只取例外规则，Unbreak 里的拦截规则不进白名单
           grep '^@@' lists/unbreak.txt >> FusionBlock-Whitelist.txt
@@ -54,7 +72,9 @@ jobs:
           sed -i "s/^! Version: .*/! Version: $FB_STAMP/" FusionBlock-Whitelist.txt
 
       - name: Check key services
-        run: python3 tools/check_domains.py FusionBlock-Ads.txt
+        run: |
+          python3 tools/check_domains.py FusionBlock-Ads.txt
+          python3 tools/check_domains.py FusionBlock-DNS.txt
 
       - name: Collect reports
         run: |

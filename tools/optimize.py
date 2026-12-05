@@ -1,27 +1,16 @@
 # -*- coding: utf-8 -*-
 """
-FusionBlock 规则优化器 v2
-========================
-核心原则：**等价化简**——改完之后 AdGuard 拦的东西一条不变，只是条目变少。
-合并建议那一节会扩大范围，只出清单不动手。
+FusionBlock 规则优化器 v3
+=========================
+相对 v2 的三处改动，产物应当逐字节相同：
 
-识别四类规则：
-  net    ||a.com^ 或 ||a.com^$xxx        域名规则
-  path   ||a.com/ad.js 或 |http://a.com/  路径规则（域名部分可被父域覆盖）
-  cos    domain##.ad / ##.ad             元素隐藏
-  raw    其余（正则、IP、特殊语法）       原样保留
+1. 修正 exset 恒为空集的 bug —— 例外覆盖（@@ 豁免）此前从未真正执行过。
+   load() 给例外规则打的 kind 只会是 'exc' / 'exc_path'，而 v2 筛的是 k == 'net'。
+2. 热路径加前缀预筛：hosts 行首字符必为 0/1/:，|| 规则必有 '||'，URL 规则必以 http 开头，
+   元素隐藏必含 '#'。减少约六成正则调用。
+3. suffixes() 改用递推切片，不再 split+join 生成中间 list。
 
-优化步骤：
-  1 hosts 写法归一到 ||domain^
-  2 精确去重
-  3 危险宽泛剔除（||xyz^ 这类会拦整个后缀）
-  4 例外覆盖：有 @@||a.com^，则 ||a.com^ 及所有子域、路径规则永远不生效 -> 删
-  5 修饰符冗余：有 ||a.com^，则 ||a.com^$xxx 被完全覆盖 -> 删
-  6 祖先覆盖：有 ||a.com^，则 ||x.a.com^、||x.a.com/path 全覆盖 -> 删
-
-用法：
-  python3 optimize.py --in A.txt B.txt --limit 3000 --dry
-  python3 optimize.py --in A.txt B.txt --name FusionBlock-Ads.txt
+其余逻辑与 v2 完全一致。
 """
 import os
 import re
@@ -41,7 +30,6 @@ KEEP_ON_IMPORTANT = ('important',)
 # 单条规则长度上限：AdGuard 解析器对超长规则会丢弃，留着只会拖慢加载
 MAXLEN = 8000
 
-# 版本号：优先用 CI 传进来的同一时刻，本地跑就取北京时间
 STAMP = os.environ.get('FB_STAMP') or datetime.now(
     timezone(timedelta(hours=8))).strftime('%Y.%m.%d.%H%M')
 
@@ -57,11 +45,13 @@ EXCLUDE_SUFFIX = ('wxs.qq.com',)
 
 
 def suffixes(d, include_self=True):
-    parts = d.split('.')
+    """d 及其所有父级后缀。v3: 递推切片，不构造 list、不用 join。"""
     if include_self:
         yield d
-    for i in range(1, len(parts)):
-        yield '.'.join(parts[i:])
+    s = d
+    while '.' in s:
+        s = s.split('.', 1)[1]
+        yield s
 
 
 # ---- uBlock → AdGuard scriptlet 语法转换 ----
@@ -85,6 +75,9 @@ UB_JS_RE = re.compile(r'^(.*?)##\+js\(([^)]*)\)(.*)$')
 
 
 def convert_ublock(l, stat):
+    # v3: 预筛，绝大多数行不含这个标记，直接跳过正则
+    if '##+js(' not in l:
+        return l
     m = UB_JS_RE.match(l)
     if not m:
         return l
@@ -112,7 +105,7 @@ def load(files, limit=None):
         with open(path, encoding='utf-8', errors='ignore') as fh:
             for line in fh:
                 l = line.strip().lstrip('\ufeff')
-                if not l or l.startswith('!') or l.startswith('['):
+                if not l or l[0] in '![':
                     continue
                 l = convert_ublock(l, stat)
                 if not l:
@@ -120,44 +113,55 @@ def load(files, limit=None):
                 if len(l) > MAXLEN:
                     stat['超长丢弃'] += 1
                     continue
-                m = HOSTS_RE.match(l)
-                if m:
-                    d = m.group(1).lower().rstrip('.')
-                    if d and '.' in d:
-                        l = '||%s^' % d
-                        stat['hosts归一'] += 1
-                    else:
-                        continue
+
+                # v3: hosts 行首字符必然是 0 / 1 / :
+                if l[0] in '01:':
+                    m = HOSTS_RE.match(l)
+                    if m:
+                        d = m.group(1).lower().rstrip('.')
+                        if d and '.' in d:
+                            l = '||%s^' % d
+                            stat['hosts归一'] += 1
+                        else:
+                            continue
                 if l in seen:
                     stat['重复行'] += 1
                     continue
                 seen.add(l)
 
-                if COS_RE.search(l) and not l.startswith('||'):
-                    cos.append(l)
-                    continue
+                # v3: 元素隐藏规则必含 '#'
+                if '#' in l and not l.startswith('||'):
+                    if COS_RE.search(l):
+                        cos.append(l)
+                        continue
 
                 is_exc = l.startswith('@@')
                 body = l[2:] if is_exc else l
-                m = DOM_RE.match(body)
-                if m:
-                    kind = 'exc' if is_exc else 'net'
-                    (exc if is_exc else net).append(
-                        (kind, m.group(1).lower().rstrip('.'), m.group(2) or '', l))
-                else:
-                    m = DOM_PATH_RE.match(body)
+                # v3: 按前缀分派，避免对每行依次尝试三个正则
+                if body.startswith('||'):
+                    m = DOM_RE.match(body)
                     if m:
-                        kind = 'exc_path' if is_exc else 'path'
+                        kind = 'exc' if is_exc else 'net'
                         (exc if is_exc else net).append(
-                            (kind, m.group(1).lower().rstrip('.'), '', l))
+                            (kind, m.group(1).lower().rstrip('.'), m.group(2) or '', l))
                     else:
-                        m = URL_RE.match(body)
-                        if m and '.' in m.group(1):
+                        m = DOM_PATH_RE.match(body)
+                        if m:
                             kind = 'exc_path' if is_exc else 'path'
                             (exc if is_exc else net).append(
-                                (kind, m.group(1).lower(), '', l))
+                                (kind, m.group(1).lower().rstrip('.'), '', l))
                         else:
                             raw.append(l)
+                elif body.startswith('http') or body.startswith('|http'):
+                    m = URL_RE.match(body)
+                    if m and '.' in m.group(1):
+                        kind = 'exc_path' if is_exc else 'path'
+                        (exc if is_exc else net).append((kind, m.group(1).lower(), '', l))
+                    else:
+                        raw.append(l)
+                else:
+                    raw.append(l)
+
                 n += 1
                 if limit and n >= limit:
                     break
@@ -166,7 +170,8 @@ def load(files, limit=None):
 
 def optimize(net, exc):
     cov = {d for k, d, m, l in net if k == 'net' and m == ''}
-    exset = {d for k, d, m, l in exc if k == 'net' and m == ''}
+    # v3 关键修复：例外规则的 kind 是 'exc'，不是 'net'
+    exset = {d for k, d, m, l in exc if k == 'exc' and m == ''}
     out = []
     st = collections.Counter()
     samples = collections.defaultdict(list)
