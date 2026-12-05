@@ -1,18 +1,20 @@
 # FusionBlock
 
-> 一套给 AdGuard 用的中文广告拦截规则：主列表合并七个上游源，隐私、钓鱼、白名单各取专用清单，去掉重复和会误伤常用服务的规则，每八小时自动重建。
+> 一套给 AdGuard 用的中文广告拦截规则：合并二十二份上游清单，隐私、钓鱼、骚扰元素、DNS 各取专用源，去掉重复和会误伤常用服务的规则，每八小时自动重建。
 
-在线介绍页（可一键添加到 AdGuard）：<https://liu134921.github.io/FusionBlock/>
+**文档：<https://liu134921.github.io/FusionBlock/>** · **仓库：<https://github.com/Liu134921/FusionBlock>**
 
 ## 这是什么
 
-不是从零写规则，而是把一直在维护的公开源合到一起：去掉重复的、去掉被父域规则完全覆盖的、把会拦掉整个后缀的宽泛规则单独处理，再补一份「别拦我」的白名单。具体怎么合，见 [AGENTS.md](AGENTS.md)。
+不是从零写规则，而是把一直在维护的公开源合到一起：去掉重复的、去掉被父域规则完全覆盖的、把会拦掉整个后缀的宽泛规则单独处理，再补一份「别拦我」的白名单。合并逻辑与代码约定见 [AGENTS.md](AGENTS.md)。
 
 起因是一次微信收不到图片。查出来是列表里一条 `||wxs.qq.com^` 把整个域拦了——图片、头像、表情全走这里，而好几个国内合并列表都带着这条规则。换列表躲不掉，只能在构建时剔掉。
 
+核心承诺是**等价化简**：合并之后，AdGuard 拦的东西一条不变，只是条目变少。
+
 ## 它拦什么，不拦什么
 
-拦：网页横幅、App 开屏、视频贴片、统计埋点、跨站追踪、已知的钓鱼和诈骗域名。
+拦：网页横幅、App 开屏、视频贴片、统计埋点、跨站追踪、Cookie 横幅、已知的钓鱼和诈骗域名。
 
 不拦：微信、支付宝、淘宝、京东、B 站、抖音、网易云、高德这些常用服务的正常请求。每次构建前拿 42 个关键域名撞一遍，哪个子域被拦会写进报告。
 
@@ -20,16 +22,21 @@
 
 ## 文件
 
+七份产物，全部由 CI 生成，**手改会在下次构建被覆盖**。
+
 | 文件 | 内容 | 规模 | 建议 |
 |---|---|---|---|
-| `FusionBlock-Ads.txt` | 广告拦截主列表，含元素隐藏规则 | 20.9 万行 / 8.5 MB | 建议开 |
-| `FusionBlock-Privacy.txt` | 隐私与追踪拦截（来自 EasyPrivacy） | 5.6 万行 / 2.1 MB | 建议开 |
-| `FusionBlock-Phishing.txt` | 钓鱼、仿冒登录页 | 4.6 万行 / 2.1 MB | 建议开 |
-| `FusionBlock-Whitelist.txt` | 例外规则：uBlock Unbreak + AdGuard / EasyList 官方过滤器内嵌例外 | 7,389 条 / 412 KB | 必开 |
+| `FusionBlock-Ads.txt` | 广告拦截主列表，含元素隐藏 | 26.1 万行 / 10.5 MB | 建议开 |
+| `FusionBlock-Privacy.txt` | 隐私与追踪（EasyPrivacy） | 5.7 万行 / 1.5 MB | 建议开 |
+| `FusionBlock-Phishing.txt` | 钓鱼、仿冒登录页 | 4.1 万行 / 2.0 MB | 建议开 |
+| `FusionBlock-Whitelist.txt` | 例外规则，只放行不拦截 | 7,324 条 / 425 KB | **必开** |
+| `FusionBlock-Annoyance.txt` | Cookie 横幅、订阅弹窗、社交按钮 | 5.6 万行 / 2.2 MB | 可选 |
+| `FusionBlock-DNS.txt` | DNS 层域名拦截 | 36.5 万行 / 8.6 MB | 仅 AdGuard Home |
+| `FusionBlock-Extra-CN.txt` | anti-AD 单独打包 | 10.1 万行 / 2.2 MB | 不建议 |
 
-白名单和其他几份一样，是当过滤器订阅加的，不用手动往用户规则里粘。它只放行、不拦截，内容全部来自别人维护的现成清单：uBlock 的 Unbreak，加上 AdGuard 和 EasyList 在自己过滤器里内嵌的例外。
+白名单是当过滤器订阅加的，不用手动往用户规则里粘。它只放行、不拦截，内容来自 uBlock 的 Unbreak、AdGuard 与 EasyList 官方内嵌例外，外加经 DNS/HTTP 实证的国内服务保护（`tools/cn_protect.txt`）。
 
-仓库里还有一个 `FusionBlock-Extra-CN.txt`，是 anti-AD 那份单独打的包，不列在推荐里，也不建议启用——覆盖更多，误杀也明显更多。
+`FusionBlock-DNS.txt` 不要加到手机上——36 万行、8.6 MB，只会拖慢加载，而且它的绝大部分内容和 `Ads.txt` 里的域名层规则重复。它面向的是 AdGuard Home 这类在路由器或 NAS 上跑的场景。
 
 ## 安装
 
@@ -41,11 +48,11 @@
 4. 如果你之前叠了别的列表，建议只留这几份生效，叠太多是误杀的主要来源
 5. 重启一次 AdGuard，让它重建索引
 
-第一次加载 8.5 MB 的列表会卡几秒，AdGuard 建完缓存之后就正常了。
+首次加载 10 MB 的列表会卡几秒，AdGuard 建完缓存之后就正常了。
 
 ### AdGuard Home
 
-过滤器 → DNS 黑名单 → 添加订阅地址，填同样的地址。
+过滤器 → DNS 黑名单 → 添加订阅地址，填同样的地址。跑在 NAS 或路由器上的话，再加一份 `FusionBlock-DNS.txt`。
 
 ### 浏览器扩展版
 
@@ -53,7 +60,7 @@
 
 ## 订阅地址
 
-四条都用，最后一条是白名单。每块右上角有一个复制图标，点一下就行。
+国内直连 GitHub 基本拉不动，所以下面给的是 `gh-proxy.org` 加速地址。地址固定，内容每八小时自己更新。
 
 **广告拦截**
 ```
@@ -75,18 +82,51 @@ https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/mai
 https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Whitelist.txt
 ```
 
-国内直连 GitHub 基本拉不动，所以上面给的是 gh-proxy 加速地址。要用 GitHub 原地址的话：
+**可选：页面骚扰元素**
+```
+https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Annoyance.txt
+```
 
-**GitHub 源**
+**可选：DNS 加强（仅 AdGuard Home / DNS）**
 ```
-https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Ads.txt
+https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-DNS.txt
 ```
+
+要用 GitHub 原地址的话，把前缀 `https://gh-proxy.org/` 去掉即可。
 
 ## 更新
 
-GitHub Actions 每八小时跑一次构建（北京时间 08:00 / 16:00 / 次日 00:00 各一次，实际会晚几分钟到半小时），把七个上游拉下来重新合并、化简、体检，然后提交。订阅地址走 gh-proxy 加速，不用变，AdGuard 会按列表头部声明的 `Expires: 7 days` 自己来取。
+GitHub Actions 每八小时跑一次构建（北京时间 08:00 / 16:00 / 次日 00:00，实际会晚几分钟到半小时），把上游拉下来重新合并、化简、体检，然后提交。订阅地址不用变，AdGuard 会按列表头部声明的 `Expires: 7 days` 自己来取。
 
 每次构建会在 `reports/` 留下报告，写明载入时合并掉了多少重复、化简删了多少条、以及 42 个关键域名的体检结果。
+
+工作流支持手动触发（`workflow_dispatch`），但没有配 `push` 触发——改完 `tools/` 需要在 Actions 页面点一次 Run workflow 才会验证。
+
+## 上游源
+
+二十二份上游 + 一份手写白名单：
+
+- [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) — Base / Mobile / Chinese
+- [EasyList](https://easylist.to/) — 国际主规则
+- [EasyList China](https://github.com/easylist/easylistchina)
+- [EasyPrivacy](https://easylist.to/) — 隐私与追踪
+- [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists) — Light
+- [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)
+- [xinggsf/Adblock-Plus-Rule](https://github.com/xinggsf/Adblock-Plus-Rule) — 乘风规则
+- [banbendalao/ADgk](https://github.com/banbendalao/ADgk) — 国产安卓补充
+- [cjx82630/cjxlist](https://github.com/cjx82630/cjxlist) — CJX Annoyance
+- [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets) — Privacy / Unbreak
+- [OISD](https://oisd.nl/) — Small / Big
+- [Fanboy](https://secure.fanboy.co.nz/) — Annoyance / Cookie Monster
+- [Peter Lowe](https://pgl.yoyo.org/adservers/) — adservers
+- [malware-filter](https://gitlab.com/malware-filter/phishing-filter) — phishing
+- [anti-AD](https://github.com/privacy-protection-tools/anti-AD) — Extra-CN 与 DNS 包
+
+本地重建要带 `GH_FALLBACK=1`，让托管在 GitHub 上的源自动走镜像：
+
+```bash
+GH_FALLBACK=1 bash tools/fetch_ci.sh
+```
 
 ## 可选：增强脚本
 
@@ -103,12 +143,13 @@ https://liu134921.github.io/FusionBlock/enhance.user.js
 ## 仓库结构
 
 ```
-FusionBlock-*.txt      成品规则（四份主列表 + Extra-CN）
+FusionBlock-*.txt      成品规则（七份）
 reports/               构建报告与体检报告
-tools/                 合并、化简、体检、构建用的脚本
+tools/                 合并、化简、体检、构建脚本
+tools/cn_protect.txt   经实证的国内服务保护例外
 .github/workflows/     自动构建
 assets/                赞赏码
-docs/                  介绍页（GitHub Pages）
+docs/                  文档站（GitHub Pages）
 ```
 
 ## 遇到问题
@@ -130,15 +171,5 @@ docs/                  介绍页（GitHub Pages）
 ## 许可与致谢
 
 脚本部分 MIT，见 [LICENSE](LICENSE)。规则本身不主张著作权，版权归各上游作者。
-
-- [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) — Base / Mobile / Chinese
-- [EasyList](https://easylist.to/) / [EasyList China](https://github.com/easylist/easylistchina)
-- [EasyPrivacy](https://easylist.to/) — 隐私与追踪
-- [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists) — Light
-- [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)
-- [xinggsf/Adblock-Plus-Rule](https://github.com/xinggsf/Adblock-Plus-Rule) — 补充广告规则
-- [malware-filter](https://gitlab.com/malware-filter/phishing-filter) — 钓鱼站点
-- [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets) — Unbreak 例外
-- [anti-AD](https://github.com/privacy-protection-tools/anti-AD) — 只作为 `FusionBlock-Extra-CN.txt` 单独存放，未纳入主列表，也不推荐启用
 
 本仓库只做合并、去重、化简和体检。发现某条规则本身有问题，也欢迎去上游反馈。
