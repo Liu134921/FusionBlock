@@ -1,13 +1,14 @@
 == 输入
-   域名规则 104503 / 路径规则 15890 / 例外 11290 / 元素隐藏 75406 / 未解析 9752
-   载入阶段：{'重复行': 55295, '超长丢弃': 35, 'scriptlet未映射': 4, 'scriptlet转换': 9}
+   域名规则 146515 / 路径规则 18662 / 例外 12686 / 元素隐藏 79470 / 未解析 11411
+   载入阶段：{'重复行': 163237, '超长丢弃': 35, 'scriptlet未映射': 358, 'scriptlet转换': 266}
 
 == 优化
-   祖先覆盖   -2408
-   修饰符冗余  -684
-   微信保护   -6
-   危险宽泛   -4
-   合计删除 3102，保留 117291（97.4%）
+   祖先覆盖   -4079
+   修饰符冗余  -3838
+   例外覆盖   -17
+   危险宽泛   -11
+   微信保护   -7
+   合计删除 7952，保留 157225（95.2%）
 
 == 样例
    [修饰符冗余]
@@ -15,8 +16,8 @@
       ||pockett3.com^$third-party   <-已由 ||pockett3.com^ 覆盖
       ||runative-syndicate.com^$popup   <-已由 ||runative-syndicate.com^ 覆盖
       ||9hito.com^$third-party   <-已由 ||9hito.com^ 覆盖
-      ||cdn.adwebcode.gr^$third-party   <-已由 ||cdn.adwebcode.gr^ 覆盖
-      ||adsconex.com^$third-party   <-已由 ||adsconex.com^ 覆盖
+      ||insightjs.org^$all   <-已由 ||insightjs.org^ 覆盖
+      ||adsgravity.io^$third-party   <-已由 ||adsgravity.io^ 覆盖
    [祖先覆盖]
       ||xhvideo.saawsedge.com^   <-已由 ||saawsedge.com^ 覆盖
       ||desk.unlesscool.com^   <-已由 ||unlesscool.com^ 覆盖
@@ -29,6 +30,15 @@
       ||[::]^$third-party,domain=~0.0.0.0|~127.0.0.1|~[::1]|~[::]|~local|~localhost
       ||cfd^$third-party,popup,domain=multiup.io
       ||click^$script,third-party,domain=upshrink.com
+      ||*/soft.imtt.qq.com/browser/business/video/*.png?mkey=*&f=*&cip=*&proto=http$app=com.tencent.mtt
+      ||*/xlchannel.app2amlogic/RouteMsg
+   [例外覆盖]
+      ||speedtest.net^*/speedtest-config.php?x=$replace=/(<override>)[\s\S]*<\/override>/\$1<\/override>/,important   <-被 @@||speedtest.net^ 豁免
+      ||speedtest.net^*/speedtest-config.php?x=$replace=/(<override>)[\s\S]*<\/override>/\$1<\/override>/   <-被 @@||speedtest.net^ 豁免
+      ||pgpartner.com^   <-被 @@||pgpartner.com^ 豁免
+      ||omes-sec.heytapmobi.com^   <-被 @@||omes-sec.heytapmobi.com^ 豁免
+      ||m1.ad.10010.com^   <-被 @@||ad.10010.com^ 豁免
+      ||amap-aos-info-nogw.amap.com^   <-被 @@||amap-aos-info-nogw.amap.com^ 豁免
    [微信保护]
       ||szlong.weixin.qq.com^
       ||wxa.wxs.qq.com^
@@ -38,18 +48,18 @@
       ||badjs.weixinbridge.com^
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
-   appsflyersdk.com                           8584 条
-   cloudfront.net                             565 条
+   appsflyersdk.com                           8586 条
+   cloudfront.net                             1641 条
    com.102.122.2o7.net                        426 条
-   a.run.app                                  416 条
+   a.run.app                                  420 条
    112.2o7.net                                353 条
    goatcounter.com                            309 条
    aws-prd.net                                291 条
    goasrv.com                                 265 条
    goaserv.com                                256 条
-   web.app                                    210 条
+   web.app                                    212 条
    vivoglobal.com                             209 条
    cname.ebis.ne.jp                           203 条
    go-static.info                             200 条
-   firebaseapp.com                            193 条
+   firebaseapp.com                            195 条
    at-o.net                                   152 条

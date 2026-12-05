@@ -1,0 +1,57 @@
+== 输入
+   域名规则 376639 / 路径规则 329 / 例外 1444 / 元素隐藏 535 / 未解析 446
+   载入阶段：{'重复行': 148955, 'scriptlet转换': 225, 'scriptlet未映射': 86}
+
+== 优化
+   祖先覆盖   -13750
+   修饰符冗余  -185
+   例外覆盖   -11
+   微信保护   -8
+   合计删除 13954，保留 363014（96.3%）
+
+== 样例
+   [祖先覆盖]
+      ||xhvideo.saawsedge.com^   <-已由 ||saawsedge.com^ 覆盖
+      ||curl.springinure.com^   <-已由 ||springinure.com^ 覆盖
+      ||xml.pops.gg^   <-已由 ||pops.gg^ 覆盖
+      ||go.mobisla.com^   <-已由 ||mobisla.com^ 覆盖
+      ||go.gsrv.dev^   <-已由 ||gsrv.dev^ 覆盖
+      ||warp.media.net^   <-已由 ||media.net^ 覆盖
+   [修饰符冗余]
+      ||fixtures.onet.pl^$badfilter   <-已由 ||fixtures.onet.pl^ 覆盖
+      ||bet.championat.com^$important   <-已由 ||bet.championat.com^ 覆盖
+      ||pixel.wp.pl^$important   <-已由 ||pixel.wp.pl^ 覆盖
+      ||cdn.krxd.net^$script,redirect=noopjs,domain=video.foxnews.com   <-已由 ||cdn.krxd.net^ 覆盖
+      ||top.mail.ru^$badfilter   <-已由 ||top.mail.ru^ 覆盖
+      ||top.mail.ru^$3p   <-已由 ||top.mail.ru^ 覆盖
+   [例外覆盖]
+      ||omes-sec.heytapmobi.com^   <-被 @@||omes-sec.heytapmobi.com^ 豁免
+      ||smartcard.apps.coloros.com^   <-被 @@||smartcard.apps.coloros.com^ 豁免
+      ||apsrgeo.amap.com^   <-被 @@||apsrgeo.amap.com^ 豁免
+      ||ad.ourgame.com^   <-被 @@||ad.ourgame.com^ 豁免
+      ||amap-aos-info-nogw.amap.com^   <-被 @@||amap-aos-info-nogw.amap.com^ 豁免
+      ||as.weixin.qq.com^   <-被 @@||as.weixin.qq.com^ 豁免
+   [微信保护]
+      ||badjs.weixinbridge.com^
+      ||szlong.weixin.qq.com^
+      ||wxa.wxs.qq.com^
+      ||wximg.wxs.qq.com^
+      ||wxsmw.wxs.qq.com^
+      ||wxsnsdythumb.wxs.qq.com^
+
+== 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
+   actonservice.com                           2967 条
+   web.app                                    2225 条
+   firebaseapp.com                            1951 条
+   pages.dev                                  1894 条
+   cloudfront.net                             1646 条
+   weebly.com                                 1217 条
+   r2.dev                                     1176 条
+   vercel.app                                 1118 条
+   112.2o7.net                                920 条
+   lovable.app                                756 条
+   eu.cc                                      744 条
+   blogspot.com                               437 条
+   net.mydays.de                              407 条
+   com.br                                     365 条
+   close.futureisready.com                    356 条

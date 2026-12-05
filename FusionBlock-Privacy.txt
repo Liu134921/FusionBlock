@@ -1,7 +1,7 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.05.0659
+! Version: 2026.12.05.1152
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -868,7 +868,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52460) =====
+! ===== 网络规则 (52461) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -9893,6 +9893,7 @@
 ||blueoyster.click^
 ||bluepontoons.com^
 ||bluevinebooks.com^
+||bluntscalpel.com^
 ||blushingbeast.com^
 ||blushingbread.com^
 ||bluvue.actonservice.com^
@@ -32254,7 +32255,6 @@
 ||pan.baidu.com/pcloud/counter/refreshcount?
 ||pan.baidu.com/recent/report?
 ||panda.kasika.io^
-||pandect.es^$third-party
 ||panickypancake.com^
 ||panorama.wixapps.net^
 ||panoramicplane.com^
@@ -44728,6 +44728,7 @@
 ||tag.imagino.com^
 ||tag.leadplace.fr^
 ||tag.lexer.io^
+||tag.lifmo.ai^
 ||tag.minimaid.co.jp^
 ||tag.mtrcs.samba.tv^
 ||tag.myplay.com^
