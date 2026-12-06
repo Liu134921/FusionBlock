@@ -46,7 +46,7 @@ onMounted(() => {
         <span class="oc-pill">已识别移动端</span>
       </div>
       <p class="oc-desc">
-        点下面的按钮会直接唤起 AdGuard 的订阅确认框，确认即可。建议开的三份都点上——手写例外已经在主列表里，不用再找白名单。需要先装好 AdGuard for
+        点下面的按钮会直接唤起 AdGuard 的订阅确认框，确认即可。手写例外已经在主列表里。需要先装好 AdGuard for
         Android。
       </p>
       <div class="oc-acts">

@@ -29,6 +29,7 @@ export default defineConfig({
         items: [
           { text: '快速安装', link: '/guide/install' },
           { text: '订阅地址', link: '/guide/feeds' },
+          { text: '其它客户端', link: '/guide/clients' },
           { text: '文件说明', link: '/guide/files' },
           { text: '更新机制', link: '/guide/updates' },
           { text: '增强脚本', link: '/guide/enhance' },

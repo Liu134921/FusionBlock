@@ -22,23 +22,23 @@
 
 不拦：微信、支付宝、淘宝、京东、B 站、抖音、网易云、高德这些常用服务的正常请求。每次构建前拿近五十个关键域名撞一遍，哪个子域被拦会写进报告。
 
-不适用：Clash、Surge、Quantumult、hosts 这类工具。这里是 AdGuard / Adblock Plus 语法（`||域名^`、`@@` 例外、`##` 元素隐藏），导进上面那些工具不会报错，但也不会有任何效果。
+其它客户端：Clash / mihomo、Surge、Quantumult X、hosts 有单独的域名层导出，见[跨格式导出](#跨格式导出)。规则本体是 AdGuard / Adblock Plus 语法（`||域名^`、`@@` 例外、`##` 元素隐藏），元素隐藏和路径规则那部分在别家工具里没有对应语义，导出只保留域名层。
 
 ## 文件
 
 五份产物，全部由 CI 生成，**手改会在下次构建被覆盖**。下表规模是最近一次构建的数，实时值看 [报告页](https://liu134921.github.io/FusionBlock/dev/report.html)（数据源就是仓库根目录的 `latest.json`）。
 
-| 文件 | 内容 | 规模 | 建议 |
-|---|---|---|---|
-| `FusionBlock-Ads.txt` | 广告拦截主列表，含元素隐藏与手写例外 | 29.3 万行 / 10.6 MB | 建议开 |
-| `FusionBlock-Privacy.txt` | 隐私与追踪（EasyPrivacy） | 5.7 万行 / 1.4 MB | 建议开 |
-| `FusionBlock-Phishing.txt` | 钓鱼、仿冒登录页 | 4.1 万行 / 1.9 MB | 建议开 |
-| `FusionBlock-Annoyance.txt` | Cookie 横幅、订阅弹窗、社交按钮 | 6.7 万行 / 2.7 MB | 可选 |
-| `FusionBlock-DNS.txt` | DNS 层域名拦截 | 36.6 万行 / 8.2 MB | 仅 AdGuard Home |
+| 文件 | 内容 | 规模 |
+|---|---|---|
+| `FusionBlock-Ads.txt` | 广告拦截主列表，含元素隐藏与手写例外 | 29.3 万行 / 10.6 MB |
+| `FusionBlock-Privacy.txt` | 隐私与追踪（EasyPrivacy） | 5.7 万行 / 1.4 MB |
+| `FusionBlock-Phishing.txt` | 钓鱼、仿冒登录页 | 4.1 万行 / 1.9 MB |
+| `FusionBlock-Annoyance.txt` | Cookie 横幅、订阅弹窗、社交按钮 | 6.7 万行 / 2.7 MB |
+| `FusionBlock-DNS.txt` | DNS 层域名拦截 | 36.6 万行 / 8.2 MB |
 
 手写例外不单独出一份列表——它就在主列表里。通用白名单（`tools/data/whitelist.txt`）加经 DNS/HTTP 实证的国内服务保护（`tools/data/cn_protect.txt`）作为构建输入喂进 `Ads` / `Annoyance` / `DNS`，由 `optimize.py` 写进各包的「例外规则」段。各上游列表自带的例外（uBlock Unbreak、AdGuard / EasyList 内嵌 `@@`）同样归到那一段。以后的误杀修复改的就是这几个输入文件，订了主列表就会自动收到，不用再单独订一份白名单。
 
-`FusionBlock-DNS.txt` 不要加到手机上——36 万行、8.2 MB，只会拖慢加载，而且它的绝大部分内容和 `Ads.txt` 里的域名层规则重复。它面向的是 AdGuard Home 这类在路由器或 NAS 上跑的场景。
+`FusionBlock-DNS.txt` 是 36 万行、8.2 MB 的纯域名层，绝大部分内容和 `Ads.txt` 里的域名规则重复，面向 AdGuard Home 这类跑在路由器或 NAS 上的场景；手机端加它主要是多担体积。
 
 ## 安装
 
@@ -47,7 +47,7 @@
 1. 打开 AdGuard → 设置 → 过滤器 → 自定义过滤器
 2. 点 `+` → 按 URL 添加，把下面「订阅地址」里的地址逐条加进去
 3. 手写例外已经内置在主列表里，不用再单独订白名单
-4. 如果你之前叠了别的列表，建议只留这几份生效，叠太多是误杀的主要来源
+4. 叠多少份由你定。多份列表的 `@@` 与拦截规则会互相盖，叠得越多越难定位是哪条拦的
 5. 重启一次 AdGuard，让它重建索引
 
 首次加载 11 MB 的列表会卡几秒，AdGuard 建完缓存之后就正常了。
@@ -79,17 +79,30 @@ https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/mai
 https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Phishing.txt
 ```
 
-**可选：页面骚扰元素**
+**页面骚扰元素**
 ```
 https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Annoyance.txt
 ```
 
-**可选：DNS 加强（仅 AdGuard Home / DNS）**
+**DNS 加强（域名层，AdGuard Home / DNS 场景）**
 ```
 https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-DNS.txt
 ```
 
 要用 GitHub 原地址的话，把前缀 `https://gh-proxy.org/` 去掉即可。如果 `gh-proxy.org` 暂时不可用，可临时换用其他加速前缀（如 `https://ghfast.top/`、`https://gh-proxy.com/`），可信度自行斟酌。
+
+## 跨格式导出
+
+Clash / mihomo、Surge、Quantumult X、hosts 吃不了 AdGuard 语法里的元素隐藏和路径规则，所以 CI 另外从 `FusionBlock-DNS.txt` 的域名层导出四份纯域名规则集：
+
+```
+https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-clash.yaml
+https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-surge.list
+https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-quantumultx.list
+https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-hosts
+```
+
+约 36 万条域名、四个文件合计 55 MB。它们**不进 git 历史**——每次构建重写 55 MB 会把仓库撑爆——而是滚动覆盖在同一个 release 资产上，地址固定。只导 `||域名^`：`##`、路径规则、带 `$修饰符` 的规则（含 `$badfilter`）、`@@` 例外都不导，所以网页里的横幅弹窗拦不到，误杀也没有就地放行通道。各工具的接法和取舍见文档站的[其它客户端](https://liu134921.github.io/FusionBlock/guide/clients.html)页。
 
 ## 更新
 
@@ -130,7 +143,7 @@ GH_FALLBACK=1 bash tools/fetch_ci.sh   # 拉上游
 bash tools/build.sh                    # 出五份产物 + 体检 + 归拢报告
 ```
 
-## 可选：增强脚本
+## 增强脚本
 
 规则拦不住的东西——检测到你开了广告拦截就弹遮罩、Cookie 横幅赖着不走、点个链接自己跳到广告页——用一个配套的用户脚本处理。在 AdGuard → 设置 → 扩展里添加这个地址：
 
@@ -153,6 +166,7 @@ tools/
   fetch_ci.sh          按 manifest 拉上游
   build.sh             按 manifest 出全部产物 + 体检
   optimize.py          合并 / 去重 / 等价化简（手写例外作为输入并进「例外规则」段）
+  export.py            域名层导出：Clash / Surge / Quantumult X / hosts
   check_domains.py     关键服务体检
   data/                人工维护的输入：whitelist.txt、cn_protect.txt（都是 @@）
 tests/                 规则回归测试

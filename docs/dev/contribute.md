@@ -10,6 +10,7 @@
 | `tools/fetch_ci.sh` | 按 manifest 拉上游，任一拉不到就整体中止 |
 | `tools/build.sh` | 按 manifest 出五份产物 + 跑体检 + 归拢 `reports/` |
 | `tools/optimize.py` | 合并 / 去重 / 化简器，手写例外也在这里并进「例外规则」段 |
+| `tools/export.py` | 域名层导出成 hosts / Clash / Surge / Quantumult X |
 | `tools/ruleformat.py` | 规则行格式判别，构建与体检共用 |
 | `tools/check_domains.py` | 关键服务体检 |
 | `tools/write_latest.py` | 生成 `latest.json` |

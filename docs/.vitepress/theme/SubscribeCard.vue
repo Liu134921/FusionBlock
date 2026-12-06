@@ -4,9 +4,6 @@ import { latest } from './useLatest'
 
 const props = defineProps({
   title: { type: String, required: true },
-  pill: { type: String, default: '' },
-  // ok=建议开 warn=必加 mute=可选
-  tone: { type: String, default: 'ok' },
   desc: { type: String, default: '' },
   // 静态兜底值；页面加载到 latest.json 后会被真实数字顶掉
   meta: { type: String, default: '' },
@@ -87,10 +84,9 @@ async function copy() {
 </script>
 
 <template>
-  <div class="sub-card" :class="{ hot: tone === 'warn' }">
+  <div class="sub-card">
     <div class="sub-head">
       <h3 class="sub-title">{{ title }}</h3>
-      <span v-if="pill" class="pill" :class="tone">{{ pill }}</span>
     </div>
     <p v-if="desc" class="sub-desc">{{ desc }}</p>
     <p v-if="metaText" class="sub-meta">{{ metaText }}</p>
@@ -121,9 +117,6 @@ async function copy() {
 .sub-card:hover {
   border-color: var(--vp-c-brand-1);
 }
-.sub-card.hot {
-  border-left: 3px solid var(--vp-c-brand-1);
-}
 .sub-head {
   display: flex;
   align-items: center;
@@ -136,30 +129,6 @@ async function copy() {
   font-weight: 600;
   color: var(--vp-c-text-1);
   border-top: none;
-}
-.pill {
-  font-size: 11px;
-  line-height: 1;
-  padding: 4px 8px;
-  border-radius: 4px;
-  border: 1px solid var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
-}
-.pill.mute {
-  border-color: var(--vp-c-divider);
-  color: var(--vp-c-text-3);
-  background: transparent;
-}
-.pill.warn {
-  border-color: rgba(223, 142, 29, 0.4);
-  color: #df8e1d;
-  background: rgba(223, 142, 29, 0.08);
-}
-.dark .pill.warn {
-  border-color: rgba(249, 226, 175, 0.4);
-  color: #f9e2af;
-  background: rgba(249, 226, 175, 0.08);
 }
 .sub-desc {
   margin: 8px 0 0;
