@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from 'vue'
-import { withBase } from 'vitepress'
 import { ADBLOCK, EXTRA_FORMATS, ITEMS, useCopy, useLive } from './links'
 
 /* Adguard / DNS / HOSTS 三组直接展开，代理客户端的 rule-set 收在末尾的可展开分组里 */
@@ -83,7 +82,7 @@ const more = ref(false)
           </div>
         </div>
         <p class="fl-panel-foot">
-          各工具的挂法见<a class="fl-link" :href="withBase('/guide/clients.html')">其它客户端</a>。
+          这些格式不带元素隐藏和例外，只拦域名层；网页横幅、弹窗要 AdGuard 那几份。
         </p>
       </div>
     </section>

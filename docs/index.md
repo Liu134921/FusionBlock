@@ -45,5 +45,5 @@ features:
 桌面版和 Android 版覆盖最全；Home 只有域名层，扩展只管浏览器。步骤和地址见[安装](/guide/install)。
 
 ::: tip 其它客户端
-dnsmasq、hosts、Clash / Surge / Quantumult X 的域名层导出见[其它客户端](/guide/clients)。
+dnsmasq、hosts、Clash / Surge / Quantumult X 的域名层导出见[地址与格式](/guide/feeds)。
 :::

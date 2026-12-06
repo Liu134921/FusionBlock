@@ -38,7 +38,7 @@ const packs = [
     name: '跨格式导出',
     desc: '域名层另出 DNS / HOSTS 两种格式，Clash / Surge / Quantumult X 的 rule-set 也在同一批导出里。',
     meta: '5 份 · 64.9 MB',
-    href: '../guide/clients'
+    href: '../guide/feeds'
   }
 ]
 

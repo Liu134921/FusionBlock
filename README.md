@@ -5,8 +5,8 @@
 **文档：<https://liu134921.github.io/FusionBlock/>** · **仓库：<https://github.com/Liu134921/FusionBlock>**
 
 [![Build FusionBlock](https://github.com/Liu134921/FusionBlock/actions/workflows/build.yml/badge.svg)](https://github.com/Liu134921/FusionBlock/actions/workflows/build.yml)
-[![最新构建](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLiu134921%2FFusionBlock%2Fmain%2Flatest.json&label=%E6%9C%80%E6%96%B0%E6%9E%84%E5%BB%BA&query=%24.version)](https://liu134921.github.io/FusionBlock/dev/report.html)
-[![严重误杀](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLiu134921%2FFusionBlock%2Fmain%2Flatest.json&label=%E4%B8%A5%E9%87%8D%E8%AF%AF%E6%9D%80&query=%24.check.Ads.severe&color=green)](https://liu134921.github.io/FusionBlock/dev/report.html)
+[![最新构建](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLiu134921%2FFusionBlock%2Fmain%2Flatest.json&label=%E6%9C%80%E6%96%B0%E6%9E%84%E5%BB%BA&query=%24.version)](https://github.com/Liu134921/FusionBlock/blob/main/latest.json)
+[![严重误杀](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLiu134921%2FFusionBlock%2Fmain%2Flatest.json&label=%E4%B8%A5%E9%87%8D%E8%AF%AF%E6%9D%80&query=%24.check.Ads.severe&color=green)](https://github.com/Liu134921/FusionBlock/blob/main/latest.json)
 
 ## 这是什么
 
@@ -26,7 +26,7 @@
 
 ## 文件
 
-五份产物，全部由 CI 生成，**手改会在下次构建被覆盖**。下表规模是最近一次构建的数，实时值看 [报告页](https://liu134921.github.io/FusionBlock/dev/report.html)（数据源就是仓库根目录的 `latest.json`）。
+五份产物，全部由 CI 生成，**手改会在下次构建被覆盖**。下表规模是最近一次构建的数，实时值看仓库根目录的 [`latest.json`](https://github.com/Liu134921/FusionBlock/blob/main/latest.json)。
 
 | 文件 | 内容 | 规模 |
 |---|---|---|
@@ -117,7 +117,7 @@ https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-s
 https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-quantumultx.list
 ```
 
-约 36 万条域名、五个文件合计 65 MB。它们**不进 git 历史**——每次构建重写 65 MB 会把仓库撑爆——而是滚动覆盖在同一个 release 资产上，地址固定。只导 `||域名^`：`##`、路径规则、带 `$修饰符` 的规则（含 `$badfilter`）、`@@` 例外都不导，所以网页里的横幅弹窗拦不到，误杀也没有就地放行通道。各工具的接法和取舍见文档站的[其它客户端](https://liu134921.github.io/FusionBlock/guide/clients.html)页。
+约 36 万条域名、五个文件合计 65 MB。它们**不进 git 历史**——每次构建重写 65 MB 会把仓库撑爆——而是滚动覆盖在同一个 release 资产上，地址固定。只导 `||域名^`：`##`、路径规则、带 `$修饰符` 的规则（含 `$badfilter`）、`@@` 例外都不导，所以网页里的横幅弹窗拦不到，误杀也没有就地放行通道。地址见文档站的[地址与格式](https://liu134921.github.io/FusionBlock/guide/feeds.html)页。
 
 ## 更新
 

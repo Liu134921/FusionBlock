@@ -16,7 +16,7 @@
 | DNS | `\|\|域名^`（FusionBlock-DNS.txt）或 `address=/域名/#`（dnsmasq） | 前者给 AdGuard Home、AdGuard DNS、iOS 的 DNS filters；后者给 dnsmasq、OpenWrt、SmartDNS | 只有域名层 |
 | HOSTS | `0.0.0.0 域名` | AdAway、Pi-hole、本地 hosts 拼接 | 只有域名层 |
 
-DNS 组和 HOSTS 组都是把同一批域名换写法重出，域名数量一致（约 36 万条），内容不比 AdGuard 版多。AdGuard 版独有的是 `##` 元素隐藏和 `@@` 例外这两类：网页里的横幅、弹窗、贴片靠元素隐藏拦，误杀放行靠例外规则，那些在 hosts / rule-set 里没有对应语义，所以导出里没有。
+DNS 组和 HOSTS 组是同一批域名换写法重出（约 36 万条），内容不比 AdGuard 版多——网页横幅、弹窗、误杀放行只有 AdGuard 版有，hosts / rule-set 里没有对应语义。
 
 ::: tip 用 GitHub 原地址
 把前缀 `https://gh-proxy.org/` 去掉即可。加速站暂时不可用时，可临时换别的公共前缀（如 `https://ghfast.top/`、`https://gh-proxy.com/`），可信度自行斟酌。

@@ -64,7 +64,7 @@ check_domains.py  ── *-CHECK.txt 体检（哪些包跑，由 manifest 的 ch
 export.py         ── manifest 的 exports 段：DNS 包域名层 → dnsmasq / hosts / clash / surge / qx
                     输出到 exports/（gitignore），build.yml 把它滚动传到 exports release
    ↓
-write_latest.py   ── 构建摘要（版本/规模/体检计数），供徽章与文档站 /dev/report 读取
+write_latest.py   ── 构建摘要（版本/规模/体检计数），供 README 徽章与文档站组件读取
    ↓
 reports/ 归拢 → 仅有 diff 时 git commit "auto build <UTC>" → push
 ```
