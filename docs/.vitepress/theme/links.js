@@ -11,14 +11,14 @@ export const ITEMS = {
     label: 'FusionBlock Ads',
     url: RAW + 'FusionBlock-Ads.txt',
     key: 'Ads',
-    fallback: '303,621 行 · 10.86 MB',
+    fallback: '303,588 行 · 10.86 MB',
     note: '主列表：横幅、开屏、贴片，手写例外在里面'
   },
   Privacy: {
     label: 'FusionBlock Privacy',
     url: RAW + 'FusionBlock-Privacy.txt',
     key: 'Privacy',
-    fallback: '56,943 行 · 1.43 MB',
+    fallback: '56,945 行 · 1.43 MB',
     note: '统计埋点、跨站追踪脚本'
   },
   Phishing: {
@@ -39,42 +39,42 @@ export const ITEMS = {
     label: 'FusionBlock-DNS.txt',
     url: RAW + 'FusionBlock-DNS.txt',
     key: 'DNS',
-    fallback: '365,824 行 · 8.24 MB',
+    fallback: '365,697 行 · 8.24 MB',
     note: 'AdGuard 语法，给 AdGuard Home、iOS DNS filters、AdGuard DNS'
   },
   dnsmasq: {
     label: 'fusionblock-dnsmasq.conf',
     url: REL + 'fusionblock-dnsmasq.conf',
     exp: 'dnsmasq',
-    fallback: '约 36 万条',
+    fallback: '362,484 行 · 10.83 MB',
     note: 'address=/域名/#，给 dnsmasq、OpenWrt、SmartDNS'
   },
   hosts: {
     label: 'fusionblock-hosts',
     url: REL + 'fusionblock-hosts',
     exp: 'hosts',
-    fallback: '约 36 万条 · 9.8 MB',
+    fallback: '362,484 行 · 9.8 MB',
     note: '0.0.0.0 域名，给 AdAway、路由器、本地 hosts'
   },
   clash: {
     label: 'fusionblock-clash.yaml',
     url: REL + 'fusionblock-clash.yaml',
     exp: 'clash',
-    fallback: '约 36 万条 · 15.68 MB',
+    fallback: '362,485 行 · 15.67 MB',
     note: 'mihomo / Clash rule-provider'
   },
   surge: {
     label: 'fusionblock-surge.list',
     url: REL + 'fusionblock-surge.list',
     exp: 'surge',
-    fallback: '约 36 万条 · 14.3 MB',
+    fallback: '362,485 行 · 14.29 MB',
     note: 'Surge rule-set'
   },
   qx: {
     label: 'fusionblock-quantumultx.list',
     url: REL + 'fusionblock-quantumultx.list',
     exp: 'qx',
-    fallback: '约 36 万条 · 14.3 MB',
+    fallback: '362,485 行 · 14.29 MB',
     note: 'Quantumult X filter'
   }
 }

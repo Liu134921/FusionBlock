@@ -30,7 +30,7 @@
 
 | 文件 | 内容 | 规模 |
 |---|---|---|
-| `FusionBlock-Ads.txt` | 广告拦截主列表，含元素隐藏与手写例外 | 29.3 万行 / 10.6 MB |
+| `FusionBlock-Ads.txt` | 广告拦截主列表，含元素隐藏与手写例外 | 30.4 万行 / 10.9 MB |
 | `FusionBlock-Privacy.txt` | 隐私与追踪（EasyPrivacy） | 5.7 万行 / 1.4 MB |
 | `FusionBlock-Phishing.txt` | 钓鱼、仿冒登录页 | 4.1 万行 / 1.9 MB |
 | `FusionBlock-Annoyance.txt` | Cookie 横幅、订阅弹窗、社交按钮 | 6.7 万行 / 2.7 MB |

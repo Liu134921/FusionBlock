@@ -7,37 +7,37 @@ const packs = [
     key: 'Ads',
     name: '广告拦截',
     desc: '主列表。横幅、开屏、贴片，元素隐藏和手写例外都在里面，ADgk 与 AWAvenue 秋风已在其中。',
-    meta: '292,865 行 · 10.6 MB'
+    meta: '303,588 行 · 10.86 MB'
   },
   {
     key: 'Privacy',
     name: '隐私追踪',
     desc: '基于 EasyPrivacy。统计埋点、跨站追踪脚本。',
-    meta: '56,914 行 · 1.4 MB'
+    meta: '56,945 行 · 1.43 MB'
   },
   {
     key: 'Phishing',
     name: '钓鱼站点',
     desc: '基于 malware-filter。仿冒登录页、诈骗域名。',
-    meta: '40,573 行 · 1.9 MB'
+    meta: '40,200 行 · 1.84 MB'
   },
   {
     key: 'Annoyance',
     name: '页面骚扰元素',
     desc: 'Cookie 横幅、订阅弹窗、社交按钮。以元素隐藏规则为主。',
-    meta: '67,002 行 · 2.7 MB'
+    meta: '66,987 行 · 2.72 MB'
   },
   {
     key: 'DNS',
     name: 'DNS 加强',
     desc: '域名层合并，36 万条纯域名。面向 AdGuard Home / DNS。',
-    meta: '365,554 行 · 8.2 MB'
+    meta: '365,697 行 · 8.24 MB'
   },
   {
     key: 'exports',
     name: '跨格式导出',
     desc: '域名层另出 DNS / HOSTS 两种格式，Clash / Surge / Quantumult X 的 rule-set 也在同一批导出里。',
-    meta: '36 万条 · 约 65 MB',
+    meta: '5 份 · 64.9 MB',
     href: '../guide/clients'
   }
 ]
