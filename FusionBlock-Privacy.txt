@@ -1,7 +1,7 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.06.0050
+! Version: 2026.12.06.1359
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -868,7 +868,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52478) =====
+! ===== 网络规则 (52481) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -12672,6 +12672,7 @@
 ||counterbot.com^$third-party
 ||countercentral.com^$third-party
 ||countercity.net^$third-party
+||countercommon.com^
 ||countergeo.com^$third-party
 ||counterland.com^$third-party
 ||counterlevel.de^$third-party
@@ -13974,6 +13975,7 @@
 ||datafeedfile.com^$third-party
 ||datafiletechnologies.actonservice.com^
 ||datafront.co^$third-party
+||datagrapes.com^
 ||datahub-srgssr.ch/tracking/
 ||datalayer.orange.fr^
 ||datam.com^$third-party
@@ -37318,6 +37320,7 @@
 ||sheargovernor.com^
 ||sheego.de/ar/$third-party
 ||sheeta.nrj-play.fr^
+||sheets.works/api/track
 ||shelbypublishing.actonservice.com^
 ||shell-recharge.tupinambaenergia.com.br^
 ||shemale.com/api/metrics
@@ -53372,7 +53375,7 @@ tweaktown.com#%#//scriptlet('abort-current-inline-script', 'decodeURI', 'QS02')
 usaa.com#%#//scriptlet('cookie-remover', 'GPC', '1', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
-! ===== 未解析 (3562) =====
+! ===== 未解析 (3564) =====
 
 $third-party,xmlhttprequest,domain=opensubtitles.org
 %2Fevent.gif%3F
@@ -54587,6 +54590,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /dynaTraceMonitor?
 /dynamic.ziftsolutions.com/*
 /dynamicyield/*
+/dynatrace.js
 /e.customeriomail.com/e/o/*$image
 /e.gif?
 /e?k=*&v=$image
@@ -54725,6 +54729,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /fbpixel.js
 /fcp/v1/i
 /fdmg-tag-manager/tags.js
+/fdn/bootstrap/|$script
 /fe_logger?
 /feature/metrics$xmlhttprequest
 /federated-analytics.all.min.js
