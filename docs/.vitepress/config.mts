@@ -25,7 +25,23 @@ export default defineConfig({
       {
         text: '指南',
         items: [
-          { text: '安装', link: '/guide/install' },
+          {
+            text: '安装',
+            link: '/guide/install',
+            items: [
+              { text: 'AdGuard for Android', link: '/guide/install/android' },
+              { text: 'AdGuard for Windows', link: '/guide/install/windows' },
+              { text: 'AdGuard for Mac', link: '/guide/install/mac' },
+              { text: 'AdGuard for iOS', link: '/guide/install/ios' },
+              { text: '浏览器扩展', link: '/guide/install/ext' },
+              { text: 'AdGuard Home', link: '/guide/install/home' },
+              { text: 'dnsmasq / OpenWrt / SmartDNS', link: '/guide/install/dnsmasq' },
+              { text: 'AdAway / Pi-hole / hosts', link: '/guide/install/hosts' },
+              { text: 'Clash / mihomo', link: '/guide/install/clash' },
+              { text: 'Surge', link: '/guide/install/surge' },
+              { text: 'Quantumult X', link: '/guide/install/qx' }
+            ]
+          },
           { text: '地址与格式', link: '/guide/feeds' },
           { text: '常见问题', link: '/guide/faq' }
         ]

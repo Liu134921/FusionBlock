@@ -1,14 +1,16 @@
 # 安装
 
-选平台，照着步骤加；地址就在每个标签页下面，点复制就行。想按格式看全部地址，去[地址与格式](./feeds)。
+选客户端，复制链接，按 URL 加过滤器。
 
-<InstallSteps />
+- **AdGuard**：[Android](./install/android) · [Windows](./install/windows) · [Mac](./install/mac) · [iOS](./install/ios) · [浏览器扩展](./install/ext)
+- **DNS**：[AdGuard Home](./install/home) · [dnsmasq / OpenWrt / SmartDNS](./install/dnsmasq) · [AdAway / Pi-hole / hosts](./install/hosts)
+- **代理**：[Clash / mihomo](./install/clash) · [Surge](./install/surge) · [Quantumult X](./install/qx)
+
+每八小时自动更新，地址不变。
 
 ## 装哪几份
 
-五份各管一段，取哪几份由你定。行数与体积实时读自最新构建。
-
-<PackChips />
+五份各管一段：Ads 主列表，Privacy 追踪，Phishing 钓鱼，Annoyance Cookie 横幅，DNS 是域名层那一包。
 
 ## 增强脚本
 

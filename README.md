@@ -42,7 +42,7 @@
 
 ## 安装
 
-六个客户端都是「按 URL 加过滤器」，地址在下面「订阅地址」一节，复制粘贴即可。装完之后的差别和边界见文档站的[安装](https://liu134921.github.io/FusionBlock/guide/install.html)页。
+六个客户端都是「按 URL 加过滤器」，地址在下面「订阅地址」一节，复制粘贴即可。分客户端的地址见文档站的[安装](https://liu134921.github.io/FusionBlock/guide/install.html)页。
 
 ### AdGuard for Android
 
