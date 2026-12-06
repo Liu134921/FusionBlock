@@ -4,7 +4,7 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'FusionBlock',
   description:
-    '合并二十八份上游清单的中文 AdGuard 广告拦截规则：等价化简、误杀体检、每八小时自动重建。',
+    '合并二十七份上游清单的中文 AdGuard 广告拦截规则：等价化简、误杀体检、每八小时自动重建。',
   base: '/FusionBlock/',
   head: [
     // 图标换过一次（旧版是 F 字）。浏览器对 favicon 缓存极粘，链接带版本号强制刷新

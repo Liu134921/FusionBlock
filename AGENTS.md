@@ -15,10 +15,10 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 ## Critical Rules
 
 1. 不要手改 `FusionBlock-*.txt`、`latest.json` 和 `reports/`，它们是 CI 产物。
-2. **产物文件名和位置是对外契约**：订阅地址写在 README、用户的 AdGuard 里也存着，路径一律不许动。七份产物 + `latest.json` 永远在仓库根目录，重构时也不要"顺手"挪进 `dist/` 之类的目录。
+2. **产物文件名和位置是对外契约**：订阅地址写在 README、用户的 AdGuard 里也存着，路径一律不许动。五份产物 + `latest.json` 永远在仓库根目录，重构时也不要"顺手"挪进 `dist/` 之类的目录。
 3. 加/换上游源：只改 `tools/manifest.json` 一处。`fetch_ci.sh` 的拉取清单、缺失检查、各包的 `--in` 全部由它推导；漏配会被 `tests/test_manifest.py` 在构建前挡住。
 4. **不要用"体检报告的「关注」条目数"作为改动目标。** 为了把报告数字压下去而加白名单是错误方向 —— 图片/日志/统计类子域（`img2.360buyimg.com`、`cactus.jd.com` 这类）实测就是广告资源。加白必须走 [Domain Verification Protocol](#domain-verification-protocol) 拿证据。
-5. 不要把 `FusionBlock-Extra-CN.txt` 加进推荐四件套，README 和介绍页都把它标为"不建议启用"。
+5. 手写例外只写在 `tools/data/whitelist.txt` / `tools/data/cn_protect.txt`，作为源喂进拦截包。已经**不再单独出一份 `FusionBlock-Whitelist.txt`**（内容本来就重复），也别把它加回来；同理 `FusionBlock-Extra-CN.txt` 已下线。
 6. push 前先 `git pull --rebase`：CI 每 8 小时推一次 main，本地攒久了必分叉。
 7. 订阅地址永远写 `gh-proxy.org` 加速地址，不写 `raw.githubusercontent.com` 原地址作为首选。Gitee 只是代码镜像，不提供订阅，不要再说"订阅走 Gitee"。
 
@@ -34,12 +34,11 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 | `tools/build.sh` | 按 manifest 出全部产物 + 体检 + 归拢 `reports/`，CI 与本地同一条路径 | 人 |
 | `tools/optimize.py` | 合并 / 去重 / 等价化简器，所有 optimize 类产物由它生成 | 人 |
 | `tools/ruleformat.py` | 规则行格式判别（正则 + 域名归一），optimize 与体检共用 | 人 |
-| `tools/whitelist.py` | 白名单装配，兜底断言：非 `@@` 的拦截规则直接失败 | 人 |
 | `tools/check_domains.py` | 关键服务体检，产出 `*-CHECK.txt`；加关键域名改这里的 `KEY` | 人 |
 | `tools/write_latest.py` | 生成 `latest.json` 构建摘要 | 人 |
-| `tools/data/whitelist.txt` | 白名单头部与手写例外 | 人 |
+| `tools/data/whitelist.txt` | 手写通用例外（只有 `@@`），作为源并进产物的「例外规则」段 | 人 |
 | `tools/data/cn_protect.txt` | 经 DNS/HTTP 实证的国内服务保护例外 | 人，每条都要有证据 |
-| `tests/` | 回归测试：化简语义、格式归一、manifest 一致性、白名单、体检判定 | 人 |
+| `tests/` | 回归测试：化简语义、格式归一、manifest 一致性、手写例外约束、体检判定 | 人 |
 | `.github/workflows/build.yml` | 只剩触发与提交，构建口径在 `tools/` | 人 |
 | `latest.json` | 最新构建摘要（版本/规模/体检），供徽章与文档站报告页读取 | **CI only** |
 | `FusionBlock-*.txt` | 产物，订阅地址已发布 | **CI only** |
@@ -54,10 +53,10 @@ pytest tests/     ── 回归测试，三种触发（定时/手动/push tools/
    ↓
 fetch_ci.sh       ── 按 manifest.json 拉上游到 lists/（已 gitignore），缺源即中止
    ↓
-build.sh          ── optimize.py 出六个包 + -REPORT.txt；whitelist.py 出白名单
-   ↓              白名单 = tools/data/whitelist.txt + cn_protect（都是手写例外）。
-                  各拦截列表自带的 @@（unbreak、AdGuard/EasyList 内嵌）由
-                  optimize.py 写进各自列表的「例外规则」段，白名单不复制
+build.sh          ── optimize.py 出五个包 + -REPORT.txt，全部由 manifest 的 packages 驱动
+   ↓              手写例外（tools/data/whitelist.txt + cn_protect）作为源并进各包的
+                  「例外规则」段；各拦截列表自带的 @@（unbreak、AdGuard/EasyList
+                  内嵌）同样归到那一段，不另出独立白名单订阅
 check_domains.py  ── *-CHECK.txt 体检（哪些包跑，由 manifest 的 check 字段决定）
    ↓
 write_latest.py   ── 构建摘要（版本/规模/体检计数），供徽章与文档站 /dev/report 读取
@@ -68,7 +67,7 @@ reports/ 归拢 → 仅有 diff 时 git commit "auto build <UTC>" → push
 产物组合不在本文档里抄一份 —— 它就是 `tools/manifest.json` 的 `packages` 段，要看在终端：
 
 ```bash
-python3 tools/manifest.py packages            # 七个包
+python3 tools/manifest.py packages            # 五个包
 python3 tools/manifest.py args Ads | paste -sd' ' -   # Ads 包吃哪些源
 ```
 
@@ -209,7 +208,7 @@ done
 4. **`DANGER` 只放会拦掉整个顶级后缀的写法**（`||xyz^` 这类）。白名单式枚举，新增要有理由。
 5. **`MAXLEN = 8000`**：AdGuard 会静默丢弃超长规则，主动丢弃并计入报告是设计行为，不是 bug。
 6. **`merge_candidates()` 只出报告不动手。** 子域合并成父域属于**扩大拦截范围**，会误杀。量化依据见下节。
-7. **白名单只放 `@@`**，里面出现拦截规则就是 bug；`tools/whitelist.py` 会直接退出（`tests/test_whitelist.py` 盯着），新增例外来源时保持同样过滤。
+7. **手写例外文件里只能有 `@@`**，出现拦截规则就是 bug —— 它会被当普通规则拦进去，扩大拦截范围。`tests/test_manifest.py::test_hand_written_exceptions_feed_the_block_packages` 盯着这两份文件，也盯着「例外必须进 Ads」这条链路。
 
 ### `exset` 那个坑（已修，别再改回去）
 

@@ -1,6 +1,6 @@
 # 订阅地址
 
-六条地址，白名单必加。全部走 `gh-proxy.org` 加速——国内直连 GitHub raw 基本拉不动。地址固定，内容每八小时自己变。
+五条地址。全部走 `gh-proxy.org` 加速——国内直连 GitHub raw 基本拉不动。地址固定，内容每八小时自己变。手写例外已经并进主列表，不用单独订白名单。
 
 ## 建议全开
 
@@ -8,7 +8,7 @@
   title="广告拦截"
   pill="建议开"
   tone="ok"
-  desc="主列表。横幅、开屏、贴片，元素隐藏也在里面。"
+  desc="主列表。横幅、开屏、贴片，元素隐藏也在里面。手写例外和误杀修复都随这份下发。"
   meta="292,865 行 · 10.6 MB"
   name="FusionBlock Ads"
   url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Ads.txt"
@@ -32,16 +32,6 @@
   meta="40,573 行 · 1.9 MB"
   name="FusionBlock Phishing"
   url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Phishing.txt"
-/>
-
-<SubscribeCard
-  title="白名单"
-  pill="必加 · 优先级最高"
-  tone="warn"
-  desc="只装手写例外：通用白名单 + 经 DNS/HTTP 实证的国内服务保护。各拦截列表自带的例外在各自列表里，不在这里重复。后续误杀修复也从这份下发。"
-  meta="十几条 · <0.1 MB"
-  name="FusionBlock Whitelist"
-  url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Whitelist.txt"
 />
 
 ## 可选两份

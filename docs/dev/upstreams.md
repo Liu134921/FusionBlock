@@ -18,7 +18,7 @@
 | [Fanboy](https://secure.fanboy.co.nz/) | Annoyance + Cookie Monster |
 | [Peter Lowe](https://pgl.yoyo.org/adservers/) | adservers |
 | [malware-filter](https://gitlab.com/malware-filter/phishing-filter) | phishing |
-| [anti-AD](https://github.com/privacy-protection-tools/anti-AD) | Extra-CN 与 DNS 包 |
+| [anti-AD](https://github.com/privacy-protection-tools/anti-AD) | DNS 包的域名层 |
 | [StevenBlack hosts](https://github.com/StevenBlack/hosts) | NextDNS 官方推荐组合 · Ads |
 | [ad-wars](https://github.com/jdlingyu/ad-wars) | 国内视频广告 · Ads |
 | [tiuxo hosts](https://github.com/tiuxo/hosts) | 地区广告补充 · Ads |
@@ -31,7 +31,7 @@
 
 ```bash
 GH_FALLBACK=1 bash tools/fetch_ci.sh   # 拉上游到 lists/
-bash tools/build.sh                    # 出七份产物 + 体检 + 归拢 reports/
+bash tools/build.sh                        # 出五份产物 + 体检 + 归拢 reports/
 python3 -m pytest tests/ -q            # 化简语义与 manifest 一致性回归
 ```
 

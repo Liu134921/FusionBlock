@@ -1,23 +1,19 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
 /* 与旧版文档一致：abp: 协议在桌面浏览器唤不起 AdGuard，只给移动端按钮 */
-const MAIN_URL =
-  'https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Ads.txt'
-const WL_URL =
-  'https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Whitelist.txt'
+const RAW = 'https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main'
+const PACKS = [
+  { file: 'FusionBlock-Ads.txt', title: 'FusionBlock Ads', label: '主列表', solid: true },
+  { file: 'FusionBlock-Privacy.txt', title: 'FusionBlock Privacy', label: '隐私追踪' },
+  { file: 'FusionBlock-Phishing.txt', title: 'FusionBlock Phishing', label: '钓鱼站点' }
+]
 
 const isMobile = ref(false)
 const checked = ref(false)
 
-const abpMain = computed(
-  () =>
-    `abp:subscribe?location=${encodeURIComponent(MAIN_URL)}&title=${encodeURIComponent('FusionBlock Ads')}`
-)
-const abpWl = computed(
-  () =>
-    `abp:subscribe?location=${encodeURIComponent(WL_URL)}&title=${encodeURIComponent('FusionBlock Whitelist')}`
-)
+const abp = (p) =>
+  `abp:subscribe?location=${encodeURIComponent(`${RAW}/${p.file}`)}&title=${encodeURIComponent(p.title)}`
 
 onMounted(() => {
   try {
@@ -50,12 +46,18 @@ onMounted(() => {
         <span class="oc-pill">已识别移动端</span>
       </div>
       <p class="oc-desc">
-        点下面的按钮会直接唤起 AdGuard 的订阅确认框，确认即可。需要先装好 AdGuard for
+        点下面的按钮会直接唤起 AdGuard 的订阅确认框，确认即可。建议开的三份都点上——手写例外已经在主列表里，不用再找白名单。需要先装好 AdGuard for
         Android。
       </p>
       <div class="oc-acts">
-        <a class="oc-btn solid" :href="abpMain">一键添加主列表</a>
-        <a class="oc-btn ghost" :href="abpWl">一键添加白名单</a>
+        <a
+          v-for="p in PACKS"
+          :key="p.file"
+          class="oc-btn"
+          :class="p.solid ? 'solid' : 'ghost'"
+          :href="abp(p)"
+          >一键添加{{ p.label }}</a
+        >
       </div>
     </div>
   </div>

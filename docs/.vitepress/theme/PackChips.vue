@@ -2,14 +2,14 @@
 import { onMounted, ref } from 'vue'
 import { latest } from './useLatest'
 
-// tone: ok=建议开 warn=必加 mute=可选 bad=不建议
+// tone: ok=建议开 mute=按需
 const packs = [
   {
     key: 'Ads',
     name: '广告拦截',
     tone: 'ok',
     pill: '建议开',
-    desc: '主列表。横幅、开屏、贴片，元素隐藏也在里面。',
+    desc: '主列表。横幅、开屏、贴片，元素隐藏和手写例外都在里面。',
     meta: '292,865 行 · 10.6 MB'
   },
   {
@@ -29,14 +29,6 @@ const packs = [
     meta: '40,573 行 · 1.9 MB'
   },
   {
-    key: 'Whitelist',
-    name: '白名单',
-    tone: 'warn',
-    pill: '必加',
-    desc: '只放行不拦截。误杀修复会从这份自动下发，不订收不到。',
-    meta: '十几条 · <0.1 MB'
-  },
-  {
     key: 'Annoyance',
     name: '页面骚扰元素',
     tone: 'mute',
@@ -51,14 +43,6 @@ const packs = [
     pill: '仅 AdGuard Home',
     desc: '域名层合并。手机端别加，体积会拖慢加载。',
     meta: '365,554 行 · 8.2 MB'
-  },
-  {
-    key: 'Extra-CN',
-    name: '国内加强',
-    tone: 'bad',
-    pill: '不建议',
-    desc: '基于 anti-AD，误杀较多，默认不启用。',
-    meta: '10 万行 · 2.1 MB'
   }
 ]
 
@@ -118,18 +102,6 @@ function live(p) {
   transform: translateY(-2px);
   border-color: var(--vp-c-brand-1);
 }
-.pc-chip.t-warn {
-  border-left: 3px solid #df8e1d;
-}
-.dark .pc-chip.t-warn {
-  border-left-color: #f9e2af;
-}
-.pc-chip.t-bad {
-  border-left: 3px solid #d20f39;
-}
-.dark .pc-chip.t-bad {
-  border-left-color: #f38ba8;
-}
 .pc-chip.t-ok:hover {
   border-color: var(--vp-c-brand-1);
 }
@@ -159,26 +131,6 @@ function live(p) {
   border-color: var(--vp-c-divider);
   color: var(--vp-c-text-3);
   background: transparent;
-}
-.t-warn .pc-pill {
-  border-color: rgba(223, 142, 29, 0.4);
-  color: #df8e1d;
-  background: rgba(223, 142, 29, 0.08);
-}
-.dark .t-warn .pc-pill {
-  border-color: rgba(249, 226, 175, 0.4);
-  color: #f9e2af;
-  background: rgba(249, 226, 175, 0.08);
-}
-.t-bad .pc-pill {
-  border-color: rgba(210, 15, 57, 0.35);
-  color: #d20f39;
-  background: rgba(210, 15, 57, 0.08);
-}
-.dark .t-bad .pc-pill {
-  border-color: rgba(243, 139, 168, 0.4);
-  color: #f38ba8;
-  background: rgba(243, 139, 168, 0.08);
 }
 .pc-desc {
   margin: 7px 0 0;
