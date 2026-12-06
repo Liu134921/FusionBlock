@@ -1,5 +1,5 @@
 体检对象: FusionBlock-DNS.txt
-纯域名拦截 363078 个 / 路径类规则 302 条（路径类不参与判定）
+纯域名拦截 362947 个 / 路径类规则 302 条（路径类不参与判定）
 
 == 严重：整个域名被拦 (0)
    无
@@ -61,10 +61,10 @@
         ||a.hl.mi.com^
         ||d.g.mi.com^
         ||migc.g.mi.com^
-   [小米] xiaomi.com  <- 56
+   [小米] xiaomi.com  <- 57
         ||a.market.xiaomi.com^
+        ||a0.app.xiaomi.com^
         ||abtest.mistat.xiaomi.com^
-        ||api.installer.xiaomi.com^
    [小米] xiaomi.net  <- 4
         ||lxcdn.dl.files.xiaomi.net^
         ||mlog.search.xiaomi.net^
