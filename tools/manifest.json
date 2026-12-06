@@ -20,7 +20,7 @@
 
     "easylist":           {"url": "https://easylist-downloads.adblockplus.org/easylist.txt", "file": "easylist.txt", "group": "内容规则"},
     "adgk":               {"url": "raw://banbendalao/ADgk/master/ADgk.txt", "file": "adgk.txt", "group": "内容规则"},
-    "awavenue":           {"url": "raw://TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt", "file": "awavenue.txt", "group": "内容规则", "note": "AWAvenue 秋风广告规则，主打国内 App 开屏/SDK 广告，已在 AdGuard 官方 HostlistsRegistry 里"},
+    "awavenue":           {"url": "raw://TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt", "file": "awavenue.txt", "group": "内容规则", "note": "AWAvenue 秋风广告规则，主打国内 App 开屏/SDK 广告，已在 AdGuard 官方 HostlistsRegistry 里。2026-12 实测：980 条纯域名规则中 971 条现有源已覆盖，余下 9 条正是 wxs.qq.com / badjs.weixinbridge.com 这类刻意放行的域，净增≈0，留着是为了上游互相兜底"},
     "cjx_annoyance":      {"url": "raw://cjx82630/cjxlist/master/cjx-annoyance.txt", "file": "cjx_annoyance.txt", "group": "内容规则"},
     "ublock_privacy":     {"url": "raw://uBlockOrigin/uAssets/master/filters/privacy.txt", "file": "ublock_privacy.txt", "group": "内容规则"},
     "oisd_small":         {"url": "https://small.oisd.nl/", "file": "oisd_small.txt", "group": "内容规则"},

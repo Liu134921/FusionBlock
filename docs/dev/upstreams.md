@@ -26,6 +26,8 @@
 | [Disconnect](https://disconnect.me/) | ads / malvertising · Ads |
 | [nextdns/blocklists](https://github.com/nextdns/blocklists) | 官方定义集（上四行的来源依据） |
 
+新接的源不一定让列表变长。AWAvenue 秋风广告规则 980 条纯域名规则里，九成以上现有源已经覆盖，剩下几条正是 `wxs.qq.com` 这类我们刻意放行的域 —— 接它进来是为了上游互相兜底，不是净增条目。合并阶段的去重与祖先覆盖见[工作原理](../dev/engine)。
+
 ## 本地重建
 
 国内网络必须带 `GH_FALLBACK=1`，否则托管在 GitHub 上的源全部 000：
