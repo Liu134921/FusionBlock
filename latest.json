@@ -1,8 +1,8 @@
 {
- "version": "2026.12.06.2331",
+ "version": "2026.12.06.2344",
  "files": {
   "Ads": {
-   "lines": 303620,
+   "lines": 303621,
    "mb": 10.86
   },
   "Privacy": {
@@ -32,6 +32,28 @@
    "severe": 0,
    "watch": 22,
    "known_func": 1
+  }
+ },
+ "exports": {
+  "clash": {
+   "lines": 362616,
+   "mb": 15.68,
+   "from": "DNS"
+  },
+  "surge": {
+   "lines": 362616,
+   "mb": 14.3,
+   "from": "DNS"
+  },
+  "qx": {
+   "lines": 362616,
+   "mb": 14.3,
+   "from": "DNS"
+  },
+  "hosts": {
+   "lines": 362615,
+   "mb": 9.8,
+   "from": "DNS"
   }
  }
 }
