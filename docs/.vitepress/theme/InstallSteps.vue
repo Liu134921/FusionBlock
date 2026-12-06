@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 
-// 三个平台各给一组编号步骤，点标签切换
+// 每个平台各给一组编号步骤，点标签切换。菜单名以 AdGuard 官方知识库为准
 const tabs = [
   {
     id: 'android',
@@ -27,6 +27,75 @@ const tabs = [
     ]
   },
   {
+    id: 'windows',
+    label: 'AdGuard for Windows',
+    hint: '桌面版认 abp: 订阅链接，也照样能按 URL 手动加',
+    steps: [
+      {
+        t: '一键添加在桌面版也是通的',
+        d: '「设置 → 应用设置 → 高级设置 → 自动截取过滤器订阅 URL」处于开启状态时，点上面「一键添加」，AdGuard 会自己检测到 abp:subscribe 链接并弹出添加窗口。'
+      },
+      {
+        t: '手动加走过滤器编辑器',
+        d: '「设置 → 应用设置 → 过滤器编辑器」把过滤器分成 Ad Blocking、Privacy、Language-specific、Custom 等类，自定义列表落在 Custom 里。五份地址和手机端一模一样。'
+      },
+      {
+        t: 'DNS 包接在 DNS 保护上',
+        d: 'FusionBlock-DNS.txt 走「防护 → DNS 保护」。Windows 版能吃 hosts 风格语法，拦截模式在高级设置里可选返回 REFUSED、NXDOMAIN 或自定义 IP。'
+      },
+      {
+        t: '开机之后是否还在过滤',
+        d: '从 7.12 起，除非同时开了「系统启动时打开 AdGuard」，AdGuard 开机后以被动闲置模式运行，要立刻过滤得开「在系统启动时启用过滤」。'
+      }
+    ]
+  },
+  {
+    id: 'mac',
+    label: 'AdGuard for Mac',
+    hint: '过滤器和用户规则都在 Filters 这一个面板里',
+    steps: [
+      {
+        t: '列表左下角的 +',
+        d: 'AdGuard → Filters 面板，点列表左下角的加号粘贴订阅地址，官方文档原话是 "To add a filter, click + in the lower left corner of the list"。'
+      },
+      {
+        t: '用户规则在同一屏',
+        d: 'Filters 面板往下就是 User rules，点加号建一条，右键菜单可以导入导出。临时放行加一条 @@||例子^ 就够，不必另订白名单。'
+      },
+      {
+        t: 'abp: 链接',
+        d: 'Mac 版知识库没有提到对 abp: 协议的处理，点了没反应属正常，走上面那个加号按钮更稳。'
+      }
+    ]
+  },
+  {
+    id: 'ios',
+    label: 'AdGuard for iOS',
+    hint: 'Safari 里走内容拦截器，Safari 外只有 DNS 过滤这一条路',
+    steps: [
+      {
+        t: 'Safari protection 按 URL 加',
+        d: '盾牌图标 → Safari protection → Filters → Custom 分类，按 URL 添加。这个分类默认是空的。'
+      },
+      {
+        t: 'Safari 之外只有 DNS 过滤',
+        d: '防护 → DNS protection → DNS filtering → DNS filters → Add a filter → 粘贴地址 → Next → Add。官方文档写明这里既能加自定义 DNS 过滤器也能加 hosts 文件，所以 FusionBlock-DNS.txt 和 hosts 导出都能挂上去。'
+      },
+      {
+        t: 'abp: 链接 iOS 版也接',
+        d: 'iOS 版更新日志里有 "Intercept abp:subscribe and subscribe.adblockplus.org URLs"，从 Safari 点上面的「一键添加」会跳到 AdGuard 里确认。'
+      },
+      {
+        t: '规则量受容器上限约束',
+        d: 'iOS 版把规则分成 General、Privacy、Social、Security、Custom、Other 六个内容拦截容器，iOS 15 起单个容器上限从 5 万条提到 15 万条，合计约 90 万条。AdGuard 官方同时注明：一起开太多过滤器反而会让拦截质量下降。'
+      },
+      {
+        t: '这些入口在免费版里没有',
+        d: '官方文档把自定义过滤器、安全过滤器、自定义 DNS 设置都列在付费功能里，和 AdGuard Pro 功能一致。'
+      }
+    ]
+  },
+  {
     id: 'home',
     label: 'AdGuard Home',
     hint: '跑在 NAS / 路由器上，覆盖局域网内所有设备',
@@ -48,7 +117,7 @@ const tabs = [
     steps: [
       {
         t: '在扩展的自定义过滤器里按 URL 添加',
-        d: 'uBlock Origin：设置 → 过滤器列表 → 自定义，导入订阅地址。'
+        d: 'uBlock Origin：设置 → 过滤器列表 → 自定义，导入订阅地址。AdGuard 扩展本身会拦截网页里的 abp:subscribe 链接，点上面的「一键添加」也能走通。'
       },
       {
         t: '注意效果边界',

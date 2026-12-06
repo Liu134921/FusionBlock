@@ -12,7 +12,6 @@ const props = defineProps({
   name: { type: String, default: '' }
 })
 
-const isMobile = ref(false)
 const copied = ref(false)
 let timer = null
 
@@ -32,19 +31,6 @@ const abpUrl = computed(
   () =>
     `abp:subscribe?location=${encodeURIComponent(props.url)}&title=${encodeURIComponent(props.name || props.title)}`
 )
-
-onMounted(() => {
-  try {
-    const ua = navigator.userAgent || ''
-    const touch = (navigator.maxTouchPoints || 0) > 0
-    const re = /Android|iPhone|iPod|Mobile|HarmonyOS|Windows Phone|BlackBerry|Opera Mini/i
-    const ipad =
-      /iPad/i.test(ua) || (/Macintosh/i.test(ua) && touch && window.innerWidth <= 1024)
-    isMobile.value = re.test(ua) || ipad
-  } catch (e) {
-    /* 识别失败保持桌面默认 */
-  }
-})
 
 async function copy() {
   const text = props.url
@@ -92,7 +78,7 @@ async function copy() {
     <p v-if="metaText" class="sub-meta">{{ metaText }}</p>
     <div class="sub-url">{{ url }}</div>
     <div class="sub-acts">
-      <a v-if="isMobile" class="sub-btn solid" :href="abpUrl">一键添加</a>
+      <a class="sub-btn solid" :href="abpUrl">一键添加</a>
       <button
         class="sub-btn ghost"
         :class="{ done: copied }"

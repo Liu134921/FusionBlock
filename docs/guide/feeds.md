@@ -2,6 +2,8 @@
 
 五条地址。全部走 `gh-proxy.org` 加速——国内直连 GitHub raw 基本拉不动。地址固定，内容每八小时自己变。手写例外已经并进主列表。
 
+卡片上的「一键添加」用的是 `abp:subscribe` 链接：Android 版、Windows 版（要在高级设置里开着「自动截取过滤器订阅 URL」）、iOS 版和 AdGuard 扩展都会接；Mac 版按「复制链接」再在 Filters 面板里贴地址。
+
 <SubscribeCard
   title="广告拦截"
   desc="主列表。横幅、开屏、贴片，元素隐藏也在里面。手写例外和误杀修复随这份下发。"

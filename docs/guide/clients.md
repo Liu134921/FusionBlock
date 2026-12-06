@@ -54,7 +54,7 @@ curl -L -o fusionblock-hosts \
   https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-hosts
 ```
 
-AdAway、Pi-hole 的块列表、路由器插件、本地 hosts 拼接都能直接用。36 万行这个量级会明显拖慢系统 hosts 文件的解析，路由器 / AdAway 这类专用消费端更合适。
+AdAway、Pi-hole 的块列表、路由器插件、本地 hosts 拼接都能直接用。AdGuard for iOS 的「DNS filters」这一栏官方写明既能加 DNS 过滤器也能加 hosts 文件，填这个地址就行。36 万行这个量级会明显拖慢系统 hosts 文件的解析，路由器 / AdAway 这类专用消费端更合适。
 
 ## 和 AdGuard 版的差别
 

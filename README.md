@@ -42,6 +42,8 @@
 
 ## 安装
 
+下面的订阅地址六个客户端通用，`abp:subscribe` 链接 Android / Windows / iOS / AdGuard 扩展都会拦截（Mac 版没写这个协议，按 URL 手动加）。
+
 ### AdGuard for Android
 
 1. 打开 AdGuard → 设置 → 过滤器 → 自定义过滤器
@@ -52,9 +54,21 @@
 
 首次加载 11 MB 的列表会卡几秒，AdGuard 建完缓存之后就正常了。
 
+### AdGuard for Windows
+
+设置 → 应用设置 → 高级设置，确认「自动截取过滤器订阅 URL」开着，点文档站的「一键添加」会直接弹出订阅确认框；手动路径是设置 → 应用设置 → 过滤器编辑器 → Custom 分类里按 URL 添加。`FusionBlock-DNS.txt` 走「防护 → DNS 保护」，Windows 版认 hosts 风格语法，拦截模式（REFUSED / NXDOMAIN / 自定义 IP）在高级设置里选。注意 7.12 起 AdGuard 开机后默认不自动过滤，得开「在系统启动时启用过滤」。
+
+### AdGuard for Mac
+
+Filters 面板，点列表左下角的 `+` 粘贴订阅地址。同一个面板往下就是 User rules，临时放行加一条 `@@||例子^` 即可。
+
+### AdGuard for iOS
+
+Safari 里：盾牌图标 → Safari protection → Filters → Custom 分类，按 URL 添加。Safari 外只有 DNS 过滤这一条路：防护 → DNS protection → DNS filtering → DNS filters → Add a filter → 粘贴地址 → Next → Add，这里既能挂 `FusionBlock-DNS.txt` 也能挂 hosts 导出。iOS 版按六个内容拦截容器分配规则，iOS 15 起单容器上限 15 万条。自定义过滤器和自定义 DNS 在 iOS 上属于付费功能。
+
 ### AdGuard Home
 
-过滤器 → DNS 黑名单 → 添加订阅地址，填同样的地址。跑在 NAS 或路由器上的话，再加一份 `FusionBlock-DNS.txt`。
+过滤器 → DNS 黑名单 → 添加订阅地址，填同样的地址。跑在 NAS 或路由器上的话，再加一份 `FusionBlock-DNS.txt`。Home 只读域名层，元素隐藏规则在它那里没有意义。
 
 ### 浏览器扩展版
 

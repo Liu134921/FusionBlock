@@ -1,7 +1,8 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 
-/* 与旧版文档一致：abp: 协议在桌面浏览器唤不起 AdGuard，只给移动端按钮 */
+/* Windows 版开了「自动截取过滤器订阅 URL」时会接 abp:subscribe 链接，
+   所以桌面也保留一键添加；同一份地址再给个复制按钮兜底（Mac / iOS 走按 URL 手动加）。 */
 const RAW = 'https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main'
 const PACKS = [
   { file: 'FusionBlock-Ads.txt', title: 'FusionBlock Ads', label: '主列表', solid: true },
@@ -11,9 +12,26 @@ const PACKS = [
 
 const isMobile = ref(false)
 const checked = ref(false)
+const copied = ref('')
 
+const url = (p) => `${RAW}/${p.file}`
 const abp = (p) =>
-  `abp:subscribe?location=${encodeURIComponent(`${RAW}/${p.file}`)}&title=${encodeURIComponent(p.title)}`
+  `abp:subscribe?location=${encodeURIComponent(url(p))}&title=${encodeURIComponent(p.title)}`
+
+function flash(key) {
+  copied.value = key
+  setTimeout(() => (copied.value = ''), 1800)
+}
+
+async function copyAll() {
+  const text = PACKS.map(url).join('\n')
+  try {
+    await navigator.clipboard.writeText(text)
+    flash('ok')
+  } catch (e) {
+    flash('fail')
+  }
+}
 
 onMounted(() => {
   try {
@@ -36,18 +54,23 @@ onMounted(() => {
       <span class="dot"></span>
       <span v-if="!checked">正在识别设备…</span>
       <span v-else-if="isMobile">
-        已识别为<b>移动设备</b> · 显示一键添加按钮</span>
-      <span v-else>已识别为<b>桌面设备</b> · 请到<a href="./feeds/">订阅地址</a>页复制链接</span>
+        已识别为<b>移动设备</b> · 下面的按钮直接唤起 AdGuard</span
+      >
+      <span v-else>
+        已识别为<b>桌面设备</b> · Windows 版和 AdGuard 扩展能直接接 abp: 链接，Mac 版用「复制三条地址」</span
+      >
     </div>
 
-    <div v-if="isMobile" class="oc-card">
+    <div class="oc-card">
       <div class="oc-head">
-        <h3 class="oc-title">手机上一键装</h3>
-        <span class="oc-pill">已识别移动端</span>
+        <h3 class="oc-title">{{ isMobile ? '手机上一键装' : '桌面版：先试一键，不行就复制' }}</h3>
+        <span class="oc-pill">{{ isMobile ? '已识别移动端' : '已识别桌面端' }}</span>
       </div>
       <p class="oc-desc">
-        点下面的按钮会直接唤起 AdGuard 的订阅确认框，确认即可。手写例外已经在主列表里。需要先装好 AdGuard for
-        Android。
+        按钮走的是 <code>abp:subscribe</code> 链接。Android 版和 AdGuard 扩展的更新日志里都写了会拦截
+        <code>abp:subscribe</code>；Windows 版要先开着「设置 → 应用设置 → 高级设置 → 自动截取过滤器订阅
+        URL」；Mac 版只写了「按 URL 添加」，点没反应就用右边那个按钮复制地址。手写例外已经在主列表里，前提是先装好
+        AdGuard。
       </p>
       <div class="oc-acts">
         <a
@@ -58,6 +81,9 @@ onMounted(() => {
           :href="abp(p)"
           >一键添加{{ p.label }}</a
         >
+        <button type="button" class="oc-btn copy" @click="copyAll">
+          {{ copied === 'fail' ? '复制失败，手动选' : copied === 'ok' ? '已复制三条地址' : '复制三条地址' }}
+        </button>
       </div>
     </div>
   </div>
@@ -154,6 +180,17 @@ onMounted(() => {
   color: var(--vp-c-text-1);
 }
 .oc-btn.ghost:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.oc-btn.copy {
+  background: var(--vp-c-bg);
+  border-color: var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+  font-family: inherit;
+  cursor: pointer;
+}
+.oc-btn.copy:hover {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
 }
