@@ -2,7 +2,7 @@
 
 规则本体是 AdGuard / Adblock Plus 语法。dnsmasq、hosts、Clash、Surge、Quantumult X 表达不了元素隐藏和路径规则，所以 CI 另外从 `FusionBlock-DNS.txt` 的域名层导出五份**纯域名**规则集。
 
-下载地址都在[地址与格式](./feeds)页：DNS 和 HOSTS 两组直接列在页面上，Clash / mihomo、Surge、Quantumult X 收在同页末尾的可展开分组里。这一页只讲各工具从哪里挂上去、以及和 AdGuard 版差在哪。
+下载地址都在[地址与格式](./feeds)页：DNS 和 HOSTS 两组直接列在页面上，Clash / mihomo、Surge、Quantumult X 收在同页末尾的可展开分组里。这一页只讲各工具从哪里挂上去、以及和 AdGuard 版差在哪。这些格式没有订阅协议，不像 AdGuard 那样填个地址就自动更新——只能改配置或者下文件，客户端不主动拉就得自己拉。
 
 ## 各工具挂在哪里
 

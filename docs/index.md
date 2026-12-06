@@ -35,6 +35,21 @@ features:
 
 微信、支付宝、淘宝、京东、B 站、抖音、网易云、高德这些服务的正常请求。每次构建前拿近五十个关键域名撞一遍，哪个子域被拦会写进报告。
 
+## 各客户端拦到哪
+
+五份列表叫 Ads / Privacy / Phishing / Annoyance / DNS，前四份靠元素隐藏拦页面里的横幅弹窗，DNS 那份是纯域名层。
+
+| 客户端 | 加哪几份 | 加在哪里 | 拦到哪 |
+|---|---|---|---|
+| AdGuard for Android | 五份都吃 | 设置 → 过滤器 → 自定义过滤器 | 网页 + App |
+| AdGuard for Windows | 前四份 + DNS | 过滤器编辑器；DNS 那份走「防护 → DNS 保护」 | 网页 + App |
+| AdGuard for Mac | 前四份 + DNS | Filters 面板左下角的 +；DNS 那份走 DNS 保护 | 网页 + App |
+| AdGuard for iOS | 前四份 + DNS、hosts | Safari protection → Filters；后两者进 DNS filters | Safari + DNS 层 |
+| AdGuard Home | 只吃 DNS 那份 | 过滤器 → DNS 黑名单 | 只有域名层 |
+| 浏览器扩展 | 前四份 | uBlock Origin / AdGuard 扩展的自定义过滤器 | 只有浏览器里 |
+
+AdGuard Home 只读域名层，`##` 元素隐藏在它那里没有意义；浏览器扩展只在浏览器里干活，App 内的广告看不到。桌面版和 Android 版才是完整覆盖面。步骤和地址见[安装](/guide/install)。
+
 ::: tip 其它客户端
 Clash / mihomo、Surge、Quantumult X、hosts、dnsmasq 拿不到 `##` 元素隐藏和路径规则，CI 从域名层另出五份导出，见[其它客户端](/guide/clients)。
 :::
