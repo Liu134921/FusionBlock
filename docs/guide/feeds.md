@@ -1,51 +1,21 @@
-# 订阅地址
+# 地址与格式
 
-五条地址。全部走 `gh-proxy.org` 加速——国内直连 GitHub raw 基本拉不动。地址固定，内容每八小时自己变。手写例外已经并进主列表。
+同一批规则给三种格式：**Adblock**（AdGuard 语法）、**DNS**（dnsmasq）、**HOSTS**。前两组的地址直接列在下面，代理客户端用的另外几种格式收在末尾的可展开分组里。
 
-卡片上的「一键添加」用的是 `abp:subscribe` 链接：Android 版、Windows 版（要在高级设置里开着「自动截取过滤器订阅 URL」）、iOS 版和 AdGuard 扩展都会接；Mac 版按「复制链接」再在 Filters 面板里贴地址。
+全部走 `gh-proxy.org` 加速 —— 国内直连 GitHub 基本拉不动。地址固定，内容每八小时自己变；手写例外已经并进主列表，没有单独的白名单。
 
-<SubscribeCard
-  title="广告拦截"
-  desc="主列表。横幅、开屏、贴片，元素隐藏也在里面。手写例外和误杀修复随这份下发。"
-  meta="292,865 行 · 10.6 MB"
-  name="FusionBlock Ads"
-  url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Ads.txt"
-/>
+<FormatLinks />
 
-<SubscribeCard
-  title="隐私追踪"
-  desc="基于 EasyPrivacy。统计埋点、跨站追踪脚本。"
-  meta="56,914 行 · 1.4 MB"
-  name="FusionBlock Privacy"
-  url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Privacy.txt"
-/>
+## 三种格式的差别
 
-<SubscribeCard
-  title="钓鱼站点"
-  desc="基于 malware-filter。仿冒登录页、诈骗域名。"
-  meta="40,573 行 · 1.9 MB"
-  name="FusionBlock Phishing"
-  url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Phishing.txt"
-/>
+| 格式 | 写法 | 谁吃它 | 拦得到什么 |
+|---|---|---|---|
+| Adblock | `\|\|域名^`，另有 `##` 元素隐藏、`@@` 例外 | AdGuard 全家、uBlock Origin、AdGuard 扩展 | 网页 + App，含页面里的横幅弹窗 |
+| DNS | `address=/域名/#` | dnsmasq、OpenWrt、SmartDNS | 只有域名层 |
+| HOSTS | `0.0.0.0 域名` | AdAway、Pi-hole、本地 hosts 拼接 | 只有域名层 |
 
-<SubscribeCard
-  title="页面骚扰元素"
-  desc="Cookie 横幅、订阅弹窗、社交按钮、底部固定条。以元素隐藏为主。"
-  meta="67,002 行 · 2.7 MB"
-  name="FusionBlock Annoyance"
-  url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Annoyance.txt"
-/>
-
-<SubscribeCard
-  title="DNS 加强"
-  desc="AdGuard DNS Filter、OISD Big、Peter Lowe、anti-AD 的域名层合并，36 万条纯域名。面向 AdGuard Home / DNS 这类跑在路由器或 NAS 上的场景。"
-  meta="365,554 行 · 8.2 MB"
-  name="FusionBlock DNS"
-  url="https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-DNS.txt"
-/>
+DNS 和 HOSTS 是把 DNS 包的域名层换个写法重出，域名数量一致（约 36 万条），内容不比 AdGuard 版多。AdGuard 版独有的是 `##` 元素隐藏和 `@@` 例外这两类：网页里的横幅、弹窗、贴片靠元素隐藏拦，误杀放行靠例外规则，那些在 hosts / rule-set 里没有对应语义，所以导出里没有。
 
 ::: tip 用 GitHub 原地址
-把前缀 `https://gh-proxy.org/` 去掉即可。如果加速站暂时不可用，可临时换用其他前缀（如 `https://ghfast.top/`、`https://gh-proxy.com/`），可信度自行斟酌。
+把前缀 `https://gh-proxy.org/` 去掉即可。加速站暂时不可用时，可临时换别的公共前缀（如 `https://ghfast.top/`、`https://gh-proxy.com/`），可信度自行斟酌。
 :::
-
-Clash / mihomo、Surge、Quantumult X、hosts 用的是另一批导出，见[其它客户端](./clients)。

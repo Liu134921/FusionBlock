@@ -68,6 +68,14 @@ def test_hosts_format(tmp_path):
     assert rules == ['0.0.0.0 a.com', '0.0.0.0 b.com']
 
 
+def test_dnsmasq_format(tmp_path):
+    src, out = make_src(tmp_path), str(tmp_path / 'dnsmasq.conf')
+    assert run('dnsmasq', src, out).returncode == 0
+    rules = [l for l in body(out) if l and not l.startswith('#')]
+    assert rules == ['address=/a.com/#', 'address=/b.com/#'], \
+        'dnsmasq 用 address=/域名/#，# 表示不给答案（NXDOMAIN），别写成固定 IP'
+
+
 def test_clash_is_yaml_rule_provider(tmp_path):
     src, out = make_src(tmp_path), str(tmp_path / 'clash.yaml')
     assert run('clash', src, out).returncode == 0

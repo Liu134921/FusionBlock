@@ -115,7 +115,7 @@ def main():
         for name, e in man.get('exports', {}).items():
             if e['from'] not in pkgs:
                 sys.exit('manifest.json: 导出 %s 引用了不存在的产物包 %s' % (name, e['from']))
-            if e['format'] not in ('hosts', 'clash', 'surge', 'qx'):
+            if e['format'] not in ('dnsmasq', 'hosts', 'clash', 'surge', 'qx'):
                 sys.exit('manifest.json: 导出 %s 的 format 不认识: %s' % (name, e['format']))
             print('%s\t%s\t%s\t%s' % (e['format'], out_name(e['from']),
                                       e['out'], e.get('title', 'FusionBlock')))

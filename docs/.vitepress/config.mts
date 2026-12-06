@@ -4,7 +4,7 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'FusionBlock',
   description:
-    '合并二十七份上游清单的中文 AdGuard 广告拦截规则：等价化简、误杀体检、每八小时自动重建。',
+    '合并二十八份上游清单的中文 AdGuard 广告拦截规则：等价化简、误杀体检、每八小时自动重建。',
   base: '/FusionBlock/',
   head: [
     // 图标换过一次（旧版是 F 字）。浏览器对 favicon 缓存极粘，链接带版本号强制刷新
@@ -19,7 +19,7 @@ export default defineConfig({
     logo: '/favicon.svg?v=2',
     nav: [
       { text: '指南', link: '/guide/install', activeMatch: '/guide/' },
-      { text: '订阅地址', link: '/guide/feeds' },
+      { text: '地址与格式', link: '/guide/feeds' },
       { text: '工作原理', link: '/dev/engine', activeMatch: '/dev/' },
       { text: '常见问题', link: '/guide/faq' }
     ],
@@ -27,8 +27,8 @@ export default defineConfig({
       {
         text: '指南',
         items: [
-          { text: '快速安装', link: '/guide/install' },
-          { text: '订阅地址', link: '/guide/feeds' },
+          { text: '安装', link: '/guide/install' },
+          { text: '地址与格式', link: '/guide/feeds' },
           { text: '其它客户端', link: '/guide/clients' },
           { text: '文件说明', link: '/guide/files' },
           { text: '更新机制', link: '/guide/updates' },

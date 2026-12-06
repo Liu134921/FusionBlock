@@ -14,7 +14,7 @@ const tabs = [
       },
       {
         t: '按 URL 添加你要的那几份',
-        d: 'Ads、Privacy、Phishing、Annoyance、DNS 各自独立，取哪几份由你定。地址在订阅地址页，手机上也能直接用上面的「一键添加」。'
+        d: 'Ads、Privacy、Phishing、Annoyance、DNS 各自独立，取哪几份由你定。地址在「地址与格式」页按三种格式分组列着，手机上长按复制即可。'
       },
       {
         t: '白名单不用单独订',
@@ -29,15 +29,15 @@ const tabs = [
   {
     id: 'windows',
     label: 'AdGuard for Windows',
-    hint: '桌面版认 abp: 订阅链接，也照样能按 URL 手动加',
+    hint: '桌面版没有手机端那种右下角加号，走过滤器编辑器',
     steps: [
       {
-        t: '一键添加在桌面版也是通的',
-        d: '「设置 → 应用设置 → 高级设置 → 自动截取过滤器订阅 URL」处于开启状态时，点上面「一键添加」，AdGuard 会自己检测到 abp:subscribe 链接并弹出添加窗口。'
+        t: '打开过滤器编辑器',
+        d: '「设置 → 应用设置 → 过滤器编辑器」，里面把过滤器分成 Ad Blocking、Privacy、Language-specific、Custom 等类，自己加的列表落在 Custom 里。'
       },
       {
-        t: '手动加走过滤器编辑器',
-        d: '「设置 → 应用设置 → 过滤器编辑器」把过滤器分成 Ad Blocking、Privacy、Language-specific、Custom 等类，自定义列表落在 Custom 里。五份地址和手机端一模一样。'
+        t: '按 URL 添加订阅',
+        d: '在 Custom 分类里粘贴「地址与格式」页复制来的地址，五份地址和手机端一模一样。'
       },
       {
         t: 'DNS 包接在 DNS 保护上',
@@ -61,10 +61,6 @@ const tabs = [
       {
         t: '用户规则在同一屏',
         d: 'Filters 面板往下就是 User rules，点加号建一条，右键菜单可以导入导出。临时放行加一条 @@||例子^ 就够，不必另订白名单。'
-      },
-      {
-        t: 'abp: 链接',
-        d: 'Mac 版知识库没有提到对 abp: 协议的处理，点了没反应属正常，走上面那个加号按钮更稳。'
       }
     ]
   },
@@ -80,10 +76,6 @@ const tabs = [
       {
         t: 'Safari 之外只有 DNS 过滤',
         d: '防护 → DNS protection → DNS filtering → DNS filters → Add a filter → 粘贴地址 → Next → Add。官方文档写明这里既能加自定义 DNS 过滤器也能加 hosts 文件，所以 FusionBlock-DNS.txt 和 hosts 导出都能挂上去。'
-      },
-      {
-        t: 'abp: 链接 iOS 版也接',
-        d: 'iOS 版更新日志里有 "Intercept abp:subscribe and subscribe.adblockplus.org URLs"，从 Safari 点上面的「一键添加」会跳到 AdGuard 里确认。'
       },
       {
         t: '规则量受容器上限约束',
@@ -117,7 +109,7 @@ const tabs = [
     steps: [
       {
         t: '在扩展的自定义过滤器里按 URL 添加',
-        d: 'uBlock Origin：设置 → 过滤器列表 → 自定义，导入订阅地址。AdGuard 扩展本身会拦截网页里的 abp:subscribe 链接，点上面的「一键添加」也能走通。'
+        d: 'uBlock Origin：面板的「过滤器列表」页最下方是自定义列表入口，粘贴订阅地址就能加。AdGuard 扩展也支持按 URL 添加自定义过滤器。'
       },
       {
         t: '注意效果边界',

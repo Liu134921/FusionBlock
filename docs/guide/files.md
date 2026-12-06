@@ -9,7 +9,7 @@
 | `FusionBlock-Phishing.txt` | 钓鱼与仿冒登录页 | 约 4.1 万行 / 1.9 MB |
 | `FusionBlock-Annoyance.txt` | Cookie 横幅、弹窗，以元素隐藏为主 | 约 6.7 万行 / 2.7 MB |
 | `FusionBlock-DNS.txt` | DNS 层纯域名，面向 AdGuard Home / DNS | 约 36.6 万行 / 8.2 MB |
-| `exports/…`（release 资产） | 同一批域名导成 Clash / Surge / Quantumult X / hosts | 约 36 万条 / 55 MB |
+| `exports/…`（release 资产） | 同一批域名导成 dnsmasq / hosts，另有 Clash / Surge / Quantumult X 的 rule-set | 约 36 万条 / 65 MB |
 
 ::: tip 没有单独的白名单
 手写例外（`tools/data/whitelist.txt` + `tools/data/cn_protect.txt`）作为构建输入直接并进各包的「例外规则」段，订了主列表就带着它们。误杀修复改的是这两个输入文件，随主列表下发，不用再加订阅。

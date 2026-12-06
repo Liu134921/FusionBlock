@@ -33,7 +33,7 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 | `tools/fetch_ci.sh` | 按 manifest 拉上游；任一份拉不到就整体中止 | 人 |
 | `tools/build.sh` | 按 manifest 出全部产物 + 体检 + 归拢 `reports/`，CI 与本地同一条路径 | 人 |
 | `tools/optimize.py` | 合并 / 去重 / 等价化简器，所有 optimize 类产物由它生成 | 人 |
-| `tools/export.py` | 域名层跨格式导出（hosts / clash / surge / qx），只认 `||纯域名^` | 人 |
+| `tools/export.py` | 域名层跨格式导出（dnsmasq / hosts / clash / surge / qx），只认 `||纯域名^` | 人 |
 | `tools/ruleformat.py` | 规则行格式判别（正则 + 域名归一），optimize 与体检共用 | 人 |
 | `tools/check_domains.py` | 关键服务体检，产出 `*-CHECK.txt`；加关键域名改这里的 `KEY` | 人 |
 | `tools/write_latest.py` | 生成 `latest.json` 构建摘要 | 人 |
@@ -44,7 +44,7 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 | `latest.json` | 最新构建摘要（版本/规模/体检），供徽章与文档站报告页读取 | **CI only** |
 | `FusionBlock-*.txt` | 产物，订阅地址已发布 | **CI only** |
 | `reports/` | 构建报告 | **CI only** |
-| `exports/` | 跨格式导出（约 55 MB）。**已 gitignore，不进历史**，由 build.yml 滚动上传到 `exports` release | **CI only** |
+| `exports/` | 跨格式导出（约 65 MB）。**已 gitignore，不进历史**，由 build.yml 滚动上传到 `exports` release | **CI only** |
 | `docs/` | VitePress 文档站源码，`deploy-docs.yml` 构建发布到 Pages | 人 |
 | `docs/public/enhance.user.js` | 配套用户脚本（构建后随站点发布） | 人 |
 
@@ -61,7 +61,7 @@ build.sh          ── optimize.py 出五个包 + -REPORT.txt，全部由 mani
                   内嵌）同样归到那一段，不另出独立白名单订阅
 check_domains.py  ── *-CHECK.txt 体检（哪些包跑，由 manifest 的 check 字段决定）
    ↓
-export.py         ── manifest 的 exports 段：DNS 包域名层 → hosts / clash / surge / qx
+export.py         ── manifest 的 exports 段：DNS 包域名层 → dnsmasq / hosts / clash / surge / qx
                     输出到 exports/（gitignore），build.yml 把它滚动传到 exports release
    ↓
 write_latest.py   ── 构建摘要（版本/规模/体检计数），供徽章与文档站 /dev/report 读取

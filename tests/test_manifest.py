@@ -119,10 +119,19 @@ def test_exports_are_buildable():
     assert len(rows) == len({r[2] for r in rows}), '导出目标路径重复'
     products = {'FusionBlock-%s.txt' % p for p in man('packages')}
     for fmt, src, dest, title in rows:
-        assert fmt in ('hosts', 'clash', 'surge', 'qx'), 'export.py 不认识格式 %s' % fmt
+        assert fmt in ('dnsmasq', 'hosts', 'clash', 'surge', 'qx'), 'export.py 不认识格式 %s' % fmt
         assert src in products, '导出源 %s 不是已声明的产物包' % src
         assert dest.startswith('exports/'), '导出文件统一放 exports/，别和订阅产物混在根目录'
         assert title
+
+
+def test_three_format_families():
+    """对外只讲三种格式：Adblock（产物本体）、DNS（dnsmasq）、HOSTS。
+
+    文档站的分组顺序按这个排，导出段少了 dnsmasq / hosts 就对不上号。
+    """
+    fmts = {l.split('\t')[0] for l in man('exports')}
+    assert {'dnsmasq', 'hosts'} <= fmts, 'DNS / HOSTS 两种格式必须各有导出'
 
 
 def test_derived_recipes_reference_declared_source():

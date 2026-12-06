@@ -1,6 +1,6 @@
 # FusionBlock
 
-> 一套给 AdGuard 用的中文广告拦截规则：合并二十七份上游清单，隐私、钓鱼、骚扰元素、DNS 各取专用源，去掉重复和会误伤常用服务的规则，每八小时自动重建。
+> 一套给 AdGuard 用的中文广告拦截规则：合并二十八份上游清单，隐私、钓鱼、骚扰元素、DNS 各取专用源，去掉重复和会误伤常用服务的规则，每八小时自动重建。
 
 **文档：<https://liu134921.github.io/FusionBlock/>** · **仓库：<https://github.com/Liu134921/FusionBlock>**
 
@@ -22,7 +22,7 @@
 
 不拦：微信、支付宝、淘宝、京东、B 站、抖音、网易云、高德这些常用服务的正常请求。每次构建前拿近五十个关键域名撞一遍，哪个子域被拦会写进报告。
 
-其它客户端：Clash / mihomo、Surge、Quantumult X、hosts 有单独的域名层导出，见[跨格式导出](#跨格式导出)。规则本体是 AdGuard / Adblock Plus 语法（`||域名^`、`@@` 例外、`##` 元素隐藏），元素隐藏和路径规则那部分在别家工具里没有对应语义，导出只保留域名层。
+三种格式对外：**Adblock**（就是上面这五份 AdGuard 语法列表）、**DNS**（dnsmasq 的 `address=/域名/#`）、**HOSTS**（`0.0.0.0 域名`）。Clash / mihomo、Surge、Quantumult X 用的 rule-set 也在同一批导出里，见[跨格式导出](#跨格式导出)。规则本体是 AdGuard / Adblock Plus 语法（`||域名^`、`@@` 例外、`##` 元素隐藏），元素隐藏和路径规则那部分在别家工具里没有对应语义，导出只保留域名层。
 
 ## 文件
 
@@ -42,7 +42,7 @@
 
 ## 安装
 
-下面的订阅地址六个客户端通用，`abp:subscribe` 链接 Android / Windows / iOS / AdGuard 扩展都会拦截（Mac 版没写这个协议，按 URL 手动加）。
+六个客户端都是「按 URL 加过滤器」，地址在下面「订阅地址」一节，复制粘贴即可。装完之后的差别和边界见文档站的[安装](https://liu134921.github.io/FusionBlock/guide/install.html)页。
 
 ### AdGuard for Android
 
@@ -56,7 +56,7 @@
 
 ### AdGuard for Windows
 
-设置 → 应用设置 → 高级设置，确认「自动截取过滤器订阅 URL」开着，点文档站的「一键添加」会直接弹出订阅确认框；手动路径是设置 → 应用设置 → 过滤器编辑器 → Custom 分类里按 URL 添加。`FusionBlock-DNS.txt` 走「防护 → DNS 保护」，Windows 版认 hosts 风格语法，拦截模式（REFUSED / NXDOMAIN / 自定义 IP）在高级设置里选。注意 7.12 起 AdGuard 开机后默认不自动过滤，得开「在系统启动时启用过滤」。
+设置 → 应用设置 → 过滤器编辑器 → Custom 分类里按 URL 添加，五份地址和手机端一样。`FusionBlock-DNS.txt` 走「防护 → DNS 保护」，Windows 版认 hosts 风格语法，拦截模式（REFUSED / NXDOMAIN / 自定义 IP）在高级设置里选。注意 7.12 起 AdGuard 开机后默认不自动过滤，得开「在系统启动时启用过滤」。
 
 ### AdGuard for Mac
 
@@ -76,7 +76,7 @@ Safari 里：盾牌图标 → Safari protection → Filters → Custom 分类，
 
 ## 订阅地址
 
-国内直连 GitHub 基本拉不动，所以下面给的是 `gh-proxy.org` 加速地址。地址固定，内容每八小时自己更新。
+这一节是 **Adblock 格式**（AdGuard 语法），DNS / HOSTS 两种格式见[跨格式导出](#跨格式导出)。国内直连 GitHub 基本拉不动，所以下面给的是 `gh-proxy.org` 加速地址。地址固定，内容每八小时自己更新。
 
 **广告拦截**
 ```
@@ -107,16 +107,17 @@ https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/mai
 
 ## 跨格式导出
 
-Clash / mihomo、Surge、Quantumult X、hosts 吃不了 AdGuard 语法里的元素隐藏和路径规则，所以 CI 另外从 `FusionBlock-DNS.txt` 的域名层导出四份纯域名规则集：
+dnsmasq、hosts、Clash / mihomo、Surge、Quantumult X 吃不了 AdGuard 语法里的元素隐藏和路径规则，所以 CI 另外从 `FusionBlock-DNS.txt` 的域名层导出五份纯域名规则集，DNS 与 HOSTS 两种格式各一份，代理客户端三种各一份：
 
 ```
+https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-dnsmasq.conf
+https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-hosts
 https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-clash.yaml
 https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-surge.list
 https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-quantumultx.list
-https://github.com/Liu134921/FusionBlock/releases/download/exports/fusionblock-hosts
 ```
 
-约 36 万条域名、四个文件合计 55 MB。它们**不进 git 历史**——每次构建重写 55 MB 会把仓库撑爆——而是滚动覆盖在同一个 release 资产上，地址固定。只导 `||域名^`：`##`、路径规则、带 `$修饰符` 的规则（含 `$badfilter`）、`@@` 例外都不导，所以网页里的横幅弹窗拦不到，误杀也没有就地放行通道。各工具的接法和取舍见文档站的[其它客户端](https://liu134921.github.io/FusionBlock/guide/clients.html)页。
+约 36 万条域名、五个文件合计 65 MB。它们**不进 git 历史**——每次构建重写 65 MB 会把仓库撑爆——而是滚动覆盖在同一个 release 资产上，地址固定。只导 `||域名^`：`##`、路径规则、带 `$修饰符` 的规则（含 `$badfilter`）、`@@` 例外都不导，所以网页里的横幅弹窗拦不到，误杀也没有就地放行通道。各工具的接法和取舍见文档站的[其它客户端](https://liu134921.github.io/FusionBlock/guide/clients.html)页。
 
 ## 更新
 
@@ -128,7 +129,7 @@ GitHub Actions 每八小时跑一次构建（北京时间 08:00 / 16:00 / 次日
 
 ## 上游源
 
-二十七份上游，外加手写例外：
+二十八份上游，外加手写例外：
 
 - [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) — Base / Mobile / Chinese / Social Media
 - [EasyList](https://easylist.to/) — 国际主规则
@@ -138,6 +139,7 @@ GitHub Actions 每八小时跑一次构建（北京时间 08:00 / 16:00 / 次日
 - [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)
 - [xinggsf/Adblock-Plus-Rule](https://github.com/xinggsf/Adblock-Plus-Rule) — 乘风规则
 - [banbendalao/ADgk](https://github.com/banbendalao/ADgk) — 国产安卓补充
+- [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) — AWAvenue 秋风广告规则，国内 App 开屏与 SDK 广告
 - [cjx82630/cjxlist](https://github.com/cjx82630/cjxlist) — CJX Annoyance
 - [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets) — Privacy / Unbreak
 - [OISD](https://oisd.nl/) — Small / Big

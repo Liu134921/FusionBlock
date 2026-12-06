@@ -16,7 +16,7 @@
 
 ## 能用在 Clash / Surge 上吗
 
-能，但只到域名层。CI 另外导出 Clash / mihomo、Surge、Quantumult X、hosts 四份纯域名规则集，接法和取舍见[其它客户端](./clients)。AdGuard 语法里的 `##` 元素隐藏、路径规则在这些格式里没有对应语义，导过去也不会有效果。
+能，但只到域名层。CI 另外导出 dnsmasq、hosts、Clash / mihomo、Surge、Quantumult X 五份纯域名规则集，地址见[地址与格式](./feeds)，接法和取舍见[其它客户端](./clients)。AdGuard 语法里的 `##` 元素隐藏、路径规则在这些格式里没有对应语义，导过去也不会有效果。
 
 ## 体检报告里的「关注」是误杀吗
 

@@ -7,15 +7,16 @@
 例外规则（`@@`）同理——hosts / rule-set 表达能力有限，反向放行做不干净，
 所以不导，宁可少拦也不放过用户。
 
-四种目标格式：
-  hosts   `0.0.0.0 a.com`                    —— AdAway / 各类 hosts 消费端
-  clash   mihomo / Clash rule-provider yaml  —— `DOMAIN-SUFFIX,a.com,REJECT`
-  surge   Surge rule-set                     —— `[Rule]` + `DOMAIN-SUFFIX,a.com,REJECT`
-  qx      Quantumult X filter                —— `[FILTER]` + `DOMAIN-SUFFIX,a.com,reject`
+五种目标格式，按用途分三档：
+  **DNS 层**  dnsmasq `address=/a.com/#`          —— dnsmasq / AdGuard Home 直读
+  **HOSTS**   hosts   `0.0.0.0 a.com`             —— AdAway / 各类 hosts 消费端
+  **代理侧**  clash   `DOMAIN-SUFFIX,a.com,REJECT`（mihomo rule-provider yaml）
+              surge   `DOMAIN-SUFFIX,a.com,REJECT`（rule-set，带 [Rule] 头）
+              qx      `DOMAIN-SUFFIX,a.com,reject`（filter，带 [FILTER] 头）
 
 用法：
-  python3 tools/export.py --format clash --in FusionBlock-DNS.txt \
-      --out exports/fusionblock-clash.yaml --title "FusionBlock DNS"
+  python3 tools/export.py --format dnsmasq --in FusionBlock-DNS.txt \
+      --out exports/fusionblock-dnsmasq.conf --title "FusionBlock DNS"
 
 排序输出，同一条源规则每次都得到同一行，diff 只反映真实变化。
 """
@@ -32,6 +33,7 @@ STAMP = os.environ.get('FB_STAMP') or datetime.now(
 
 # format -> (注释前缀, 头部行, 规则行模板)
 FORMATS = {
+    'dnsmasq': ('# ', '', 'address=/%s/#\n'),
     'hosts': ('# ', '', '0.0.0.0 %s\n'),
     'clash': ('# ', 'payload:\n', '  - DOMAIN-SUFFIX,%s,REJECT\n'),
     'surge': ('# ', '[Rule]\n', 'DOMAIN-SUFFIX,%s,REJECT\n'),

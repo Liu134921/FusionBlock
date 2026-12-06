@@ -43,12 +43,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # 跨格式导出约 55 MB，不进 git 历史 —— 滚动覆盖同一个 release 资产，
+          # 跨格式导出约 65 MB，不进 git 历史 —— 滚动覆盖同一个 release 资产，
           # 订阅地址永远指向 releases/download/exports/<文件>
           [ -n "$(ls -A exports 2>/dev/null)" ] || { echo 'no exports'; exit 0; }
           gh release view exports >/dev/null 2>&1 ||
             gh release create exports --title 'FusionBlock 跨格式导出' \
-              --notes 'Clash/mihomo、Surge、Quantumult X、hosts 规则集，每次构建覆盖，下载地址固定。'
+              --notes 'DNS（dnsmasq）、HOSTS，以及 Clash/mihomo、Surge、Quantumult X 规则集，每次构建覆盖，下载地址固定。'
           gh release upload exports exports/* --clobber
 
       - name: Commit

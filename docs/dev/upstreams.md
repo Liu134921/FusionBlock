@@ -12,6 +12,7 @@
 | [217heidai](https://github.com/217heidai/adblockfilters) | adblockfilters |
 | [xinggsf](https://github.com/xinggsf/Adblock-Plus-Rule) | 乘风补充规则 |
 | [ADgk](https://github.com/banbendalao/ADgk) | 国产安卓补充 |
+| [AWAvenue 秋风广告规则](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) | 国内 App 开屏与 SDK 广告 · Ads + DNS |
 | [CJX](https://github.com/cjx82630/cjxlist) | Annoyance 中文补充 |
 | [uBlock Origin](https://github.com/uBlockOrigin/uAssets) | uAssets · Privacy / Unbreak |
 | [OISD](https://oisd.nl/) | Small / Big |

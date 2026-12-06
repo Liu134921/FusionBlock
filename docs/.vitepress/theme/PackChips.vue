@@ -6,7 +6,7 @@ const packs = [
   {
     key: 'Ads',
     name: '广告拦截',
-    desc: '主列表。横幅、开屏、贴片，元素隐藏和手写例外都在里面。',
+    desc: '主列表。横幅、开屏、贴片，元素隐藏和手写例外都在里面，ADgk 与 AWAvenue 秋风已在其中。',
     meta: '292,865 行 · 10.6 MB'
   },
   {
@@ -36,8 +36,8 @@ const packs = [
   {
     key: 'exports',
     name: '跨格式导出',
-    desc: '同一批域名导成 Clash / Surge / Quantumult X / hosts 四种格式。',
-    meta: '36 万条 · 约 55 MB',
+    desc: '域名层另出 DNS / HOSTS 两种格式，Clash / Surge / Quantumult X 的 rule-set 也在同一批导出里。',
+    meta: '36 万条 · 约 65 MB',
     href: '../guide/clients'
   }
 ]
