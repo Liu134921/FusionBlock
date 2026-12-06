@@ -1,167 +1,33 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import { withBase } from 'vitepress'
-import { latest } from './useLatest'
+import { ADBLOCK, EXTRA_FORMATS, ITEMS, useCopy, useLive } from './links'
 
-/* 三种格式各一组，Adblock / DNS / HOSTS 直接展开，代理客户端的格式收在末尾的可展开分组里。
-   地址固定，内容每八小时随构建更新；组内行数实时读 latest.json。 */
-const RAW = 'https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/'
-const REL = 'https://github.com/Liu134921/FusionBlock/releases/download/exports/'
-
+/* Adguard / DNS / HOSTS 三组直接展开，代理客户端的 rule-set 收在末尾的可展开分组里 */
 const groups = [
   {
     id: 'adblock',
     name: 'AdGuard / Adblock 格式',
-    line: '写成 ||域名^，带 ## 元素隐藏和 @@ 例外。五份各管一段，覆盖面最全的一种。',
-    rows: [
-      {
-        label: 'FusionBlock Ads',
-        note: '主列表：横幅、开屏、贴片，手写例外在里面',
-        url: RAW + 'FusionBlock-Ads.txt',
-        key: 'Ads',
-        fallback: '303,621 行 · 10.86 MB'
-      },
-      {
-        label: 'FusionBlock Privacy',
-        note: '统计埋点、跨站追踪脚本',
-        url: RAW + 'FusionBlock-Privacy.txt',
-        key: 'Privacy',
-        fallback: '56,943 行 · 1.43 MB'
-      },
-      {
-        label: 'FusionBlock Phishing',
-        note: '仿冒登录页、诈骗域名',
-        url: RAW + 'FusionBlock-Phishing.txt',
-        key: 'Phishing',
-        fallback: '40,200 行 · 1.84 MB'
-      },
-      {
-        label: 'FusionBlock Annoyance',
-        note: 'Cookie 横幅、订阅弹窗、社交按钮',
-        url: RAW + 'FusionBlock-Annoyance.txt',
-        key: 'Annoyance',
-        fallback: '66,987 行 · 2.72 MB'
-      },
-      {
-        label: 'FusionBlock DNS',
-        note: '域名层加强，AdGuard Home / DNS 也吃这份',
-        url: RAW + 'FusionBlock-DNS.txt',
-        key: 'DNS',
-        fallback: '365,824 行 · 8.24 MB'
-      }
-    ]
+    line: '写成 ||域名^，带 ## 元素隐藏和 @@ 例外。四份各管一段，覆盖面最全。',
+    ids: ADBLOCK
   },
   {
-    id: 'dnsmasq',
+    id: 'dns',
     name: 'DNS 格式',
-    line: 'address=/域名/# 一行一个域名，dnsmasq、OpenWrt、SmartDNS 直接读。内容取自 DNS 包的域名层。',
-    rows: [
-      {
-        label: 'fusionblock-dnsmasq.conf',
-        note: '路由器 / NAS 上的 dnsmasq、OpenWrt、SmartDNS',
-        url: REL + 'fusionblock-dnsmasq.conf',
-        exp: 'dnsmasq',
-        fallback: '约 36 万条'
-      }
-    ]
+    line: '域名层那一包：AdGuard Home、AdGuard DNS、iOS 的 DNS filters 吃 AdGuard 语法这份，dnsmasq / OpenWrt / SmartDNS 吃 address=/域名/# 那份。同一批域名，两种写法。',
+    ids: ['DNS', 'dnsmasq']
   },
   {
     id: 'hosts',
     name: 'HOSTS 格式',
-    line: '0.0.0.0 域名，AdAway、路由器插件、本地 hosts 拼接。同一批域名层的另一种写法。',
-    rows: [
-      {
-        label: 'fusionblock-hosts',
-        note: 'AdGuard for iOS 的 DNS filters 一栏也能直接加它',
-        url: REL + 'fusionblock-hosts',
-        exp: 'hosts',
-        fallback: '约 36 万条 · 9.8 MB'
-      }
-    ]
+    line: '0.0.0.0 域名，给 AdAway、Pi-hole、本地 hosts 拼接。还是那批域名层的第三种写法。',
+    ids: ['hosts']
   }
 ]
 
-// 次要格式：默认收起，只在可展开菜单里出现
-const extras = [
-  {
-    label: 'Clash / mihomo',
-    note: 'rule-provider（yaml）',
-    url: REL + 'fusionblock-clash.yaml',
-    exp: 'clash',
-    fallback: '约 36 万条 · 15.68 MB'
-  },
-  {
-    label: 'Surge',
-    note: 'rule-set',
-    url: REL + 'fusionblock-surge.list',
-    exp: 'surge',
-    fallback: '约 36 万条 · 14.3 MB'
-  },
-  {
-    label: 'Quantumult X',
-    note: 'filter',
-    url: REL + 'fusionblock-quantumultx.list',
-    exp: 'qx',
-    fallback: '约 36 万条 · 14.3 MB'
-  }
-]
-
-const data = ref(null)
-onMounted(async () => {
-  const d = await latest()
-  if (d) data.value = d
-})
-
-function meta(row) {
-  const d = data.value
-  const f =
-    d && row.key && d.files && d.files[row.key]
-      ? d.files[row.key]
-      : d && row.exp && d.exports && d.exports[row.exp]
-        ? d.exports[row.exp]
-        : null
-  if (!f) return row.fallback
-  return f.lines.toLocaleString('en-US') + ' 行 · ' + f.mb + ' MB'
-}
-
+const { meta } = useLive()
+const { copied, copy } = useCopy()
 const more = ref(false)
-const copied = ref('')
-let timer = null
-
-async function copy(text) {
-  let ok = false
-  if (navigator.clipboard && window.isSecureContext) {
-    try {
-      await navigator.clipboard.writeText(text)
-      ok = true
-    } catch (e) {
-      /* 走降级 */
-    }
-  }
-  if (!ok) {
-    const ta = document.createElement('textarea')
-    ta.value = text
-    ta.style.position = 'fixed'
-    ta.style.top = '-1000px'
-    ta.setAttribute('readonly', '')
-    document.body.appendChild(ta)
-    ta.select()
-    try {
-      document.execCommand('copy')
-      ok = true
-    } catch (e) {
-      /* 放弃 */
-    }
-    document.body.removeChild(ta)
-  }
-  if (ok) {
-    copied.value = text
-    clearTimeout(timer)
-    timer = setTimeout(() => {
-      copied.value = ''
-    }, 1500)
-  }
-}
 </script>
 
 <template>
@@ -171,21 +37,21 @@ async function copy(text) {
         <h3 class="fl-title">{{ g.name }}</h3>
         <p class="fl-line">{{ g.line }}</p>
       </div>
-      <div class="fl-row" v-for="r in g.rows" :key="r.url">
+      <div class="fl-row" v-for="id in g.ids" :key="id">
         <div class="fl-info">
-          <span class="fl-name">{{ r.label }}</span>
-          <span class="fl-note">{{ r.note }}</span>
+          <span class="fl-name">{{ ITEMS[id].label }}</span>
+          <span class="fl-note">{{ ITEMS[id].note }}</span>
         </div>
-        <div class="fl-url">{{ r.url }}</div>
+        <div class="fl-url">{{ ITEMS[id].url }}</div>
         <div class="fl-side">
-          <span class="fl-meta">{{ meta(r) }}</span>
+          <span class="fl-meta">{{ meta(id) }}</span>
           <button
             type="button"
             class="fl-copy"
-            :class="{ done: copied === r.url }"
-            @click="copy(r.url)"
+            :class="{ done: copied === ITEMS[id].url }"
+            @click="copy(ITEMS[id].url)"
           >
-            {{ copied === r.url ? '已复制' : '复制链接' }}
+            {{ copied === ITEMS[id].url ? '已复制' : '复制链接' }}
           </button>
         </div>
       </div>
@@ -195,29 +61,29 @@ async function copy(text) {
       <button type="button" class="fl-toggle" :aria-expanded="more" @click="more = !more">
         <span class="fl-caret">{{ more ? '▾' : '▸' }}</span>
         <span class="fl-toggle-name">其它格式：Clash / mihomo、Surge、Quantumult X</span>
-        <span class="fl-toggle-hint">同样是 DNS 包的域名层，点开展开地址</span>
+        <span class="fl-toggle-hint">同样是那批域名层的 rule-set，点开展开地址</span>
       </button>
       <div v-show="more" class="fl-panel">
-        <div class="fl-row" v-for="r in extras" :key="r.url">
+        <div class="fl-row" v-for="id in EXTRA_FORMATS" :key="id">
           <div class="fl-info">
-            <span class="fl-name">{{ r.label }}</span>
-            <span class="fl-note">{{ r.note }}</span>
+            <span class="fl-name">{{ ITEMS[id].label }}</span>
+            <span class="fl-note">{{ ITEMS[id].note }}</span>
           </div>
-          <div class="fl-url">{{ r.url }}</div>
+          <div class="fl-url">{{ ITEMS[id].url }}</div>
           <div class="fl-side">
-            <span class="fl-meta">{{ meta(r) }}</span>
+            <span class="fl-meta">{{ meta(id) }}</span>
             <button
               type="button"
               class="fl-copy"
-              :class="{ done: copied === r.url }"
-              @click="copy(r.url)"
+              :class="{ done: copied === ITEMS[id].url }"
+              @click="copy(ITEMS[id].url)"
             >
-              {{ copied === r.url ? '已复制' : '复制链接' }}
+              {{ copied === ITEMS[id].url ? '已复制' : '复制链接' }}
             </button>
           </div>
         </div>
         <p class="fl-panel-foot">
-          这些格式接法各不相同，见<a class="fl-link" :href="withBase('/guide/clients.html')">其它客户端</a>。
+          各工具的挂法见<a class="fl-link" :href="withBase('/guide/clients.html')">其它客户端</a>。
         </p>
       </div>
     </section>
@@ -348,9 +214,6 @@ async function copy(text) {
   color: var(--vp-c-brand-1);
 }
 .fl-panel {
-  border-top: 1px solid var(--vp-c-divider);
-}
-.fl-panel .fl-row + .fl-row {
   border-top: 1px solid var(--vp-c-divider);
 }
 .fl-panel-foot {
