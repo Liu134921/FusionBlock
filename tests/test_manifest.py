@@ -113,6 +113,18 @@ def test_retired_products_stay_retired():
     assert all(p.get('builder', 'optimize') == 'optimize' for p in d['packages'].values())
 
 
+def test_exports_are_buildable():
+    rows = [l.split('\t') for l in man('exports')]
+    assert rows, 'manifest 里至少要声明一种跨格式导出'
+    assert len(rows) == len({r[2] for r in rows}), '导出目标路径重复'
+    products = {'FusionBlock-%s.txt' % p for p in man('packages')}
+    for fmt, src, dest, title in rows:
+        assert fmt in ('hosts', 'clash', 'surge', 'qx'), 'export.py 不认识格式 %s' % fmt
+        assert src in products, '导出源 %s 不是已声明的产物包' % src
+        assert dest.startswith('exports/'), '导出文件统一放 exports/，别和订阅产物混在根目录'
+        assert title
+
+
 def test_derived_recipes_reference_declared_source():
     d = m()
     for name, der in d['derived'].items():

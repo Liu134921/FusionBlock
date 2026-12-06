@@ -49,6 +49,16 @@ for pkg in "${checks[@]}"; do
   fi
 done
 
+echo '=== 跨格式导出'
+while IFS=$'\t' read -r fmt src dest title; do
+  if [ ! -s "$src" ]; then
+    echo "[$fmt] 源产物 $src 不在，跳过（只构建了子集？）"
+    continue
+  fi
+  echo "[$fmt] $src -> $dest"
+  python3 tools/export.py --format "$fmt" --in "$src" --out "$dest" --title "$title"
+done < <(python3 tools/manifest.py exports)
+
 echo '=== 报告归拢'
 mkdir -p reports
 mv -f ./*-REPORT.txt ./*-CHECK.txt reports/ 2>/dev/null || true

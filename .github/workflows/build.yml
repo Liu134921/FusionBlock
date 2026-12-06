@@ -17,7 +17,7 @@ permissions:
 # 构建口径全部在 tools/ 里：
 #   tools/manifest.json  上游地址 + 每个产物流包含哪些源（加源只改这一个文件）
 #   tools/fetch_ci.sh    按 manifest 拉上游，缺源即中止
-#   tools/build.sh       按 manifest 出七份产物 + 跑关键服务体检 + 归拢 reports/
+#   tools/build.sh       按 manifest 出全部产物 + 跑关键服务体检 + 生成跨格式导出 + 归拢 reports/
 #   tools/write_latest.py 生成 latest.json
 jobs:
   build:
@@ -38,6 +38,18 @@ jobs:
 
       - name: Write latest.json
         run: python3 tools/write_latest.py
+
+      - name: Publish exports
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # 跨格式导出约 55 MB，不进 git 历史 —— 滚动覆盖同一个 release 资产，
+          # 订阅地址永远指向 releases/download/exports/<文件>
+          [ -n "$(ls -A exports 2>/dev/null)" ] || { echo 'no exports'; exit 0; }
+          gh release view exports >/dev/null 2>&1 ||
+            gh release create exports --title 'FusionBlock 跨格式导出' \
+              --notes 'Clash/mihomo、Surge、Quantumult X、hosts 规则集，每次构建覆盖，下载地址固定。'
+          gh release upload exports exports/* --clobber
 
       - name: Commit
         run: |

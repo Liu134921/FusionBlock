@@ -88,6 +88,37 @@
     }
   },
 
+  "exports": {
+    "clash": {
+      "from": "DNS",
+      "format": "clash",
+      "out": "exports/fusionblock-clash.yaml",
+      "title": "FusionBlock DNS",
+      "note": "mihomo / Clash rule-provider：proxies 之外的 rules 里写 rule-providers 指向它"
+    },
+    "surge": {
+      "from": "DNS",
+      "format": "surge",
+      "out": "exports/fusionblock-surge.list",
+      "title": "FusionBlock DNS",
+      "note": "Surge rule-set（format=generic）"
+    },
+    "qx": {
+      "from": "DNS",
+      "format": "qx",
+      "out": "exports/fusionblock-quantumultx.list",
+      "title": "FusionBlock DNS",
+      "note": "Quantumult X filter"
+    },
+    "hosts": {
+      "from": "DNS",
+      "format": "hosts",
+      "out": "exports/fusionblock-hosts",
+      "title": "FusionBlock DNS",
+      "note": "hosts 格式，给 AdAway / 路由器 / 本地 hosts 拼接用"
+    }
+  },
+
   "dead_sources_note": [
     "easylist-downloads.adblockplus.org/easylist-cookie.txt   404（已改名，用 fanboy-cookiemonster 替代）",
     "filters.adtidy.org/extension/adguard-android/filters/15.txt   404（DNS filter 在 ublock 目录下）",

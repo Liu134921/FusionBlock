@@ -14,6 +14,7 @@ fetch_ci.sh（拉上游）和 build.sh（出产物）都通过这里取数，
   builder PKG       该包的构建方式
   args PKG          optimize.py 的参数，一行一个（不含 --outdir）
   out PKG           该包的产物文件名
+  exports           跨格式导出：format<TAB>源产物<TAB>目标路径<TAB>标题
   check             需要跑体检的包名
   note              打印已失效源备忘
 """
@@ -109,6 +110,15 @@ def main():
         argv = ['--in'] + [resolve(man, r, pkg) for r in p['sources']]
         argv += ['--name', out_name(pkg), '--title', p['title'], '--desc', p['desc']]
         emit(argv)
+
+    elif cmd == 'exports':
+        for name, e in man.get('exports', {}).items():
+            if e['from'] not in pkgs:
+                sys.exit('manifest.json: 导出 %s 引用了不存在的产物包 %s' % (name, e['from']))
+            if e['format'] not in ('hosts', 'clash', 'surge', 'qx'):
+                sys.exit('manifest.json: 导出 %s 的 format 不认识: %s' % (name, e['format']))
+            print('%s\t%s\t%s\t%s' % (e['format'], out_name(e['from']),
+                                      e['out'], e.get('title', 'FusionBlock')))
 
     elif cmd == 'builder':
         print(pkgs[sys.argv[2]].get('builder', 'optimize'))

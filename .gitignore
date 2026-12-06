@@ -4,3 +4,6 @@ __pycache__/
 node_modules/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
+# 跨格式导出（Clash/Surge/QX/hosts，约 55 MB）不进 git 历史，
+# 由 build.yml 滚动上传到 exports release，订阅地址指向那里
+exports/

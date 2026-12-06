@@ -39,7 +39,8 @@ def check_counts(path):
 
 
 def main():
-    pkgs = M.load()['packages']
+    man = M.load()
+    pkgs = man['packages']
     out = {n: os.path.join(M.ROOT, M.out_name(n)) for n in pkgs}
     missing = [os.path.basename(f) for f in out.values() if not os.path.isfile(f)]
     if missing:
@@ -54,6 +55,17 @@ def main():
                             M.out_name(name).rsplit('.', 1)[0] + '-CHECK.txt')
         if os.path.isfile(path):
             data['check'][name] = check_counts(path)
+
+    # 跨格式导出是次要产物：缺了不影响 latest.json（比如只构建了子集）
+    exports = {}
+    for name, e in man.get('exports', {}).items():
+        path = os.path.join(M.ROOT, e['out'])
+        if os.path.isfile(path):
+            exports[name] = {'lines': count_lines(path),
+                             'mb': round(os.path.getsize(path) / 1048576, 2),
+                             'from': e['from']}
+    if exports:
+        data['exports'] = exports
 
     with open(os.path.join(M.ROOT, 'latest.json'), 'w', encoding='utf-8') as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1)
