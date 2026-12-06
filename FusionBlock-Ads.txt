@@ -1,7 +1,7 @@
 ! Title: FusionBlock Ads
 ! Description: 广告拦截主列表：AdGuard官方三件 + EasyList + EasyList China + HaGeZi Light + 217heidai + xinggsf + ADgk + AWAvenue秋风 + CJX + uBlock Privacy + OISD Small + NextDNS推荐组合(StevenBlack/ad-wars/tiuxo) + Disconnect(ads/malvertising)，已去重化简，关键服务误杀已体检。手写例外（通用白名单 + cn_protect）已在列表内，误杀修复随本列表下发
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.07.0025
+! Version: 2026.12.07.0039
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -12691,7 +12691,7 @@
 @@||zxzja.com:*/Cloud/Down/$subdocument,stealth=referrer
 @@||zxzja.com:*/player-$subdocument,stealth=referrer
 
-! ===== 网络规则 (200447) =====
+! ===== 网络规则 (200453) =====
 
 http://www.ads.$third-party
 https://*.*/?$script,third-party,header=link:/<https:\/\/googleads\.g\.doubleclick\.net>;/,domain=nanai.tw|foodieteller.com|candylife.tw|uptogo.com.tw|pokemonhubs.com|free.com.tw|daybuy.tw
@@ -34170,6 +34170,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||amino-cn.com^
 ||aminopay.net^
 ||amiok.org^
+||amiqwtlfnnihi.space^
 ||amirhameed.com^
 ||amirprinkskineses.cyou^
 ||amisincar.casa^
@@ -54573,6 +54574,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||businesstoday.in/ad-blocker.html
 ||businessvideonews.com^
 ||busktraffic.com^
+||buskyoutgivecayuga.cyou^
 ||bussinessmeta.workers.dev^
 ||bussinessnoticemetaemail.workers.dev^
 ||bussmaisttregerg.cyou^
@@ -131294,6 +131296,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||mwsgvnkhfrlah.space^
 ||mwstats.net^
 ||mwt.net^
+||mwtivnzwynray.online^
 ||mwtwzzeyvnwdx.site^
 ||mwulwdmrqwvtz.com^
 ||mwumbd.com^
@@ -149814,6 +149817,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||prydic-conversions.appsflyersdk.com^
 ||prydic-inapps.appsflyersdk.com^
 ||prydic-launches.appsflyersdk.com^
+||prydpftqru.com^
 ||prydwen.gg/api/banners/
 ||prydwen.gg/api/v1/ping/
 ||pryerssnuffed.cyou^
@@ -156925,6 +156929,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||rimpleoopak.com^
 ||rimprrhipi.store^
 ||rimpudisla.store^
+||rimuxrfvvlnug.space^
 ||rinad.jp^
 ||rinagym.pl^
 ||rinaqnjh.in^
@@ -205669,6 +205674,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||xiexingcun.com/tyong.js
 ||xifatime.com^
 ||xifemoluvozetuleta.life^
+||xifepvbqbwc.com^
 ||xifj.applevacations.com^
 ||xifuquan.com^
 ||xigeng0375.com^
