@@ -32,8 +32,6 @@ def test_every_referenced_source_is_declared():
     for pkg, p in d['packages'].items():
         for ref in p.get('sources', []) + p.get('exception_sources', []):
             assert ref in known, '包 %s 引用了未声明的源 %s' % (pkg, ref)
-        for b in p.get('bases', []):
-            assert b in d['inputs'], '包 %s 的 base 必须是仓库内输入' % pkg
 
 
 def test_no_source_is_fetched_but_unused():
@@ -45,8 +43,7 @@ def test_fetch_list_covers_every_package_input():
     d = m()
     fetched = set(man('files'))
     for pkg, p in d['packages'].items():
-        argv = (man('args', pkg) if p.get('builder') == 'optimize'
-                else man('whitelist-args', pkg))
+        argv = man('args', pkg)
         for arg in argv:
             if arg.startswith('lists/'):
                 assert arg.split('/', 1)[1] in fetched, \
@@ -93,22 +90,27 @@ def test_packages_metadata():
             assert p.get('builder') == 'optimize', '%s 要体检就得是 optimize' % pkg
 
 
-def test_whitelist_package_wellformed():
+def test_hand_written_exceptions_feed_the_block_packages():
+    """手写例外不再有独立产物，只能作为源喂进拦截包 —— 漏接就等于误杀修复发不出去。"""
     d = m()
-    wl = [p for p in d['packages'].values() if p.get('builder') == 'whitelist']
-    assert len(wl) == 1, '白名单包应当只有一个'
-    argv = man('whitelist-args', 'Whitelist')
-    # 形如 --out <产物> (--base <手写例外路径>)*，不再捞任何上游 @@
-    assert argv[0] == '--out' and argv[1] == 'FusionBlock-Whitelist.txt'
-    pairs = argv[2:]
-    assert '--from' not in pairs, '白名单不再从上游捞 @@，exception_sources 应删掉'
-    assert pairs.count('--base') * 2 == len(pairs)
-    base_files = [pairs[i + 1] for i, v in enumerate(pairs) if v == '--base']
-    assert base_files == [d['inputs'][b]['file'] for b in wl[0]['bases']]
-    for f in base_files:
-        with open(os.path.join(ROOT, f), encoding='utf-8') as fh:
-            assert all(l.startswith(('!', '@@')) or not l.strip()
-                       for l in fh), '%s 里混进了拦截规则' % f
+    for name in ('whitelist', 'cn_protect'):
+        assert name in d['inputs'], '缺少手写例外输入 %s' % name
+        path = os.path.join(ROOT, d['inputs'][name]['file'])
+        with open(path, encoding='utf-8') as fh:
+            body = [l for l in fh if l.strip()]
+        assert all(l.startswith(('!', '@@', '[')) for l in body), \
+            '%s 里混进了拦截规则，手写例外只能是 @@' % name
+        carriers = [p for p, v in d['packages'].items() if name in v.get('sources', [])]
+        assert 'Ads' in carriers, '%s 没有进 Ads，误杀修复无处下发' % name
+
+
+def test_retired_products_stay_retired():
+    # FusionBlock-Whitelist.txt / FusionBlock-Extra-CN.txt 已下线，别再被构建出来
+    d = m()
+    assert set(d['packages']) == {'Ads', 'Privacy', 'Phishing', 'Annoyance', 'DNS'}
+    for dead in ('FusionBlock-Whitelist.txt', 'FusionBlock-Extra-CN.txt'):
+        assert not os.path.exists(os.path.join(ROOT, dead)), '%s 又出现了' % dead
+    assert all(p.get('builder', 'optimize') == 'optimize' for p in d['packages'].values())
 
 
 def test_derived_recipes_reference_declared_source():

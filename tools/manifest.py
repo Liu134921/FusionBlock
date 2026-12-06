@@ -15,7 +15,6 @@ fetch_ci.sh（拉上游）和 build.sh（出产物）都通过这里取数，
   args PKG          optimize.py 的参数，一行一个（不含 --outdir）
   out PKG           该包的产物文件名
   check             需要跑体检的包名
-  whitelist-args PKG  whitelist.py 的参数，一行一个
   note              打印已失效源备忘
 """
 import json
@@ -109,17 +108,6 @@ def main():
         p = pkgs[pkg]
         argv = ['--in'] + [resolve(man, r, pkg) for r in p['sources']]
         argv += ['--name', out_name(pkg), '--title', p['title'], '--desc', p['desc']]
-        emit(argv)
-
-    elif cmd == 'whitelist-args':
-        pkg = sys.argv[2]
-        p = pkgs[pkg]
-        argv = ['--out', out_name(pkg)]
-        for b in p['bases']:
-            argv += ['--base', man['inputs'][b]['file']]
-        if p.get('exception_sources'):
-            argv += ['--from'] + [os.path.join(LISTS, srcs[r]['file'])
-                                  for r in p['exception_sources']]
         emit(argv)
 
     elif cmd == 'builder':

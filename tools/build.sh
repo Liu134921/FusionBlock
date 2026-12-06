@@ -33,11 +33,6 @@ for pkg in "${targets[@]}"; do
       echo "=== $pkg"
       python3 tools/optimize.py "${argv[@]}" --outdir . $dry
       ;;
-    whitelist)
-      echo "=== $pkg"
-      mapfile -t argv < <(python3 tools/manifest.py whitelist-args "$pkg")
-      python3 tools/whitelist.py "${argv[@]}"
-      ;;
     *)
       echo "[$pkg] 未知 builder: $builder"; exit 1 ;;
   esac

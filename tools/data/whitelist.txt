@@ -1,6 +1,4 @@
-! Title: FusionBlock Whitelist
-! Description: 只装手写例外：通用白名单 + 经 DNS/HTTP 实证的国内服务保护。各拦截列表自带的例外（uBlock Unbreak、AdGuard / EasyList 内嵌 @@）留在各自列表的「例外规则」段，这里不复制。只放行，不拦截。
+! Title: FusionBlock 手写例外
+! Description: 手写通用放行规则。这份文件不单独发布成订阅列表，而是作为构建输入喂进 Ads / Annoyance / DNS，由 optimize.py 并进各包的「例外规则」段。只允许 @@，出现拦截规则就是 bug（tests/test_manifest.py 挡住）。
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.11.01
-! Expires: 1 days
 ! License: 手写例外，版权归 FusionBlock 项目；不含任何上游规则内容

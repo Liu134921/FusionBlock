@@ -15,7 +15,6 @@
     "heidai":             {"url": "raw://217heidai/adblockfilters/main/rules/adblockfilters.txt", "file": "heidai.txt", "group": "原有源"},
     "xinggsf":            {"url": "raw://xinggsf/Adblock-Plus-Rule/master/rule.txt", "file": "xinggsf.txt", "group": "原有源"},
     "unbreak":            {"url": "raw://uBlockOrigin/uAssets/master/filters/unbreak.txt", "file": "unbreak.txt", "group": "原有源", "note": "只为取 @@ 例外"},
-    "antiad":             {"url": "raw://privacy-protection-tools/anti-AD/master/anti-ad-adguard.txt", "file": "antiad.txt", "group": "原有源"},
     "EasyPrivacy":        {"url": "https://easylist.to/easylist/easyprivacy.txt", "file": "EasyPrivacy.txt", "group": "原有源"},
     "Phishing":           {"url": "https://malware-filter.gitlab.io/malware-filter/phishing-filter-ag.txt", "file": "Phishing.txt", "group": "原有源"},
 
@@ -50,23 +49,17 @@
   },
 
   "inputs": {
-    "whitelist":  {"file": "tools/data/whitelist.txt"},
-    "cn_protect": {"file": "tools/data/cn_protect.txt"}
+    "whitelist":  {"file": "tools/data/whitelist.txt", "note": "手写例外，作为源喂进拦截包，optimize.py 会把 @@ 写进产物「例外规则」段"},
+    "cn_protect": {"file": "tools/data/cn_protect.txt", "note": "国内关键服务实证保护，同上"}
   },
 
   "packages": {
     "Ads": {
       "builder": "optimize",
       "title": "FusionBlock Ads",
-      "desc": "广告拦截主列表：AdGuard官方三件 + EasyList + EasyList China + HaGeZi Light + 217heidai + xinggsf + ADgk + CJX + uBlock Privacy + OISD Small + NextDNS推荐组合(StevenBlack/ad-wars/tiuxo) + Disconnect(ads/malvertising)，已去重化简，关键服务误杀已体检",
+      "desc": "广告拦截主列表：AdGuard官方三件 + EasyList + EasyList China + HaGeZi Light + 217heidai + xinggsf + ADgk + CJX + uBlock Privacy + OISD Small + NextDNS推荐组合(StevenBlack/ad-wars/tiuxo) + Disconnect(ads/malvertising)，已去重化简，关键服务误杀已体检。手写例外（通用白名单 + cn_protect）已在列表内，误杀修复随本列表下发",
       "sources": ["adguard_base", "adguard_mobile", "adguard_chinese", "easylistchina", "hagezi_light", "heidai", "xinggsf", "easylist", "adgk", "cjx_annoyance", "ublock_privacy", "oisd_small", "stevenblack", "adwars", "tiuxo_ads", "disconnect_ads", "disconnect_malvert", "unbreak", "whitelist", "cn_protect"],
       "check": true
-    },
-    "Extra-CN": {
-      "builder": "optimize",
-      "title": "FusionBlock Extra CN",
-      "desc": "国内加强包：基于 anti-AD，误杀较多，默认不建议启用",
-      "sources": ["antiad"]
     },
     "Privacy": {
       "builder": "optimize",
@@ -92,11 +85,6 @@
       "desc": "DNS层加强拦截：AdGuard DNS Filter + OISD Big + Peter Lowe + anti-AD，建议仅 AdGuard Home/DNS 启用",
       "sources": ["adguard_dnsfilter", "oisd_big", "yoyo", "antiad_norm", "unbreak", "whitelist", "cn_protect"],
       "check": true
-    },
-    "Whitelist": {
-      "builder": "whitelist",
-      "comment": "只放行不拦截。只装手写例外（通用白名单 + cn_protect 实证保护）。各拦截列表自带的 @@（unbreak、AdGuard/EasyList 内嵌）由 optimize.py 写进各自列表的「例外规则」段，不在这里复制",
-      "bases": ["whitelist", "cn_protect"]
     }
   },
 
