@@ -1,14 +1,14 @@
 == 输入
-   域名规则 225855 / 路径规则 18670 / 例外 12682 / 元素隐藏 79466 / 未解析 10960
-   载入阶段：{'重复行': 183841, '域名归一': 581, '注释杂项': 4626, '超长丢弃': 35, 'scriptlet未映射': 358, 'scriptlet转换': 266, 'wildcard归一': 8, 'hosts归一': 84046}
+   域名规则 213196 / 路径规则 18678 / 例外 12688 / 元素隐藏 79527 / 未解析 10963
+   载入阶段：{'重复行': 166143, '域名归一': 634, '注释杂项': 4626, '超长丢弃': 35, 'scriptlet未映射': 358, 'scriptlet转换': 266, 'wildcard归一': 8, 'hosts归一': 84046}
 
 == 优化
-   祖先覆盖   -47161
-   修饰符冗余  -4118
+   祖先覆盖   -46815
+   修饰符冗余  -3970
    例外覆盖   -20
    危险宽泛   -11
    微信保护   -8
-   合计删除 51318，保留 193207（79.0%）
+   合计删除 50824，保留 181050（78.1%）
 
 == 样例
    [修饰符冗余]
@@ -21,10 +21,10 @@
    [祖先覆盖]
       ||xhvideo.saawsedge.com^   <-已由 ||saawsedge.com^ 覆盖
       ||desk.unlesscool.com^   <-已由 ||unlesscool.com^ 覆盖
-      ||xml.pops.gg^   <-已由 ||pops.gg^ 覆盖
       ||config.htplayground.com^   <-已由 ||htplayground.com^ 覆盖
       ||warp.media.net^   <-已由 ||media.net^ 覆盖
       ||hakurei.cdnbo.org^   <-已由 ||cdnbo.org^ 覆盖
+      ||cf.adxcel.com^   <-已由 ||adxcel.com^ 覆盖
    [危险宽泛]
       ||xyz^$third-party,xmlhttprequest,domain=usescarlet.com
       ||[::]^$third-party,domain=~0.0.0.0|~127.0.0.1|~[::1]|~[::]|~local|~localhost
@@ -48,18 +48,18 @@
       ||badjs.weixinbridge.com^
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
-   appsflyersdk.com                           8628 条
-   cloudfront.net                             1665 条
-   112.2o7.net                                1562 条
+   appsflyersdk.com                           2262 条
+   cloudfront.net                             1668 条
+   112.2o7.net                                1563 条
    us.intellitxt.com                          583 条
    122.2o7.net                                521 条
-   com.102.122.2o7.net                        427 条
-   a.run.app                                  420 条
+   com.102.122.2o7.net                        428 条
+   a.run.app                                  421 条
    eu.cc                                      402 条
    goatcounter.com                            309 条
    aws-prd.net                                292 条
    hitbox.com                                 290 条
-   goasrv.com                                 265 条
+   goasrv.com                                 266 条
    goaserv.com                                255 条
-   co.uk                                      232 条
-   web.app                                    216 条
+   co.uk                                      217 条
+   web.app                                    215 条

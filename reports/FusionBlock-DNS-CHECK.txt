@@ -1,5 +1,5 @@
 体检对象: FusionBlock-DNS.txt
-纯域名拦截 363338 个 / 路径类规则 302 条（路径类不参与判定）
+纯域名拦截 365981 个 / 路径类规则 302 条（路径类不参与判定）
 
 == 严重：整个域名被拦 (0)
    无
@@ -69,8 +69,9 @@
         ||lxcdn.dl.files.xiaomi.net^
         ||mlog.search.xiaomi.net^
         ||sec.resource.xiaomi.net^
-   [vivo] vivo.com  <- 1
+   [vivo] vivo.com  <- 2
         ||bhwkju.vivo.com^
+        ||data-es.vivo.com^
    [vivo] vivo.com.cn  <- 15
         ||brandadsstatic.vivo.com.cn^
         ||browser.vivo.com.cn^

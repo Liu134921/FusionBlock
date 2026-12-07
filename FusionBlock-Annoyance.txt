@@ -1,7 +1,7 @@
 ! Title: FusionBlock Annoyance
 ! Description: 页面骚扰元素：Cookie横幅、订阅弹窗、社交按钮（Fanboy Annoyance + Cookie Monster + AdGuard Social Media）
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.07.1428
+! Version: 2026.12.08.0527
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -1881,7 +1881,7 @@
 @@||zoominfo.com/_next/*/privacy-policy.json$~third-party
 @@||zqtk.net^$script,domain=wsj.com
 
-! ===== 网络规则 (2697) =====
+! ===== 网络规则 (2698) =====
 
 |https://$frame,3p,domain=series9.to,badfilter
 |https://$script,3p,domain=cloudvideo.tv,badfilter
@@ -2820,6 +2820,7 @@
 ||flashscore.fr^*/build/notifications.
 ||flashtalking.com^*.mp4$media,redirect-rule=noop-0.1s.mp3,domain=toggo.de
 ||flashtalking.com^*.mp4$rewrite=abp-resource:blank-mp4,domain=toggo.de,badfilter
+||flaxstar.mobi^$third-party
 ||flickr.com/badge_code$third-party
 ||flipboard.com/web/buttons/$third-party
 ||flipcard.bridged.media^$third-party
@@ -4581,7 +4582,7 @@
 ||ztat.net/pnl/consent-ui/latest/zalando/consent.js
 ||zyratalk.com/contractorschatbot/$media
 
-! ===== 元素隐藏 (60409) =====
+! ===== 元素隐藏 (60418) =====
 
 ###-CookieConsentContainer
 ###ACCETTA_COOKIES
@@ -33725,7 +33726,6 @@ ajc.com##.footer-wrapper
 ajinomoto.co.jp,meteoblue.com,wsj.com##.gdpr-message
 ajs-bw.de,kbaur-gmbh.com,tus-almena.de##.alertbanner
 ak-asya.com.tr##.dialog-type-lightbox
-ak.sv##.sub_socialMedia
 akaanseutu.fi,alueviesti.fi,kiuruvesilehti.fi,lempaala.ideapark.fi,lvs.fi,olutposti.fi,orivedensanomat.fi,pirkkalainen.fi,pirmediat.fi,radiosun.fi,shl.fi,urjalansanomat.fi,ylojarvenuutiset.fi#@##cookie_disclaimer
 akademia.nfz.gov.pl,app.gleek.io,atarim.gov.il,aviationweek.com,centar-tehnike.hr,creativeaccess.org.uk,digiseller.com,digiseller.me,globalrescue.com,lemmatechnologies.com,metallica.com,namal.co.il,oplata.info,partnerboost.com,phonemore.com,plati.market,qbitsemi.com,schmackarys.com,srilankan.com,sydsvenskan.se,taa-ankara.org.tr,tomba.io,umkc.edu,venngage.com##.gdpr
 akasaair.com#%#//scriptlet('cookie-remover', 'akasaairCookie', 'accepted')
@@ -34077,7 +34077,7 @@ altamuralife.it,andriaviva.it,bariviva.it,barlettaviva.it,bisceglieviva.it,biton
 altaprofits.com###notification
 altardstate.com,cacaushow.com.br,citizenwatch.com,helzberg.com,lac.sg,manyavar.com,mechanix.com,merkazod.co.il,michele.com###consent-tracking
 altchar.com##.js-share-article
-alte-apotheke-hamm.de,altkleiderspenden.de,delta4x4.com,fagron.de,ga-service.at,granfondo-cycling.com,harleybenton.com,harmtodt.com,jaeger-hausbetreuung.at,reinhold-keller.com,techtest.org###BorlabsCookieBox
+alte-apotheke-hamm.de,altkleiderspenden.de,delta4x4.com,fagron.de,ga-service.at,granfondo-cycling.com,harleybenton.com,harmtodt.com,jaeger-hausbetreuung.at,pressemonitor.de,reinhold-keller.com,techtest.org###BorlabsCookieBox
 altema.jp##.link-fixed
 altenberg-dom.de#@#div.cookieHolder
 alter-meierhof.de#%#//scriptlet('cookie-remover', 'cookieconsent', 'true', 'reload', '1')
@@ -34519,6 +34519,7 @@ ansa.it##.social-menu li.button-wrap
 ansa.it##.social-menu li.facebook
 ansa.it##.social-menu li.linkedin
 ansa.it##.social-menu li.twitter
+ansa.it##.socials-wrapper
 ansa.it##a.bt-share
 ansa.it,asianews.it,cacm.acm.org,californiacitynews.org,cnbctv18.com,consolecreatures.com,dailygrail.com,dmgmori.co.jp,ekathimerini.com,forza.nu,gbnews.com,gunsandammo.com,justapack.com,linuxlookup.com,porngem.com,thedebrief.org,thegrayzone.com,wbdg.org##.to-top
 ansalatina.com,disroot.org,onpulson.de,rand.org,sportwebsicilia.it##.social-button
@@ -39344,6 +39345,7 @@ confused.com,lanzaloe.com,threadstone.eu,wembleypark.com##.cookie-wall
 conhecimento.fgv.br,portal.fgv.br###fgv-lgpd
 coniaprofumi.com,ganassa.com,kd.fi,lindipendente.online,pulltaps.com,taskus.com##.wt-cli-cookie-bar-container
 connect.bein.com,connect.beinsports.com##._2xjUQo64nY9HqhaEoBZzQy
+connect.de##.footer_socialbar
 connect.justia.com###notification-banner-content
 connectgas.ru##[class^="cookieAgreement"]
 connpass.com##.side_social_area
@@ -41687,6 +41689,7 @@ ecuavisa.com##.boton_ws
 ecuavisa.com##.btn-compartir
 ecuavisa.com##.google-news
 ecuavisa.com##.social-menu
+ecuavisa.com##div[class^="styles_socialNetworkSection__"]
 ecufiles.com###EcufilesCookie
 ecwid.com,liberties.eu##.gdpr-window
 ed.ac.uk##uoe-consent
@@ -42471,6 +42474,7 @@ estendo.it##.jconfirm-cell
 estetika-novotna.cz###cookiesModal
 estrelando.com.br##.compartilhar-interna
 estrelando.com.br##.compartilhar-noticia
+estrelladigital.es##.sharrre-tools > div:not(.comments)
 estrid.com###onetrust-banner
 estudokids.com.br,radiorock.com.br,uai.com.br##.compartilhe
 esut.de##.whatsapp-promo
@@ -45072,6 +45076,7 @@ google.*##.nWi0wf.kDTz5c
 google.*##.obcontainer div.c63lMc
 google.*##.rbgrBd div[role="dialog"] > div[jsaction^="settings."] button[jsaction^="settings.useApp;"]
 google.*##body > div[style="min-height: 100%; display: none;"] + div[style="visibility: visible;"] > div[jsowner]
+google.*##div[id^="osuid_"][jsowner] > div[jscontroller] > div[class]:not([jsname]):has(> a[role="link"] svg[height="24px"] path[d^="M 0,0 14.029,76.396"][d$="30.288,1.831 L -67.63,0 Z"])
 google.*##mobile-promo
 google.*#?#div[data-hveid] > div[class*=" "] > div[class]:has(> div[role="button"] > div[class*=" "] span > svg > path[d^="M18 16.08c-"])
 google.*,grow.google###google-hats-survey
@@ -47744,6 +47749,7 @@ jingdaily.com#%#//scriptlet('cookie-remover', 'newsletter', 'true')
 jingukan.co.jp##.bfb_textBtn
 jinjibu.jp#$#.colored > li:not([class]) { display: none !important; }
 jinjibu.jp#?#.colored > p:contains(share)
+jinsholdings.com##.mantine-Group-root
 jinxxy.com##.grid > .relative:has(.block[href^="https://"])
 jiosaavn.com##.site-message-container
 jiotvforpcapkdownload.in##.q39N2hxEcontainer
@@ -49159,6 +49165,7 @@ lcpdfr.com##ul[data-controller$="sharelink"]
 lcpshop.net##.ulp-window-container
 lcsc.com##.v-footer
 ldplayer.net##.inline-flex:has(> button[aria-label="Поделиться"])
+ldplayer.net##div > div.inline-flex:has(> button[aria-label="Share"])
 le-querrien.com##.scroll-fix__inner
 leaddev.com##.article-meta__social
 leader-id.ru##.app-social-share
@@ -55509,6 +55516,7 @@ privacysavvy.com,university.gormtheold.net##.fixed
 privacywall.org###myModal
 privacywall.org##div[style="top:0;right:0;position:absolute"]
 privalia.com##.fixedBar
+private-banking-magazin.de##.smartIconShare
 private.com###disclaimer-dialog
 privateceller.es###accept_cookies_modal
 privatekeys.pw#%#//scriptlet('cookie-remover', 'cookie_consent_closed', '1')
@@ -59378,6 +59386,7 @@ sumaity.com##.p-building-share
 sumaity.com##.ui-btn-doubleLayout-wrapper
 sumatronic.ch###fupi_cookie_notice
 sumida-aquarium.com##.storyShareBlock
+sumida-aquarium.com##div[data-sns-bg-white]
 sunandseed.com###one-click-popup-13553372974531
 suncalc.org###shareD
 suncoastparts.com##.t-newsletter-form--container
@@ -60064,6 +60073,7 @@ telegraphindia.com##.astkysharebox
 telegraphindia.com##.followusbox
 telegraphindia.com##.stickyshare
 telehit.com,televisa.com##.Privacy
+telekom-mail.gr##.cookieModalPlugin
 telekom.com##a[title="Share"]
 telekom.hu###frame-modals
 telekom.hu##.sze2020-container

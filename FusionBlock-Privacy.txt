@@ -1,7 +1,7 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.07.1428
+! Version: 2026.12.08.0527
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -868,7 +868,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52486) =====
+! ===== 网络规则 (52488) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -9541,6 +9541,7 @@
 ||beewhispering.com^
 ||beforeitsnews.com/core/ajax/counter/count.php^
 ||beginnerpancake.com^
+||begoniaflora.com^
 ||behance.net/log
 ||behance.net/v2/logs
 ||behave.sn.at^
@@ -11134,7 +11135,6 @@
 ||channelwatcher.panda.tech^
 ||chaosmonitor.com^
 ||chaport.com/api/public/v1/stats/
-||character.ai/scripts/googlefc-config.js
 ||chargebee.com/api/internal/track_info_error
 ||chargecracker.com^
 ||charlotte-content.cresa.com^
@@ -17475,6 +17475,7 @@
 ||feppiu.systemaction.es^
 ||feqbqn.rent.com^
 ||feraciumus.com^$third-party
+||feralfop.com^
 ||ferank.fr^$third-party
 ||ferias.usj.es^
 ||fernomius.com^$third-party
@@ -19677,6 +19678,7 @@
 ||gridsum.com^$third-party
 ||gridsumdissector.com^$third-party
 ||gripcorn.com^
+||gritrig.com^
 ||grmtech.net^$third-party
 ||grn.openapp.link^
 ||grnext.crockpot-romania.ro^
@@ -19971,6 +19973,7 @@
 ||hdxdhu.zumnorde.de^
 ||he2d.com^$third-party
 ||headbandeau.com^
+||headfresher.com^
 ||headydegree.com^
 ||healflowers.com^
 ||healte.de^$third-party
@@ -40978,7 +40981,6 @@
 ||sohu.com/stat/
 ||soilcontent.com^
 ||soilphotos.com^
-||sojern.com^$third-party
 ||soko.ai^$third-party
 ||sokrati.com^$third-party
 ||sokutei.car2828.jp^
@@ -53380,7 +53382,7 @@ tweaktown.com#%#//scriptlet('abort-current-inline-script', 'decodeURI', 'QS02')
 usaa.com#%#//scriptlet('cookie-remover', 'GPC', '1', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
-! ===== 未解析 (3564) =====
+! ===== 未解析 (3565) =====
 
 $third-party,xmlhttprequest,domain=opensubtitles.org
 %2Fevent.gif%3F
@@ -56505,6 +56507,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /urchin.gif?
 /urchin.html?
 /urchin.js
+/us.list-manage.com^*?e=*&c2id=$image
 /usage/Clickstream?
 /usage/ReportEvent?
 /use1-track.atlassian.com/*
