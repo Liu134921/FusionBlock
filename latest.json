@@ -1,16 +1,16 @@
 {
- "version": "2026.12.07.0050",
+ "version": "2026.12.07.1428",
  "files": {
   "Ads": {
-   "lines": 303588,
-   "mb": 10.86
+   "lines": 296333,
+   "mb": 10.67
   },
   "Privacy": {
-   "lines": 56945,
+   "lines": 56948,
    "mb": 1.43
   },
   "Phishing": {
-   "lines": 40200,
+   "lines": 40136,
    "mb": 1.84
   },
   "Annoyance": {
@@ -18,7 +18,7 @@
    "mb": 2.72
   },
   "DNS": {
-   "lines": 365697,
+   "lines": 366088,
    "mb": 8.24
   }
  },
@@ -36,28 +36,28 @@
  },
  "exports": {
   "dnsmasq": {
-   "lines": 362484,
-   "mb": 10.83,
+   "lines": 362875,
+   "mb": 10.84,
    "from": "DNS"
   },
   "hosts": {
-   "lines": 362484,
+   "lines": 362875,
    "mb": 9.8,
    "from": "DNS"
   },
   "clash": {
-   "lines": 362485,
-   "mb": 15.67,
+   "lines": 362876,
+   "mb": 15.69,
    "from": "DNS"
   },
   "surge": {
-   "lines": 362485,
-   "mb": 14.29,
+   "lines": 362876,
+   "mb": 14.3,
    "from": "DNS"
   },
   "qx": {
-   "lines": 362485,
-   "mb": 14.29,
+   "lines": 362876,
+   "mb": 14.3,
    "from": "DNS"
   }
  }

@@ -1,5 +1,5 @@
 体检对象: FusionBlock-Ads.txt
-纯域名拦截 181209 个 / 路径类规则 18784 条（路径类不参与判定）
+纯域名拦截 173951 个 / 路径类规则 18789 条（路径类不参与判定）
 
 == 严重：整个域名被拦 (0)
    无
@@ -7,7 +7,7 @@
 == 关注：有子域被拦且不像广告 (20)
    [微信] weixin.qq.com  <- 1
         ||wetelemetry.weixin.qq.com^
-   [淘宝天猫] taobao.com  <- 43
+   [淘宝天猫] taobao.com  <- 42
         ||accscdn.m.taobao.com^
         ||acookie.taobao.com^
         ||acs4baichuan.m.taobao.com^
@@ -60,11 +60,11 @@
         ||dc.oppomobile.com^
         ||httpdns.ocloud.oppomobile.com^
         ||httpdns.push.oppomobile.com^
-   [小米] mi.com  <- 46
+   [小米] mi.com  <- 42
         ||a.hl.mi.com^
         ||api.jr.mi.com^
         ||at.tv.global.mi.com^
-   [小米] xiaomi.com  <- 71
+   [小米] xiaomi.com  <- 68
         ||a.market.xiaomi.com^
         ||a0.app.xiaomi.com^
         ||api.d.xiaomi.com^
@@ -76,10 +76,10 @@
         ||appstore-trace-h5sdk.vivo.com.cn^
         ||az.appstore.vivo.com.cn^
         ||brandadsstatic.vivo.com.cn^
-   [荣耀] hihonor.com  <- 7
+   [荣耀] hihonor.com  <- 6
         ||apm-ap.yun.hihonor.com^
         ||apm-eu.yun.hihonor.com^
-        ||apm-fr.yun.hihonor.com^
+        ||apm-ru.yun.hihonor.com^
 
 == 已知功能域：日志/监控网关特征 (1)
    [支付宝] alipay.com  子域 4 个
