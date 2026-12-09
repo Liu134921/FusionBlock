@@ -1,7 +1,7 @@
 ! Title: FusionBlock Annoyance
 ! Description: 页面骚扰元素：Cookie横幅、订阅弹窗、社交按钮（Fanboy Annoyance + Cookie Monster + AdGuard Social Media）
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.08.1758
+! Version: 2026.12.09.0940
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -1881,7 +1881,7 @@
 @@||zoominfo.com/_next/*/privacy-policy.json$~third-party
 @@||zqtk.net^$script,domain=wsj.com
 
-! ===== 网络规则 (2699) =====
+! ===== 网络规则 (2700) =====
 
 |https://$frame,3p,domain=series9.to,badfilter
 |https://$script,3p,domain=cloudvideo.tv,badfilter
@@ -2536,6 +2536,7 @@
 ||cookies.jeugdjournaal.nl^
 ||cookies.leadplace.fr^
 ||cookies.leavening.com^
+||cookies.lenus.io^
 ||cookies.lmt.lv^
 ||cookies.nos.nl^
 ||cookies.ptj.de^
@@ -4583,7 +4584,7 @@
 ||ztat.net/pnl/consent-ui/latest/zalando/consent.js
 ||zyratalk.com/contractorschatbot/$media
 
-! ===== 元素隐藏 (60430) =====
+! ===== 元素隐藏 (60439) =====
 
 ###-CookieConsentContainer
 ###ACCETTA_COOKIES
@@ -35003,6 +35004,8 @@ arukikata.co.jp##.popin
 arxiv.org##.bps-banner
 arylic.com##newsletter-popup
 arynews.tv###text-43
+arynews.tv##.google-share-wrapper
+arynews.tv##.header-social
 arzagagolf.it#@#div.v-cookie
 arzamas.academy##.course-gallery__item__share
 arzamas.academy##.simple-share
@@ -44071,6 +44074,7 @@ ftm.eu##.blockingOverlay
 ftm.eu##html:style(overflow: auto !important)
 ftm.eu#?#.trust-nugget-pp:has-text(Our journalism)
 ftz.pl###roar-alert-wrap
+fu-ne.co.jp##.mt-20[data-animation="fadein-up"]:has(a[href^="http://www.facebook.com/share.php?u="])
 fuck55.net##.bookshare
 fucker.com##.panel_link[onclick="$('#share').toggle();"]
 fudzilla.com###relatedarticleflyoutbx2
@@ -48857,6 +48861,8 @@ kyodo.co.jp,sansyu-pr.co.jp###page-top
 kyodonews.net##.article-sns
 kyodonewsprwire.jp##div[class*="snsarea"]
 kyohaku.go.jp###js-consentCookie
+kyoto-aquarium.com,sumida-aquarium.com##div[data-sns-bg-white]
+kyoto-jimin.jp##.news-detail-bottom > div.news-detail-bottom__left:has(> ul.news-detail-share)
 kyoto-seika.ac.jp##.p-shareSect
 kyoto-u.ac.jp###block-share-link-block
 kyotoanimation.co.jp#@#.socialmedia
@@ -52797,7 +52803,6 @@ newsmax.com###SMSbanner
 newsmax.com###nmsbma__container
 newsmaxbalkans.al,newsmaxbalkans.com,newsmaxpolska.pl##.app-social-box
 newsmaxbalkans.al,newsmaxbalkans.com,newsmaxpolska.pl##.single-news-share
-newsmed.pl,sammobile.com,doisongphapluat.com.vn,nuvid.tv,nexusmods.com,rusvideos.day,nuvid.com,m.vz.ru,zaycev.net,gentside.com,gentside.de,gentside.co.uk,gentside.com.br,maxisciences.com,ohmymag.com,ohmymag.de##.button-share
 newsnationnow.com##.site-header__signup
 newsnow.co.uk##.blocker
 newsnow.co.uk##.heading__share
@@ -53465,6 +53470,7 @@ nyctourism.com##.CookieConsentBanner_cookieContent__ueLwu
 nyctourism.com##.GlobalFooter_newsletterWrapper__esEla
 nydailynews.com,glamourmagazine.co.uk,wired.co.uk##.a-share
 nyit.edu##.tracking
+nyk.com##.stories-detail-social-share
 nymag.com,thecut.com,vulture.com##.text-form-wrapper
 nymag.com,vulture.com##.prev-next
 nypost.com##.floating-share
@@ -54654,6 +54660,7 @@ pernambucanas.com.br##.styles__CookieContent-sc-16mpd2a-0
 pernod-ricard.com###pr_age_gate
 perplexity.ai##button:has(> div > svg[data-icon="share"])
 perplexity.ai##div[class^="framer-"] > div[class^="framer-"]:has(> div[class^="framer-"] > div[style] > div[style^="border-radius:"] > svg)
+persol-serverworks.co.jp##.postShareBox
 personality-database.com#%#//scriptlet('set-constant', 'freestar.newAdSlots', 'trueFunc')
 perthnow.com.au##div[class*="-StyledSharing "]
 perthnow.com.au,thewest.com.au##.cookie-consent--GDPR
@@ -59397,7 +59404,6 @@ sumaity.com##.p-building-share
 sumaity.com##.ui-btn-doubleLayout-wrapper
 sumatronic.ch###fupi_cookie_notice
 sumida-aquarium.com##.storyShareBlock
-sumida-aquarium.com##div[data-sns-bg-white]
 sunandseed.com###one-click-popup-13553372974531
 suncalc.org###shareD
 suncoastparts.com##.t-newsletter-form--container
@@ -59956,6 +59962,9 @@ technical.city##.icons_share_in_content
 technik-museum.de###cmnstr-alert
 technik-museum.de##.cmnstr-button-hover
 techno-edge.net##div[class^="main-share-"]
+technobezz.com###tb-newsletter
+technobezz.com##.google-news-source-section
+technobezz.com##.tb-ps-follow
 technology.org###technology-org-application
 technologymagazine.com,fintechmagazine.com##div[class^="StickyArticleShare_"]
 technologynetworks.com###community-subscribe-container
@@ -64025,6 +64034,7 @@ wpolityce.pl#@#.icon-facebook-official
 wpr.org##.promotion-page-header
 wpr.org##.wp-block-wpr-promotion
 wpr.org##.wpr-injected-form
+wprost.pl,newsmed.pl,sammobile.com,doisongphapluat.com.vn,nuvid.tv,nexusmods.com,rusvideos.day,nuvid.com,m.vz.ru,zaycev.net,gentside.com,gentside.de,gentside.co.uk,gentside.com.br,maxisciences.com,ohmymag.com,ohmymag.de##.button-share
 wps.com#%#//scriptlet('cookie-remover', 'ga-disable-UA-126693142-3', 'true')
 wpx.net###wpx-cookie-agreement
 wpxi.com##[href="/mobile-apps/"]

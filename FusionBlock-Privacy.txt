@@ -1,11 +1,11 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.08.1758
+! Version: 2026.12.09.0940
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
-! ===== 例外规则 (860) =====
+! ===== 例外规则 (861) =====
 
 @@|http://r.i.ua/s?*&p*&l$image,domain=swordmaster.org
 @@||1.1.1.1/cdn-cgi/trace$xmlhttprequest,domain=myair.resmed.com|one.one.one.one
@@ -113,6 +113,7 @@
 @@||baidu.com/api/bidder/$domain=jump2.bdimg.com
 @@||bam.nr-data.net^$script,domain=kapwing.com
 @@||bam.nr-data.net^$xmlhttprequest,domain=abema.tv
+@@||bankrate.com/cohesion/cohesion-latest.min.js$script,domain=bankrate.com
 @@||bdash-cloud.com/recommend-script/$script,domain=junonline.jp
 @@||bdash-cloud.com/tracking-script/*/tracking.js$domain=junonline.jp
 @@||bgp.he.net/images/flags/*.gif?$image,~third-party
@@ -204,7 +205,7 @@
 @@||cmp.telerama.fr/js/telerama.min.js$~third-party
 @@||cnet.com/a/video-player/uvpjs-rv/$script,~third-party
 @@||codicefl.shinystat.com/cgi-bin/getserver.cgi?$script,domain=3bmeteo.com|quotidiano.net
-@@||cohesionapps.com/cohesion/$domain=bankrate.com|frontier.com
+@@||cohesionapps.com/cohesion/cohesion-latest.min.js$domain=frontier.com
 @@||cohesionapps.com/preamp/$subdocument,xmlhttprequest,domain=frontier.com
 @@||collect.igodigital.com/collect.js$domain=berkley-fishing.com|enoteca.co.jp|goodwillfinds.com|samash.com|viajeguanabara.com.br|vitalsource.com|wilsonparking.com.au
 @@||collections.archives.govt.nz/combo/*/gtag.js$script,~third-party
@@ -868,7 +869,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52498) =====
+! ===== 网络规则 (52506) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -7480,6 +7481,7 @@
 ||api.tblcontent.com*/log/
 ||api.tempmailvip.io.vn/api/track
 ||api.thefantazy.com/web-vitals
+||api.trackship.shipengine.com^
 ||api.transtore.app/api/v2/storefront/tracking
 ||api.tsc.ca/Tracking/v1/events/
 ||api.tv.de/*/tracking/
@@ -11403,6 +11405,7 @@
 ||click.instacartemail.com^
 ||click.kataweb.it^
 ||click.lenovo.com^
+||click.linkadx.com^
 ||click.lmbcustomersupport.com^
 ||click.mail.carousell.com^
 ||click.mail.thecarousell.com^
@@ -14903,6 +14906,7 @@
 ||dm-event.net^
 ||dm-target.fishersci.com^
 ||dm-target.thermofisher.com^
+||dm.slim01.jp^
 ||dm.smfl.jp^
 ||dm.syntelli.com^
 ||dmanalytics1.com^$third-party
@@ -20358,6 +20362,7 @@
 ||hostip.info^$third-party
 ||hot-count.com^$third-party
 ||hotel-marketing.hrs.com^
+||hotelcloset.com^
 ||hotels.com/api/bucketing/v1/evaluateExperimentsAndLog
 ||hotels.com/cl/data/omgpixel.json?
 ||hotels.com/tagging-client
@@ -20374,6 +20379,7 @@
 ||hottraffic.nl^$third-party
 ||hotwire.com/tagging-client
 ||house27.ch/counter/
+||houseahoy.com^
 ||housecrm.com.br/track/
 ||housewheels.com^
 ||houston-content.cresa.com^
@@ -20750,6 +20756,7 @@
 ||igorsgtest.branch.rocks^
 ||igpr.actonservice.com^
 ||igrid.org^
+||iguanaowners.com^
 ||iguazu.doordash.com^
 ||igxqyi.iese.edu^
 ||igyswj.sixt.it^
@@ -23804,6 +23811,7 @@
 ||landkarts.com^
 ||landlordspy.com^
 ||landrykling.actonservice.com^
+||landsizes.com^
 ||landstar.actonservice.com^
 ||landsuites.com^
 ||landuscooperative.actonservice.com^
@@ -37078,6 +37086,7 @@
 ||servcliente.marathon-sports-ec.com^
 ||servebom.com^$third-party
 ||serveipqs.com^$third-party
+||server.fuse.analytics-engine.com^
 ||server.japanbyrivercruise.com^
 ||server.olliehorn.com^
 ||server2.www1.dr.goldenserviceawards.net.jumia.co.ke^
@@ -53392,7 +53401,7 @@ tweaktown.com#%#//scriptlet('abort-current-inline-script', 'decodeURI', 'QS02')
 usaa.com#%#//scriptlet('cookie-remover', 'GPC', '1', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
-! ===== 未解析 (3565) =====
+! ===== 未解析 (3566) =====
 
 $third-party,xmlhttprequest,domain=opensubtitles.org
 %2Fevent.gif%3F
@@ -56027,6 +56036,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /showcounter.php
 /showhits.php?
 /shreddit/perfMetrics
+/sig/1?domain=
 /silveregg/js/cookie_lib.js
 /simple_reach.js
 /simtracker.min.js
