@@ -1,7 +1,7 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.09.0940
+! Version: 2026.12.10.0707
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -869,7 +869,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52506) =====
+! ===== 网络规则 (52512) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -5224,7 +5224,6 @@
 ||ablinksuni.a.grubhub.com^
 ||ablinksuni.a.seamless.com^
 ||ablsrv.com^$third-party
-||ablyft.com^$third-party
 ||abmail.info.amaro.com^
 ||abmail.peak.net^
 ||abmail.test.iheart.com^
@@ -17605,6 +17604,7 @@
 ||firurx.invia.hu^
 ||fishersfinds.com^
 ||fishing.daigostudio.com^
+||fishingheart.com^
 ||fishingrodsgalore.com^
 ||fishingtoolsbox.com^$redirect=noopjs,script
 ||fishki.net/counter/
@@ -18239,6 +18239,7 @@
 ||futureparty.com/nectar_analytics
 ||futureparty.com/page_view
 ||futureplc.com/push_metrics/
+||futureplc.engineering/v1/get-user-campaigns
 ||futuristicfifth.com^
 ||futuristicframe.com^
 ||futursalumnes.uic.es^
@@ -24053,6 +24054,7 @@
 ||lets.useflash.app^
 ||lets.watcho.com^
 ||letsdoeit.com/tracking/
+||letsruminate.com^
 ||letterboxtrail.com^$third-party
 ||letv.com/cloud_pl/
 ||letv.com/env/
@@ -24138,6 +24140,7 @@
 ||ligainsider.de/adblock-event/
 ||ligainsider.de/li-check
 ||lightboxcdn.com/static/identity.html
+||lighteatery.com^
 ||lightenafterthought.com^
 ||lighterthinnerstronger.fiber-line.com^
 ||lightminer.co^$third-party
@@ -25228,6 +25231,7 @@
 ||log-pq.shopfully.cloud^
 ||log-upload-os.hoyolab.com^
 ||log-upload-os.hoyoverse.com^
+||log.ablyft.com^
 ||log.adplex.co.kr^
 ||log.aimtell.com^
 ||log.aliyuncs.com^
@@ -26017,6 +26021,7 @@
 ||mapp.peacocks.co.uk^
 ||mapp.yesstyle.com^
 ||mapquest.com/logger
+||maptensor.com^
 ||maptrackpro.com/track/
 ||marblediscussion.com^
 ||marbleseeds.com^
@@ -34666,6 +34671,7 @@
 ||resetdigital.co^$third-party
 ||resetpassword.surepetcare.io^
 ||reshin.de^$third-party
+||resjscdn.com^
 ||resolution.taxdefensenetwork.com^
 ||resolver.msg.global.xiaomi.net.iberostar.com^
 ||resonantbrush.com^
