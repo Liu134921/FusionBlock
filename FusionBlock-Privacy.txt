@@ -1,7 +1,7 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.10.0707
+! Version: 2026.12.10.2112
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -869,7 +869,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52512) =====
+! ===== 网络规则 (52523) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -14144,6 +14144,7 @@
 ||dd.seloger.com^
 ||dd.selogerneuf.com^
 ||dd.viator.com^
+||dd.vinted.lt^
 ||dd6zx4ibq538k.cloudfront.net^
 ||ddioce.wolverine.com^
 ||dditscdn.com/*fingerprints
@@ -17370,6 +17371,7 @@
 ||fastenfather.com^
 ||fasterfineart.com^
 ||fasterjson.com^
+||fastertrain.com^
 ||fastfinch.co^
 ||fastgull.io^
 ||fastly-analytics.com^$third-party
@@ -18873,6 +18875,7 @@
 ||global.canon/00cmn/js/*/analytics-
 ||global.cphi-china.cn^
 ||global.fia-china.com^
+||global.ketchcdn.com/web/v2/log?
 ||global.localizecdn.com/api/lib/*.gif?
 ||global.raboag.com^
 ||global.ssl.fastly.net/native/
@@ -23291,6 +23294,7 @@
 ||k50.ru/tracker/
 ||k5a.io/?i=
 ||k5app.byjus.com^
+||k7v3q2.vinted.com^
 ||kaacsi.belvilla.nl^
 ||kabokc.webuy.com^
 ||kabu-sokuhou.com/js/cpv/
@@ -23925,6 +23929,7 @@
 ||leadintelligence.co.uk^$third-party
 ||leadium.com^$third-party
 ||leadlab.click^$third-party
+||leadlatte.com^
 ||leadliaison.com/tracking_engine/
 ||leadmanagement.leads360.com^
 ||leadmanagement.velocify.com^
@@ -24159,6 +24164,7 @@
 ||limepeal.com^
 ||limitowl.com^
 ||limone.iltrovatore.it^
+||limotrolley.com^
 ||lincoln-financial.lfd.com^
 ||lincolnfinancialgroup.lfg.com^
 ||line-scdn.net^*/line_tag/
@@ -25345,6 +25351,7 @@
 ||logrocket.io^$third-party
 ||logs-api.shoprunner.com^
 ||logs-ingester.prod.zuddl.com^
+||logs-ingress.svc.vinted.com^
 ||logs-partners.coupang.com^
 ||logs.51cto.com^
 ||logs.adplay.ru^
@@ -28197,6 +28204,7 @@
 ||metrics-dra.dt.hicloud.com^
 ||metrics-go.experian.com^
 ||metrics-ieeexplore.ieee.org^
+||metrics-ingress-web.svc.vinted.com^
 ||metrics-logger.spot.im^
 ||metrics-now.experian.com^
 ||metrics-target.siriusxm.com^
@@ -29470,6 +29478,7 @@
 ||metrics.viceroyhotelsandresorts.com^
 ||metrics.viega.de^
 ||metrics.vikingline.ee^
+||metrics.vinted.lt^
 ||metrics.virginatlantic.com^
 ||metrics.virginaustralia.com^
 ||metrics.virginmedia.com^
@@ -36318,6 +36327,7 @@
 ||seamlesssalon.com^
 ||seao.business.samsung.com^
 ||seaotterplay.com^
+||search-api.fie.future.net.uk/send_metrics
 ||search.anonymous.ads.brave.com^
 ||search.aol.com/beacon/
 ||search.brave.com/api/feedback$~third-party
@@ -42567,6 +42577,7 @@
 ||stated.io^$third-party
 ||stathat.com^$third-party
 ||stathound.com^$third-party
+||static-assets.vinted.com/datadome/
 ||static-fra.de^*/targeting.js
 ||static-fra.de^*/tracking.js
 ||static-od.com/setup/$third-party
