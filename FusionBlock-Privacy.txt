@@ -1,7 +1,7 @@
 ! Title: FusionBlock Privacy
 ! Description: 隐私追踪拦截：基于 EasyPrivacy，已去重化简
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.10.2112
+! Version: 2026.12.11.1556
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -869,7 +869,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52523) =====
+! ===== 网络规则 (52531) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -7434,6 +7434,7 @@
 ||api.fuck.education^
 ||api.gist.ai/v1/analytics/track
 ||api.gleap.io/sessions/ping
+||api.growi.io/api/v1/visits
 ||api.headliner.link/api/v1/b/receive
 ||api.heikeji.me/api/logs/check
 ||api.helloextend.com/mintsight
@@ -9598,6 +9599,7 @@
 ||bestpornsites.tv/i/js/extra/metrics.js
 ||bestpriceonly.com^
 ||bestshoesboot.com^
+||bestspoil.com^
 ||bestsportsbra.com^
 ||besucher.nona.de^
 ||besucherzaehler-counter.de^$third-party
@@ -9998,6 +10000,7 @@
 ||bonuscounter.de^$third-party
 ||book.londonsoundacademy.com^
 ||bookbeef.com^
+||bookbless.com^
 ||bookcabin.com/api/log-browser
 ||booking.com/87sduif98q3rijax
 ||booking.com/c360/v1/track
@@ -13054,6 +13057,7 @@
 ||customizejackets.com^
 ||cutecalculator.com^
 ||cutechin.com^
+||cutopals.com^
 ||cutsmarter.net^
 ||cux.io^$third-party
 ||cv-match.sharebase.jp^
@@ -30958,6 +30962,7 @@
 ||notion.so/api/v3/etClient
 ||notix.io^$third-party
 ||notmining.org^$third-party
+||notoneline.com^
 ||notrealcat.com^
 ||notyf.com/pixel/
 ||noundictionary.com^
@@ -31997,6 +32002,7 @@
 ||ournet-analytics.com^$third-party
 ||oursprivacy.com^$third-party
 ||ourstats.de^$third-party
+||oursustainable.com^
 ||out.information.maileva.com^
 ||out.velpa.pl^
 ||outal.origo.hu^
@@ -32742,6 +32748,7 @@
 ||pixel.biano.cz^
 ||pixel.biano.ro^
 ||pixel.blivenyc.com^
+||pixel.blokid.com^
 ||pixel.byspotify.com^
 ||pixel.clutter.com^
 ||pixel.coccoc.com^
@@ -47423,6 +47430,7 @@
 ||track.asiadragontrust.co.uk^
 ||track.atgstores.com^$third-party
 ||track.auckland.ac.nz^
+||track.aws.vaudit.com^
 ||track.bannedcelebs.com^
 ||track.bestbuy.ca^
 ||track.bestpornsites.tv^

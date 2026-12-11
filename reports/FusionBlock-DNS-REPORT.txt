@@ -1,13 +1,13 @@
 == 输入
-   域名规则 381169 / 路径规则 329 / 例外 1444 / 元素隐藏 536 / 未解析 447
-   载入阶段：{'注释杂项': 4, '重复行': 151050, 'scriptlet转换': 226, 'scriptlet未映射': 86}
+   域名规则 381100 / 路径规则 329 / 例外 1444 / 元素隐藏 536 / 未解析 447
+   载入阶段：{'注释杂项': 4, '重复行': 149695, 'scriptlet转换': 226, 'scriptlet未映射': 86}
 
 == 优化
-   祖先覆盖   -13755
+   祖先覆盖   -14953
    修饰符冗余  -185
    例外覆盖   -11
    微信保护   -8
-   合计删除 13959，保留 367539（96.3%）
+   合计删除 15157，保留 366272（96.0%）
 
 == 样例
    [祖先覆盖]
@@ -15,8 +15,8 @@
       ||curl.springinure.com^   <-已由 ||springinure.com^ 覆盖
       ||xml.pops.gg^   <-已由 ||pops.gg^ 覆盖
       ||go.mobisla.com^   <-已由 ||mobisla.com^ 覆盖
+      ||edge.xtriks.com^   <-已由 ||xtriks.com^ 覆盖
       ||go.gsrv.dev^   <-已由 ||gsrv.dev^ 覆盖
-      ||warp.media.net^   <-已由 ||media.net^ 覆盖
    [修饰符冗余]
       ||fixtures.onet.pl^$badfilter   <-已由 ||fixtures.onet.pl^ 覆盖
       ||bet.championat.com^$important   <-已由 ||bet.championat.com^ 覆盖
@@ -42,16 +42,16 @@
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
    actonservice.com                           2967 条
    web.app                                    2211 条
-   pages.dev                                  1968 条
+   pages.dev                                  2012 条
    firebaseapp.com                            1940 条
    cloudfront.net                             1645 条
    weebly.com                                 1168 条
-   r2.dev                                     1153 条
-   vercel.app                                 1103 条
+   r2.dev                                     1150 条
+   vercel.app                                 1102 条
    112.2o7.net                                920 条
    lovable.app                                759 条
-   eu.cc                                      544 条
+   eu.cc                                      523 条
    blogspot.com                               439 条
    net.mydays.de                              407 条
-   com.br                                     369 条
+   com.br                                     370 条
    close.futureisready.com                    356 条

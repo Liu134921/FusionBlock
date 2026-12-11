@@ -1,5 +1,5 @@
 体检对象: FusionBlock-DNS.txt
-纯域名拦截 367232 个 / 路径类规则 302 条（路径类不参与判定）
+纯域名拦截 365965 个 / 路径类规则 302 条（路径类不参与判定）
 
 == 严重：整个域名被拦 (0)
    无
@@ -49,7 +49,8 @@
         ||cgicol.amap.com^
         ||dualstack-cgicol.amap.com^
         ||dualstack-logs.amap.com^
-   [系统服务] coloros.com  <- 1
+   [系统服务] coloros.com  <- 2
+        ||apps.coloros.com^
         ||moa-upload-online.coloros.com^
    [系统服务] heytapmobi.com  <- 1
         ||conf-in.dc.heytapmobi.com^

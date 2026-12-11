@@ -1,14 +1,14 @@
 == 输入
-   域名规则 228260 / 路径规则 18701 / 例外 12690 / 元素隐藏 79608 / 未解析 10970
-   载入阶段：{'重复行': 184800, '域名归一': 582, '注释杂项': 4628, '超长丢弃': 35, 'scriptlet未映射': 362, 'scriptlet转换': 264, 'wildcard归一': 8, 'hosts归一': 91117}
+   域名规则 227626 / 路径规则 18701 / 例外 12688 / 元素隐藏 79613 / 未解析 10969
+   载入阶段：{'重复行': 185964, '域名归一': 583, '注释杂项': 4628, '超长丢弃': 35, 'scriptlet未映射': 362, 'scriptlet转换': 264, 'wildcard归一': 8, 'hosts归一': 91117}
 
 == 优化
-   祖先覆盖   -50839
-   修饰符冗余  -4113
-   例外覆盖   -20
+   祖先覆盖   -50299
+   修饰符冗余  -4137
+   例外覆盖   -19
    危险宽泛   -11
    微信保护   -8
-   合计删除 54991，保留 191970（77.7%）
+   合计删除 54474，保留 191853（77.9%）
 
 == 样例
    [修饰符冗余]
@@ -20,11 +20,11 @@
       ||cdn.adwebcode.gr^$third-party   <-已由 ||cdn.adwebcode.gr^ 覆盖
    [祖先覆盖]
       ||xhvideo.saawsedge.com^   <-已由 ||saawsedge.com^ 覆盖
-      ||desk.unlesscool.com^   <-已由 ||unlesscool.com^ 覆盖
       ||xml.pops.gg^   <-已由 ||pops.gg^ 覆盖
       ||config.htplayground.com^   <-已由 ||htplayground.com^ 覆盖
       ||warp.media.net^   <-已由 ||media.net^ 覆盖
       ||hakurei.cdnbo.org^   <-已由 ||cdnbo.org^ 覆盖
+      ||cf.adxcel.com^   <-已由 ||adxcel.com^ 覆盖
    [危险宽泛]
       ||xyz^$third-party,xmlhttprequest,domain=usescarlet.com
       ||[::]^$third-party,domain=~0.0.0.0|~127.0.0.1|~[::1]|~[::]|~local|~localhost
@@ -62,4 +62,4 @@
    goasrv.com                                 266 条
    goaserv.com                                255 条
    co.uk                                      231 条
-   web.app                                    216 条
+   web.app                                    214 条
