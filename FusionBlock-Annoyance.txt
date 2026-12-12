@@ -1,7 +1,7 @@
 ! Title: FusionBlock Annoyance
 ! Description: 页面骚扰元素：Cookie横幅、订阅弹窗、社交按钮（Fanboy Annoyance + Cookie Monster + AdGuard Social Media）
 ! Homepage: https://liu134921.github.io/FusionBlock/
-! Version: 2026.12.11.1556
+! Version: 2026.12.12.0915
 ! Expires: 7 days
 ! License: 各上游规则版权归原作者（AdGuard / EasyList / HaGeZi / 217heidai）
 
@@ -1880,7 +1880,7 @@
 @@||zoominfo.com/_next/*/privacy-policy.json$~third-party
 @@||zqtk.net^$script,domain=wsj.com
 
-! ===== 网络规则 (2699) =====
+! ===== 网络规则 (2700) =====
 
 |https://$frame,3p,domain=series9.to,badfilter
 |https://$script,3p,domain=cloudvideo.tv,badfilter
@@ -3071,6 +3071,7 @@
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=cwtv.com
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=damndelicious.net
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=digi24.ro,important
+||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=ekstrabladet.dk
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=mnetplus.world
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=root.cz
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=noopjs,domain=minishort.com
@@ -4582,7 +4583,7 @@
 ||ztat.net/pnl/consent-ui/latest/zalando/consent.js
 ||zyratalk.com/contractorschatbot/$media
 
-! ===== 元素隐藏 (60439) =====
+! ===== 元素隐藏 (60450) =====
 
 ###-CookieConsentContainer
 ###ACCETTA_COOKIES
@@ -32722,9 +32723,9 @@
 3d-foto.cz,eleven-sportswear.cz,flamantonlineshop.cz,karel.cz,lesgarconsfaciles.com,medikament.sk,mo-tools.cz,neviditelnepradlo.cz,norwayshop.cz,nutrimedium.com,onlinelekarna.cz,plavte.cz,purefiji.cz,sandratex.cz,silvini.cz,silvini.de,silvini.sk,ulevapronohy.cz,vitalvibe.eu,voda-zdarma.cz#%#//scriptlet('cookie-remover', 'DmCookiesAccepted', 'true', 'reload', '1')
 3dexperience.3ds.com##.gdpr-modal
 3dg-textile.bg,auto-onderdelen.nu##.cookie_holder
-3di.it,altor.ws,archeologiapreventiva.com,atleticariccardi.it,ausbildung-weltweit.de,axa-im-usa.com,axa-im.co.uk,axa-im.com,axa-im.com.sg,axa-im.de,axa-im.fr,axa-im.it,blauesaenger.de,bne-portal.de,bund.de,bvp.ie,capsugel.com,casius.be,cavanmonaghansciencefestival.ie,chalkandnotch.com,cwanylis.pl,decolight.gr,deutschlandstipendium.de,dshi-otradnoe.ru,duesselraum.de,e-businessconsulting.it,elortzabotika.com,erkanlitatilkoyu.com,fastdeal.pl,fight-academy.eu,foma.cz,foodex.fr,gmc-media.com,gtv.com.pl,guiral.es,juchheim-methode.de,juliaestetica.com,kazi-tani.com,labrit.es,lhv.ee,martinsbrunn.it,mecos.es,minihof-liebau.at,nalgeneiberia.com,nest34.com,nfz-lodz.pl,ofpr.info,onlinecourses.ooo,orange-immobilien.de,passau.de,piratescove.ie,pizza-diana.de,poettinger.at,polizei.de,primaria-soldanu.ro,pro-doma.cz,schleswig-holstein.de,schulzmuseum.org,skm.pkp.pl,smartclinic.hu,solymarhoteles.bookinweb.es,tehamatech.com,terre-emerse.it,traffiq.de,travebook.net,verfassungsschutz.de,webonallestimenti.it,wir-sind-bund.de,xn--bafg-7qa.de,zkbs-online.de##.mfp-bg
-3di.it,altor.ws,archeologiapreventiva.com,atleticariccardi.it,ausbildung-weltweit.de,axa-im-usa.com,axa-im.co.uk,axa-im.com,axa-im.com.sg,axa-im.de,axa-im.fr,axa-im.it,blauesaenger.de,bne-portal.de,bund.de,bvp.ie,capsugel.com,casius.be,cavanmonaghansciencefestival.ie,chalkandnotch.com,cwanylis.pl,decolight.gr,deutschlandstipendium.de,dshi-otradnoe.ru,duesselraum.de,e-businessconsulting.it,elortzabotika.com,erkanlitatilkoyu.com,fastdeal.pl,fight-academy.eu,foma.cz,foodex.fr,gmc-media.com,gtv.com.pl,guiral.es,juchheim-methode.de,juliaestetica.com,kazi-tani.com,labrit.es,lhv.ee,martinsbrunn.it,mecos.es,minihof-liebau.at,nalgeneiberia.com,nest34.com,nfz-lodz.pl,ofpr.info,onlinecourses.ooo,orange-immobilien.de,passau.de,piratescove.ie,pizza-diana.de,poettinger.at,polizei.de,primaria-soldanu.ro,pro-doma.cz,schleswig-holstein.de,schulzmuseum.org,skm.pkp.pl,smartclinic.hu,solymarhoteles.bookinweb.es,tehamatech.com,terre-emerse.it,traffiq.de,travebook.net,verfassungsschutz.de,webonallestimenti.it,wir-sind-bund.de,xn--bafg-7qa.de,zkbs-online.de##.mfp-wrap
-3di.it,altor.ws,archeologiapreventiva.com,atleticariccardi.it,ausbildung-weltweit.de,axa-im-usa.com,axa-im.co.uk,axa-im.com,axa-im.com.sg,axa-im.de,axa-im.fr,axa-im.it,blauesaenger.de,bne-portal.de,bund.de,bvp.ie,capsugel.com,casius.be,cavanmonaghansciencefestival.ie,chalkandnotch.com,cwanylis.pl,decolight.gr,deutschlandstipendium.de,dshi-otradnoe.ru,duesselraum.de,e-businessconsulting.it,elortzabotika.com,erkanlitatilkoyu.com,fastdeal.pl,fight-academy.eu,foma.cz,foodex.fr,gmc-media.com,gtv.com.pl,guiral.es,juchheim-methode.de,juliaestetica.com,kazi-tani.com,labrit.es,lhv.ee,martinsbrunn.it,mecos.es,minihof-liebau.at,nalgeneiberia.com,nest34.com,nfz-lodz.pl,ofpr.info,onlinecourses.ooo,orange-immobilien.de,passau.de,piratescove.ie,pizza-diana.de,poettinger.at,polizei.de,primaria-soldanu.ro,pro-doma.cz,schleswig-holstein.de,schulzmuseum.org,skm.pkp.pl,smartclinic.hu,solymarhoteles.bookinweb.es,tehamatech.com,terre-emerse.it,traffiq.de,travebook.net,verfassungsschutz.de,webonallestimenti.it,wir-sind-bund.de,xn--bafg-7qa.de,zkbs-online.de##body,html:style(overflow: auto !important; position: initial !important;)
+3di.it,altor.ws,archeologiapreventiva.com,atleticariccardi.it,ausbildung-weltweit.de,axa-im-usa.com,axa-im.co.uk,axa-im.com,axa-im.com.sg,axa-im.de,axa-im.fr,axa-im.it,blauesaenger.de,bne-portal.de,bund.de,bvp.ie,capsugel.com,casius.be,cavanmonaghansciencefestival.ie,chalkandnotch.com,cwanylis.pl,decolight.gr,deutschlandstipendium.de,dshi-otradnoe.ru,duesselraum.de,e-businessconsulting.it,elortzabotika.com,erkanlitatilkoyu.com,fastdeal.pl,fight-academy.eu,foma.cz,foodex.fr,gmc-media.com,gtv.com.pl,guiral.es,juchheim-methode.de,juliaestetica.com,kazi-tani.com,kinoundco.de,labrit.es,lhv.ee,martinsbrunn.it,mecos.es,minihof-liebau.at,nalgeneiberia.com,nest34.com,nfz-lodz.pl,ofpr.info,onlinecourses.ooo,orange-immobilien.de,passau.de,piratescove.ie,pizza-diana.de,poettinger.at,polizei.de,primaria-soldanu.ro,pro-doma.cz,schleswig-holstein.de,schulzmuseum.org,skm.pkp.pl,smartclinic.hu,solymarhoteles.bookinweb.es,tehamatech.com,terre-emerse.it,traffiq.de,travebook.net,verfassungsschutz.de,webonallestimenti.it,wir-sind-bund.de,xn--bafg-7qa.de,zkbs-online.de##.mfp-bg
+3di.it,altor.ws,archeologiapreventiva.com,atleticariccardi.it,ausbildung-weltweit.de,axa-im-usa.com,axa-im.co.uk,axa-im.com,axa-im.com.sg,axa-im.de,axa-im.fr,axa-im.it,blauesaenger.de,bne-portal.de,bund.de,bvp.ie,capsugel.com,casius.be,cavanmonaghansciencefestival.ie,chalkandnotch.com,cwanylis.pl,decolight.gr,deutschlandstipendium.de,dshi-otradnoe.ru,duesselraum.de,e-businessconsulting.it,elortzabotika.com,erkanlitatilkoyu.com,fastdeal.pl,fight-academy.eu,foma.cz,foodex.fr,gmc-media.com,gtv.com.pl,guiral.es,juchheim-methode.de,juliaestetica.com,kazi-tani.com,kinoundco.de,labrit.es,lhv.ee,martinsbrunn.it,mecos.es,minihof-liebau.at,nalgeneiberia.com,nest34.com,nfz-lodz.pl,ofpr.info,onlinecourses.ooo,orange-immobilien.de,passau.de,piratescove.ie,pizza-diana.de,poettinger.at,polizei.de,primaria-soldanu.ro,pro-doma.cz,schleswig-holstein.de,schulzmuseum.org,skm.pkp.pl,smartclinic.hu,solymarhoteles.bookinweb.es,tehamatech.com,terre-emerse.it,traffiq.de,travebook.net,verfassungsschutz.de,webonallestimenti.it,wir-sind-bund.de,xn--bafg-7qa.de,zkbs-online.de##.mfp-wrap
+3di.it,altor.ws,archeologiapreventiva.com,atleticariccardi.it,ausbildung-weltweit.de,axa-im-usa.com,axa-im.co.uk,axa-im.com,axa-im.com.sg,axa-im.de,axa-im.fr,axa-im.it,blauesaenger.de,bne-portal.de,bund.de,bvp.ie,capsugel.com,casius.be,cavanmonaghansciencefestival.ie,chalkandnotch.com,cwanylis.pl,decolight.gr,deutschlandstipendium.de,dshi-otradnoe.ru,duesselraum.de,e-businessconsulting.it,elortzabotika.com,erkanlitatilkoyu.com,fastdeal.pl,fight-academy.eu,foma.cz,foodex.fr,gmc-media.com,gtv.com.pl,guiral.es,juchheim-methode.de,juliaestetica.com,kazi-tani.com,kinoundco.de,labrit.es,lhv.ee,martinsbrunn.it,mecos.es,minihof-liebau.at,nalgeneiberia.com,nest34.com,nfz-lodz.pl,ofpr.info,onlinecourses.ooo,orange-immobilien.de,passau.de,piratescove.ie,pizza-diana.de,poettinger.at,polizei.de,primaria-soldanu.ro,pro-doma.cz,schleswig-holstein.de,schulzmuseum.org,skm.pkp.pl,smartclinic.hu,solymarhoteles.bookinweb.es,tehamatech.com,terre-emerse.it,traffiq.de,travebook.net,verfassungsschutz.de,webonallestimenti.it,wir-sind-bund.de,xn--bafg-7qa.de,zkbs-online.de##body,html:style(overflow: auto !important; position: initial !important;)
 3djuegos.com,3djuegos.lat,genbeta.com##.social-share-group
 3dmodelshare.org,3dzip.org#$#.mts-cl[id^="content-locker-"] { display: none !important; }
 3dmodelshare.org,3dzip.org#$#div[class][data-locker-id] { display: block !important; }
@@ -32865,6 +32866,7 @@
 7games.bet.br,betao.bet.br##.content-manager.popup-holder-f-bc.popup-holder-bc
 7gift.jp##.detailpage-sns
 7iber.com,africanews.com,animefenix2.tv,dailycaller.com,dailydispatch.co.za,iservices.pt,motherjones.com,novabh.tv,onet.pl,online-convert.com,rbth.com,theherald.co.za,timeslive.co.za##.social-container
+7info.ru##.ccp-banner
 7is7.com,criosweb.ro##.feed
 7jours.ca,clindoeil.ca,pesesurstart.com,silo57.ca,billie.ca,24heures.ca,salutbonjour.ca,lesacdechips.com##.social-sharing-bar
 7kanal.co.il##.stripe-social-webshare ~ div
@@ -36677,6 +36679,7 @@ biznews.com##div[class^="text-story-m_share_"]
 biznews.com,bridgemi.com,orbitaltoday.com,positive.news,propublica.org,sheets.works,tasteandtellblog.com,thenation.com##.cta
 biznews.com,ethanzuckerman.com,evreporter.com##.obfx-sharing
 biznews.com,opindia.com###custom_html-7
+bizocean.jp##.domain-sns-share__icons
 bizpacreview.com###enhancedtextwidget-2
 bizpacreview.com##.membership-appeal-bottom
 bizpacreview.com##.membership-appeal-top
@@ -38279,6 +38282,7 @@ cen.acs.org,trailspace.com###prefooter
 cencenelec.eu###GDPR-overlay
 cencenelec.eu###body,html:style(overflow: auto !important; position: initial !important;)
 cencenelec.eu##.GDPR-Popup
+cenoteka.rs##button[data-product-action="share"]
 censor.net###usage_notice
 censor.net##.block-share-link
 censor.net##.news-social-wrapp
@@ -44614,6 +44618,10 @@ getabstract.com##.notifybar
 getanchorgrid.com#%#//scriptlet('cookie-remover', 'ag_analytics_consent', 'declined')
 getaround.com##.js_cookie-consent
 getaround.com#@#.cookie-consent-modal
+getartcraft.com###start
+getartcraft.com##.grid > div.flex:has(> div + a[href="https://discord.gg/artcraft"])
+getartcraft.com##.min-w-0 > div.grid:has(> a[aria-label^="Share on"])
+getartcraft.com##a[href="https://discord.gg/artcraft"]:not(.text-muted)
 getblock.io##._getblock_ui_cookie_1m598_1
 getcoloringpages.com#@#.adsBlock
 getcomics.org##.post-footer-shr
@@ -45730,6 +45738,7 @@ headphonebar.com,jolinne.com##.fancybox-container
 headphonebar.com,jolinne.com##body:style(overflow: auto !important; position: initial !important;)
 headphonesbest.ru#?##article > div:not([class]):not([id]) > table > tbody > tr > td:has(> div > .likely)
 healio.com###healio-consent-overlay
+health-diet.ru##.mzr-cookie-notice
 health-platform.online##.css-8gx3yz
 health-platform.online##.css-um19vb
 health.clevelandclinic.org##.flex.gap-rem24px
@@ -47563,7 +47572,6 @@ izocam.com.tr###closePoliciesDiv
 izumi.jp###s_header[style="top: 84px;"]:style(top: 0 !important;)
 izumi.jp##html[data-smartbanner-original-margin-top="0"][style="margin-top: 84px;"]:style(margin-top: 0 !important;)
 j-cast.com###RC_follow
-j-cast.com###entry-content > .align-justify > .sticky-objects:has(> button.web-share-btn)
 j-cast.com##.view-share-modal
 j-cast.com#?##entry-content > div.align-justify:has(> div.align-inner-box > div.entry-share-btns)
 j-town.net##.entry-contents_share-list > a#facebook
@@ -53532,6 +53540,7 @@ obemdito.com.br,fdpbt.de,unian.info,unian.ua,unian.net##.share-mobile
 oberlo.com,shopify.com###dux-privacy
 oberpfalzecho.de##.actions__button--share
 obi.hu##.disc-cp
+objectiv.tv##.b-social
 obliviousinvestor.com,righto.com##.form-preview
 oborona.ru##.service-line
 obozrevatel.com##.newsFull_share
@@ -61381,6 +61390,7 @@ tonkosti.ru##.journal-subscribe
 tonyschocolonely.com##.cookie-notification-minimal
 toofab.com###sbnewsletter-signup-wrap
 toolbaz.com,emailregex.com##.a2a_kit > a[class^="a2a_button_"]
+tooldock.dev##div[aria-label="Cookie preferences"]
 tools.pdf24.org###sharePageSection
 tools.pdf24.org###shareSection
 tools.tracemyip.org##.addA.ad_header_cls_top_a
@@ -62666,6 +62676,7 @@ variat.com.ua##.null-instagram-feed
 varidee.de##.sbk-cookiehint-container
 variety.com##.c-gallery-vertical-featured-image__share-icons
 variety.com##^html > head > link[rel="canonical"]:not([href*="/video/"]):upward(1) > script[src*="connatix"]
+varlamov.me#?#div.article__section > button.article__section_button:has(> div.button__content > span.button__text:contains(Share))
 varlamov.ru##svg[data-icon="share"]
 varma.fi##.varma-footer-sticky
 varma.fi#%#//scriptlet('cookie-remover', 'varmafi_mandatory', 'true')
@@ -64117,6 +64128,7 @@ www.razer.com##body:style(overflow: auto !important; position: initial !importan
 www.reddit.com###configured-xpromo-blocking_xpromo_nsfw_blocking
 www.reddit.com###configured-xpromo-unrated_block
 www.reddit.com##.configured-xpromo-bottom-sheet
+www.reddit.com##.configured-xpromo-bottom-sheet-v2
 www.reddit.com,sh.reddit.com###main-content:has(>shreddit-title[title$="r/uBlockOrigin"])+#right-sidebar-container [data-slug="pdp_right_rail_related"]
 www.reddit.com,sh.reddit.com##community-highlight-card[subreddit-prefixed-name="r/uBlockOrigin"][src]:remove-attr(src)
 www.reddit.com,sh.reddit.com##in-feed-community-recommendations:is([subreddit-name="uBlockOrigin"],[subreddit-id="t5_37z6i"])

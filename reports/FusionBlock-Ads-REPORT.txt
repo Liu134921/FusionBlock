@@ -1,14 +1,14 @@
 == 输入
-   域名规则 227626 / 路径规则 18701 / 例外 12688 / 元素隐藏 79613 / 未解析 10969
-   载入阶段：{'重复行': 185964, '域名归一': 583, '注释杂项': 4628, '超长丢弃': 35, 'scriptlet未映射': 362, 'scriptlet转换': 264, 'wildcard归一': 8, 'hosts归一': 91117}
+   域名规则 228175 / 路径规则 18708 / 例外 12688 / 元素隐藏 79632 / 未解析 10972
+   载入阶段：{'重复行': 186536, '域名归一': 583, '注释杂项': 4628, '超长丢弃': 35, 'scriptlet未映射': 362, 'scriptlet转换': 264, 'wildcard归一': 8, 'hosts归一': 91117}
 
 == 优化
-   祖先覆盖   -50299
-   修饰符冗余  -4137
+   祖先覆盖   -50325
+   修饰符冗余  -4136
    例外覆盖   -19
-   危险宽泛   -11
+   危险宽泛   -12
    微信保护   -8
-   合计删除 54474，保留 191853（77.9%）
+   合计删除 54500，保留 192383（77.9%）
 
 == 样例
    [修饰符冗余]
@@ -26,12 +26,12 @@
       ||hakurei.cdnbo.org^   <-已由 ||cdnbo.org^ 覆盖
       ||cf.adxcel.com^   <-已由 ||adxcel.com^ 覆盖
    [危险宽泛]
+      ||xyz^$third-party,popup,domain=multiup.io
       ||xyz^$third-party,xmlhttprequest,domain=usescarlet.com
       ||[::]^$third-party,domain=~0.0.0.0|~127.0.0.1|~[::1]|~[::]|~local|~localhost
       ||cfd^$third-party,popup,domain=multiup.io
       ||click^$script,third-party,domain=upshrink.com
       ||*/soft.imtt.qq.com/browser/business/video/*.png?mkey=*&f=*&cip=*&proto=http$app=com.tencent.mtt
-      ||*/xlchannel.app2amlogic/RouteMsg
    [例外覆盖]
       ||speedtest.net^*/speedtest-config.php?x=$replace=/(<override>)[\s\S]*<\/override>/\$1<\/override>/,important   <-被 @@||speedtest.net^ 豁免
       ||speedtest.net^*/speedtest-config.php?x=$replace=/(<override>)[\s\S]*<\/override>/\$1<\/override>/   <-被 @@||speedtest.net^ 豁免
@@ -48,9 +48,9 @@
       ||badjs.weixinbridge.com^
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
-   appsflyersdk.com                           3260 条
+   appsflyersdk.com                           3383 条
    cloudfront.net                             1670 条
-   112.2o7.net                                1588 条
+   112.2o7.net                                1589 条
    eu.cc                                      678 条
    us.intellitxt.com                          583 条
    122.2o7.net                                533 条
