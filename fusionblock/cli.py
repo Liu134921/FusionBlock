@@ -23,7 +23,6 @@ from .cosmetic import merge_cosmetic
 from .lite import build_lite
 from .fetch import run_fetch
 from .manifest import Manifest, ManifestError
-from .mirrors import run_mirrors
 from .optimize import optimize
 from .output import atomic_write, render_product
 from .report import render_optimize
@@ -300,11 +299,6 @@ def cmd_all(args) -> int:
     return 0
 
 
-def cmd_mirrors(args) -> int:
-    run_mirrors(Path('.'), timeout=args.timeout, jobs=args.jobs)
-    return 0
-
-
 def cmd_manifest(args) -> int:
     from . import manifest_cli
     return manifest_cli.main(args.rest)
@@ -346,11 +340,6 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('--no-fetch', action='store_true', help='复用 lists/ 里已有文件')
     p.add_argument('--python', action='store_true', help='强制走 Python 实现，不用 Rust 核心')
     p.set_defaults(func=cmd_all)
-
-    p = sub.add_parser('mirrors', help='测公共反代，产出 mirrors.json')
-    p.add_argument('--timeout', type=int, default=8, help='单请求超时秒数')
-    p.add_argument('--jobs', type=int, default=8)
-    p.set_defaults(func=cmd_mirrors)
 
     p = sub.add_parser('manifest', help='兼容旧版 tools/manifest.py 的查询子命令')
     p.add_argument('rest', nargs=argparse.REMAINDER)

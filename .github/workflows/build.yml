@@ -52,11 +52,6 @@ jobs:
       - name: Syntax check
         run: ./core/target/release/fbcore syntax FusionBlock-*.txt
 
-      # 公共反代随时会挂，每轮实测一遍，给站点初筛出一批能连通的
-      - name: Probe mirrors
-        continue-on-error: true
-        run: python3 -m fusionblock mirrors --timeout 8
-
       - name: Commit
         run: |
           git config user.name 'Liu134921'

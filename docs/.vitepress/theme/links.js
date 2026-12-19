@@ -1,16 +1,15 @@
 import { ref } from 'vue'
-import { mirrorUrl } from './mirrors'
 import { latestSnapshot } from './useLatest'
 
-/* 列表元数据只在这里写一遍，安装页、列表页、首页都从这里取。
-   规模在构建时从 latest.json 内联。具体地址不写死——前缀由 mirrors.js
-   按当前网络实测选出，这里只记文件名。 */
+/* 地址与列表元数据只在这里写一遍，安装页、列表页、首页都从这里取。
+   规模在构建时从 latest.json 内联，静态值只做兜底。 */
+const RAW = 'https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/'
 
 export const ITEMS = {
   Ads: {
     name: '广告',
     label: 'FusionBlock Ads',
-    file: 'FusionBlock-Ads.txt',
+    url: RAW + 'FusionBlock-Ads.txt',
     key: 'Ads',
     tag: '必装',
     role: '广告拦截主列表',
@@ -20,7 +19,7 @@ export const ITEMS = {
   Privacy: {
     name: '隐私',
     label: 'FusionBlock Privacy',
-    file: 'FusionBlock-Privacy.txt',
+    url: RAW + 'FusionBlock-Privacy.txt',
     key: 'Privacy',
     tag: '建议',
     role: '隐私与追踪',
@@ -30,7 +29,7 @@ export const ITEMS = {
   Phishing: {
     name: '钓鱼',
     label: 'FusionBlock Phishing',
-    file: 'FusionBlock-Phishing.txt',
+    url: RAW + 'FusionBlock-Phishing.txt',
     key: 'Phishing',
     tag: '建议',
     role: '钓鱼与仿冒',
@@ -40,7 +39,7 @@ export const ITEMS = {
   Annoyance: {
     name: '骚扰',
     label: 'FusionBlock Annoyance',
-    file: 'FusionBlock-Annoyance.txt',
+    url: RAW + 'FusionBlock-Annoyance.txt',
     key: 'Annoyance',
     tag: '可选',
     role: '页面骚扰元素',
@@ -56,7 +55,7 @@ export const LITE = {
   Ads: {
     name: '广告 Lite',
     label: 'FusionBlock Ads Lite',
-    file: 'FusionBlock-Ads-Lite.txt',
+    url: RAW + 'FusionBlock-Ads-Lite.txt',
     key: 'Ads-Lite',
     tag: '低配',
     note: '只剩域名层。只收三份以上上游同时拦的域，或域名整段命中广告词的域。'
@@ -64,7 +63,7 @@ export const LITE = {
   Privacy: {
     name: '隐私 Lite',
     label: 'FusionBlock Privacy Lite',
-    file: 'FusionBlock-Privacy-Lite.txt',
+    url: RAW + 'FusionBlock-Privacy-Lite.txt',
     key: 'Privacy-Lite',
     tag: '低配',
     note: '只剩域名层，路径规则不出。'
@@ -72,7 +71,7 @@ export const LITE = {
   Phishing: {
     name: '钓鱼 Lite',
     label: 'FusionBlock Phishing Lite',
-    file: 'FusionBlock-Phishing-Lite.txt',
+    url: RAW + 'FusionBlock-Phishing-Lite.txt',
     key: 'Phishing-Lite',
     tag: '低配',
     note: '只剩域名层，路径级规则去掉。'
@@ -80,7 +79,7 @@ export const LITE = {
   Annoyance: {
     name: '骚扰 Lite',
     label: 'FusionBlock Annoyance Lite',
-    file: 'FusionBlock-Annoyance-Lite.txt',
+    url: RAW + 'FusionBlock-Annoyance-Lite.txt',
     key: 'Annoyance-Lite',
     tag: '低配',
     note: '域名层照留，元素隐藏只留不带域名的通用规则。'
@@ -98,7 +97,7 @@ export const SCRIPT = {
 }
 
 export function subscribeUrl(it) {
-  return 'abp:subscribe?location=' + encodeURIComponent(mirrorUrl(it.file)) +
+  return 'abp:subscribe?location=' + encodeURIComponent(it.url) +
     '&title=' + encodeURIComponent(it.label)
 }
 

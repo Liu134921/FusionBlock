@@ -1,17 +1,8 @@
 <script setup>
-import { onMounted } from 'vue'
 import { ADBLOCK, ITEMS, LITE, SCRIPT, subscribeUrl, useCopy, useLive } from './links'
-import { current, mirrorUrl, pick, testing } from './mirrors'
 
 const { meta } = useLive()
 const { copied, copy } = useCopy()
-
-/* 进页面先按你的网络测一轮，选中最快的那个线路；测完再把地址换过去 */
-onMounted(() => pick())
-
-function u(id, table = ITEMS) {
-  return mirrorUrl(table[id].file)
-}
 
 function urlParts(url) {
   const parts = url.split('/')
@@ -21,16 +12,6 @@ function urlParts(url) {
 
 <template>
   <div class="il-wrap">
-    <p class="il-mirror">
-      <span class="il-mirror-dot" :class="{ live: !testing }" aria-hidden="true"></span>
-      线路 <b>{{ current.name }}</b>
-      <template v-if="current.ms"> · {{ current.ms }} ms</template>
-      <template v-else> · 未测速</template>
-      <button type="button" class="il-mirror-retest" :disabled="testing" @click="pick()">
-        {{ testing ? '测速中…' : '重新测速' }}
-      </button>
-    </p>
-
     <section class="il" aria-label="Normal 四份">
       <header class="il-group">
         <span class="il-group-name">Normal</span>
@@ -51,14 +32,14 @@ function urlParts(url) {
         </header>
 
         <div class="il-url">
-          <code class="il-url-text"><template v-for="(part, i) in urlParts(u(id))" :key="i">{{ part }}<wbr></template></code>
+          <code class="il-url-text"><template v-for="(part, i) in urlParts(ITEMS[id].url)" :key="i">{{ part }}<wbr></template></code>
           <button
             type="button"
             class="il-copy"
-            :class="{ done: copied === u(id) }"
+            :class="{ done: copied === ITEMS[id].url }"
             :aria-label="'复制 ' + ITEMS[id].name + ' 地址'"
-            @click="copy(u(id))"
-          >{{ copied === u(id) ? '已复制' : '复制' }}</button>
+            @click="copy(ITEMS[id].url)"
+          >{{ copied === ITEMS[id].url ? '已复制' : '复制' }}</button>
         </div>
 
         <a class="il-add" :href="subscribeUrl(ITEMS[id])">
@@ -87,14 +68,14 @@ function urlParts(url) {
         </header>
 
         <div class="il-url">
-          <code class="il-url-text"><template v-for="(part, i) in urlParts(u(id, LITE))" :key="i">{{ part }}<wbr></template></code>
+          <code class="il-url-text"><template v-for="(part, i) in urlParts(LITE[id].url)" :key="i">{{ part }}<wbr></template></code>
           <button
             type="button"
             class="il-copy"
-            :class="{ done: copied === u(id, LITE) }"
+            :class="{ done: copied === LITE[id].url }"
             :aria-label="'复制 ' + LITE[id].label + ' 地址'"
-            @click="copy(u(id, LITE))"
-          >{{ copied === u(id, LITE) ? '已复制' : '复制' }}</button>
+            @click="copy(LITE[id].url)"
+          >{{ copied === LITE[id].url ? '已复制' : '复制' }}</button>
         </div>
 
         <a class="il-add" :href="subscribeUrl(LITE[id])">
@@ -136,53 +117,6 @@ function urlParts(url) {
 <style scoped>
 .il-wrap {
   margin: 20px 0 8px;
-}
-
-.il-mirror {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 12px;
-  font-size: 13px;
-  color: var(--vp-c-text-2);
-}
-
-.il-mirror b {
-  color: var(--vp-c-text-1);
-  font-weight: 600;
-}
-
-.il-mirror-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--vp-c-text-3);
-}
-
-.il-mirror-dot.live {
-  background: #40a02b;
-}
-
-.il-mirror-retest {
-  margin-left: 4px;
-  padding: 2px 8px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  background: transparent;
-  font-size: 12px;
-  color: var(--vp-c-text-2);
-  cursor: pointer;
-}
-
-.il-mirror-retest:hover:not(:disabled) {
-  color: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
-}
-
-.il-mirror-retest:disabled {
-  opacity: 0.6;
-  cursor: default;
 }
 
 .il {
