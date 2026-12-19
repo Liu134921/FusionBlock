@@ -1,6 +1,6 @@
 ! Title: FusionBlock Ads
 ! Description: 广告、开屏、视频贴片、追踪域。国内常见服务的误杀已经处理过
-! Version: test
+! Version: 2026.12.20.0327
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -14000,7 +14000,7 @@
 @@||zxzja.com:*/Cloud/Down/$subdocument,stealth=referrer
 @@||zxzja.com:*/player-$subdocument,stealth=referrer
 
-! ===== 网络规则 (420623) =====
+! ===== 网络规则 (420625) =====
 
 http://www.ads.$third-party
 https://*.*/?$script,3p,header=link:/<https:\/\/googleads\.g\.doubleclick\.net>;/,domain=nanai.tw|foodieteller.com|candylife.tw|uptogo.com.tw|pokemonhubs.com|free.com.tw|daybuy.tw
@@ -46034,6 +46034,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||aitradingsystems.org^
 ||aitrejydphpbl.website^
 ||aitsatho.com^
+||aittnhnvcxyos.website^
 ||aitugmtvcanxdh.com^
 ||aiuaraudkcpjp.online^
 ||aiugcacademy.com^
@@ -162333,6 +162334,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ftdownload.com^
 ||ftdpjbzkeprjhs.com^
 ||fteenfa.cc^
+||ftejkqxjtkgct.online^
 ||ftesywpao.com^
 ||ftffmwf.shop^
 ||ftflqcbjxbonu.space^
