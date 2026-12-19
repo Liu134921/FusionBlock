@@ -178,6 +178,11 @@ const ADG_SCRIPTLETS: [&str; 114] = [
     "trusted-suppress-native-method", "vwo", "wurfl", "xml-prune",
 ];
 
+/// 这个过程名是否在 AdGuard 脚本库里
+pub fn adg_scriptlet(name: &str) -> bool {
+    adg_has_scriptlet(name)
+}
+
 fn adg_has_scriptlet(name: &str) -> bool {
     ADG_SCRIPTLETS.iter().any(|x| *x == name)
 }
@@ -518,6 +523,11 @@ impl Parser {
 
     /// 归不了类的原样留着：AdGuard 解析器认得，动它反而改变语义
     fn keep_raw(&mut self, l: String) {
+        let head = l.split('$').next().unwrap_or("");
+        if head.contains(' ') || head.contains('\t') {
+            self.parsed.stats.add("注释杂项", 1);
+            return;
+        }
         self.parsed.raw.push(l);
     }
 
@@ -666,6 +676,10 @@ impl Parser {
             if let Some(m) = dom_path_re().captures(&body) {
                 let rest = m.get(2).map(|x| x.as_str()).unwrap_or("");
                 let (path, mods) = split_tail_modifiers(rest);
+                if path.chars().any(|c| c.is_whitespace()) {
+                    self.parsed.stats.add("注释杂项", 1);
+                    return false;
+                }
                 let d = norm_host(&m[1]);
                 let raw = l.clone();
                 self.add_path(&d, &path, mods, &raw, is_exc, source);
@@ -682,6 +696,10 @@ impl Parser {
                 if host.contains('.') {
                     let rest = &body[m.get(0).unwrap().end()..];
                     let (path, mods) = split_tail_modifiers(rest);
+                    if path.chars().any(|c| c.is_whitespace()) {
+                        self.parsed.stats.add("注释杂项", 1);
+                        return false;
+                    }
                     let raw = l.clone();
                     self.add_path(&host.to_lowercase(), &path, mods, &raw, is_exc, source);
                 } else {

@@ -6,11 +6,9 @@
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs",
-    "check:syntax": "node tools/check_syntax.mjs FusionBlock-*.txt"
+    "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
-    "vitepress": "^1.6.4",
-    "@adguard/agtree": "^4.0.0"
+    "vitepress": "^1.6.4"
   }
 }

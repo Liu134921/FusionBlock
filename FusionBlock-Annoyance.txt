@@ -1,6 +1,6 @@
 ! Title: FusionBlock Annoyance
 ! Description: Cookie 横幅、订阅弹窗、社交按钮。桌面端收益最大
-! Version: 2026.12.20.0242
+! Version: 2026.12.20.1200
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -1901,7 +1901,7 @@
 @@||zoominfo.com/_next/*/privacy-policy.json$~third-party
 @@||zqtk.net^$script,domain=wsj.com
 
-! ===== 网络规则 (2696) =====
+! ===== 网络规则 (2690) =====
 
 |https://$frame,3p,domain=series9.to,badfilter
 |https://$script,3p,domain=cloudvideo.tv,badfilter
@@ -1997,7 +1997,6 @@
 ||alibaba.com/sw.js
 ||alicdn.com/puckinn/cookie-consent-sdk/
 ||allegrostatic.com/opbox-rodo-consent-modal/
-||allkeyshop.com/redirection/$doc,csp=script-src 'none'
 ||allpass.salemwebnetwork.com^$third-party
 ||allporncomic.com^*=$script,badfilter
 ||almasryalyoum.com/scripts/sharing.js
@@ -2409,7 +2408,6 @@
 ||collectcdn.com^$media
 ||collectconsent.com^$third-party
 ||column.valx.jp/wp-content/themes/jin/img/bnr_wpc.png
-||community.ipinfo.io^$csp=worker-src 'none'
 ||comply-app.com^$third-party
 ||computerworld.com/*/gpt_includes.js$script,redirect-rule=googletagservices_gpt.js
 ||conclude.com/assets/build/combined.$script
@@ -3424,7 +3422,6 @@
 ||marketwatch.com/asset/ace/djcmp.
 ||masaltos.com/js/cookies-
 ||massrelevance.com^$third-party
-||masstransitmag.com/_nuxt/useEvent-*.mjs^$script,1p,replace=/e\.indexOf\(`GTM-`\)===0/typeof n==`function`&&await n();false/
 ||master-push.com^$third-party
 ||master-push.net^$third-party
 ||mastertop100.org^$third-party
@@ -3481,7 +3478,6 @@
 ||moreshare.com^$third-party
 ||motika.com.mk/reklam$image
 ||mozo.com.au/widgets/$third-party
-||mp.lura.live/player/prod/v*/*/anvhtml5.css$replace=/(\.anv-splash-share \{)/\$1 display: none !important;/
 ||mp3vizor.com^$third-party
 ||mparticle.com/js/v2/*/mparticle.js$script,domain=nbcsports.com,important
 ||mparticle.com^$3p
@@ -4142,8 +4138,6 @@
 ||stanforduniversity.qualtrics.com^$third-party
 ||startpage.com/sp/adsense/$script,redirect-rule=noopjs
 ||statcounter.com^$badfilter
-||static-cdn.spot.im/production/conversation/tags/*/styles.css$replace=/(Menu__menuButtonWrapper--.*})/\$1 button[data-testid="ShareBtn"]\, div[data-spot-im-class="vote-links"] + span[class\\$="index__dot"] { display: none !important; }/
-||static-cdn.spot.im/production/social/tags/*/conversation/styles.css$replace=/(Menu__menuButtonWrapper--.*})/\$1 button[data-testid="ShareBtn"]\, div[data-spot-im-class="vote-links"] + span[class\\$="index__dot"] { display: none !important; }/
 ||static.adsafeprotected.com/vans-adapter-google-ima.js$script,redirect=noopjs,domain=forbes.com
 ||static.adsafeprotected.com/vans-adapter-google-ima.js^$script,redirect=noopjs,domain=tyla.com
 ||static.bbc.co.uk/bbcdotcom/*/adverts.js$script,1p,important,redirect=noopjs

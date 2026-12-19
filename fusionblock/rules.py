@@ -534,6 +534,10 @@ class Parser:
 
     def _keep_raw(self, l: str, st) -> None:
         """归不了类的原样留着：AdGuard 解析器认得，动它反而改变语义。"""
+        head = l.split('$', 1)[0]
+        if ' ' in head or '\t' in head:      # 上游把注释糊进图案了，凑不成规则
+            st['注释杂项'] += 1
+            return
         self.parsed.raw.append(l)
 
     def _line(self, line: str, source: str) -> bool:
@@ -611,6 +615,9 @@ class Parser:
             m = DOM_PATH_RE.match(body)
             if m:
                 path, mods = split_tail_modifiers(m.group(2))
+                if any(c.isspace() for c in path):   # 路径里混进注释，不是规则
+                    st['注释杂项'] += 1
+                    return False
                 self._add_path(norm_host(m.group(1)), path, mods, l, is_exc, source)
                 return True
             self._keep_raw(l, st)
@@ -621,6 +628,9 @@ class Parser:
             m = URL_RE.match(body)
             if m and '.' in m.group(1):
                 path, mods = split_tail_modifiers(body[m.end():])
+                if any(c.isspace() for c in path):
+                    st['注释杂项'] += 1
+                    return False
                 self._add_path(m.group(1).lower(), path, mods, l, is_exc, source)
             else:
                 self._keep_raw(l, st)

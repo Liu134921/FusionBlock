@@ -6,6 +6,7 @@ mod lite;
 mod optimize;
 mod render;
 mod rules;
+mod syntax;
 
 use rules::{Parsed, Rule};
 use serde_json::Value;
@@ -161,7 +162,19 @@ struct Built {
 }
 
 fn main() {
-    let mut args = std::env::args().skip(1);
+    let mut argv: Vec<String> = std::env::args().skip(1).collect();
+    // 语法校验：fbcore syntax <文件...>
+    if argv.first().map(|s| s.as_str()) == Some("syntax") {
+        let files: Vec<String> = argv.drain(1..).collect();
+        if files.is_empty() {
+            eprintln!("用法: fbcore syntax <文件...>");
+            std::process::exit(2);
+        }
+        std::process::exit(syntax::run(&files));
+    }
+    let mut args: Vec<String> = argv;
+    let mut args = args.drain(..);
+    let mut args = args.fuse();
     let mut root = PathBuf::from(".");
     let mut manifest_path: Option<PathBuf> = None;
     let mut stamp = String::new();
