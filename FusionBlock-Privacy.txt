@@ -1,6 +1,6 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.20.0331
+! Version: test
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -871,7 +871,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52601) =====
+! ===== 网络规则 (52602) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -9595,6 +9595,7 @@
 ||best4tires.com/collect
 ||bestboundary.com^
 ||bestbuy.actonservice.com^
+||bestcaradvice.com^
 ||bestclimbers.net^
 ||bestcoffeemachine.net^
 ||bestcontactform.com^$~image,third-party

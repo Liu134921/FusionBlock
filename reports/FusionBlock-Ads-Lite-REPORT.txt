@@ -1,47 +1,47 @@
 == 输入
-   域名规则 120562 / 路径规则 0 / 例外 125 / 元素隐藏 0 / 原样保留 0
+   域名规则 125028 / 路径规则 0 / 例外 125 / 元素隐藏 0 / 原样保留 0
 
 == 优化
    例外覆盖   -23
-   修饰符冗余  -6
+   修饰符冗余  -8
    微信保护   -5
-   合计删除 34，保留 120528（100.0%）
+   合计删除 36，保留 124992（100.0%）
 
 == 样例
-   [修饰符冗余]
-      ||heroagigo.com^$all   <-已由 ||heroagigo.com^ 覆盖
-      ||plump-plastic.com^$all   <-已由 ||plump-plastic.com^ 覆盖
-      ||adfractal.com^$all   <-已由 ||adfractal.com^ 覆盖
-      ||happyleafmotion.com^$all   <-已由 ||happyleafmotion.com^ 覆盖
-      ||wenoolgo.icu^$all   <-已由 ||wenoolgo.icu^ 覆盖
-      ||impreslvedate.com^$all   <-已由 ||impreslvedate.com^ 覆盖
    [例外覆盖]
       ||content.ingbank.pl^   <-被 @@||content.ingbank.pl^ 豁免
-      ||pgpartner.com^   <-被 @@||pgpartner.com^ 豁免
-      ||httpdns.bilivideo.com^   <-被 @@||httpdns.bilivideo.com^ 豁免
       ||omes-sec.heytapmobi.com^   <-被 @@||omes-sec.heytapmobi.com^ 豁免
-      ||img1.126.net^   <-被 @@||img1.126.net^ 豁免
-      ||img2.126.net^   <-被 @@||img2.126.net^ 豁免
+      ||httpdns.bilivideo.com^   <-被 @@||httpdns.bilivideo.com^ 豁免
+      ||apsrgeo.amap.com^   <-被 @@||apsrgeo.amap.com^ 豁免
+      ||a8cv.cpi.ad.jp^   <-被 @@||ad.jp^ 豁免
+      ||a8cv.secure.sakura.ad.jp^   <-被 @@||ad.jp^ 豁免
    [微信保护]
       ||wxa.wxs.qq.com^
       ||wximg.wxs.qq.com^
       ||wxsmw.wxs.qq.com^
       ||wxsnsdythumb.wxs.qq.com^
       ||badjs.weixinbridge.com^
+   [修饰符冗余]
+      ||adfractal.com^$all   <-已由 ||adfractal.com^ 覆盖
+      ||betus.com.pa^$all   <-已由 ||betus.com.pa^ 覆盖
+      ||crentgate.com^$all   <-已由 ||crentgate.com^ 覆盖
+      ||happyleafmotion.com^$all   <-已由 ||happyleafmotion.com^ 覆盖
+      ||heroagigo.com^$all   <-已由 ||heroagigo.com^ 覆盖
+      ||impreslvedate.com^$all   <-已由 ||impreslvedate.com^ 覆盖
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
-   baidu.com                                  90 条
+   baidu.com                                  83 条
    xx.fbcdn.net.iberostar.com                 77 条
    openapp.link                               69 条
+   co.uk                                      54 条
    carte-gr.total.fr                          54 条
    eccocar.com                                51 条
-   co.uk                                      49 条
-   qq.com                                     49 条
    pandasuite.io                              45 条
+   s3.amazonaws.com                           43 条
+   qq.com                                     42 条
    experian.com                               39 条
    m-shop.me                                  35 条
    americanexpress.com                        33 条
+   zijieapi.com                               32 条
    net.anwalt.de                              32 条
-   thermofisher.com                           28 条
-   vodafone.com                               27 条
-   jd.com                                     26 条
+   b-cdn.net                                  31 条

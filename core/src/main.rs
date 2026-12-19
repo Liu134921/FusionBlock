@@ -25,15 +25,16 @@ struct Package {
 
 struct Manifest {
     root: PathBuf,
-    sources: HashMap<String, String>,
+    sources: HashMap<String, (String, String)>,
     inputs: HashMap<String, String>,
     packages: HashMap<String, Package>,
 }
 
 impl Manifest {
-    fn resolve(&self, name: &str) -> Option<PathBuf> {
-        if let Some(f) = self.sources.get(name) {
-            return Some(self.root.join("lists").join(f));
+    fn resolve(&self, name: &str, lite: bool) -> Option<PathBuf> {
+        if let Some((f, lf)) = self.sources.get(name) {
+            let pick = if lite && !lf.is_empty() { lf } else { f };
+            return Some(self.root.join("lists").join(pick));
         }
         if let Some(f) = self.inputs.get(name) {
             return Some(self.root.join(f));
@@ -50,7 +51,8 @@ fn load_manifest(root: &Path, path: &Path) -> Result<Manifest, String> {
     if let Some(obj) = v.get("sources").and_then(|x| x.as_object()) {
         for (k, s) in obj {
             let f = s.get("file").and_then(|x| x.as_str()).unwrap_or("");
-            sources.insert(k.clone(), f.to_string());
+            let lf = s.get("lite_file").and_then(|x| x.as_str()).unwrap_or("");
+            sources.insert(k.clone(), (f.to_string(), lf.to_string()));
         }
     }
     let mut inputs = HashMap::new();
@@ -143,10 +145,10 @@ fn civil_from_days(z: i64) -> (i64, u32, u32) {
     (if m <= 2 { y + 1 } else { y }, m, d)
 }
 
-fn parse_inputs(man: &Manifest, srcs: &[String]) -> Parsed {
+fn parse_inputs(man: &Manifest, srcs: &[String], lite: bool) -> Parsed {
     let mut p = rules::Parser::new(None);
     for s in srcs {
-        if let Some(path) = man.resolve(s) {
+        if let Some(path) = man.resolve(s, lite) {
             let name = path
                 .file_name()
                 .map(|x| x.to_string_lossy().to_string())
@@ -216,7 +218,7 @@ fn main() {
         .map(|p| {
             p.sources
                 .iter()
-                .filter_map(|s| man.resolve(s))
+                .filter_map(|s| man.resolve(s, true))
                 .map(|p| p.file_name().unwrap().to_string_lossy().to_string())
                 .collect()
         })
@@ -249,26 +251,53 @@ fn main() {
                 continue;
             }
         }
-        let srcs = normal
-            .map(|p| p.sources.clone())
-            .or_else(|| litepkg.map(|p| p.sources.clone()))
-            .unwrap_or_default();
+        let lite_srcs = litepkg.map(|p| p.sources.clone()).unwrap_or_default();
+        let norm_srcs = normal.map(|p| p.sources.clone()).unwrap_or_default();
+        let srcs: Vec<String> = {
+            let mut v = normal.map(|p| p.sources.clone()).unwrap_or_default();
+            for s in lite_srcs.iter() {
+                if !v.contains(s) {
+                    v.push(s.clone());
+                }
+            }
+            v
+        };
 
+        let w_norm = normal.is_some()
+            && only.as_ref().map(|l| l.iter().any(|x| x == base)).unwrap_or(true);
+        let w_lite = litepkg.is_some()
+            && only
+                .as_ref()
+                .map(|l| l.iter().any(|x| x == &lite_name))
+                .unwrap_or(true);
+        if !w_norm && !w_lite {
+            continue;
+        }
+
+        // 缺输入检查：Normal 要全量文件，Lite 要 lite 变体（没有变体的源仍用全量）
         let mut absent = false;
         for s in srcs.iter() {
-            match man.resolve(s) {
-                Some(p) if p.is_file() => {}
-                Some(p) => {
-                    missing.push(format!(
-                        "[{}] 缺输入 {}",
-                        base,
-                        p.strip_prefix(&man.root).unwrap_or(&p).display()
-                    ));
-                    absent = true;
+            for lite in [false, true] {
+                if lite && !w_lite {
+                    continue;
                 }
-                None => {
-                    missing.push(format!("[{}] 引用未知的源 {}", base, s));
-                    absent = true;
+                if !lite && !w_norm && litepkg.is_some() {
+                    continue;
+                }
+                match man.resolve(s, lite) {
+                    Some(p) if p.is_file() => {}
+                    Some(p) => {
+                        missing.push(format!(
+                            "[{}] 缺输入 {}",
+                            base,
+                            p.strip_prefix(&man.root).unwrap_or(&p).display()
+                        ));
+                        absent = true;
+                    }
+                    None => {
+                        missing.push(format!("[{}] 引用未知的源 {}", base, s));
+                        absent = true;
+                    }
                 }
             }
         }
@@ -276,19 +305,49 @@ fn main() {
             continue;
         }
 
-        let tp = std::time::Instant::now();
-        let parsed = parse_inputs(&man, &srcs);
-        if std::env::var("FB_TIMING").is_ok() {
-            eprintln!("[t] parse {} {:.2}s", base, tp.elapsed().as_secs_f64());
-        }
+        let norm_paths: Vec<PathBuf> = if w_norm {
+            normal.map(|p| p.sources.iter().filter_map(|s| man.resolve(s, false)).collect())
+                .unwrap_or_default()
+        } else {
+            Vec::new()
+        };
+        let lite_paths: Vec<PathBuf> = if w_lite {
+            litepkg.map(|p| p.sources.iter().filter_map(|s| man.resolve(s, true)).collect())
+                .unwrap_or_default()
+        } else {
+            Vec::new()
+        };
+        let same_inputs = w_norm && w_lite && norm_paths == lite_paths;
 
-        // 同名 Lite 先建（借用解析结果），Normal 再把解析结果吃掉，省一次全量解析
-        if let Some(pkg) = litepkg {
-            let wanted = only
-                .as_ref()
-                .map(|l| l.iter().any(|x| x == &lite_name))
-                .unwrap_or(true);
-            if wanted {
+        let parsed_norm: Option<Parsed> = if w_norm {
+            let tp = std::time::Instant::now();
+            let p = parse_inputs(&man, &norm_srcs, false);
+            if timing {
+                eprintln!("[t] parse {} {:.2}s", base, tp.elapsed().as_secs_f64());
+            }
+            Some(p)
+        } else {
+            None
+        };
+
+        // 同名 Lite 先建：Lite 吃了上游 lite 变体时输入不同，得单独解析一遍
+        if w_lite {
+            if let Some(pkg) = litepkg {
+                let owned: Option<Parsed> = if same_inputs {
+                    None
+                } else {
+                    let tp = std::time::Instant::now();
+                    let p = parse_inputs(&man, &lite_srcs, true);
+                    if timing {
+                        eprintln!("[t] parse {} (lite) {:.2}s", base, tp.elapsed().as_secs_f64());
+                    }
+                    Some(p)
+                };
+                let src_parsed: &Parsed = if same_inputs {
+                    parsed_norm.as_ref().unwrap()
+                } else {
+                    owned.as_ref().unwrap()
+                };
                 let ads = if base == "Ads" {
                     Some(
                         ads_files
@@ -300,7 +359,7 @@ fn main() {
                 } else {
                     None
                 };
-                let (lp, lstat) = lite::build_lite(&parsed, ads.as_ref(), base == "Annoyance");
+                let (lp, lstat) = lite::build_lite(src_parsed, ads.as_ref(), base == "Annoyance");
                 eprintln!(
                     "=== {}\n== Lite 抽取\n   核心域名 {}（专用源 {} / 跨源共识 {} / 广告词命中 {} / 祖先覆盖 -{}）",
                     lite_name, lstat.core, lstat.dedicated, lstat.consensus, lstat.adword, lstat.ancestor
@@ -311,12 +370,8 @@ fn main() {
         }
 
         if let Some(pkg) = normal {
-            let wanted = only
-                .as_ref()
-                .map(|l| l.iter().any(|x| x == base))
-                .unwrap_or(true);
-            if wanted {
-                finish(&man, base, pkg, parsed, &stamp, &mut summary);
+            if w_norm {
+                finish(&man, base, pkg, parsed_norm.unwrap(), &stamp, &mut summary);
             }
         }
         if timing {

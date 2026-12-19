@@ -1,6 +1,6 @@
 ! Title: FusionBlock Ads
 ! Description: 广告、开屏、视频贴片、追踪域。国内常见服务的误杀已经处理过
-! Version: 2026.12.20.0331
+! Version: test
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -14000,7 +14000,7 @@
 @@||zxzja.com:*/Cloud/Down/$subdocument,stealth=referrer
 @@||zxzja.com:*/player-$subdocument,stealth=referrer
 
-! ===== 网络规则 (420625) =====
+! ===== 网络规则 (420628) =====
 
 http://www.ads.$third-party
 https://*.*/?$script,3p,header=link:/<https:\/\/googleads\.g\.doubleclick\.net>;/,domain=nanai.tw|foodieteller.com|candylife.tw|uptogo.com.tw|pokemonhubs.com|free.com.tw|daybuy.tw
@@ -186337,6 +186337,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||hrjarhlgpebrw.site^
 ||hrjg.com.cn^
 ||hrjkfqcdkmtsc.space^
+||hrjoxchikplny.space^
 ||hrkncbjpb.com^
 ||hrknsty.bond^
 ||hrl.dermals.org^
@@ -271122,6 +271123,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||omjvurqid.in^
 ||omkbfnbbxccim.space^
 ||omkisrtsz.lovable.app^
+||omkjutyclrxeu.website^
 ||omkt.co^
 ||omlahpewing.com^
 ||omlbczrgpp.com^
@@ -336183,6 +336185,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||sjguild.com^
 ||sjgvokmmsgudn.space^
 ||sjh.baidu.com^
+||sjhoguiyuyslb.site^
 ||sjhtb.com^
 ||sjhuqiuorcmpx.space^
 ||sjiuevumbyiir.website^

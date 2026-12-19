@@ -114,8 +114,10 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
             base = name[:-len('-Lite')] if name.endswith('-Lite') else name
             ad_sources = None
             if base == 'Ads':
+                # 按这个 Lite 包自己的输入算共识；Lite 吃的是上游 lite 变体，
+                # 拿 Ads 全量源的文件名去对会一个都对不上
                 hand = {i.file for i in man.inputs.values()}
-                ad_sources = frozenset(p.name for p in man.package_inputs('Ads')) - hand
+                ad_sources = frozenset(p.name for p in paths) - hand
             parsed, lstats = build_lite(parsed, ad_sources,
                                         generic_cosmetic=(base == 'Annoyance'))
             print('=== %s' % name)

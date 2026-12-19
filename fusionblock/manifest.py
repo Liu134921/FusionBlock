@@ -37,6 +37,10 @@ class Source:
     required: bool = True
     min_bytes: int = 1000
     note: str = ''
+    # 上游自己的精简版（如 OISD Small、HaGeZi Light、AdGuard DNS filter）。
+    # 有就填，Lite 包优先吃它，没有就退回全量版再自己裁。
+    lite_url: str = ''
+    lite_file: str = ''
 
     @property
     def expanded_url(self) -> str:
@@ -44,6 +48,16 @@ class Source:
         if self.url.startswith('raw://'):
             return RAW_PREFIX + self.url[len('raw://'):]
         return self.url
+
+    @property
+    def expanded_lite_url(self) -> str:
+        if self.lite_url.startswith('raw://'):
+            return RAW_PREFIX + self.lite_url[len('raw://'):]
+        return self.lite_url
+
+    @property
+    def has_lite(self) -> bool:
+        return bool(self.lite_url and self.lite_file)
 
 
 @dataclass(frozen=True)
@@ -81,9 +95,13 @@ class Manifest:
         return self.root / self.out_name(pkg)
 
     def resolve(self, ref: str, for_pkg: str = '') -> Path:
-        """源名 / 输入名 -> 实际文件路径。"""
+        """源名 / 输入名 -> 实际文件路径。Lite 包优先用上游的 lite 变体。"""
         if ref in self.sources:
-            return self.root / 'lists' / self.sources[ref].file
+            src = self.sources[ref]
+            lite = for_pkg in self.packages and self.packages[for_pkg].builder == 'lite'
+            if lite and src.has_lite:
+                return self.root / 'lists' / src.lite_file
+            return self.root / 'lists' / src.file
         if ref in self.inputs:
             return self.root / self.inputs[ref].file
         where = ('包 %s ' % for_pkg) if for_pkg else ''
@@ -148,20 +166,30 @@ class Manifest:
                 raise ManifestError('%s 缺 url 或 file' % where)
             if '/' in file or '\\' in file:
                 raise ManifestError('%s.file 只能是文件名，不能带目录: %s' % (where, file))
+            lite_url = need_str(s, 'lite_url', where)
+            lite_file = need_str(s, 'lite_file', where)
+            if bool(lite_url) != bool(lite_file):
+                raise ManifestError('%s 的 lite_url 与 lite_file 必须同时给' % where)
+            if lite_file and ('/' in lite_file or '\\' in lite_file):
+                raise ManifestError('%s.lite_file 只能是文件名: %s' % (where, lite_file))
             sources[name] = Source(
                 name=name, url=url, file=file,
                 group=need_str(s, 'group', where, '未分组') or '未分组',
                 required=bool(s.get('required', True)),
                 min_bytes=int(s.get('min_bytes', 1000)),
                 note=need_str(s, 'note', where),
+                lite_url=lite_url, lite_file=lite_file,
             )
 
         files = {}
         for name, s in sources.items():
-            if s.file in files:
-                raise ManifestError('sources.%s 与 sources.%s 落盘名相同: %s'
-                                    % (files[s.file], name, s.file))
-            files[s.file] = name
+            for f in (s.file, s.lite_file):
+                if not f:
+                    continue
+                if f in files:
+                    raise ManifestError('sources.%s 与 sources.%s 落盘名相同: %s'
+                                        % (files[f], name, f))
+                files[f] = name
 
         inputs: dict[str, Input] = {}
         for name, i in (raw.get('inputs') or {}).items():

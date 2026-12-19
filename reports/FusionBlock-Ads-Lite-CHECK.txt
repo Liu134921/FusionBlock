@@ -1,13 +1,13 @@
 体检对象: FusionBlock-Ads-Lite.txt
-纯域名拦截 120526 个 / 路径类规则 0 条（路径类不参与判定）
+纯域名拦截 124989 个 / 路径类规则 0 条（路径类不参与判定）
 
 == 严重：整个域名被拦 (0)
    无
 
-== 关注：有子域被拦且不像广告 (12)
+== 关注：有子域被拦且不像广告 (14)
    [QQ] qzone.qq.com  <- 1
         ||statistic.qzone.qq.com^
-   [京东] jd.com  <- 27
+   [京东] jd.com  <- 25
         ||addata.jd.com^
         ||ads-union.jd.com^
         ||cactus.jd.com^
@@ -17,26 +17,31 @@
    [抖音] byteimg.com  <- 2
         ||p*-ad-sign.byteimg.com^
         ||p3-ad-sign.byteimg.com^
+   [抖音] amemv.com  <- 1
+        ||log0-misc-hl.amemv.com^
    [网易云] music.163.com  <- 2
         ||netapm.music.163.com^
         ||sentry.music.163.com^
-   [网易云] 126.net  <- 5
+   [网易云] 126.net  <- 6
         ||admusicpic.music.126.net^
         ||iadmusicmat.music.126.net^
         ||iadmusicmatvideo.music.126.net^
-   [高德地图] amap.com  <- 3
+   [高德地图] amap.com  <- 5
         ||adashx.ut.amap.com^
-        ||dualstack-logs.amap.com^
-        ||optimus-ads.amap.com^
-   [系统服务] oppomobile.com  <- 1
+        ||cgicol.amap.com^
+        ||dualstack-cgicol.amap.com^
+   [系统服务] coloros.com  <- 2
+        ||apps.coloros.com^
+        ||moa-upload-online.coloros.com^
+   [系统服务] oppomobile.com  <- 2
         ||adsfs.oppomobile.com^
-   [小米] mi.com  <- 2
-        ||adx.tv.mi.com^
+        ||dc.oppomobile.com^
+   [小米] mi.com  <- 1
         ||tk.d.mi.com^
-   [小米] xiaomi.com  <- 10
+   [小米] xiaomi.com  <- 13
         ||a.market.xiaomi.com^
+        ||abtest.mistat.xiaomi.com^
         ||api.installer.xiaomi.com^
-        ||data.mistat.india.xiaomi.com^
    [vivo] vivo.com  <- 1
         ||bhwkju.vivo.com^
    [vivo] vivo.com.cn  <- 19
@@ -44,13 +49,11 @@
         ||adreq.vivo.com.cn^
         ||ads-marketing-vivofs.vivo.com.cn^
 
-== 已知功能域：日志/监控网关特征 (0)
-   无
+== 已知功能域：日志/监控网关特征 (1)
+   [支付宝] alipay.com  子域 3 个
 
-== 轻微：只拦了广告子域 (5)
+== 轻微：只拦了广告子域 (3)
    [微信] weixin.qq.com  子域 3 个
-   [支付宝] alipay.com  子域 1 个
-   [抖音] amemv.com  子域 1 个
    [系统服务] heytapmobi.com  子域 3 个
    [荣耀] honor.com  子域 1 个
 

@@ -187,18 +187,24 @@ def fetch_all(man: Manifest, jobs: int = 6, timeout: int = 120,
     lists.mkdir(parents=True, exist_ok=True)
     cache = _load_cache(lists)
 
+    # 每个源除了全量版，还要单独拉它的 lite 变体（如果有）
+    targets: list[Source] = []
+    for src in man.sources.values():
+        targets.append(src)
+        if src.has_lite:
+            targets.append(Source(name=src.name + ' (lite)', url=src.lite_url, file=src.lite_file,
+                                  group=src.group, min_bytes=src.min_bytes,
+                                  note=src.note))
+
     results: list[FetchResult] = []
     if jobs <= 1:
-        for src in man.sources.values():
+        for src in targets:
             results.append(fetch_one(src, lists, cache, timeout, retries))
     else:
         with ThreadPoolExecutor(max_workers=jobs) as pool:
-            futures = {pool.submit(fetch_one, src, lists, cache, timeout, retries): src
-                       for src in man.sources.values()}
-            done = {}
-            for fut, src in futures.items():
-                done[src.name] = fut.result()
-            results = [done[name] for name in man.sources]
+            futures = [(pool.submit(fetch_one, src, lists, cache, timeout, retries), src)
+                       for src in targets]
+            results = [fut.result() for fut, _ in futures]
 
     _save_cache(lists, cache)
     return results

@@ -11,7 +11,9 @@
     "adguard_base": {
       "url": "https://filters.adtidy.org/android/filters/2_optimized.txt",
       "file": "adguard_base.txt",
-      "group": "原有源"
+            "lite_url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+      "lite_file": "adguard_dns.txt",
+"group": "原有源"
     },
     "adguard_mobile": {
       "url": "https://filters.adtidy.org/android/filters/11_optimized.txt",
@@ -36,7 +38,9 @@
     "heidai": {
       "url": "raw://217heidai/adblockfilters/main/rules/adblockfilters.txt",
       "file": "heidai.txt",
-      "group": "原有源"
+            "lite_url": "raw://217heidai/adblockfilters/main/rules/adblockfilterslite.txt",
+      "lite_file": "heidai_lite.txt",
+"group": "原有源"
     },
     "xinggsf": {
       "url": "raw://xinggsf/Adblock-Plus-Rule/master/rule.txt",
@@ -83,13 +87,17 @@
     "oisd_big": {
       "url": "raw://sjhgvr/oisd/main/domainswild_big.txt",
       "file": "oisd_big.txt",
-      "group": "内容规则",
+            "lite_url": "https://small.oisd.nl/",
+      "lite_file": "oisd_small.txt",
+"group": "内容规则",
       "note": "OISD big，域名通配格式；原 Small 的同源升级版"
     },
     "hagezi_pro": {
       "url": "raw://hagezi/dns-blocklists/main/wildcard/pro.txt",
       "file": "hagezi_pro.txt",
-      "group": "内容规则",
+            "lite_url": "raw://hagezi/dns-blocklists/main/wildcard/light.txt",
+      "lite_file": "hagezi_pro_light.txt",
+"group": "内容规则",
       "note": "HaGeZi Multi PRO 的域名通配版，补 OISD 覆盖不到的后缀"
     },
     "antiad": {
