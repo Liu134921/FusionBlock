@@ -134,7 +134,7 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
 
         merged, cstats = merge_cosmetic(parsed.cosmetic)
         if cstats['saved']:
-            print('    元素隐藏归并：%d 组，%d -> %d 行（省 %d）'
+            print('    元素隐藏归并：%d 组，%d -> %d 条（省 %d）'
                   % (cstats['merged_groups'], cstats['in'], cstats['out'], cstats['saved']))
         # 解析结果可能被相邻的 Lite 复用，别就地改，另拼一份给输出用
         out = Parsed(net=parsed.net, exc=parsed.exc, cosmetic=merged,

@@ -22,11 +22,6 @@ def stamp_of(path: Path) -> str:
     return ''
 
 
-def count_lines(path: Path) -> int:
-    with open(path, encoding='utf-8', errors='ignore') as fh:
-        return sum(1 for _ in fh)
-
-
 def count_rules(path: Path) -> int:
     """实际规则条数：去掉空行和 `!` 注释，保留 @@、##、#@# 等规则行。"""
     total = 0
@@ -51,7 +46,6 @@ def collect(man: Manifest,
     data: dict = {'version': stamp_of(products[primary]), 'files': {}, 'check': {}}
     for name, path in products.items():
         data['files'][name] = {'rules': count_rules(path),
-                               'lines': count_lines(path),
                                'mb': round(path.stat().st_size / 1048576, 2)}
 
     for name in man.packages:

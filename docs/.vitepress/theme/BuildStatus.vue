@@ -29,7 +29,7 @@ const check = computed(() => (data.value && data.value.check) || null)
     <div class="bs-files">
       <div v-for="(f, k) in data.files" :key="k" class="bs-file">
         <span class="bs-name">{{ NAMES[k] || k }}</span>
-        <span class="bs-rules">{{ (f.rules ?? f.lines).toLocaleString('en-US') }}<i> 条</i></span>
+        <span class="bs-rules">{{ f.rules.toLocaleString('en-US') }}<i> 条</i></span>
         <span class="bs-mb">{{ f.mb }} MB</span>
       </div>
     </div>
