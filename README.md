@@ -93,9 +93,9 @@ https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/mai
 * [Cats-Team/AdRules](https://github.com/Cats-Team/AdRules) — 国内补充：国内 App 广告 SDK（含 Pangle 主域）+ 大量元素隐藏，每日更新
 * [Fanboy](https://secure.fanboy.co.nz/) — Annoyance / Cookie Monster
 * [malware-filter](https://gitlab.com/malware-filter/phishing-filter) — phishing
-* [StevenBlack hosts](https://github.com/StevenBlack/hosts) — NextDNS 官方推荐组合成员
-* [tiuxo hosts](https://github.com/tiuxo/hosts) — 地区广告补充（NextDNS 推荐组合成员）
-* [Disconnect](https://disconnect.me/) — ads / malvertising，经 [nextdns/blocklists](https://github.com/nextdns/blocklists) 官方定义集接入
+* [StevenBlack hosts](https://github.com/StevenBlack/hosts) — 通用 hosts 汇总
+* [tiuxo hosts](https://github.com/tiuxo/hosts) — 地区广告补充
+* [Disconnect](https://disconnect.me/) — ads / malvertising
 
 ## 增强脚本
 
