@@ -103,6 +103,12 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 https://liu134921.github.io/FusionBlock/enhance.user.js
 ```
 
+打不开 github.io 就用代理地址：
+
+```
+https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/docs/public/enhance.user.js
+```
+
 ## 遇到问题
 
 有问题[提 Issue](https://github.com/Liu134921/FusionBlock/issues)，能带上截图最好。

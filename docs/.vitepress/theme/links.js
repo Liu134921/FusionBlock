@@ -93,7 +93,9 @@ export const SCRIPT = {
   name: '增强',
   tag: '可选',
   meta: '用户脚本',
-  url: 'https://liu134921.github.io/FusionBlock/enhance.user.js'
+  url: 'https://liu134921.github.io/FusionBlock/enhance.user.js',
+  /* github.io 在有些网络下打不开，这份走订阅同一条代理 */
+  proxy: 'https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/docs/public/enhance.user.js'
 }
 
 export function subscribeUrl(it) {

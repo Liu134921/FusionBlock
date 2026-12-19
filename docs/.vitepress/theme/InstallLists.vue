@@ -105,10 +105,21 @@ function urlParts(url) {
           >{{ copied === SCRIPT.url ? '已复制' : '复制' }}</button>
         </div>
 
+        <div class="il-url">
+          <code class="il-url-text"><template v-for="(part, i) in urlParts(SCRIPT.proxy)" :key="i">{{ part }}<wbr></template></code>
+          <button
+            type="button"
+            class="il-copy"
+            :class="{ done: copied === SCRIPT.proxy }"
+            :aria-label="'复制增强脚本代理地址'"
+            @click="copy(SCRIPT.proxy)"
+          >{{ copied === SCRIPT.proxy ? '已复制' : '复制' }}</button>
+        </div>
+
         <div class="il-acts">
           <a class="il-add" :href="SCRIPT.url">安装 <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="il-note">装了油猴/Tampermonkey 点「安装」会直接弹安装页；AdGuard 客户端没有脚本协议，只能复制地址去「设置 → 扩展 → 添加」。</p>
+        <p class="il-note">github.io 打不开时用上面那条代理地址，走的是订阅同一条线路。装 Tampermonkey 后点「安装」会直接弹安装页；AdGuard 客户端没有脚本协议，只能复制地址去「设置 → 扩展 → 添加」。</p>
       </article>
     </section>
   </div>
