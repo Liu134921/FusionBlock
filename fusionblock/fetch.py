@@ -8,7 +8,7 @@
   2. 体积 >= 源声明的 min_bytes（默认 1000）
   3. 不是 HTML 错误页，且前 300 行里至少 3 行像规则
 
-`GH_FALLBACK=1` 时 raw.githubusercontent.com 自动改走 gh-proxy.org 镜像。
+`GH_FALLBACK=1` 时 raw.githubusercontent.com 自动改走 v4.gh-proxy.org 镜像。
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from .rules import BARE_DOMAIN_RE
 
 USER_AGENT = ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
               '(KHTML, like Gecko) Chrome/120 Safari/537.36')
-GH_MIRROR = 'https://gh-proxy.org/'
+GH_MIRROR = 'https://v4.gh-proxy.org/'
 CACHE_NAME = '.fetch-cache.json'
 
 # 规则样行：命中任一前缀即可；纯域名单独判

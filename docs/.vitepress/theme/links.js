@@ -3,7 +3,7 @@ import { latestSnapshot } from './useLatest'
 
 /* 地址与列表元数据只在这里写一遍，安装页、列表页、首页都从这里取。
    规模在构建时从 latest.json 内联，静态值只做兜底。 */
-const RAW = 'https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/'
+const RAW = 'https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/'
 
 export const ITEMS = {
   Ads: {

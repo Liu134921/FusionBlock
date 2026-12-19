@@ -20,7 +20,7 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 4. **不要用"体检报告的「关注」条目数"作为改动目标。** 为了把报告数字压下去而加白名单是错误方向 —— 图片/日志/统计类子域（`img2.360buyimg.com`、`cactus.jd.com` 这类）实测就是广告资源。加白必须走 [Domain Verification Protocol](#domain-verification-protocol) 拿证据。
 5. 手写例外只写在 `tools/data/whitelist.txt` / `tools/data/cn_protect.txt`，作为源喂进拦截包。已经**不再单独出一份 `FusionBlock-Whitelist.txt`**（内容本来就重复），也别把它加回来；同理 `FusionBlock-Extra-CN.txt` 已下线。
 6. push 前先 `git pull --rebase`：CI 每 8 小时推一次 main，本地攒久了必分叉。
-7. 订阅地址永远写 `gh-proxy.org` 加速地址，不写 `raw.githubusercontent.com` 原地址作为首选。Gitee 只是代码镜像，不提供订阅，不要再说"订阅走 Gitee"。
+7. 订阅地址永远写 `v4.gh-proxy.org` 加速地址，不写 `raw.githubusercontent.com` 原地址作为首选。Gitee 只是代码镜像，不提供订阅，不要再说"订阅走 Gitee"。
 
 ## Repository Layout
 
@@ -139,7 +139,7 @@ python3 -m pytest tests/ -q
 - `filters.adtidy.org`、`easylist-downloads.adblockplus.org`、`easylist.to`
 - `secure.fanboy.co.nz`、`pgl.yoyo.org`、`big.oisd.nl`、`small.oisd.nl`
 - `malware-filter.gitlab.io`、`anti-ad.net`、`adaway.org`
-- `gh-proxy.org` —— 唯一确认可用的 GitHub raw 镜像
+- `v4.gh-proxy.org` —— 唯一确认可用的 GitHub raw 镜像（同一服务的固定入口，比 `gh-proxy.org` 稳定）
 
 **不可达**
 
@@ -148,7 +148,7 @@ python3 -m pytest tests/ -q
 - `dns.google` DoH → 空响应；改用 `dns.alidns.com` / `223.5.5.5`（均 200）
 - `pypi.tuna.tsinghua.edu.cn` 的 wheel → `403`，装包改走 `pypi.org`
 
-`fusionblock/fetch.py` 的 `mirror()` 处理这件事：`GH_FALLBACK=1` 时自动把 `raw.githubusercontent.com` 前缀换成 `gh-proxy.org`，不设变量时保持原地址给 CI 用。**manifest.json 里的 GitHub 源一律写成 `raw://...`**（`Source.expanded_url` 会展开成裸地址再交给 `mirror()`）。
+`fusionblock/fetch.py` 的 `mirror()` 处理这件事：`GH_FALLBACK=1` 时自动把 `raw.githubusercontent.com` 前缀换成 `v4.gh-proxy.org`，不设变量时保持原地址给 CI 用。**manifest.json 里的 GitHub 源一律写成 `raw://...`**（`Source.expanded_url` 会展开成裸地址再交给 `mirror()`）。
 
 ### 已失效的上游（勿再加回）
 
