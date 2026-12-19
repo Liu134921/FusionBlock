@@ -1,6 +1,6 @@
 ! Title: FusionBlock Ads
 ! Description: 广告、开屏、视频贴片、追踪域。国内常见服务的误杀已经处理过
-! Version: 2026.12.20.0514
+! Version: 2026.12.20.0519
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -14000,7 +14000,7 @@
 @@||zxzja.com:*/Cloud/Down/$subdocument,stealth=referrer
 @@||zxzja.com:*/player-$subdocument,stealth=referrer
 
-! ===== 网络规则 (420627) =====
+! ===== 网络规则 (420630) =====
 
 http://www.ads.$third-party
 https://*.*/?$script,3p,header=link:/<https:\/\/googleads\.g\.doubleclick\.net>;/,domain=nanai.tw|foodieteller.com|candylife.tw|uptogo.com.tw|pokemonhubs.com|free.com.tw|daybuy.tw
@@ -137113,6 +137113,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||dutytill.com^
 ||duu8lzqdm8tsz.cloudfront.net^
 ||duuabhipmloqh.site^
+||duuacsrwcspaj.site^
 ||duusuu.com^
 ||duvdevan-ai.org^
 ||duvescaia.net^
@@ -199713,6 +199714,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||ivm.antenaplay.ro/fadead_check.php$domain=antena3.ro
 ||ivmelo.shop^
 ||ivmwbl.hear.com^
+||ivnwvxakolold.online^
 ||ivobtgzs2p.data.adobedc.net^
 ||ivocast.digital^
 ||ivoirmixdj.fr^
@@ -217662,6 +217664,7 @@ https://github.com/AdguardTeam/AdguardFilters/issues/51221
 ||lgastoruoxxsm.site^
 ||lgasvbumuwifz.online^
 ||lgbdxo.azazie.com^
+||lgbrzyngqeygp.com^
 ||lgbtqivoiceuganda.org^
 ||lgbtrights.xyz^
 ||lgc-wine.com^
