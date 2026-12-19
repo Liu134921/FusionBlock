@@ -1,0 +1,68 @@
+! 作用域：本文件只作为构建输入喂给 Ads 与 Annoyance 两个包（见 tools/manifest.json），
+! 不进 Privacy / Phishing。新增一条前先想清楚：这条是“功能被拦坏”，不是“广告没拦住”。
+! 判定状态三种，落盘时在注释里写明是哪一种：
+!   [实测]  有 HTTP 响应（200/302/400/403/405/503 都算服务在）→ 进保护
+!   [CNAME] 只有 CNAME 指向业务域、没有 HTTP 响应 → 记在 watch-audit 的“待实测”，不进保护
+!   [预防]  无响应，但拦它毫无广告收益且风险不对称（DNS、金融 API）→ 进保护并标“预防性”
+! 国内关键服务保护：每条均有 CNAME/HTTP 实证或同族对照依据
+! 判定方法与逐条证据见 AGENTS.md 的 Domain Verification Protocol 一节
+@@||gvideo.qpic.cn^
+@@||httpdns.music.163.com^
+! 2026-12 实测：根路径与 /d?dn=www.bilibili.com 均返回 503（服务在，只是需要特定参数），
+! 属于 B 站播放器的 HTTPDNS 解析入口，拦了会伤播放解析
+@@||httpdns.bilivideo.com^
+! 2026-12 实测：无响应（000），但它是网易云 IPv6 入口，与 ipv4 同一套前端，按“避免误杀”保留
+@@||ipv6.music.163.com^
+! 2026-12 实测：https://ipv4.music.163.com/ 返回 200 + 网易云 Web 应用首页（x-custom-music-web 头），
+! 是同一套前端在 IPv4 子域上的入口，被拦等于整站打不开
+@@||ipv4.music.163.com^
+@@||apsrgeo.amap.com^
+@@||amap-aos-info-nogw.amap.com^
+@@||smartcard.apps.coloros.com^
+@@||omes-sec.heytapmobi.com^
+@@||virusinfo-cloudscan-cn.heytapmobi.com^
+@@||as.weixin.qq.com^
+@@||vpic.video.qq.com^
+! 登录入口：2026-12 HTTP 实测 200 或跳转登录页；防止上游宽泛规则误伤
+@@||login.bytedance.com^
+@@||sso.bytedance.com^
+@@||passport.bytedance.com^
+@@||login.alibaba.com^
+@@||passport.alibaba.com^
+@@||login.taobao.com^
+@@||login.tmall.com^
+@@||login.alipay.com^
+! 微信 DNS / 网易云推送 / OPPO 开放接口：功能服务，不是广告
+@@||aedns.weixin.qq.com^
+@@||dns.weixin.qq.com.cn^
+@@||android.push.126.net^
+@@||api.open.oppomobile.com^
+! 网易图片 CDN：img1/img6 的 CNAME 落点是 163jiasu.com，img1 根路径 403（服务在），
+! 整域拦会让 163/126 页面图片挂掉
+@@||img1.126.net^
+@@||img2.126.net^
+@@||img3.126.net^
+@@||img6.126.net^
+! 京东图片 CDN：CNAME 落在 jcloud-cdn（jd.cdn.dnsv1.com.cn），根路径 405 = 活着但不接 GET /
+@@||img2.360buyimg.com^
+! 京东 GSLB：CNAME 到 gslb.qianxun.com，http 根路径 200
+@@||dns.jd.com^
+! 小米视频 CDN：CNAME 落点在 ksyuncdn，根路径 403
+@@||mivideo.g.mi.com^
+! 预防性保护（未取得可判定的响应，按“拦 DNS/金融 API 换不到广告收益”处理，不是实测结论）：
+! api.jr.mi.com 连接超时；httpdns.push / httpdns.ocloud.oppomobile.com 根路径 404、/d?dn= 404 或超时
+@@||api.jr.mi.com^
+@@||httpdns.push.oppomobile.com^
+@@||httpdns.ocloud.oppomobile.com^
+! 网易邮件/图片处理：mimg 的 CNAME 落点是 mcachev6.mail.ntes53.netease.com（邮件正文缓存），
+! imgsize.ph 落在 opencdn126music —— 拦了邮件里的图片会裂
+@@||mimg.126.net^
+@@||imgsize.ph.126.net^
+! 2026-12 实测：根路径 404（服务在），QQ 空间主域，拦了空间相册/说说全挂
+@@||sns.qzone.qq.com^
+! 2026-12 实测：无响应（000），但与已保护的 img2.360buyimg.com 同为京东图片 CDN 别名域，
+! 按“避免误杀”处理，标预防性
+@@||static-alias-1.360buyimg.com^
+! 2026-12 实测：无响应（000），qpic.cn 是腾讯图片池（头像、表情、游戏素材），
+! 按“拦它换不到广告收益”处理，标预防性
+@@||mmgame.qpic.cn^

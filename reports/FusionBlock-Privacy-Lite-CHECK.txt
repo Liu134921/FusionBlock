@@ -1,0 +1,41 @@
+体检对象: FusionBlock-Privacy-Lite.txt
+纯域名拦截 43375 个 / 路径类规则 0 条（路径类不参与判定）
+
+== 严重：整个域名被拦 (0)
+   无
+
+== 关注：有子域被拦且不像广告 (10)
+   [QQ] qzone.qq.com  <- 1
+        ||statistic.qzone.qq.com^
+   [淘宝天猫] taobao.com  <- 3
+        ||fourier.taobao.com^
+        ||retcode.taobao.com^
+        ||tns.simba.taobao.com^
+   [淘宝天猫] alicdn.com  <- 2
+        ||atanx.alicdn.com^
+        ||tce.alicdn.com^
+   [京东] jd.com  <- 8
+        ||cactus.jd.com^
+        ||gia.jd.com^
+        ||hermes.jd.com^
+   [B站] bilibili.com  <- 1
+        ||data.bilibili.com^
+   [网易云] music.163.com  <- 1
+        ||sentry.music.163.com^
+   [网易云] 126.net  <- 1
+        ||webstat.ws.126.net^
+   [小米] mi.com  <- 1
+        ||tk.d.mi.com^
+   [vivo] vivo.com  <- 1
+        ||bhwkju.vivo.com^
+   [vivo] vivo.com.cn  <- 2
+        ||st-sentinel.vivo.com.cn^
+        ||stpc.vivo.com.cn^
+
+== 已知功能域：日志/监控网关特征 (0)
+   无
+
+== 轻微：只拦了广告子域 (2)
+   [支付宝] alipay.com  子域 1 个
+   [小米] xiaomi.com  子域 1 个
+

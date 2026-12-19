@@ -1,0 +1,75 @@
+name: Build FusionBlock
+
+on:
+  schedule:
+    # UTC 00/08/16 = 北京时间 08:00 / 16:00 / 次日 00:00，每 8 小时一次
+    - cron: '0 0,8,16 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'fusionblock/**'
+      - 'core/**'
+      - 'tests/**'
+      - 'tools/**'
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: write
+
+# 构建口径在 fusionblock/（Python 参考实现）与 core/（Rust 核心）两处，产物逐字节一致：
+#   core/ 编译成功后 CLI 默认走 Rust；没编出来就退回 Python
+#   tools/manifest.json    上游地址 + 每个产物流包含哪些源（加源只改这一个文件）
+#   python3 -m fusionblock fetch          并发拉取 + 内容校验 + 条件请求缓存
+#   python3 -m fusionblock all --no-fetch 出产物 + 体检 + latest.json
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+
+      - name: Rule tests
+        run: |
+          python3 -m pip install --quiet pytest
+          python3 -m pytest tests/ -q
+
+      - name: Build core
+        run: |
+          if [ -d core ]; then
+            cd core && cargo build --release
+          fi
+
+      - name: Fetch upstream sources
+        run: python3 -m fusionblock fetch --jobs 6
+
+      - name: Build, check, latest
+        run: python3 -m fusionblock all --no-fetch
+
+      - name: Commit
+        run: |
+          git config user.name 'Liu134921'
+          git config user.email '154207973+Liu134921@users.noreply.github.com'
+          git add -A
+          if git diff --staged --quiet; then
+            echo 'no change today'
+            exit 0
+          fi
+          git commit -m "auto build $(date -u '+%Y-%m-%d %H:%M UTC')"
+
+      - name: Push to GitHub
+        if: success()
+        run: |
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch -q origin main || true
+            # 生成文件冲突时以本次构建为准
+            git rebase -X ours origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1
+
+      # Gitee 的同步由仓库镜像（Pull）负责，这里不再直接推

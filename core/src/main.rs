@@ -1,0 +1,418 @@
+//! fbcore：FusionBlock 的构建核心。解析、化简、Lite 抽取、元素隐藏归并、渲染、体检。
+
+mod check;
+mod cosmetic;
+mod lite;
+mod optimize;
+mod render;
+mod rules;
+
+use rules::{Parsed, Rule};
+use serde_json::Value;
+use std::collections::{HashMap, HashSet};
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::time::{SystemTime, UNIX_EPOCH};
+
+struct Package {
+    title: String,
+    desc: String,
+    sources: Vec<String>,
+    check: bool,
+    lite: bool,
+}
+
+struct Manifest {
+    root: PathBuf,
+    sources: HashMap<String, String>,
+    inputs: HashMap<String, String>,
+    packages: HashMap<String, Package>,
+}
+
+impl Manifest {
+    fn resolve(&self, name: &str) -> Option<PathBuf> {
+        if let Some(f) = self.sources.get(name) {
+            return Some(self.root.join("lists").join(f));
+        }
+        if let Some(f) = self.inputs.get(name) {
+            return Some(self.root.join(f));
+        }
+        None
+    }
+}
+
+fn load_manifest(root: &Path, path: &Path) -> Result<Manifest, String> {
+    let text = fs::read_to_string(path).map_err(|e| format!("读 manifest 失败: {}", e))?;
+    let v: Value = serde_json::from_str(&text).map_err(|e| format!("manifest 不是合法 JSON: {}", e))?;
+
+    let mut sources = HashMap::new();
+    if let Some(obj) = v.get("sources").and_then(|x| x.as_object()) {
+        for (k, s) in obj {
+            let f = s.get("file").and_then(|x| x.as_str()).unwrap_or("");
+            sources.insert(k.clone(), f.to_string());
+        }
+    }
+    let mut inputs = HashMap::new();
+    if let Some(obj) = v.get("inputs").and_then(|x| x.as_object()) {
+        for (k, s) in obj {
+            let f = s.get("file").and_then(|x| x.as_str()).unwrap_or("");
+            inputs.insert(k.clone(), f.to_string());
+        }
+    }
+    let mut packages = HashMap::new();
+    if let Some(obj) = v.get("packages").and_then(|x| x.as_object()) {
+        for (k, p) in obj {
+            let builder = p.get("builder").and_then(|x| x.as_str()).unwrap_or("optimize");
+            let srcs = p
+                .get("sources")
+                .and_then(|x| x.as_array())
+                .map(|a| {
+                    a.iter()
+                        .filter_map(|s| s.as_str().map(|s| s.to_string()))
+                        .collect()
+                })
+                .unwrap_or_else(Vec::new);
+            packages.insert(
+                k.clone(),
+                Package {
+                    title: p.get("title").and_then(|x| x.as_str()).unwrap_or("").to_string(),
+                    desc: p.get("desc").and_then(|x| x.as_str()).unwrap_or("").to_string(),
+                    sources: srcs,
+                    check: p.get("check").and_then(|x| x.as_bool()).unwrap_or(false),
+                    lite: builder == "lite",
+                },
+            );
+        }
+    }
+    Ok(Manifest {
+        root: root.to_path_buf(),
+        sources,
+        inputs,
+        packages,
+    })
+}
+
+fn atomic_write(path: &Path, text: &str) {
+    if let Some(dir) = path.parent() {
+        let _ = fs::create_dir_all(dir);
+    }
+    let tmp = path.with_file_name(format!(
+        ".{}.part",
+        path.file_name().unwrap().to_string_lossy()
+    ));
+    fs::write(&tmp, text).expect("写临时文件失败");
+    fs::rename(&tmp, path).expect("替换失败");
+}
+
+/// CST 时间戳 2026.12.20.0102
+fn now_stamp() -> String {
+    if let Ok(s) = std::env::var("FB_STAMP") {
+        if !s.is_empty() {
+            return s;
+        }
+    }
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
+        + 8 * 3600;
+    let days = (secs / 86400) as i64;
+    let rem = secs % 86400;
+    let (y, m, d) = civil_from_days(days);
+    format!(
+        "{:04}.{:02}.{:02}.{:02}{:02}",
+        y,
+        m,
+        d,
+        rem / 3600,
+        (rem % 3600) / 60
+    )
+}
+
+fn civil_from_days(z: i64) -> (i64, u32, u32) {
+    let z = z + 719468;
+    let era = if z >= 0 { z } else { z - 146096 } / 146097;
+    let doe = (z - era * 146097) as u64;
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    let y = yoe as i64 + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = (doy - (153 * mp + 2) / 5 + 1) as u32;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 } as u32;
+    (if m <= 2 { y + 1 } else { y }, m, d)
+}
+
+fn parse_inputs(man: &Manifest, srcs: &[String]) -> Parsed {
+    let mut p = rules::Parser::new(None);
+    for s in srcs {
+        if let Some(path) = man.resolve(s) {
+            let name = path
+                .file_name()
+                .map(|x| x.to_string_lossy().to_string())
+                .unwrap_or_else(|| s.clone());
+            p.feed(path.to_string_lossy().as_ref(), &name);
+        }
+    }
+    p.parsed
+}
+
+struct Built {
+    js: String,
+}
+
+fn main() {
+    let mut args = std::env::args().skip(1);
+    let mut root = PathBuf::from(".");
+    let mut manifest_path: Option<PathBuf> = None;
+    let mut stamp = String::new();
+    let mut only: Option<Vec<String>> = None;
+
+    let _cmd = args.next().unwrap_or_else(|| "build".to_string());
+    while let Some(a) = args.next() {
+        match a.as_str() {
+            "--root" => root = PathBuf::from(args.next().unwrap()),
+            "--manifest" => manifest_path = Some(PathBuf::from(args.next().unwrap())),
+            "--stamp" => stamp = args.next().unwrap(),
+            "--packages" => {
+                only = Some(
+                    args.next()
+                        .unwrap()
+                        .split(',')
+                        .map(|s| s.to_string())
+                        .collect::<Vec<_>>(),
+                )
+            }
+            _ => {}
+        }
+    }
+    let manifest_path = manifest_path.unwrap_or_else(|| root.join("tools").join("manifest.json"));
+    let man = match load_manifest(&root, &manifest_path) {
+        Ok(m) => m,
+        Err(e) => {
+            eprintln!("{}", e);
+            std::process::exit(2);
+        }
+    };
+    let stamp = if stamp.is_empty() { now_stamp() } else { stamp };
+
+    // 上游文件名集合，用来判断 Ads-Lite 的「专用源」
+    let hand: HashSet<String> = man.inputs.values().cloned().collect();
+    let ads_files: HashSet<String> = man
+        .packages
+        .get("Ads")
+        .map(|p| {
+            p.sources
+                .iter()
+                .filter_map(|s| man.resolve(s))
+                .map(|p| p.file_name().unwrap().to_string_lossy().to_string())
+                .collect()
+        })
+        .unwrap_or_default();
+
+    let mut bases: Vec<String> = Vec::new();
+    for name in man.packages.keys() {
+        let base = name.strip_suffix("-Lite").unwrap_or(name).to_string();
+        if !bases.contains(&base) {
+            bases.push(base);
+        }
+    }
+    bases.sort();
+
+    let timing = std::env::var("FB_TIMING").is_ok();
+    let mut summary: Vec<Value> = Vec::new();
+    let mut missing: Vec<String> = Vec::new();
+
+    for base in bases.iter() {
+        let t_base = std::time::Instant::now();
+        let normal = man.packages.get(base);
+        let lite_name = format!("{}-Lite", base);
+        let litepkg = man.packages.get(&lite_name);
+        if let Some(list) = &only {
+            let has_n = normal.map(|_| list.iter().any(|x| x == base)).unwrap_or(false);
+            let has_l = litepkg
+                .map(|_| list.iter().any(|x| x == &lite_name))
+                .unwrap_or(false);
+            if !has_n && !has_l {
+                continue;
+            }
+        }
+        let srcs = normal
+            .map(|p| p.sources.clone())
+            .or_else(|| litepkg.map(|p| p.sources.clone()))
+            .unwrap_or_default();
+
+        let mut absent = false;
+        for s in srcs.iter() {
+            match man.resolve(s) {
+                Some(p) if p.is_file() => {}
+                Some(p) => {
+                    missing.push(format!(
+                        "[{}] 缺输入 {}",
+                        base,
+                        p.strip_prefix(&man.root).unwrap_or(&p).display()
+                    ));
+                    absent = true;
+                }
+                None => {
+                    missing.push(format!("[{}] 引用未知的源 {}", base, s));
+                    absent = true;
+                }
+            }
+        }
+        if absent {
+            continue;
+        }
+
+        let tp = std::time::Instant::now();
+        let parsed = parse_inputs(&man, &srcs);
+        if std::env::var("FB_TIMING").is_ok() {
+            eprintln!("[t] parse {} {:.2}s", base, tp.elapsed().as_secs_f64());
+        }
+
+        // 同名 Lite 先建（借用解析结果），Normal 再把解析结果吃掉，省一次全量解析
+        if let Some(pkg) = litepkg {
+            let wanted = only
+                .as_ref()
+                .map(|l| l.iter().any(|x| x == &lite_name))
+                .unwrap_or(true);
+            if wanted {
+                let ads = if base == "Ads" {
+                    Some(
+                        ads_files
+                            .iter()
+                            .filter(|f| !hand.contains(*f))
+                            .cloned()
+                            .collect::<HashSet<String>>(),
+                    )
+                } else {
+                    None
+                };
+                let (lp, lstat) = lite::build_lite(&parsed, ads.as_ref(), base == "Annoyance");
+                eprintln!(
+                    "=== {}\n== Lite 抽取\n   核心域名 {}（专用源 {} / 跨源共识 {} / 广告词命中 {} / 祖先覆盖 -{}）",
+                    lite_name, lstat.core, lstat.dedicated, lstat.consensus, lstat.adword, lstat.ancestor
+                );
+                eprintln!("   候选规则 {}（含例外 {}）", lp.net.len(), lstat.exc);
+                finish(&man, &lite_name, pkg, lp, &stamp, &mut summary);
+            }
+        }
+
+        if let Some(pkg) = normal {
+            let wanted = only
+                .as_ref()
+                .map(|l| l.iter().any(|x| x == base))
+                .unwrap_or(true);
+            if wanted {
+                finish(&man, base, pkg, parsed, &stamp, &mut summary);
+            }
+        }
+        if timing {
+            eprintln!("[t] base {} 合计 {:.2}s", base, t_base.elapsed().as_secs_f64());
+        }
+    }
+
+    if !missing.is_empty() {
+        for m in missing.iter() {
+            eprintln!("{}", m);
+        }
+        std::process::exit(2);
+    }
+
+    let json = Value::Array(summary);
+    println!("{}", serde_json::to_string(&json).unwrap());
+}
+
+fn finish(
+    man: &Manifest,
+    name: &str,
+    pkg: &Package,
+    work: Parsed,
+    stamp: &str,
+    summary: &mut Vec<Value>,
+) {
+    let timing = std::env::var("FB_TIMING").is_ok();
+    let t0 = std::time::Instant::now();
+    let result = optimize::optimize(&work);
+    if timing {
+        eprintln!("[t] optimize {} {:.2}s", name, t0.elapsed().as_secs_f64());
+    }
+    let kept: &[usize] = &result.kept;
+
+    let report = render::render_optimize(&work, &result);
+    eprintln!("=== {}\n{}", name, report);
+
+    let tc = std::time::Instant::now();
+    let (merged_all, cstats) = cosmetic::merge_cosmetic(&work.cosmetic);
+    if timing {
+        eprintln!("[t] cosmetic {} {:.2}s", name, tc.elapsed().as_secs_f64());
+    }
+    if cstats.saved > 0 {
+        eprintln!(
+            "    元素隐藏归并：{} 组，{} -> {} 行（省 {}）",
+            cstats.merged_groups, cstats.input, cstats.out, cstats.saved
+        );
+    }
+    // 没省下行就沿用原顺序，和 Python 侧保持一致
+    let merged = if cstats.saved > 0 {
+        merged_all
+    } else {
+        work.cosmetic.clone()
+    };
+
+    let t1 = std::time::Instant::now();
+    let product = render::render_product(&pkg.title, &pkg.desc, &work, kept, &merged, stamp);
+    if timing {
+        eprintln!("[t] render {} {:.2}s", name, t1.elapsed().as_secs_f64());
+    }
+    let out_path = man.root.join(format!("FusionBlock-{}.txt", name));
+    let tw = std::time::Instant::now();
+    atomic_write(&out_path, &product);
+    if timing {
+        eprintln!("[t] write {} {:.2}s", name, tw.elapsed().as_secs_f64());
+    }
+
+    let stem = format!("FusionBlock-{}", name);
+    atomic_write(
+        &man.root.join("reports").join(format!("{}-REPORT.txt", stem)),
+        &(report + "\n"),
+    );
+
+    let size = fs::metadata(&out_path).map(|m| m.len()).unwrap_or(0);
+    let mb = size as f64 / 1048576.0;
+
+    let mut entry = serde_json::Map::new();
+    entry.insert("name".into(), Value::String(name.to_string()));
+    entry.insert("net".into(), Value::from(kept.len()));
+    entry.insert("exc".into(), Value::from(work.exc.len()));
+    entry.insert("cosmetic".into(), Value::from(merged.len()));
+    entry.insert("raw".into(), Value::from(work.raw.len()));
+    entry.insert("mb".into(), Value::from((mb * 100.0).round() / 100.0));
+
+    if pkg.check {
+        let tc = std::time::Instant::now();
+        let refs: Vec<&Rule> = kept.iter().map(|i| &work.net[*i]).collect();
+        let res = check::inspect(&refs, &work.raw);
+        if timing {
+            eprintln!("[t] check {} {:.2}s", name, tc.elapsed().as_secs_f64());
+        }
+        let text = check::render(&format!("FusionBlock-{}.txt", name), &res);
+        atomic_write(
+            &man.root.join("reports").join(format!("{}-CHECK.txt", stem)),
+            &(text + "\n"),
+        );
+        entry.insert("severe".into(), Value::from(res.severe_count()));
+        entry.insert("watch".into(), Value::from(res.watch.len()));
+        entry.insert("known_func".into(), Value::from(res.known_func.len()));
+        entry.insert("minor".into(), Value::from(res.minor.len()));
+        eprintln!(
+            "=== 体检 {}：严重 {} / 关注 {} / 已知功能域 {} / 轻微 {}",
+            name,
+            res.severe_count(),
+            res.watch.len(),
+            res.known_func.len(),
+            res.minor.len()
+        );
+    }
+
+    summary.push(Value::Object(entry));
+}

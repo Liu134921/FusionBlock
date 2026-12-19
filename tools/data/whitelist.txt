@@ -1,0 +1,4 @@
+! Title: FusionBlock 手写例外
+! Description: 手写通用放行规则。这份文件不单独发布成订阅列表，而是作为构建输入喂进 Ads / Annoyance / DNS，由 optimize.py 并进各包的「例外规则」段。只允许 @@，出现拦截规则就是 bug（tests/test_manifest.py 挡住）。
+! Homepage: https://liu134921.github.io/FusionBlock/
+! License: 手写例外，版权归 FusionBlock 项目；不含任何上游规则内容

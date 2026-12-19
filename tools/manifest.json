@@ -1,0 +1,293 @@
+{
+  "schema_version": 2,
+  "_comment": [
+    "唯一事实源：上游地址、本地文件名、每个产物包吃哪些源，全在这里。",
+    "纯 Python 管线（fusionblock/）读取本文件；加源只改这一处，拉取、缺失检查、进哪个包自动推导。",
+    "字段：url=上游地址（raw:// 会自动展开；GH_FALLBACK=1 时 GitHub 源走镜像）；",
+    "      file=lists/ 下落盘名；required=false 表示允许不进任何产物包（不再有 shell 预处理步骤）。",
+    "      min_bytes=内容校验的最小体积，缺省 1000。"
+  ],
+  "sources": {
+    "adguard_base": {
+      "url": "https://filters.adtidy.org/android/filters/2_optimized.txt",
+      "file": "adguard_base.txt",
+      "group": "原有源"
+    },
+    "adguard_mobile": {
+      "url": "https://filters.adtidy.org/android/filters/11_optimized.txt",
+      "file": "adguard_mobile.txt",
+      "group": "原有源"
+    },
+    "adguard_chinese": {
+      "url": "https://filters.adtidy.org/android/filters/224_optimized.txt",
+      "file": "adguard_chinese.txt",
+      "group": "原有源"
+    },
+    "easylistchina": {
+      "url": "https://easylist-downloads.adblockplus.org/easylistchina.txt",
+      "file": "easylistchina.txt",
+      "group": "原有源"
+    },
+    "hagezi_light": {
+      "url": "raw://hagezi/dns-blocklists/main/adblock/light.txt",
+      "file": "hagezi_light.txt",
+      "group": "原有源"
+    },
+    "heidai": {
+      "url": "raw://217heidai/adblockfilters/main/rules/adblockfilters.txt",
+      "file": "heidai.txt",
+      "group": "原有源"
+    },
+    "xinggsf": {
+      "url": "raw://xinggsf/Adblock-Plus-Rule/master/rule.txt",
+      "file": "xinggsf.txt",
+      "group": "原有源"
+    },
+    "unbreak": {
+      "url": "raw://uBlockOrigin/uAssets/master/filters/unbreak.txt",
+      "file": "unbreak.txt",
+      "group": "原有源",
+      "note": "只为取 @@ 例外"
+    },
+    "EasyPrivacy": {
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "file": "EasyPrivacy.txt",
+      "group": "原有源"
+    },
+    "Phishing": {
+      "url": "https://malware-filter.gitlab.io/malware-filter/phishing-filter-ag.txt",
+      "file": "Phishing.txt",
+      "group": "原有源"
+    },
+    "easylist": {
+      "url": "https://easylist-downloads.adblockplus.org/easylist.txt",
+      "file": "easylist.txt",
+      "group": "内容规则"
+    },
+    "awavenue": {
+      "url": "raw://TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt",
+      "file": "awavenue.txt",
+      "group": "内容规则",
+      "note": "AWAvenue 秋风广告规则，主打国内 App 开屏/SDK 广告，已在 AdGuard 官方 HostlistsRegistry 里。2026-12 实测：980 条纯域名规则中 971 条现有源已覆盖，余下 9 条正是 wxs.qq.com / badjs.weixinbridge.com 这类刻意放行的域，净增≈0，留着是为了上游互相兜底"
+    },
+    "cjx_annoyance": {
+      "url": "raw://cjx82630/cjxlist/master/cjx-annoyance.txt",
+      "file": "cjx_annoyance.txt",
+      "group": "内容规则"
+    },
+    "ublock_privacy": {
+      "url": "raw://uBlockOrigin/uAssets/master/filters/privacy.txt",
+      "file": "ublock_privacy.txt",
+      "group": "内容规则"
+    },
+    "oisd_small": {
+      "url": "https://small.oisd.nl/",
+      "file": "oisd_small.txt",
+      "group": "内容规则"
+    },
+    "antiad": {
+      "url": "https://anti-ad.net/adguard.txt",
+      "file": "antiad.txt",
+      "group": "国内补充",
+      "note": "anti-AD 的 AdGuard 专用规则，中文区域名层补充；2026-12 实测 103k 条网络规则，不含元素隐藏"
+    },
+    "halflife": {
+      "url": "raw://sbwml/halflife-list/master/ad3.txt",
+      "file": "halflife.txt",
+      "group": "国内补充",
+      "note": "HalfLife 合并规则 ad3（乘风视频 + EasyList China + EasyList Lite + CJX），每 12 小时更新，补国内视频站与贴吧"
+    },
+    "fanboy_annoyance": {
+      "url": "https://secure.fanboy.co.nz/fanboy-annoyance.txt",
+      "file": "fanboy_annoyance.txt",
+      "group": "骚扰元素"
+    },
+    "fanboy_cookie": {
+      "url": "https://secure.fanboy.co.nz/fanboy-cookiemonster.txt",
+      "file": "fanboy_cookie.txt",
+      "group": "骚扰元素"
+    },
+    "adguard_social": {
+      "url": "https://filters.adtidy.org/android/filters/4_optimized.txt",
+      "file": "adguard_social.txt",
+      "group": "骚扰元素"
+    },
+    "stevenblack": {
+      "url": "raw://StevenBlack/hosts/master/hosts",
+      "file": "stevenblack.txt",
+      "group": "NextDNS 推荐组合"
+    },
+    "tiuxo_ads": {
+      "url": "raw://tiuxo/hosts/master/ads",
+      "file": "tiuxo_ads.txt",
+      "group": "NextDNS 推荐组合"
+    },
+    "disconnect_ads": {
+      "url": "https://s3.amazonaws.com/lists.disconnect.me/simple_ad.txt",
+      "file": "disconnect_ads.txt",
+      "group": "NextDNS 推荐组合"
+    },
+    "disconnect_malvert": {
+      "url": "https://s3.amazonaws.com/lists.disconnect.me/simple_malvertising.txt",
+      "file": "disconnect_malvert.txt",
+      "group": "NextDNS 推荐组合"
+    },
+    "cats_team": {
+      "url": "raw://Cats-Team/AdRules/main/adblock.txt",
+      "file": "cats_team.txt",
+      "group": "国内补充",
+      "note": "Cats-Team AdRules（标准版）：EasyList/EasyList China 等合并 + 自有规则，含国内 App 广告 SDK 与大量元素隐藏；每日更新"
+    }
+  },
+  "inputs": {
+    "whitelist": {
+      "file": "tools/data/whitelist.txt",
+      "note": "手写例外，作为源喂进拦截包，optimize.py 会把 @@ 写进产物「例外规则」段"
+    },
+    "cn_protect": {
+      "file": "tools/data/cn_protect.txt",
+      "note": "国内关键服务实证保护，同上"
+    }
+  },
+  "packages": {
+    "Ads": {
+      "builder": "optimize",
+      "title": "FusionBlock Ads",
+      "desc": "广告、开屏、视频贴片、追踪域。国内常见服务的误杀已经处理过",
+      "sources": [
+        "adguard_base",
+        "adguard_mobile",
+        "adguard_chinese",
+        "easylistchina",
+        "hagezi_light",
+        "heidai",
+        "xinggsf",
+        "easylist",
+        "awavenue",
+        "cjx_annoyance",
+        "ublock_privacy",
+        "oisd_small",
+        "stevenblack",
+        "tiuxo_ads",
+        "disconnect_ads",
+        "disconnect_malvert",
+        "antiad",
+        "halflife",
+        "cats_team",
+        "unbreak",
+        "whitelist",
+        "cn_protect"
+      ],
+      "check": true
+    },
+    "Privacy": {
+      "builder": "optimize",
+      "title": "FusionBlock Privacy",
+      "desc": "跨站追踪与统计上报。装了 Ads 再加它，提升有限",
+      "sources": [
+        "EasyPrivacy"
+      ],
+      "check": true
+    },
+    "Phishing": {
+      "builder": "optimize",
+      "title": "FusionBlock Phishing",
+      "desc": "钓鱼站与仿冒登录页",
+      "sources": [
+        "Phishing"
+      ],
+      "check": true
+    },
+    "Annoyance": {
+      "builder": "optimize",
+      "title": "FusionBlock Annoyance",
+      "desc": "Cookie 横幅、订阅弹窗、社交按钮。桌面端收益最大",
+      "sources": [
+        "fanboy_annoyance",
+        "fanboy_cookie",
+        "adguard_social",
+        "unbreak",
+        "whitelist",
+        "cn_protect"
+      ],
+      "check": true
+    },
+    "Ads-Lite": {
+      "builder": "lite",
+      "title": "FusionBlock Ads Lite",
+      "desc": "Ads 的 Lite：只剩域名层，拦得少，误拦也少。和 Ads 二选一，别叠加",
+      "sources": [
+        "adguard_base",
+        "adguard_mobile",
+        "adguard_chinese",
+        "easylistchina",
+        "hagezi_light",
+        "heidai",
+        "xinggsf",
+        "easylist",
+        "awavenue",
+        "cjx_annoyance",
+        "ublock_privacy",
+        "oisd_small",
+        "stevenblack",
+        "tiuxo_ads",
+        "disconnect_ads",
+        "disconnect_malvert",
+        "antiad",
+        "halflife",
+        "cats_team",
+        "unbreak",
+        "whitelist",
+        "cn_protect"
+      ],
+      "check": true
+    },
+    "Privacy-Lite": {
+      "builder": "lite",
+      "title": "FusionBlock Privacy Lite",
+      "desc": "Privacy 的 Lite：只剩域名层。和 Privacy 二选一，别叠加",
+      "sources": [
+        "EasyPrivacy"
+      ],
+      "check": true
+    },
+    "Phishing-Lite": {
+      "builder": "lite",
+      "title": "FusionBlock Phishing Lite",
+      "desc": "Phishing 的 Lite：只剩域名层。和 Phishing 二选一，别叠加",
+      "sources": [
+        "Phishing"
+      ],
+      "check": true
+    },
+    "Annoyance-Lite": {
+      "builder": "lite",
+      "title": "FusionBlock Annoyance Lite",
+      "desc": "Annoyance 的 Lite：域名层照留，元素隐藏只留通用规则。和 Annoyance 二选一，别叠加",
+      "sources": [
+        "fanboy_annoyance",
+        "fanboy_cookie",
+        "adguard_social",
+        "unbreak",
+        "whitelist",
+        "cn_protect"
+      ],
+      "check": true
+    }
+  },
+  "dead_sources_note": [
+    "easylist-downloads.adblockplus.org/easylist-cookie.txt   404（已改名，用 fanboy-cookiemonster 替代）",
+    "urlhaus.abuse.ch/downloads/hostfile/                     410 Gone（官方已下线该导出）",
+    "raw.../hagezi/dns-blocklists/main/adblock/normal.txt     404（目录结构调整，light 仍可用）",
+    "raw.../jiekouAD/jiekouAD/master/jiekouAD.txt             404",
+    "raw.../halflife/list/master/ad-filter.txt                404",
+    "raw.../uBlockOrigin/uAssets/master/filters/annoyances.txt 仅 417B，是索引文件不是规则",
+    "nextdns 定义集里不接：disconnect simple_tracking（仅 613B/38 行，低于门槛且根域被 EasyPrivacy 全覆盖）",
+    "nextdns 定义集里不接：adguard-tracking-protection-filter（拦功能型 API，误杀风险高）",
+    "nextdns 定义集里不接：meta（按公司整墙，超出广告拦截范畴）",
+    "adgk  上游最后提交 2023-03-23，停更两年以上，已移出（保留记录，勿再加回）",
+    "adwars  上游最后提交 2023-11-18，停更两年以上，已移出（保留记录，勿再加回）",
+    "goodbye_ads  上游最后提交 2024-11-22，停更两年以上，已移出（保留记录，勿再加回）",
+    "onehosts_lite  1Hosts Lite 上游最后提交 2026-09-03；带 1144 个父域整域规则，会吞掉其他源约 19834 条子域规则（等于替项目做父域合并），已移出"
+  ]
+}

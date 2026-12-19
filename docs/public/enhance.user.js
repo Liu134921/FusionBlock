@@ -1,0 +1,544 @@
+// ==UserScript==
+// @name         FusionBlock 增强
+// @name:zh-CN   FusionBlock 增强
+// @namespace    https://liu134921.github.io/FusionBlock/
+// @version      2.2.6
+// @description  拆反广告拦截遮罩、拦弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、抹掉跟踪参数。配合 FusionBlock 过滤器使用。
+// @author       Gravlens
+// @homepageURL  https://liu134921.github.io/FusionBlock/
+// @updateURL    https://liu134921.github.io/FusionBlock/enhance.user.js
+// @downloadURL  https://liu134921.github.io/FusionBlock/enhance.user.js
+// @match        *://*/*
+// @run-at       document-start
+// @grant        unsafeWindow
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_registerMenuCommand
+// @noframes
+// ==/UserScript==
+
+/*
+  参考的三个脚本：
+  - Nvirya AdGuard 11.7.2（MIT）：反检测与遮罩处理的思路、
+    恶意 meta refresh 的处理、原生函数伪装
+  - AdGuard Popup Blocker 2.5：popunder 的判定，无手势即视为广告弹窗
+  - AdGuard Disable AMP 1.0：AMP 地址形态收在这里的 AMP_PATHS 里
+  没有整段搬运：那份 1.2 万行的主世界 hook 太重，会把正常站点一起改坏。
+*/
+
+(function () {
+  'use strict';
+
+  var W = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
+  var D = W.document;
+  var HOST = W.location.hostname;
+
+  /* ================= 配置 ================= */
+
+  // 这些站完全不动
+  var SKIP_HOSTS = [
+    'github.com', 'gitee.com', 'githubusercontent.com', 'raw.githubusercontent.com',
+    'baidu.com', 'zhihu.com',
+    'weixin.qq.com', 'wechat.com', 'qq.com', 'alipay.com',
+    'taobao.com', 'tmall.com', 'jd.com', 'unionpay.com',
+    'gov.cn', '12306.cn', '95516.com', 'tenpay.com',
+    'bankcomm.com', 'icbc.com.cn', 'ccb.com', 'abchina.com', 'boc.cn',
+    'bankofchina.com', 'cmbchina.com', 'spdb.com.cn', 'cib.com.cn',
+    'citicbank.com', 'cebbank.com', 'pingan.com'
+  ];
+
+  // 遮罩里出现这些词才当成反广告拦截提示
+  var ADBLOCK_WORDS = [
+    '广告拦截', '关闭拦截', '禁用广告', '关闭广告屏蔽', '屏蔽广告插件',
+    'adblock', 'ad blocker', 'ad-blocker', 'adblocker',
+    'whitelist this', 'disable your ad', 'turn off your ad'
+  ];
+
+  var COOKIE_SELECTORS = [
+    '#cookie-banner', '#cookie-consent', '#onetrust-banner-sdk', '#cookie-notice',
+    '.cookie-banner', '.cookie-notice', '.cookie-consent', '.cookie-bar', '.cookie-policy',
+    '.cc-window', '.gdpr-banner', '.cmp-container', '.consent-banner',
+    '[id*="cookie"][id*="banner"]', '[class*="cookie"][class*="banner"]'
+  ];
+
+  var STICKY_AD_SELECTORS = [
+    '.sticky-ad', '.fixed-ad', '.bottom-ad', '.ad-sticky-bottom', '#bottom-ad',
+    '.sticky-bottom-ad', '.bottom-fixed-ad'
+  ];
+
+  // 只清这类众所周知的投放/联盟参数，别的一概不动
+  var TRACK_PARAMS = [
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+    'utm_id', 'utm_name', 'utm_reader', 'utm_referrer', 'utm_social', 'utm_brand',
+    'gclid', 'gclsrc', 'dclid', 'wbraid', 'gbraid',
+    'fbclid', 'msclkid', 'twclid', 'ttclid', 'yclid', 'igshid', 'li_fat_id',
+    'mc_cid', 'mc_eid', '_hsenc', '_hsmi', 'vero_conv', 'vero_id', 'wickedid',
+    'oly_anon_id', 'oly_enc_id', 'spm', 'scm', 'ref_src', 'ref_url'
+  ];
+
+  // AMP 地址的典型形态，取自 AdGuard Disable AMP 的 @include 清单
+  var AMP_PATHS = /\/(amp|amp\/|amp-|articleAmp|ampNews|NewsViewAmp|articleViewAmp|amp_articleshow)\//i;
+
+  /* ================= 工具 ================= */
+
+  function isSkip(h) {
+    h = String(h || '').toLowerCase();
+    for (var i = 0; i < SKIP_HOSTS.length; i++) {
+      var s = SKIP_HOSTS[i];
+      if (h === s || h.slice(-(s.length + 1)) === '.' + s) return true;
+    }
+    return false;
+  }
+
+  function store(key, val) {
+    try {
+      if (typeof GM_getValue !== 'function') return null;
+      if (arguments.length === 1) return GM_getValue(key, null);
+      GM_setValue(key, val);
+    } catch (e) { /* 忽略 */ }
+    return null;
+  }
+
+  function disabledHere() {
+    if (/[?&]fboff=1/.test(W.location.search)) return true;
+    var list = store('fb-off') || [];
+    if (typeof list === 'string') { try { list = JSON.parse(list); } catch (e) { list = []; } }
+    return list.indexOf(HOST) !== -1;
+  }
+
+  var seen = typeof WeakSet === 'function' ? new WeakSet() : null;
+  function firstTime(el) {
+    if (!seen) return true;
+    if (seen.has(el)) return false;
+    seen.add(el);
+    return true;
+  }
+
+  function on(el, type, fn, cap) {
+    try { el.addEventListener(type, fn, cap || false); } catch (e) { /* 忽略 */ }
+  }
+
+  /* ================= 1. 反广告拦截 ================= */
+
+  // 只在页面真被锁住时才改，别碰正常布局
+  function unlockScroll() {
+    [D.documentElement, D.body].forEach(function (el) {
+      if (!el) return;
+      var cs = W.getComputedStyle(el);
+      if (cs.overflow === 'hidden' || cs.overflowY === 'hidden') {
+        el.style.setProperty('overflow', 'auto', 'important');
+        el.style.setProperty('overflow-y', 'auto', 'important');
+      }
+      if (el === D.body && cs.position === 'fixed') {
+        el.style.setProperty('position', 'static', 'important');
+        el.style.removeProperty('padding-right');
+        el.style.removeProperty('top');
+      }
+    });
+  }
+
+  // 页面上还压着一层浮层（灯箱、登录框、另一个弹窗）就别替它解锁。
+  // 不看 role/aria：国内站点大量自定义 .modal，没有 ARIA。
+  // 居中判定：水平距中线 < 12% 视口宽（合计中间 24% 带宽），
+  // 垂直距中线 < 35% 视口高（1920×1080 下约 ±378px，够容纳偏上的登录框）。
+  // 这样偏上 30% 的登录框算居中，顶部导航（cy≈0）和底部条（cy≈视口高）不算。
+  function isCentered(r) {
+    var cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+    return Math.abs(cx - W.innerWidth / 2) < W.innerWidth * 0.12 &&
+           Math.abs(cy - W.innerHeight / 2) < W.innerHeight * 0.35;
+  }
+
+  function hasBlockingLayer() {
+    var nodes;
+    try { nodes = D.querySelectorAll('div,section,aside,dialog'); } catch (e) { return false; }
+    var limit = Math.min(nodes.length, 2500);
+    for (var i = 0; i < limit; i++) {
+      var el = nodes[i];
+      try {
+        var cs = W.getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        if (cs.position !== 'fixed' && cs.position !== 'absolute') continue;
+        var r = el.getBoundingClientRect();
+        var area = r.width * r.height / (W.innerWidth * W.innerHeight);
+        if (parseFloat(cs.opacity) < 0.05) continue;
+        // 三层判据：大面积浮层；居中的小弹窗（登录框/灯箱多居中）；高位小浮层。
+        // 只看面积会漏掉 300×200 的登录框（2.9% 视口）；只看居中会误伤
+        // 顶部固定导航（水平居中、垂直靠上）和底部条，所以两者都要。
+        // 贴边且不高的，是导航条/底部条，不是弹窗——它会一直存在，
+        // 认成浮层就等于永不解锁滚动，比误解锁更糟。
+        var bar = (r.top <= 2 || r.bottom >= W.innerHeight - 2) && r.height < W.innerHeight * 0.45;
+        if (bar) continue;
+        // 贴左边/右边的窄面板（侧边菜单）：不挡正文居中阅读，认成浮层会让页面永远锁着滚动。
+        // 阈值取 min(26% 视口, 360px)：小屏按比例收，大屏封顶 360px。
+        // 240~320px 的侧边菜单在 1366/1920/2560 上都排除；
+        // 400px 以上的登录/购物车抽屉在三种屏宽上都算浮层，不因屏幕改判。
+        var panelCap = Math.min(W.innerWidth * 0.26, 360);
+        if (r.width < panelCap &&
+            (r.left <= 2 || r.right >= W.innerWidth - 2)) continue;
+        var z = parseInt(cs.zIndex, 10);
+        if (area >= 0.2) return true;
+        if (area < 0.015) continue;
+        if (!isNaN(z) && z >= 1000) return true;
+        if (isCentered(r)) return true;
+      } catch (e) { /* 忽略 */ }
+    }
+    return false;
+  }
+
+  function looksLikeOverlay(el) {
+    try {
+      var cs = W.getComputedStyle(el);
+      if (cs.visibility === 'hidden' || cs.display === 'none') return false;
+      if (cs.position !== 'fixed' && cs.position !== 'absolute') return false;
+      var area = el.getBoundingClientRect();
+      var ratio = area.width * area.height / (W.innerWidth * W.innerHeight);
+      // fixed 是浮层，25% 就够；absolute 常是正文布局，要几乎铺满且压在上层才算遮罩
+      if (cs.position === 'fixed') return ratio > 0.25;
+      // 已知漏判边界（有意为之，宁可留遮罩也不误删正文）：
+      //   absolute 且面积 60% 以下的内联遮罩不处理；z-index 为 auto 的 60%~80% 层不处理。
+      // absolute 多数是正文布局，所以面积和层级一起看：
+      // ≥90% 视口 → 是遮罩（正文容器不会盖满整屏）；
+      // 80%~90% 且 z-index≥10 → 是遮罩（Bootstrap 层就从这个量级开始）；
+      // 60%~80% 需要 z-index≥1000 才认，否则可能只是大卡片。
+      var z = parseInt(cs.zIndex, 10);
+      if (ratio >= 0.9) return true;
+      if (ratio > 0.8) return !isNaN(z) && z >= 10;
+      return ratio > 0.6 && !isNaN(z) && z >= 1000;
+    } catch (e) { return false; }
+  }
+
+  // 从命中的节点往上找，找到最大的那一层遮罩
+  function killOverlay(el) {
+    var node = el, hit = null;
+    for (var i = 0; i < 5 && node && node !== D.body; i++) {
+      if (looksLikeOverlay(node)) hit = node;
+      node = node.parentElement;
+    }
+    if (hit) {
+      hit.style.setProperty('display', 'none', 'important');
+      return true;   // 解不解锁交给 pass()：旁边还有灯箱/登录框时不该解锁
+    }
+    return false;
+  }
+
+  function hasAdblockText(el) {
+    var t = (el.textContent || '').toLowerCase();
+    if (!t || t.length > 2000) return false;
+    for (var i = 0; i < ADBLOCK_WORDS.length; i++) {
+      if (t.indexOf(ADBLOCK_WORDS[i].toLowerCase()) !== -1) return true;
+    }
+    return false;
+  }
+
+  function sweepOverlays() {
+    var nodes = D.querySelectorAll('div,section,aside,dialog');
+    var limit = Math.min(nodes.length, 3000);
+    for (var i = 0; i < limit; i++) {
+      var el = nodes[i];
+      if (!firstTime(el)) continue;
+      if (!hasAdblockText(el)) continue;
+      if (killOverlay(el)) return true;
+    }
+    return false;
+  }
+
+  /* ================= 2. 弹窗与自动跳转 ================= */
+
+  var lastGesture = 0;
+  ['pointerdown', 'mousedown', 'touchstart', 'keydown'].forEach(function (t) {
+    on(D, t, function () { lastGesture = Date.now(); }, true);
+  });
+
+  function hasGesture() {
+    try {
+      if (W.navigator && W.navigator.userActivation) return W.navigator.userActivation.isActive;
+    } catch (e) { /* 忽略 */ }
+    return Date.now() - lastGesture < 1200;
+  }
+
+  // 拦截时给页面一个空壳窗口，比返回 null 安全
+  function fakeWin() {
+    var noop = function () {};
+    return {
+      closed: true, focus: noop, blur: noop, close: noop, postMessage: noop,
+      location: { href: 'about:blank', replace: noop, assign: noop, reload: noop },
+      document: { write: noop, writeln: noop, close: noop, open: noop }
+    };
+  }
+
+  // 支付 / 登录 / OAuth 的弹窗，慢一点也是正经流程，不拦
+  // 只认“整段相等”，不做子串匹配。广告 URL 里 pay/code/promo/secure 到处都是，
+  // 子串匹配等于把白名单开成筛子（ads.example.com/click?code= 这种就漏过去了）。
+  var FLOW_SEGS = {
+    pay: 1, payment: 1, payments: 1, checkout: 1, cashier: 1, order: 1, orders: 1,
+    trade: 1, oauth: 1, oauth2: 1, authorize: 1, authorization: 1, callback: 1,
+    sso: 1, signin: 1, 'sign-in': 1, login: 1, logon: 1, auth: 1, '3ds': 1,
+    verify: 1, verification: 1, passport: 1, redirect: 1, wallet: 1, transfer: 1
+  };
+  // 广告/追踪域名的特征词。命中它的域名，下面那些“像支付”的域名段一律不算数，
+  // 否则 secure.adserver.com、pay.tracker.example.net 这种也会被放行。
+  var AD_HOST_RE = /(^|\.)(ads?|adserver|adserv|adservice|track|tracker|tracking|promo|promotion|click|clicktrack|pop|popup|stats?|analytics|tag|banner|affiliate)\./i;
+  // 域名的某一级整段等于这些词，才算银行/支付/网关；
+  // secure-adserver.com、payday-loan-ads.com 这种整段不等，不算。
+  var FLOW_LABELS = {
+    bank: 1, ebank: 1, pay: 1, payment: 1, epay: 1, unionpay: 1, alipay: 1,
+    tenpay: 1, wallet: 1, gateway: 1, secure: 1, acp: 1, cas: 1, sso: 1,
+    auth: 1, passport: 1, oauth: 1, checkout: 1
+  };
+  var FLOW_HOSTS = [
+    'accounts.google.com', 'appleid.apple.com', 'login.microsoftonline.com',
+    'login.live.com', 'graph.qq.com', 'open.weibo.com', 'open.weixin.qq.com',
+    'openauth.alipay.com', 'auth.alipay.com', 'passport.jd.com', 'passport.baidu.com'
+  ];
+
+  function isFlowUrl(u) {
+    var i;
+    for (i = 0; i < FLOW_HOSTS.length; i++) {
+      if (u.hostname === FLOW_HOSTS[i] || u.hostname.slice(-FLOW_HOSTS[i].length - 1) === '.' + FLOW_HOSTS[i]) return true;
+    }
+    if (AD_HOST_RE.test(u.hostname)) return false;   // 广告域，免谈
+
+    var labels = u.hostname.split('.');
+    for (i = 0; i < labels.length; i++) if (FLOW_LABELS[labels[i]]) return true;
+
+    var segs = u.pathname.toLowerCase().split('/');
+    for (i = 0; i < segs.length; i++) if (FLOW_SEGS[segs[i]]) return true;
+    return false;
+  }
+
+  // 无手势 + 跨域 = 广告弹窗；有手势的一律放行
+  function guardOpen() {
+    var nativeOpen = W.open;
+    if (typeof nativeOpen !== 'function' || nativeOpen.__fb) return;
+    var patched = function (url, name, features) {
+      try {
+        if (!hasGesture() && url) {
+          var u = null;
+          try { u = new W.URL(String(url), W.location.href); } catch (e) { u = null; }
+          if (u && u.hostname && u.hostname !== HOST &&
+              !isSkip(u.hostname) && !isFlowUrl(u)) {
+            // 留一条线索：被拦的地址打到控制台，出问题时能直接看到
+            try { console.debug('[FusionBlock] 拦下无手势弹窗: ' + u.href); } catch (e) { /* 忽略 */ }
+            return fakeWin();
+          }
+        }
+      } catch (e) { /* 忽略 */ }
+      return nativeOpen.apply(this, arguments);
+    };
+    patched.__fb = true;
+    try { patched.toString = function () { return 'function open() { [native code] }'; }; } catch (e) { /* 忽略 */ }
+    try { W.open = patched; } catch (e) { /* 忽略 */ }
+  }
+
+  // 页面自己加的 meta refresh 跳转到外域，多半是广告
+  function handleMeta(el, late) {
+    if (!el || el.tagName !== 'META') return;
+    if (!late) return;   // 初始 HTML 里的 meta refresh 可能是正经跳转（支付中转、老站点）
+    if ((el.getAttribute('http-equiv') || '').toLowerCase() !== 'refresh') return;
+    var m = (el.getAttribute('content') || '').match(/url\s*=\s*['"]?([^'";]+)/i);
+    if (!m) return;
+    try {
+      var u = new W.URL(m[1].trim(), W.location.href);
+      if (u.hostname === HOST || isSkip(u.hostname)) return;
+      if (el.parentNode) el.parentNode.removeChild(el);
+    } catch (e) { /* 忽略 */ }
+  }
+
+  /* ================= 3. AMP ================= */
+
+  // google.com/amp/s/example.com/x -> example.com/x
+  function deAmp(url) {
+    if (!url) return url;
+    var m = String(url).match(/^https?:\/\/(?:[a-z0-9-]+\.)*google\.[a-z.]+\/amp\/s\/(.+)$/i);
+    if (m) return 'https://' + m[1];
+    m = String(url).match(/^https?:\/\/(?:[a-z0-9-]+\.)*google\.[a-z.]+\/amp\/(?:[a-z]{2}\/)?(.+)$/i);
+    if (m) return 'https://' + m[1];
+    return url;
+  }
+
+  // 搜索结果页里直接改链接，点之前就绕开 AMP
+  function rewriteLinks(root) {
+    var as = (root || D).querySelectorAll('a[href*="/amp/"]');
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i];
+      var fixed = deAmp(a.getAttribute('href'));
+      if (fixed !== a.getAttribute('href')) a.setAttribute('href', fixed);
+    }
+  }
+
+  // 已经在 AMP 页上，就照 canonical 跳回原文
+  function escapeAmp() {
+    var path = W.location.pathname + W.location.search;
+    var isAmp = AMP_PATHS.test(path) || /[?&]amp(=1|$)/i.test(W.location.search) ||
+      D.documentElement.hasAttribute('amp') || D.documentElement.hasAttribute('\u26A1');
+    if (!isAmp) return;
+    var c = D.querySelector('link[rel="canonical"]');
+    if (!c) return;
+    var href = c.getAttribute('href');
+    if (!href) return;
+    try {
+      var u = new W.URL(href, W.location.href);
+      if (u.hostname === HOST && u.pathname === W.location.pathname) return;
+      if (isSkip(u.hostname)) return;
+      W.location.replace(u.href);
+    } catch (e) { /* 忽略 */ }
+  }
+
+  /* ================= 4. 页面杂物 ================= */
+
+  function hideMatching(selectors) {
+    var n = 0;
+    selectors.forEach(function (sel) {
+      var els;
+      try { els = D.querySelectorAll(sel); } catch (e) { return; }
+      for (var i = 0; i < els.length; i++) {
+        els[i].style.setProperty('display', 'none', 'important');
+        n++;
+      }
+    });
+    return n;
+  }
+
+  /* ================= 5. 跟踪参数 ================= */
+
+  // 只动 href 上的查询串，保留顺序和其它参数，不动路径和锚点
+  function cleanHref(href) {
+    var u;
+    try { u = new W.URL(href, W.location.href); } catch (e) { return null; }
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+    if (isSkip(u.hostname)) return null;
+    var raw = u.search;
+    if (!raw || raw.length < 2) return null;
+
+    var parts = raw.slice(1).split('&');
+    var keep = [];
+    var changed = false;
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p) continue;
+      var k = p.split('=')[0];
+      try { k = decodeURIComponent(k); } catch (e) { /* 原样比较 */ }
+      if (TRACK_PARAMS.indexOf(k.toLowerCase()) !== -1) {
+        changed = true;
+        continue;
+      }
+      keep.push(p);
+    }
+    if (!changed) return null;
+    return u.protocol + '//' + u.host + u.pathname +
+      (keep.length ? '?' + keep.join('&') : '') + u.hash;
+  }
+
+  // 点击瞬间改 href，让浏览器用干净地址跳；不 preventDefault，站内路由照常
+  function cleanLink(e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#') return;
+    var fixed = cleanHref(href);
+    if (fixed) a.setAttribute('href', fixed);
+  }
+
+  // <a ping> 是点击上报，直接摘掉
+  function dropPing(root) {
+    var as;
+    try { as = (root || D).querySelectorAll('a[ping]'); } catch (e) { return 0; }
+    for (var i = 0; i < as.length; i++) as[i].removeAttribute('ping');
+    return as.length;
+  }
+
+  /* ================= 启动 ================= */
+
+  function boot() {
+    if (disabledHere()) return;
+
+    guardOpen();
+    rewriteLinks(D);
+    dropPing(D);
+    on(D, 'click', cleanLink, true);
+    on(D, 'auxclick', cleanLink, true);
+    on(D, 'contextmenu', cleanLink, true);
+
+    var lastPass = 0;
+    function pass() {
+      var now = Date.now();
+      if (now - lastPass < 600) return;
+      lastPass = now;
+      try {
+        var a = sweepOverlays();
+        hideMatching(COOKIE_SELECTORS);
+        hideMatching(STICKY_AD_SELECTORS);
+        // 只在自己拆掉遮罩时解锁；Cookie 横幅旁边常常还有正常弹窗要锁滚动
+        if (a && !hasBlockingLayer()) unlockScroll();
+      } catch (e) { /* 忽略 */ }
+    }
+
+    pass();
+
+    // AMP 页的 canonical 要等 head 解析完才在
+    function ampLater() {
+      try { escapeAmp(); } catch (e) { /* 忽略 */ }
+    }
+    if (D.readyState === 'loading') {
+      on(D, 'DOMContentLoaded', ampLater);
+    } else {
+      ampLater();
+    }
+    setTimeout(ampLater, 900);
+
+    // 有些站是延迟上遮罩的，补两次，不常驻
+    setTimeout(pass, 1200);
+    setTimeout(pass, 3200);
+
+    // 页面后续插入的节点
+    if (W.MutationObserver) {
+      var obs = new W.MutationObserver(function (records) {
+        for (var i = 0; i < records.length; i++) {
+          var added = records[i].addedNodes;
+          if (!added || !added.length) continue;
+          for (var j = 0; j < added.length; j++) {
+            var node = added[j];
+            if (node.nodeType !== 1) continue;
+            if (node.tagName === 'META') handleMeta(node, true);
+            if (node.querySelectorAll) {
+              var metas = node.querySelectorAll('meta[http-equiv]');
+              for (var k = 0; k < metas.length; k++) handleMeta(metas[k], true);
+            }
+          }
+        }
+        rewriteLinks(D);
+        dropPing(D);
+        pass();
+      });
+      function startObs() {
+        try {
+          if (!D.documentElement) return false;
+          obs.observe(D.documentElement, { childList: true, subtree: true });
+          setTimeout(function () { obs.disconnect(); }, 30000);
+          return true;
+        } catch (e) { return false; }
+      }
+      if (!startObs()) on(D, 'DOMContentLoaded', startObs);
+    }
+
+
+    if (typeof GM_registerMenuCommand === 'function') {
+      try {
+        GM_registerMenuCommand('在这儿出问题了？停用本扩展', function () {
+          var list = store('fb-off') || [];
+          if (typeof list === 'string') { try { list = JSON.parse(list); } catch (e) { list = []; } }
+          if (list.indexOf(HOST) === -1) list.push(HOST);
+          store('fb-off', JSON.stringify(list));
+          W.location.reload();
+        });
+      } catch (e) { /* 忽略 */ }
+    }
+  }
+
+  try {
+    boot();
+  } catch (e) {
+    // 任何异常都不该让页面卡住
+  }
+})();

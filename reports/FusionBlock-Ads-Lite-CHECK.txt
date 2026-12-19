@@ -1,0 +1,53 @@
+体检对象: FusionBlock-Ads-Lite.txt
+纯域名拦截 104937 个 / 路径类规则 0 条（路径类不参与判定）
+
+== 严重：整个域名被拦 (0)
+   无
+
+== 关注：有子域被拦且不像广告 (12)
+   [QQ] qzone.qq.com  <- 1
+        ||statistic.qzone.qq.com^
+   [京东] jd.com  <- 22
+        ||addata.jd.com^
+        ||ads-union.jd.com^
+        ||cactus.jd.com^
+   [B站] bilibili.com  <- 1
+        ||data.bilibili.com^
+   [抖音] byteimg.com  <- 2
+        ||p*-ad-sign.byteimg.com^
+        ||p3-ad-sign.byteimg.com^
+   [网易云] music.163.com  <- 2
+        ||netapm.music.163.com^
+        ||sentry.music.163.com^
+   [网易云] 126.net  <- 3
+        ||iadmusicmat.music.126.net^
+        ||webstat.ws.126.net^
+        ||yt-adp.ws.126.net^
+   [高德地图] amap.com  <- 2
+        ||dualstack-logs.amap.com^
+        ||optimus-ads.amap.com^
+   [系统服务] oppomobile.com  <- 1
+        ||adsfs.oppomobile.com^
+   [小米] mi.com  <- 1
+        ||tk.d.mi.com^
+   [小米] xiaomi.com  <- 9
+        ||a.market.xiaomi.com^
+        ||api.installer.xiaomi.com^
+        ||data.mistat.india.xiaomi.com^
+   [vivo] vivo.com  <- 1
+        ||bhwkju.vivo.com^
+   [vivo] vivo.com.cn  <- 13
+        ||adlog.vivo.com.cn^
+        ||adreq.vivo.com.cn^
+        ||ads-marketing-vivofs.vivo.com.cn^
+
+== 已知功能域：日志/监控网关特征 (0)
+   无
+
+== 轻微：只拦了广告子域 (5)
+   [微信] weixin.qq.com  子域 3 个
+   [支付宝] alipay.com  子域 1 个
+   [抖音] amemv.com  子域 1 个
+   [系统服务] heytapmobi.com  子域 3 个
+   [荣耀] honor.com  子域 1 个
+

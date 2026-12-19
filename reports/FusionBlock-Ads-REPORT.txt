@@ -1,0 +1,65 @@
+== 输入
+   域名规则 294497 / 路径规则 19139 / 例外 14017 / 元素隐藏 84046 / 未解析 11543
+   载入阶段：{'重复行': 424077, '域名归一': 587, '注释杂项': 4613, '超长丢弃': 41, 'scriptlet未映射': 2584, 'scriptlet转换': 2752, 'wildcard归一': 8, 'hosts归一': 93705}
+
+== 优化
+   祖先覆盖   -61674
+   修饰符冗余  -9297
+   例外覆盖   -48
+   危险宽泛   -35
+   微信保护   -8
+   合计删除 71062，保留 242574（77.3%）
+
+== 样例
+   [修饰符冗余]
+      ||grandiose-object.com^$third-party   <-已由 ||grandiose-object.com^ 覆盖
+      ||heroagigo.com^$all   <-已由 ||heroagigo.com^ 覆盖
+      ||plump-plastic.com^$all   <-已由 ||plump-plastic.com^ 覆盖
+      ||adfractal.com^$all   <-已由 ||adfractal.com^ 覆盖
+      ||pockett3.com^$third-party   <-已由 ||pockett3.com^ 覆盖
+      ||runative-syndicate.com^$popup   <-已由 ||runative-syndicate.com^ 覆盖
+   [祖先覆盖]
+      ||xhvideo.saawsedge.com^   <-已由 ||saawsedge.com^ 覆盖
+      ||xml.pops.gg^   <-已由 ||pops.gg^ 覆盖
+      ||go.gsrv.dev^$all   <-已由 ||gsrv.dev^ 覆盖
+      ||config.htplayground.com^   <-已由 ||htplayground.com^ 覆盖
+      ||warp.media.net^   <-已由 ||media.net^ 覆盖
+      ||js.rev.iq^$third-party   <-已由 ||rev.iq^ 覆盖
+   [例外覆盖]
+      ||content.ingbank.pl^   <-被 @@||content.ingbank.pl^ 豁免
+      ||pgpartner.com^   <-被 @@||pgpartner.com^ 豁免
+      ||httpdns.bilivideo.com^   <-被 @@||httpdns.bilivideo.com^ 豁免
+      ||app.adjust.com^$app=com.easybrain.nonogram|ru.pikabu.android|com.maroieqrwlk.unpin|com.touchtao.soccerkinggoogle|com.mobirix.zumaking2|com.mobirix.swipebrick2|com.mobirix.mahjongking2|com.mobirix.hit7.casino.slots|com.mobirix.gmm|com.mobirix.fishingchampionship|com.mobirix.airhockey|com.mobirix.abmon|com.mobirix.MultiplyWar|com.UCMobile.intl|kz.kolesa|uz.avtoelon|kz.krisha|com.loomgames.pixelflow|com.ebay.kleinanzeigen   <-被 @@||app.adjust.com^ 豁免
+      ||omes-sec.heytapmobi.com^   <-被 @@||omes-sec.heytapmobi.com^ 豁免
+      ||img1.126.net^   <-被 @@||img1.126.net^ 豁免
+   [微信保护]
+      ||szlong.weixin.qq.com^
+      ||wxa.wxs.qq.com^
+      ||wximg.wxs.qq.com^
+      ||wxsmw.wxs.qq.com^
+      ||wxsnsdythumb.wxs.qq.com^
+      ||badjs.weixinbridge.com^
+   [危险宽泛]
+      ||*/api.js^$script,rewrite=abp-resource:blank-js,domain=fandom.com
+      ||*/api.js|$script,rewrite=abp-resource:blank-js,domain=tibiopedia.pl
+      ||*/app.js|$script,rewrite=abp-resource:blank-js,domain=hna.de
+      ||*/app.js|$script,rewrite=abp-resource:blank-js,domain=scribd.com
+      ||*/cdn.js^$script,rewrite=abp-resource:blank-js,domain=dictionary.cambridge.org
+      ||*/cdn.js^$script,rewrite=abp-resource:blank-js,domain=fandom.com
+
+== 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
+   appsflyersdk.com                           3687 条
+   actonservice.com                           2967 条
+   cloudfront.net                             1692 条
+   112.2o7.net                                1592 条
+   eu.cc                                      641 条
+   us.intellitxt.com                          583 条
+   122.2o7.net                                534 条
+   com.102.122.2o7.net                        440 条
+   a.run.app                                  431 条
+   pages.dev                                  384 条
+   goatcounter.com                            320 条
+   aws-prd.net                                295 条
+   hitbox.com                                 290 条
+   co.uk                                      288 条
+   goasrv.com                                 266 条
