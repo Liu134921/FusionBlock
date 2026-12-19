@@ -91,6 +91,30 @@ def split_tail_modifiers(rest: str) -> tuple[str, frozenset[str]]:
     return head, parse_modifiers('$' + tail)
 
 
+def convert_raw(l: str) -> str | None:
+    """把 uBO / hosts 里 AdGuard 也认的写法转过来，转不了返回 None。
+
+    - `$network`：AdGuard 没有这个修饰符，去掉即可，其余修饰符不动
+    - `@@/path` / `/path`：路径规则补 `*` 前缀，变成通配写法
+    - `/正则/`：AdGuard 原生支持，原样保留
+    """
+    if '$$' in l:                       # uBO 的 $$script[...] 之类，没有对应语法
+        return None
+    if '$network' in l:
+        head, sep, mods = l.partition('$')
+        toks = [t for t in mods.split(',') if t and t != 'network']
+        l = head + ('$' + ','.join(toks) if toks else '')
+        if not l:
+            return None
+    if l.startswith('@@/'):
+        return '@@*' + l[2:]
+    if l.startswith('/'):
+        if len(l) > 2 and l.endswith('/'):
+            return l
+        return '*' + l
+    return None
+
+
 def parse_modifiers(group: str | None) -> frozenset[str]:
     """`$third-party,important` -> {'third-party', 'important'}。"""
     if not group:
@@ -228,11 +252,14 @@ class Parser:
         return True
 
     def _keep_raw(self, l: str, st) -> None:
-        """剩下的是没法归一的杂项；只留 AdGuard 认的正则规则，其余丢掉。"""
-        if len(l) > 2 and l.startswith('/') and l.endswith('/'):
-            self.parsed.raw.append(l)
-        else:
+        """剩下的是没法归一的杂项：能转成 AdGuard 写法的转，转不了才丢。"""
+        fixed = convert_raw(l)
+        if fixed is None:
             st['语法丢弃'] += 1
+            return
+        if fixed != l:
+            st['语法转换'] += 1
+        self.parsed.raw.append(fixed)
 
     def _line(self, line: str, source: str) -> bool:
         st = self.parsed.stats

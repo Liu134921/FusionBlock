@@ -137,6 +137,43 @@ fn repair(l: &str, st: &mut Stats) -> String {
     l.to_string()
 }
 
+/// 把 uBO / hosts 里 AdGuard 也认的写法转过来，转不了返回 None。
+/// `$network` 去掉即可；`@@/path`、`/path` 补 `*` 变通配；`/正则/` 原样留。
+fn convert_raw(l: &str) -> Option<String> {
+    if l.contains("$$") {
+        return None;
+    }
+    let mut s = l.to_string();
+    if s.contains("$network") {
+        let idx = s.find('$')?;
+        let head = s[..idx].to_string();
+        let mods = s[idx + 1..].to_string();
+        let toks: Vec<&str> = mods
+            .split(',')
+            .filter(|t| !t.is_empty() && *t != "network")
+            .collect();
+        s = if toks.is_empty() {
+            head
+        } else {
+            format!("{}${}", head, toks.join(","))
+        };
+        if s.is_empty() {
+            return None;
+        }
+    }
+    if s.starts_with("@@/") {
+        // 保留原斜杠：@@/a  ->  @@*/a
+        return Some(format!("@@*{}", &s[2..]));
+    }
+    if s.starts_with('/') {
+        if s.len() > 2 && s.ends_with('/') {
+            return Some(s);
+        }
+        return Some(format!("*{}", s));
+    }
+    None
+}
+
 /// None 表示不是元素隐藏规则；Some(true) 留，Some(false) 语法错。
 fn cosmetic_ok(l: &str) -> Option<bool> {
     let i = l.find('#')?;
@@ -298,12 +335,16 @@ impl Parser {
         }
     }
 
-    /// 剩下的是没法归一的杂项；只留 AdGuard 认的正则规则，其余丢掉。
+    /// 剩下的是没法归一的杂项：能转成 AdGuard 写法的转，转不了才丢。
     fn keep_raw(&mut self, l: String) {
-        if l.len() > 2 && l.starts_with('/') && l.ends_with('/') {
-            self.parsed.raw.push(l);
-        } else {
-            self.parsed.stats.add("语法丢弃", 1);
+        match convert_raw(&l) {
+            None => self.parsed.stats.add("语法丢弃", 1),
+            Some(fixed) => {
+                if fixed != l {
+                    self.parsed.stats.add("语法转换", 1);
+                }
+                self.parsed.raw.push(fixed);
+            }
         }
     }
 
