@@ -10,7 +10,7 @@ def render_optimize(parsed: Parsed, result: OptResult) -> str:
     net = parsed.net
     rep: list[str] = []
     rep.append('== 输入')
-    rep.append('   域名规则 %d / 路径规则 %d / 例外 %d / 元素隐藏 %d / 未解析 %d'
+    rep.append('   域名规则 %d / 路径规则 %d / 例外 %d / 元素隐藏 %d / 原样保留 %d'
                % (len(parsed.net_domains), len(parsed.net_paths),
                   len(parsed.exc), len(parsed.cosmetic), len(parsed.raw)))
     if parsed.stats:

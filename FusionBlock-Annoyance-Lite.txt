@@ -1,6 +1,6 @@
 ! Title: FusionBlock Annoyance Lite
 ! Description: Annoyance 的 Lite：域名层照留，元素隐藏只留通用规则。和 Annoyance 二选一，别叠加
-! Version: 2026.12.20.0227
+! Version: 2026.12.20.1200
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -294,7 +294,7 @@
 ||widgets.sprinkletxt.com^
 ||zgody.infor.pl^
 
-! ===== 元素隐藏 (27857) =====
+! ===== 元素隐藏 (27864) =====
 
 ###-CookieConsentContainer
 ###ACCETTA_COOKIES
@@ -28153,3 +28153,10 @@
 ##ytd-consent-bump-renderer
 ##ytd-mealbar-promo-renderer
 ##ytg-notification-footer
+#@#.wps-player-wrap
+#@#[id^="adv-"]:not(#adv-settings):not(.adv-player-container)
+#@#[id^="etarget"]
+#@#a[href^="https://badoinkvr.com/"]
+#@#a[href^="https://laptop-updates.brave.com/download/"]
+#@#a[href^="https://www.sheetmusicplus.com/"][href*="?aff_id="]
+#@#a[href^="https://www.sheetmusicplus.com/?aff_id="]

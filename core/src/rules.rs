@@ -99,79 +99,242 @@ fn url_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"^[|]?https?://([^/^]+)").unwrap())
 }
-fn fix_no_caret() -> &'static Regex {
+fn ub_proc_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^\|\|[a-z0-9._*-]+$").unwrap())
+    RE.get_or_init(|| Regex::new(r"^(.*?)#\$#([a-z][a-z0-9-]*)(?::[a-z-]+)?(?:\s+(.*))?$").unwrap())
 }
 
-fn fix_lead_dot() -> &'static Regex {
+fn has_text_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^\.[a-z0-9.-]+\^").unwrap())
+    RE.get_or_init(|| Regex::new(r"^(.*?)##\^script:has-text\((.*)\)$").unwrap())
 }
 
-fn fix_bare_ip() -> &'static Regex {
+fn scriptlet_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^(\d{1,3}(?:\.\d{1,3}){3})\^?(\$[^$]*)?$").unwrap())
+    RE.get_or_init(|| {
+        Regex::new(r"^[^#]+#%#//scriptlet\('(?:[^'\\]|\\.)*'(?:, '(?:[^'\\]|\\.)*')*\)$").unwrap()
+    })
+}
+
+fn scriptlet_name_re() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| Regex::new(r"//scriptlet\('([^']*)'").unwrap())
 }
 
 const COS_MARKERS: [&str; 8] = ["#@?#", "#@$#", "#@%#", "#@#", "#?#", "#$#", "#%#", "##"];
 
-/// 把常见的断写法补成 AdGuard 认得的形式。补不了的留给后面丢。
-fn repair(l: &str, st: &mut Stats) -> String {
-    if l.starts_with("||") {
-        if fix_no_caret().is_match(l) {
-            st.add("语法修复", 1);
-            return format!("{}^", l);
-        }
-        return l.to_string();
-    }
-    if l.starts_with('.') && fix_lead_dot().is_match(l) {
-        st.add("语法修复", 1);
-        return format!("||{}", &l[1..]);
-    }
-    if let Some(m) = fix_bare_ip().captures(l) {
-        st.add("语法修复", 1);
-        let tail = m.get(2).map(|x| x.as_str()).unwrap_or("");
-        return format!("||{}^", &m[1]) + tail;
-    }
-    l.to_string()
+/// uBO 的 #$# 过程名（上游出现过的全集）；不在表里的 #$# 是 CSS 注入
+const UBO_PROCS: [&str; 34] = [
+    "hide-if-matches-xpath", "abort-on-property-read", "abort-current-inline-script",
+    "override-property-read", "abort-on-property-write", "replace-fetch-response",
+    "prevent-listener", "replace-outbound-value", "hide-if-contains", "json-prune",
+    "hide-if-contains-visible-text", "replace-argument", "prevent-element-src-loading",
+    "prevent-window-open", "json-override", "simulate-mouse-event", "timer-override",
+    "cookie-remover", "replace-xhr-response", "race", "hide-if-canvas-contains",
+    "skip-video", "abort-on-iframe-property-read", "hide-if-contains-and-matches-style",
+    "event-override", "hide-if-has-and-matches-style", "hide-if-shadow-contains",
+    "blob-override", "strip-fetch-query-parameter", "array-override",
+    "tmp-empty-gam-response", "abort-on-iframe-property-write", "use-blob", "map-override",
+];
+
+/// AdGuard 脚本库里确实存在同名实现的过程
+const ADG_PROCS: [&str; 6] = [
+    "abort-on-property-read", "abort-on-property-write", "abort-current-inline-script",
+    "json-prune", "prevent-element-src-loading", "prevent-window-open",
+];
+
+/// AdGuard 脚本库的全部过程名（AdguardTeam/Scriptlets 源文件名）
+const ADG_SCRIPTLETS: [&str; 114] = [
+    "abort-current-inline-script", "abort-on-property-read", "abort-on-property-write",
+    "abort-on-stack-trace", "adjust-setinterval", "adjust-settimeout", "adobe-analytics",
+    "adobe-tags", "adobe-target", "adobe-visitor", "amazon-apstag", "call-nothrow",
+    "chartbeat", "close-window", "cxense", "debug-current-inline-script",
+    "debug-on-property-read", "debug-on-property-write", "didomi-loader", "dir-string",
+    "disable-newtab-links", "evaldata-prune", "fingerprintjs2", "fingerprintjs3",
+    "freewheel-admanager", "gemius", "google-analytics", "google-analytics-ga",
+    "google-ima3", "google-ima3-dai", "googlesyndication-adsbygoogle",
+    "googletagservices-gpt", "hide-in-shadow-dom", "href-sanitizer",
+    "inject-css-in-shadow-dom", "jad", "json-prune", "json-prune-fetch-response",
+    "json-prune-xhr-response", "kameleoon", "log", "log-addeventlistener", "log-eval",
+    "log-on-stack-trace", "m3u-prune", "matomo", "metrika-yandex-tag",
+    "metrika-yandex-watch", "naver-wcslog", "no-protected-audience", "no-topics",
+    "noeval", "nowebrtc", "optimizely", "pardot-1.0", "piano-analytics", "prebid",
+    "prevent-addeventlistener", "prevent-adfly", "prevent-bab", "prevent-canvas",
+    "prevent-constructor", "prevent-element-src-loading", "prevent-eval-if",
+    "prevent-fab-3.2.0", "prevent-fetch", "prevent-innerhtml", "prevent-navigation",
+    "prevent-popads-net", "prevent-refresh", "prevent-requestanimationframe",
+    "prevent-setinterval", "prevent-settimeout", "prevent-window-open", "prevent-xhr",
+    "remove-attr", "remove-class", "remove-cookie", "remove-in-shadow-dom",
+    "remove-node-text", "remove-request-query-parameter", "scorecardresearch-beacon",
+    "sensors-analytics", "set-attr", "set-constant", "set-cookie", "set-cookie-reload",
+    "set-local-storage-item", "set-popads-dummy", "set-session-storage-item", "spoof-css",
+    "trusted-click-element", "trusted-create-element", "trusted-dispatch-event",
+    "trusted-json-set", "trusted-json-set-fetch-response", "trusted-json-set-xhr-response",
+    "trusted-prevent-xhr", "trusted-prune-inbound-object", "trusted-replace-argument",
+    "trusted-replace-fetch-response", "trusted-replace-node-text",
+    "trusted-replace-outbound-text", "trusted-replace-xhr-response", "trusted-set-attr",
+    "trusted-set-constant", "trusted-set-cookie", "trusted-set-cookie-reload",
+    "trusted-set-local-storage-item", "trusted-set-session-storage-item",
+    "trusted-suppress-native-method", "vwo", "wurfl", "xml-prune",
+];
+
+fn adg_has_scriptlet(name: &str) -> bool {
+    ADG_SCRIPTLETS.iter().any(|x| *x == name)
 }
 
-/// 把 uBO / hosts 里 AdGuard 也认的写法转过来，转不了返回 None。
-/// `$network` 去掉即可；`@@/path`、`/path` 补 `*` 变通配；`/正则/` 原样留。
-fn convert_raw(l: &str) -> Option<String> {
-    if l.contains("$$") {
+fn is_ubo_proc(name: &str) -> bool {
+    UBO_PROCS.contains(&name)
+}
+
+fn is_adg_proc(name: &str) -> bool {
+    ADG_PROCS.contains(&name)
+}
+
+/// 按逗号切 uBO 的过程参数，引号和正则里的逗号不算分隔
+fn js_args(s: &str) -> Option<Vec<String>> {
+    let mut out: Vec<String> = Vec::new();
+    let mut cur = String::new();
+    let mut quote: Option<char> = None;
+    let mut esc = false;
+    for ch in s.chars() {
+        if esc {
+            cur.push(ch);
+            esc = false;
+            continue;
+        }
+        if ch == '\\' {
+            cur.push(ch);
+            esc = true;
+            continue;
+        }
+        if let Some(q) = quote {
+            if ch == q {
+                quote = None;
+            }
+            cur.push(ch);
+            continue;
+        }
+        if ch == '\'' || ch == '"' || ch == '/' {
+            quote = Some(ch);
+            cur.push(ch);
+            continue;
+        }
+        if ch == ',' {
+            out.push(cur.clone());
+            cur.clear();
+            continue;
+        }
+        cur.push(ch);
+    }
+    if quote.is_some() {
         return None;
     }
-    let mut s = l.to_string();
-    if s.contains("$network") {
-        let idx = s.find('$')?;
-        let head = s[..idx].to_string();
-        let mods = s[idx + 1..].to_string();
-        let toks: Vec<&str> = mods
-            .split(',')
-            .filter(|t| !t.is_empty() && *t != "network")
-            .collect();
-        s = if toks.is_empty() {
-            head
-        } else {
-            format!("{}${}", head, toks.join(","))
-        };
-        if s.is_empty() {
-            return None;
+    out.push(cur);
+    Some(out.into_iter().map(|x| x.trim().to_string()).collect())
+}
+
+/// 空格分参数，引号内的空格不算
+fn ws_args(s: &str) -> Option<Vec<String>> {
+    let mut out: Vec<String> = Vec::new();
+    let mut cur = String::new();
+    let mut quote: Option<char> = None;
+    for ch in s.chars() {
+        if let Some(q) = quote {
+            if ch == q {
+                quote = None;
+            } else {
+                cur.push(ch);
+            }
+            continue;
         }
-    }
-    if s.starts_with("@@/") {
-        // 保留原斜杠：@@/a  ->  @@*/a
-        return Some(format!("@@*{}", &s[2..]));
-    }
-    if s.starts_with('/') {
-        if s.len() > 2 && s.ends_with('/') {
-            return Some(s);
+        if ch == '\'' || ch == '"' {
+            quote = Some(ch);
+            continue;
         }
-        return Some(format!("*{}", s));
+        if ch.is_whitespace() {
+            if !cur.is_empty() {
+                out.push(cur.clone());
+                cur.clear();
+            }
+            continue;
+        }
+        cur.push(ch);
     }
-    None
+    if quote.is_some() {
+        return if out.is_empty() { None } else { Some(out) };
+    }
+    if !cur.is_empty() {
+        out.push(cur);
+    }
+    Some(out)
+}
+
+/// `domain#$#proc a b` -> `domain#%#//scriptlet('proc', 'a', 'b')`
+fn convert_proc(line: &str, st: &mut Stats) -> String {
+    let caps = match ub_proc_re().captures(line) {
+        Some(c) => c,
+        None => {
+            if line.contains('{') {
+                return line.to_string();
+            }
+            st.add("uBO过程丢弃", 1);
+            return String::new();
+        }
+    };
+    let domain = caps.get(1).map(|x| x.as_str()).unwrap_or("");
+    let proc = caps.get(2).map(|x| x.as_str()).unwrap_or("");
+    let args = caps.get(3).map(|x| x.as_str()).unwrap_or("").trim();
+    if !is_ubo_proc(proc) {
+        if args.contains(';') && !args.contains('{') {
+            st.add("uBO过程丢弃", 1);
+            return String::new();
+        }
+        return line.to_string();
+    }
+    if line.starts_with("#@") || line.contains("#@$#") || args.contains(';') || !is_adg_proc(proc) {
+        st.add("uBO过程丢弃", 1);
+        return String::new();
+    }
+    let mut vals: Vec<String> = vec![proc.to_string()];
+    vals.extend(ws_args(args).unwrap_or_default());
+    st.add("uBO过程转换", 1);
+    let quoted = vals
+        .iter()
+        .map(|v| format!("'{}'", v))
+        .collect::<Vec<_>>()
+        .join(", ");
+    format!("{}#%#//scriptlet({})", domain, quoted)
+}
+
+/// `domain##^script:has-text(X)` -> `domain$$script[tag-content="X"]`
+fn convert_has_text(line: &str, st: &mut Stats) -> String {
+    let caps = match has_text_re().captures(line) {
+        Some(c) => c,
+        None => {
+            st.add("uBO过程丢弃", 1);
+            return String::new();
+        }
+    };
+    let domain = caps.get(1).map(|x| x.as_str()).unwrap_or("");
+    let body = caps.get(2).map(|x| x.as_str()).unwrap_or("");
+    if body.contains('"') || body.trim().is_empty() {
+        st.add("uBO过程丢弃", 1);
+        return String::new();
+    }
+    st.add("uBO过程转换", 1);
+    format!("{}$$script[tag-content=\"{}\"]", domain, body)
+}
+
+/// 写法合规且过程名真的是 AdGuard 有的，这行才不是死规则
+fn scriptlet_ok(line: &str) -> bool {
+    if !scriptlet_re().is_match(line) {
+        return false;
+    }
+    let name = match scriptlet_name_re().captures(line) {
+        Some(c) => c.get(1).map(|x| x.as_str()).unwrap_or(""),
+        None => return false,
+    };
+    adg_has_scriptlet(name.strip_prefix("ubo-").unwrap_or(name))
 }
 
 /// None 表示不是元素隐藏规则；Some(true) 留，Some(false) 语法错。
@@ -179,13 +342,7 @@ fn cosmetic_ok(l: &str) -> Option<bool> {
     let i = l.find('#')?;
     let rest = &l[i..];
     let marker = COS_MARKERS.iter().find(|m| rest.starts_with(**m))?;
-    if rest[marker.len()..].trim().is_empty() {
-        return Some(false);
-    }
-    if i == 0 {
-        return Some(*marker == "##");
-    }
-    Some(true)
+    Some(!rest[marker.len()..].trim().is_empty())
 }
 
 fn cos_re() -> &'static Regex {
@@ -246,55 +403,79 @@ fn scriptlet_map(name: &str) -> Option<&'static str> {
     Some(match name {
         "acis" => "abort-current-inline-script",
         "abort-current-script" => "abort-current-inline-script",
+        "aopr" => "abort-on-property-read",
+        "aopw" => "abort-on-property-write",
         "set" => "set-constant",
         "set-constant" => "set-constant",
         "trusted-click-element" => "trusted-click-element",
         "trusted-set-attribute" => "trusted-set-attr",
         "json-prune" => "json-prune",
+        "json-prune-fetch-response" => "json-prune-fetch-response",
+        "json-prune-xhr-response" => "json-prune-xhr-response",
         "remove-class" => "remove-class",
         "remove-attr" => "remove-attr",
+        "remove-cookie" => "remove-cookie",
         "nowebrtc" => "nowebrtc",
+        "noeval" => "noeval",
         "prevent-fetch" => "prevent-fetch",
         "prevent-xhr" => "prevent-xhr",
         "window.open-defuser" => "prevent-window-open",
-        "set-cookie" => "cookie-remover",
+        "set-cookie" => "set-cookie",
+        "log" => "log",
+        "spoof-css" => "spoof-css",
+        "href-sanitizer" => "href-sanitizer",
+        "trusted-replace-node-text" => "trusted-replace-node-text",
         _ => return None,
     })
 }
 
+/// `##+js(acis, X)` -> `#%#//scriptlet('abort-current-inline-script', 'X')`
 fn convert_ublock(line: &str, st: &mut Stats) -> String {
-    let m = match ub_js_re().captures(line) {
-        Some(m) => m,
+    let i = match line.find("##+js(") {
+        Some(i) => i,
         None => return line.to_string(),
     };
-    let domain = m.get(1).map(|x| x.as_str()).unwrap_or("");
-    let argstr = m.get(2).map(|x| x.as_str()).unwrap_or("");
-    let tail = m.get(3).map(|x| x.as_str()).unwrap_or("");
-    let parts: Vec<&str> = argstr
-        .split(',')
-        .map(|s| s.trim())
-        .filter(|s| !s.is_empty())
-        .collect();
-    if parts.is_empty() {
+    let head = &line[..i];
+    let body = &line[i + 6..];
+    let j = match body.rfind(')') {
+        Some(j) => j,
+        None => return line.to_string(),
+    };
+    let tail = &body[j + 1..];
+    let body = &body[..j];
+    let parts = match js_args(body) {
+        Some(p) => p,
+        None => {
+            st.add("scriptlet丢弃", 1);
+            return String::new();
+        }
+    };
+    if parts.is_empty() || parts[0].is_empty() {
         st.add("scriptlet丢弃", 1);
         return String::new();
     }
-    let mapped = match scriptlet_map(parts[0]) {
-        Some(x) => x,
-        None => {
+    let mapped = match scriptlet_map(&parts[0]) {
+        Some(m) if adg_has_scriptlet(m) => m,
+        _ => {
             st.add("scriptlet未映射", 1);
             return String::new();
         }
     };
     let mut vals: Vec<String> = vec![mapped.to_string()];
-    vals.extend(parts[1..].iter().map(|s| s.to_string()));
+    for p in &parts[1..] {
+        vals.push(p.trim_matches(|c| c == '\'' || c == '"').to_string());
+    }
+    if vals.iter().any(|v| v.contains('\'')) {
+        st.add("scriptlet丢弃", 1);
+        return String::new();
+    }
+    st.add("scriptlet转换", 1);
     let quoted = vals
         .iter()
-        .map(|v| format!("'{}'", v.replace('\'', "")))
+        .map(|v| format!("'{}'", v))
         .collect::<Vec<_>>()
         .join(", ");
-    st.add("scriptlet转换", 1);
-    format!("{}#%#//scriptlet({}){}", domain, quoted, tail)
+    format!("{}#%#//scriptlet({}){}", head, quoted, tail)
 }
 
 pub struct Parser {
@@ -335,17 +516,9 @@ impl Parser {
         }
     }
 
-    /// 剩下的是没法归一的杂项：能转成 AdGuard 写法的转，转不了才丢。
+    /// 归不了类的原样留着：AdGuard 解析器认得，动它反而改变语义
     fn keep_raw(&mut self, l: String) {
-        match convert_raw(&l) {
-            None => self.parsed.stats.add("语法丢弃", 1),
-            Some(fixed) => {
-                if fixed != l {
-                    self.parsed.stats.add("语法转换", 1);
-                }
-                self.parsed.raw.push(fixed);
-            }
-        }
+        self.parsed.raw.push(l);
     }
 
     fn add_domain(&mut self, domain: &str, mods: Vec<String>, raw: &str, is_exc: bool, source: &str) {
@@ -396,7 +569,6 @@ impl Parser {
         if l.is_empty() {
             return false;
         }
-        l = repair(&l, &mut self.parsed.stats);
         let first = l.chars().next().unwrap();
         if first == '!' || first == '[' {
             return false;
@@ -406,6 +578,26 @@ impl Parser {
             if l.is_empty() {
                 return false;
             }
+        }
+        if l.contains("#$#") {
+            l = convert_proc(&l, &mut self.parsed.stats);
+            if l.is_empty() {
+                return false;
+            }
+        }
+        if l.contains("##^") {
+            l = convert_has_text(&l, &mut self.parsed.stats);
+            if l.is_empty() {
+                return false;
+            }
+        }
+        if l.contains("#@#+js(") || l.contains("#@$#") || l.contains("#@#^") {
+            self.parsed.stats.add("uBO过程丢弃", 1);
+            return false;
+        }
+        if l.contains("//scriptlet(") && !scriptlet_ok(&l) {
+            self.parsed.stats.add("scriptlet丢弃", 1);
+            return false;
         }
         if l.chars().count() > MAXLEN {
             self.parsed.stats.add("超长丢弃", 1);

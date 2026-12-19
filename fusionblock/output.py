@@ -46,7 +46,7 @@ def render_product(pkg: Package, parsed: Parsed, kept: list[Rule], stamp: str) -
         lines += ['', '! ===== 元素隐藏 (%d) =====' % len(cos), '']
         lines += cos
     if raw:
-        lines += ['', '! ===== 未解析 (%d) =====' % len(raw), '']
+        lines += ['', '! ===== 原样保留 (%d) =====' % len(raw), '']
         lines += raw
     return '\n'.join(lines) + '\n'
 

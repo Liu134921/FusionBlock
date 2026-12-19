@@ -49,6 +49,11 @@ jobs:
       - name: Build, check, latest
         run: python3 -m fusionblock all --no-fetch
 
+      - name: Syntax check (AdGuard parser)
+        run: |
+          npm install --no-save --no-audit --no-fund @adguard/agtree@4
+          node tools/check_syntax.mjs FusionBlock-*.txt
+
       - name: Commit
         run: |
           git config user.name 'Liu134921'

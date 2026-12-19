@@ -33,14 +33,13 @@ def test_hosts_and_comment_skip():
 
 
 def test_bare_wildcard_dnsmasq():
-    p = parse_text('c.com\n*.d.com\naddress=/e.com/f.com/\n1.2.3.4\n')
-    assert domains(p) == ['c.com', 'd.com', 'e.com', 'f.com', '1.2.3.4']
-    assert p.stats['域名归一'] == 1
-    assert p.stats['wildcard归一'] == 1
-    assert p.stats['dnsmasq归一'] == 2
-    # 裸 IP 补成 ||1.2.3.4^，不算丢
-    assert p.stats['语法修复'] == 1
-    assert p.raw == []
+    p = parse_text('c.com\n*.d.com\naddress=/e.com/f.com/\n')
+    assert domains(p) == ['c.com', 'd.com', 'e.com', 'f.com']
+    # 裸 IP 是合法规则，原样留着，不改写成域名
+    p = parse_text('1.2.3.4\n')
+    assert domains(p) == []
+    assert p.raw == ['1.2.3.4']
+    assert p.stats['域名归一'] == 0
 
 
 def test_rule_forms_unaffected():

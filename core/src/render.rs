@@ -48,7 +48,7 @@ pub fn render_product(
     }
     if !raw.is_empty() {
         lines.push(String::new());
-        lines.push(format!("! ===== 未解析 ({}) =====", raw.len()));
+        lines.push(format!("! ===== 原样保留 ({}) =====", raw.len()));
         lines.push(String::new());
         lines.extend(raw);
     }
@@ -64,7 +64,7 @@ pub fn render_optimize(parsed: &Parsed, result: &OptResult) -> String {
     let net_paths = net.iter().filter(|r| r.kind == crate::rules::Kind::Path).count();
     rep.push("== 输入".to_string());
     rep.push(format!(
-        "   域名规则 {} / 路径规则 {} / 例外 {} / 元素隐藏 {} / 未解析 {}",
+        "   域名规则 {} / 路径规则 {} / 例外 {} / 元素隐藏 {} / 原样保留 {}",
         net_domains,
         net_paths,
         parsed.exc.len(),

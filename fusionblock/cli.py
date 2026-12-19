@@ -161,7 +161,7 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
             'raw': len(parsed.raw),
             'mb': out_path.stat().st_size / 1048576,
         }
-        print('=== %s 完成：网络规则 %d / 例外 %d / 元素隐藏 %d / 未解析 %d，%.2f MB'
+        print('=== %s 完成：网络规则 %d / 例外 %d / 元素隐藏 %d / 原样保留 %d，%.2f MB'
               % (name, len(result.kept), len(parsed.exc), len(parsed.cosmetic),
                  len(parsed.raw), outcomes[name]['mb']))
     return outcomes, errors
