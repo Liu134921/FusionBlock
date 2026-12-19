@@ -80,10 +80,17 @@
       "file": "ublock_privacy.txt",
       "group": "内容规则"
     },
-    "oisd_small": {
-      "url": "https://small.oisd.nl/",
-      "file": "oisd_small.txt",
-      "group": "内容规则"
+    "oisd_big": {
+      "url": "raw://sjhgvr/oisd/main/domainswild_big.txt",
+      "file": "oisd_big.txt",
+      "group": "内容规则",
+      "note": "OISD big，域名通配格式；原 Small 的同源升级版"
+    },
+    "hagezi_pro": {
+      "url": "raw://hagezi/dns-blocklists/main/wildcard/pro.txt",
+      "file": "hagezi_pro.txt",
+      "group": "内容规则",
+      "note": "HaGeZi Multi PRO 的域名通配版，补 OISD 覆盖不到的后缀"
     },
     "antiad": {
       "url": "https://anti-ad.net/adguard.txt",
@@ -115,22 +122,22 @@
     "stevenblack": {
       "url": "raw://StevenBlack/hosts/master/hosts",
       "file": "stevenblack.txt",
-      "group": "NextDNS 推荐组合"
+      "group": "域名层补充"
     },
     "tiuxo_ads": {
       "url": "raw://tiuxo/hosts/master/ads",
       "file": "tiuxo_ads.txt",
-      "group": "NextDNS 推荐组合"
+      "group": "域名层补充"
     },
     "disconnect_ads": {
       "url": "https://s3.amazonaws.com/lists.disconnect.me/simple_ad.txt",
       "file": "disconnect_ads.txt",
-      "group": "NextDNS 推荐组合"
+      "group": "域名层补充"
     },
     "disconnect_malvert": {
       "url": "https://s3.amazonaws.com/lists.disconnect.me/simple_malvertising.txt",
       "file": "disconnect_malvert.txt",
-      "group": "NextDNS 推荐组合"
+      "group": "域名层补充"
     },
     "cats_team": {
       "url": "raw://Cats-Team/AdRules/main/adblock.txt",
@@ -166,7 +173,8 @@
         "awavenue",
         "cjx_annoyance",
         "ublock_privacy",
-        "oisd_small",
+        "oisd_big",
+        "hagezi_pro",
         "stevenblack",
         "tiuxo_ads",
         "disconnect_ads",
@@ -228,7 +236,8 @@
         "awavenue",
         "cjx_annoyance",
         "ublock_privacy",
-        "oisd_small",
+        "oisd_big",
+        "hagezi_pro",
         "stevenblack",
         "tiuxo_ads",
         "disconnect_ads",

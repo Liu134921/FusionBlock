@@ -1,23 +1,23 @@
 == 输入
-   域名规则 294418 / 路径规则 18858 / 例外 13991 / 元素隐藏 80191 / 原样保留 11544
-   载入阶段：{'重复行': 422117, '域名归一': 587, 'scriptlet丢弃': 4213, '注释杂项': 4923, 'uBO过程丢弃': 1657, '超长丢弃': 35, 'scriptlet未映射': 2394, 'scriptlet转换': 2852, 'wildcard归一': 8, 'uBO过程转换': 650, 'hosts归一': 93705}
+   域名规则 485914 / 路径规则 18858 / 例外 13991 / 元素隐藏 80193 / 原样保留 11583
+   载入阶段：{'重复行': 616223, '域名归一': 484, 'scriptlet丢弃': 4213, '注释杂项': 4947, 'uBO过程丢弃': 1657, '超长丢弃': 35, 'scriptlet未映射': 2394, 'scriptlet转换': 2852, 'wildcard归一': 240665, 'uBO过程转换': 650, 'hosts归一': 93705}
 
 == 优化
-   祖先覆盖   -61679
-   修饰符冗余  -9297
-   例外覆盖   -48
+   祖先覆盖   -73923
+   修饰符冗余  -10133
+   例外覆盖   -50
    危险宽泛   -35
    微信保护   -8
-   合计删除 71067，保留 242209（77.3%）
+   合计删除 84149，保留 420623（83.3%）
 
 == 样例
    [修饰符冗余]
       ||grandiose-object.com^$third-party   <-已由 ||grandiose-object.com^ 覆盖
       ||heroagigo.com^$all   <-已由 ||heroagigo.com^ 覆盖
       ||plump-plastic.com^$all   <-已由 ||plump-plastic.com^ 覆盖
+      ||app.mirozen.com^$third-party   <-已由 ||app.mirozen.com^ 覆盖
       ||adfractal.com^$all   <-已由 ||adfractal.com^ 覆盖
       ||pockett3.com^$third-party   <-已由 ||pockett3.com^ 覆盖
-      ||runative-syndicate.com^$popup   <-已由 ||runative-syndicate.com^ 覆盖
    [祖先覆盖]
       ||xhvideo.saawsedge.com^   <-已由 ||saawsedge.com^ 覆盖
       ||xml.pops.gg^   <-已由 ||pops.gg^ 覆盖
@@ -50,16 +50,16 @@
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
    appsflyersdk.com                           3687 条
    actonservice.com                           2967 条
-   cloudfront.net                             1692 条
-   112.2o7.net                                1592 条
-   eu.cc                                      641 条
-   us.intellitxt.com                          583 条
-   122.2o7.net                                534 条
-   com.102.122.2o7.net                        440 条
-   a.run.app                                  431 条
-   pages.dev                                  384 条
-   goatcounter.com                            320 条
-   aws-prd.net                                295 条
-   hitbox.com                                 290 条
-   co.uk                                      288 条
-   goasrv.com                                 266 条
+   data.adobedc.net                           2650 条
+   web.app                                    2211 条
+   pages.dev                                  2141 条
+   cloudfront.net                             2005 条
+   firebaseapp.com                            1930 条
+   112.2o7.net                                1674 条
+   com.ssl.sc.omtrdc.net                      1567 条
+   actonsoftware.com                          1457 条
+   eu.cc                                      1160 条
+   vercel.app                                 1139 条
+   weebly.com                                 1128 条
+   r2.dev                                     1120 条
+   cdn.optimizely.com                         1098 条

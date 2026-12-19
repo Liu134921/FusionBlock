@@ -81,13 +81,13 @@ https://gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/mai
 * [EasyList](https://easylist.to/) — 国际主规则
 * [EasyList China](https://github.com/easylist/easylistchina)
 * [EasyPrivacy](https://easylist.to/) — 隐私与追踪
-* [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists) — Light
+* [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists) — Light、Multi PRO
 * [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)
 * [xinggsf/Adblock-Plus-Rule](https://github.com/xinggsf/Adblock-Plus-Rule) — 乘风规则
 * [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) — AWAvenue 秋风广告规则，国内 App 开屏与 SDK 广告
 * [cjx82630/cjxlist](https://github.com/cjx82630/cjxlist) — CJX Annoyance
 * [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets) — Privacy / Unbreak
-* [OISD](https://oisd.nl/) — Small
+* [OISD](https://oisd.nl/) — big
 * [anti-AD](https://anti-ad.net/) — AdGuard 专用中文补充，重点域名层
 * [HalfLife](https://github.com/sbwml/halflife-list) — 国内合并规则（乘风视频 / EasyList China / CJX）
 * [Cats-Team/AdRules](https://github.com/Cats-Team/AdRules) — 国内补充：国内 App 广告 SDK（含 Pangle 主域）+ 大量元素隐藏，每日更新
