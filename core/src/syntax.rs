@@ -92,7 +92,7 @@ Mod { name: "1p", assignable: false, negatable: false, value_optional: false },
 const MARKERS: [&str; 8] = ["#@?#", "#@$#", "#@%#", "#@#", "#?#", "#$#", "#%#", "##"];
 
 #[derive(Clone, Copy, PartialEq)]
-enum Sev {
+pub enum Sev {
     Error,
     Warn,
 }

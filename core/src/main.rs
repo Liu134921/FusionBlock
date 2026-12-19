@@ -20,7 +20,6 @@ struct Package {
     desc: String,
     sources: Vec<String>,
     check: bool,
-    lite: bool,
 }
 
 struct Manifest {
@@ -65,7 +64,7 @@ fn load_manifest(root: &Path, path: &Path) -> Result<Manifest, String> {
     let mut packages = HashMap::new();
     if let Some(obj) = v.get("packages").and_then(|x| x.as_object()) {
         for (k, p) in obj {
-            let builder = p.get("builder").and_then(|x| x.as_str()).unwrap_or("optimize");
+            let _builder = p.get("builder").and_then(|x| x.as_str()).unwrap_or("optimize");
             let srcs = p
                 .get("sources")
                 .and_then(|x| x.as_array())
@@ -82,7 +81,6 @@ fn load_manifest(root: &Path, path: &Path) -> Result<Manifest, String> {
                     desc: p.get("desc").and_then(|x| x.as_str()).unwrap_or("").to_string(),
                     sources: srcs,
                     check: p.get("check").and_then(|x| x.as_bool()).unwrap_or(false),
-                    lite: builder == "lite",
                 },
             );
         }
@@ -159,10 +157,6 @@ fn parse_inputs(man: &Manifest, srcs: &[String], lite: bool) -> Parsed {
     p.parsed
 }
 
-struct Built {
-    js: String,
-}
-
 fn main() {
     let mut argv: Vec<String> = std::env::args().skip(1).collect();
     // 语法校验：fbcore syntax <文件...>
@@ -175,7 +169,7 @@ fn main() {
         std::process::exit(syntax::run(&files));
     }
     let mut args: Vec<String> = argv;
-    let mut args = args.drain(..);
+    let args = args.drain(..);
     let mut args = args.fuse();
     let mut root = PathBuf::from(".");
     let mut manifest_path: Option<PathBuf> = None;

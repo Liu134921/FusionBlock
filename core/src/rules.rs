@@ -23,12 +23,6 @@ pub struct Rule {
 }
 
 impl Rule {
-    pub fn is_net(&self) -> bool {
-        self.kind == Kind::Net
-    }
-    pub fn is_exc(&self) -> bool {
-        self.kind == Kind::Exc
-    }
     /// 不带修饰符的纯域名规则：拦该域及全部子域
     pub fn is_global_domain(&self) -> bool {
         self.kind == Kind::Net && self.mods.is_empty()
@@ -81,22 +75,6 @@ impl Stats {
     }
 }
 
-fn hosts_re() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^(?:0\.0\.0\.0|127\.0\.0\.1|::1)\s+(\S+)\s*$").unwrap())
-}
-fn bare_re() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^(?:[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?\.)+[a-z]{2,}$").unwrap())
-}
-fn dom_re() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^\|\|([^\^/$|]+)\^(\$[^\s]*)?$").unwrap())
-}
-fn dom_path_re() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^\|\|([^\^/$|]+)([/^].*)$").unwrap())
-}
 fn url_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"^[|]?https?://([^/^]+)").unwrap())
@@ -352,18 +330,6 @@ fn cosmetic_ok(l: &str) -> Option<bool> {
     Some(!rest[marker.len()..].trim().is_empty())
 }
 
-fn cos_re() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"##|#@#|#\$#|#%#|#\?#").unwrap())
-}
-fn ub_js_re() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^(.*?)##\+js\(([^)]*)\)(.*)$").unwrap())
-}
-fn tail_mod_re() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^[a-z0-9_.~/=,-]+$").unwrap())
-}
 
 pub fn norm_host(s: &str) -> String {
     s.to_lowercase().trim_end_matches('.').to_string()
@@ -589,12 +555,6 @@ impl Parser {
         }
     }
 
-    pub fn feed_text(&mut self, text: &str, source: &str) {
-        let sid = self.intern_source(source);
-        for line in text.split_inclusive('\n') {
-            self.line(line, sid);
-        }
-    }
 
     fn intern_source(&mut self, name: &str) -> u32 {
         if let Some(i) = self.parsed.source_names.iter().position(|n| n == name) {

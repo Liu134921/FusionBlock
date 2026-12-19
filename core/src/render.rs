@@ -1,6 +1,5 @@
 //! 产物与报告渲染。格式与 fusionblock/output.py、report.py 逐字节对齐。
 
-use crate::check::CheckResult;
 use crate::optimize::OptResult;
 use crate::rules::Parsed;
 
@@ -112,6 +111,3 @@ pub fn render_optimize(parsed: &Parsed, result: &OptResult) -> String {
     rep.join("\n")
 }
 
-pub fn render_check(name: &str, res: &CheckResult) -> String {
-    crate::check::render(name, res)
-}
