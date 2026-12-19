@@ -1,6 +1,6 @@
 ! Title: FusionBlock Ads Lite
 ! Description: Ads 的 Lite：只剩域名层，拦得少，误拦也少。和 Ads 二选一，别叠加
-! Version: 2026.12.20.0111
+! Version: 2026.12.20.0212
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -134,7 +134,7 @@
 @@||x2.ifengimg.com^
 @@||yyfweb.postar.cn^
 
-! ===== 网络规则 (104938) =====
+! ===== 网络规则 (104974) =====
 
 ||0.myikas.com^
 ||0.net.easyjet.com^
@@ -9319,8 +9319,10 @@
 ||adservice.aliexpress.com^
 ||adservice.com^
 ||adservice.google.*^
+||adservice.google.^
 ||adservice.google.be^
 ||adservice.google.ca^
+||adservice.google.co.*^
 ||adservice.google.co.in^
 ||adservice.google.co.jp^
 ||adservice.google.co.za^
@@ -10886,6 +10888,7 @@
 ||almonerlivor.com^
 ||almosesnick.com^
 ||almostextrudingmanhood.com^
+||almosto.com^
 ||almsjawhdtdel.space^
 ||almsmencatclawbindery.cyou^
 ||almssordorkidskin.cfd^
@@ -11455,6 +11458,7 @@
 ||analytics.agria.se^
 ||analytics.ahaonline.cz^
 ||analytics.ahm-labs.com^
+||analytics.ahrefs.^
 ||analytics.ahrefs.com^
 ||analytics.ahrefs.dev^
 ||analytics.ahwoo.com^
@@ -12813,6 +12817,7 @@
 ||analytics.dugun.com^
 ||analytics.duisburglive.de^
 ||analytics.dulbu.com^
+||analytics.dulo.^
 ||analytics.dulo.mov^
 ||analytics.duncan.land^
 ||analytics.duncansmith.tech^
@@ -16342,6 +16347,7 @@
 ||analytics.strawberryhotels.com^
 ||analytics.strayer.edu^
 ||analytics.streamer.bot^
+||analytics.streamfab.^
 ||analytics.streamfarm.it^
 ||analytics.streamingworld.xyz^
 ||analytics.streamovinky.eu^
@@ -16611,6 +16617,7 @@
 ||analytics.tickarena.com^
 ||analytics.tickee.de^
 ||analytics.ticketkingbot.com^
+||analytics.ticketmaster.^
 ||analytics.ticketmaster.ae^
 ||analytics.ticketmaster.at^
 ||analytics.ticketmaster.be^
@@ -16990,6 +16997,7 @@
 ||analytics.vfr-verlag.de^
 ||analytics.vg^
 ||analytics.vgl.org^
+||analytics.vgtimes.^
 ||analytics.vgtimes.com^
 ||analytics.via-now.com^
 ||analytics.viacampesina.org^
@@ -23724,6 +23732,7 @@
 ||buzz.vocus.com^
 ||buzzadnetwork.com^
 ||buzzcity.net^
+||buzzer.xhamster*^
 ||buzzer.xhofficial.com^
 ||buzzersidewalkcathedral.com^
 ||buzzingnippy.com^
@@ -27172,6 +27181,7 @@
 ||confidencetalks.com^
 ||config-factory.com^
 ||config.ad.falconnet.app^
+||config.appjolt.com^
 ||config.chsmarttv.com^
 ||config.emb-api.com^
 ||configure.adlermode.com^
@@ -35981,6 +35991,7 @@
 ||events-logs.doctolib.com^
 ||events-ocu.zipify.com^
 ||events-prod.autolist.com^
+||events-proxy.mintlify.com^
 ||events-stream-svc.usw2.cordial.com^
 ||events-tracker.deliveroo.net^
 ||events.accuity.com^
@@ -38549,6 +38560,8 @@
 ||freebiesurveys.com^
 ||freebloghitcounter.com^
 ||freecamsexposed.com^
+||freecontent.date^
+||freecontent.stream^
 ||freeconverter.io^
 ||freecounter.it^
 ||freecounter.ovh^
@@ -40504,6 +40517,7 @@
 ||global-go.experian.com^
 ||global-mktg.transunion.com^
 ||global-sis.engagelab.com^
+||global-staticplat.cdn.bcebos.com^
 ||global.cphi-china.cn^
 ||global.fia-china.com^
 ||global.raboag.com^
@@ -44874,6 +44888,7 @@
 ||icyporno.com^
 ||icyscokzsxbmd.site^
 ||icywinter.com^
+||id-msp.newsbreak.com^
 ||id-visitors.com^
 ||id-ward.com^
 ||id.nbcuni.com^
@@ -47953,6 +47968,7 @@
 ||itsstats.wp1.site^
 ||itstuffnews.com^
 ||itubglwvthjwop6qtukfjfbnw.cfd^
+||itv.hexun.com^
 ||itvalleynews.com^
 ||itwbnrjr.com^
 ||itweepinbelltor.com^
@@ -54030,6 +54046,7 @@
 ||log.alldocumentexplor.pro^
 ||log.amemv.com^
 ||log.anninhthudo.vn^
+||log.api-maps.yandex.^
 ||log.api.zaloapp.com^
 ||log.apk.v-mate.mobi^
 ||log.apkomega.com^
@@ -54480,6 +54497,7 @@
 ||logs.igslb.bloomberg.com^
 ||logs.ironsrc.mobi^
 ||logs.isec.intelbras.com.br^
+||logs.juspay.in^
 ||logs.kaya.delfi.ee^
 ||logs.linkplatforms.com^
 ||logs.loggly.com^
@@ -55390,12 +55408,14 @@
 ||m.bell.ca^
 ||m.bigroad.com^
 ||m.bitmo.com^
+||m.bookben.com^
 ||m.bookis.com^
 ||m.brain.ai^
 ||m.bumrungrad1378.com^
 ||m.carte-gr.total.fr^
 ||m.communications.ihmvcu.org^
 ||m.d11.io^
+||m.d8qu.com^
 ||m.dagym-manager.com^
 ||m.delltechnologies.com^
 ||m.dq.ca^
@@ -55404,10 +55424,12 @@
 ||m.enerpac.com^
 ||m.equinoxplus.com^
 ||m.evolutiondigital.com^
+||m.fhxiaoshuo.com^
 ||m.fontself.com^
 ||m.fyi.tv^
 ||m.giftry.com^
 ||m.go4.io^
+||m.gxwztv.com^
 ||m.happ.social^
 ||m.history.com^
 ||m.historyvault.com^
@@ -55417,9 +55439,11 @@
 ||m.irlmail.org^
 ||m.jarvisinvest.com^
 ||m.kaikuhealth.com^
+||m.kanshuzw.com^
 ||m.lifetimemovieclub.com^
 ||m.luckym.ca^
 ||m.moomoo.com^
+||m.muyuge.com^
 ||m.mylifetime.com^
 ||m.mywd.com^
 ||m.natural.ai^
@@ -55432,6 +55456,7 @@
 ||m.petmire.com^
 ||m.premier.info.shutterstock.com^
 ||m.providers.alto.com^
+||m.qiuwu.net^
 ||m.realself.com^
 ||m.rifird.com^
 ||m.riipay.my^
@@ -55450,8 +55475,10 @@
 ||m.varagesale.com^
 ||m.vistaresourcegroup.com^
 ||m.vpc.ca^
+||m.wenxuemi.cc^
 ||m.wishmindr.com^
 ||m.zedcdn.me^
+||m.zineworm.com^
 ||m0mentum.net^
 ||m0q6xvc7c.com^
 ||m0rsq075u.com^
@@ -61252,6 +61279,7 @@
 ||mtksabgttuwis.com^
 ||mtkure.gazin.com.br^
 ||mtm.bondagevalley.cc^
+||mtm.qdqmedia.com^
 ||mtmkfjbitxzlhijfcenx.top^
 ||mtmnpnokxdepb.website^
 ||mtnnylxzagq.com^
@@ -83516,6 +83544,7 @@
 ||stat.testme.cloud^
 ||stat.thegeneral.com^
 ||stat.thestartmagazine.com^
+||stat.tiara.^
 ||stat.tiara.daum.net^
 ||stat.tiara.kakao.com^
 ||stat.tiara.tistory.com^
@@ -85906,6 +85935,8 @@
 ||stats.zlink.blog^
 ||stats.zmags.com^
 ||stats.zodiazi.com^
+||stats.zone-annuaire.^
+||stats.zone-telechargement.^
 ||stats.zoogletools.net^
 ||stats.zotabox.com^
 ||stats.zruvix.com^
@@ -91827,6 +91858,7 @@
 ||track.thebase.in^
 ||track.thefunpost.com^
 ||track.thesaurus.com^
+||track.tiara.^
 ||track.tiara.daum.net^
 ||track.tiara.kakao.com^
 ||track.tom.com^
@@ -91868,6 +91900,7 @@
 ||track.yellostrom.de^
 ||track.yfret.com^
 ||track.youniversalmedia.com^
+||track.zalando.^
 ||track.zapimoveis.com.br^
 ||track.zappos.com^
 ||track.zipalerts.com^
@@ -92055,6 +92088,7 @@
 ||tracker.tolvnow.com^
 ||tracker.tsell.cc^
 ||tracker.tubecj.com^
+||tracker.twenga.^
 ||tracker.unbxdapi.com^
 ||tracker.uprinting.com^
 ||tracker.vneconomy.vn^
@@ -98463,6 +98497,7 @@
 ||waowwxsrorxfa.website^
 ||wap.mylifetime.com^
 ||wap.qqbiquge.net^
+||wap.x4399.com^
 ||wap001.bytravel.cn^
 ||wap1.laogu.wang^
 ||wapbaze.com^
@@ -98528,6 +98563,7 @@
 ||washokufinder.lol^
 ||washrepone.com^
 ||washtubzayinstriole.cfd^
+||wasm.stream^
 ||wasp-182b.com^
 ||waspilysagene.com^
 ||waspishmexican.com^

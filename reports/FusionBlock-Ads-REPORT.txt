@@ -1,14 +1,14 @@
 == 输入
-   域名规则 294497 / 路径规则 19139 / 例外 14017 / 元素隐藏 84046 / 未解析 11543
-   载入阶段：{'重复行': 424077, '域名归一': 587, '注释杂项': 4613, '超长丢弃': 41, 'scriptlet未映射': 2584, 'scriptlet转换': 2752, 'wildcard归一': 8, 'hosts归一': 93705}
+   域名规则 294742 / 路径规则 19147 / 例外 14017 / 元素隐藏 84026 / 未解析 69
+   载入阶段：{'语法修复': 408, '重复行': 424111, '语法丢弃': 11220, '域名归一': 587, '注释杂项': 4616, '超长丢弃': 41, 'scriptlet未映射': 2584, 'scriptlet转换': 2752, 'wildcard归一': 8, 'hosts归一': 93705}
 
 == 优化
-   祖先覆盖   -61674
-   修饰符冗余  -9297
+   祖先覆盖   -61815
+   修饰符冗余  -9305
    例外覆盖   -48
-   危险宽泛   -35
+   危险宽泛   -36
    微信保护   -8
-   合计删除 71062，保留 242574（77.3%）
+   合计删除 71212，保留 242677（77.3%）
 
 == 样例
    [修饰符冗余]
@@ -20,7 +20,7 @@
       ||runative-syndicate.com^$popup   <-已由 ||runative-syndicate.com^ 覆盖
    [祖先覆盖]
       ||xhvideo.saawsedge.com^   <-已由 ||saawsedge.com^ 覆盖
-      ||xml.pops.gg^   <-已由 ||pops.gg^ 覆盖
+      ||xml.pops.gg^   <-已由 ||gg^ 覆盖
       ||go.gsrv.dev^$all   <-已由 ||gsrv.dev^ 覆盖
       ||config.htplayground.com^   <-已由 ||htplayground.com^ 覆盖
       ||warp.media.net^   <-已由 ||media.net^ 覆盖
@@ -40,12 +40,12 @@
       ||wxsnsdythumb.wxs.qq.com^
       ||badjs.weixinbridge.com^
    [危险宽泛]
+      ||xyz^|$xmlhttprequest,third-party,domain=vipleague.pm|myflixerz.to|kaido.to|swatchseries.is|hianime.nz|dbsullca.com|hdtodayz.to|hdtoday.cc|myasiantv.ac|footyroom.top|miztv.shop|movieshd.watch|mega4upload.net|vixcloud.co|yuppow.com|animeunity.so|dopebox.to|viprow.nu|animeflv.net|giize.com|hianimez.*|nmac.to|daddyhd.com|daddylive.*|topcinema.*|luckypatchers.com|tvableon.me|tvableon.me|kunmanga.com|anime3rb.com|forcedtoplay.xyz|thedaddy.*|streamlord.com|forcedtoplay.xyz|youtubemp4.to|tinyzonetv.cc|y2mate.*|cuevana.*|dorawatch.net|capo6play.com|hianime.to|dlhd.dad|embedtv.net|asd.homes|mlbbox.me|ico3c.com|hianime.do|watchluna.com|fs6.lol|movielair.cc|seeflix.to|asd.pics|doramasonline.org|kisskh.ovh|vidara.to|vidara.so|familypornhd.com|movish.to|dlhd.pk|jimpenopisonline.online|asd.ink|vidmatrixa.com|vidchampions.com|vidavaca.cc|cineblog001.work|calyro.biz|vidzy.org|french-stream.one|vidarae.live|gasobni.com
       ||*/api.js^$script,rewrite=abp-resource:blank-js,domain=fandom.com
       ||*/api.js|$script,rewrite=abp-resource:blank-js,domain=tibiopedia.pl
       ||*/app.js|$script,rewrite=abp-resource:blank-js,domain=hna.de
       ||*/app.js|$script,rewrite=abp-resource:blank-js,domain=scribd.com
       ||*/cdn.js^$script,rewrite=abp-resource:blank-js,domain=dictionary.cambridge.org
-      ||*/cdn.js^$script,rewrite=abp-resource:blank-js,domain=fandom.com
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
    appsflyersdk.com                           3687 条
