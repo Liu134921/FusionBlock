@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-12-20T05:08+08:00",
+  "version": "2026.12.20.0451",
+  "mirrors": [
+    {
+      "base": "https://ghproxy.net/https://raw.githubusercontent.com/{repo}/{branch}/{f}",
+      "ok": true,
+      "ms": 714,
+      "fresh": true,
+      "size_ok": true,
+      "err": "",
+      "name": "ghproxy.net"
+    },
+    {
+      "base": "https://cdn.jsdelivr.net/gh/{repo}@{branch}/{f}",
+      "ok": true,
+      "ms": 845,
+      "fresh": true,
+      "size_ok": true,
+      "err": "",
+      "name": "jsdelivr"
+    },
+    {
+      "base": "https://gh-proxy.org/https://raw.githubusercontent.com/{repo}/{branch}/{f}",
+      "ok": true,
+      "ms": 784,
+      "fresh": true,
+      "size_ok": false,
+      "err": "",
+      "name": "gh-proxy.org"
+    },
+    {
+      "base": "https://gh-proxy.com/https://raw.githubusercontent.com/{repo}/{branch}/{f}",
+      "ok": true,
+      "ms": 864,
+      "fresh": true,
+      "size_ok": false,
+      "err": "",
+      "name": "gh-proxy.com"
+    },
+    {
+      "base": "https://ghfast.top/https://raw.githubusercontent.com/{repo}/{branch}/{f}",
+      "ok": false,
+      "ms": null,
+      "fresh": false,
+      "size_ok": null,
+      "err": "URLError",
+      "name": "ghfast.top"
+    },
+    {
+      "base": "https://raw.gitmirror.com/{repo}/{branch}/{f}",
+      "ok": false,
+      "ms": null,
+      "fresh": false,
+      "size_ok": null,
+      "err": "URLError",
+      "name": "gitmirror"
+    },
+    {
+      "base": "https://cdn.statically.io/gh/{repo}/{branch}/{f}",
+      "ok": false,
+      "ms": null,
+      "fresh": false,
+      "size_ok": null,
+      "err": "HTTPError",
+      "name": "statically"
+    },
+    {
+      "base": "https://raw.githubusercontent.com/{repo}/{branch}/{f}",
+      "ok": true,
+      "ms": 458,
+      "fresh": true,
+      "size_ok": true,
+      "err": "",
+      "name": "raw"
+    }
+  ]
+}
