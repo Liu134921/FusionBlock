@@ -1,51 +1,42 @@
 {
-  "checked_at": "2026-12-20T05:09+08:00",
+  "checked_at": "2026-12-20T05:13+08:00",
   "version": "2026.12.20.0509",
   "mirrors": [
     {
+      "base": "https://gh-proxy.org/https://raw.githubusercontent.com/{repo}/{branch}/{f}",
+      "ok": true,
+      "ms": 693,
+      "fresh": true,
+      "size_ok": true,
+      "err": "",
+      "name": "gh-proxy.org"
+    },
+    {
       "base": "https://ghproxy.net/https://raw.githubusercontent.com/{repo}/{branch}/{f}",
       "ok": true,
-      "ms": 493,
-      "fresh": false,
+      "ms": 769,
+      "fresh": true,
       "size_ok": true,
       "err": "",
       "name": "ghproxy.net"
     },
     {
-      "base": "https://cdn.jsdelivr.net/gh/{repo}@{branch}/{f}",
-      "ok": true,
-      "ms": 126,
-      "fresh": false,
-      "size_ok": null,
-      "err": "",
-      "name": "jsdelivr"
-    },
-    {
       "base": "https://gh-proxy.com/https://raw.githubusercontent.com/{repo}/{branch}/{f}",
       "ok": true,
-      "ms": 185,
-      "fresh": false,
-      "size_ok": false,
+      "ms": 861,
+      "fresh": true,
+      "size_ok": true,
       "err": "",
       "name": "gh-proxy.com"
     },
     {
-      "base": "https://gh-proxy.org/https://raw.githubusercontent.com/{repo}/{branch}/{f}",
+      "base": "https://cdn.jsdelivr.net/gh/{repo}@{branch}/{f}",
       "ok": true,
-      "ms": 187,
+      "ms": 802,
       "fresh": false,
-      "size_ok": false,
+      "size_ok": true,
       "err": "",
-      "name": "gh-proxy.org"
-    },
-    {
-      "base": "https://cdn.statically.io/gh/{repo}/{branch}/{f}",
-      "ok": true,
-      "ms": 695,
-      "fresh": false,
-      "size_ok": null,
-      "err": "",
-      "name": "statically"
+      "name": "jsdelivr"
     },
     {
       "base": "https://ghfast.top/https://raw.githubusercontent.com/{repo}/{branch}/{f}",
@@ -66,10 +57,19 @@
       "name": "gitmirror"
     },
     {
+      "base": "https://cdn.statically.io/gh/{repo}/{branch}/{f}",
+      "ok": false,
+      "ms": null,
+      "fresh": false,
+      "size_ok": null,
+      "err": "HTTPError",
+      "name": "statically"
+    },
+    {
       "base": "https://raw.githubusercontent.com/{repo}/{branch}/{f}",
       "ok": true,
-      "ms": 140,
-      "fresh": false,
+      "ms": 349,
+      "fresh": true,
       "size_ok": true,
       "err": "",
       "name": "raw"

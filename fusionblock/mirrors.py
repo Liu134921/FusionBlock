@@ -36,7 +36,6 @@ MIRRORS: list[tuple[str, str]] = [
 ]
 
 PROBE = 'latest.json'
-SIZE_PROBE = 'FusionBlock-Ads-Lite.txt'
 
 
 def _url(base: str, name: str) -> str:
@@ -52,24 +51,12 @@ def _get(url: str, timeout: float, method: str = 'GET') -> tuple[bytes, int | No
 
 
 def _remote_size(url: str, timeout: float) -> int | None:
-    """HEAD 很多反代不给 Content-Length，退回只取一个字节问 Content-Range。"""
+    """直接数收到的字节。反代普遍不回 Content-Length，只信实际长度。"""
     try:
-        _, n = _get(url, timeout, method='HEAD')
-        if n is not None:
-            return n
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
-        pass
-    try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'FusionBlock-probe', 'Range': 'bytes=0-0'})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            cr = r.headers.get('Content-Range') or ''
-            if '/' in cr:
-                total = cr.rsplit('/', 1)[1]
-                return int(total) if total.isdigit() else None
-            n = r.headers.get('Content-Length')
-            return int(n) if n and n.isdigit() else None
+        body, _ = _get(url, timeout)
     except (urllib.error.URLError, TimeoutError, OSError, ValueError):
         return None
+    return len(body)
 
 
 def _timed(url: str, timeout: float, tries: int = 3) -> tuple[int | None, bytes, str]:
@@ -90,7 +77,7 @@ def _timed(url: str, timeout: float, tries: int = 3) -> tuple[int | None, bytes,
     return best, body, err
 
 
-def _probe_one(base: str, version: str, size: int, timeout: float) -> dict:
+def _probe_one(base: str, version: str, size_file: str, size: int, timeout: float) -> dict:
     url = _url(base, PROBE)
     ms, body, err = _timed(url, timeout)
     ok = ms is not None and b'"version"' in body
@@ -103,7 +90,7 @@ def _probe_one(base: str, version: str, size: int, timeout: float) -> dict:
 
     size_ok: bool | None = None
     if ok:
-        n = _remote_size(_url(base, SIZE_PROBE), timeout)
+        n = _remote_size(_url(base, size_file), timeout)
         size_ok = None if n is None else n == size
 
     return {'base': base, 'ok': ok, 'ms': ms, 'fresh': fresh, 'size_ok': size_ok, 'err': err}
@@ -119,11 +106,13 @@ def run_mirrors(root: Path, timeout: float = 8.0, jobs: int = 8) -> dict:
     root = Path(root)
     latest = json.loads((root / 'latest.json').read_text('utf-8')) if (root / 'latest.json').is_file() else {}
     version = latest.get('version', '')
-    prod = root / SIZE_PROBE
-    size = prod.stat().st_size if prod.is_file() else 0
+    # 大小校验拿最小的那份产物，别为了验一个数字把 2.8MB 的 Ads-Lite 拖八遍
+    prods = sorted(root.glob('FusionBlock-*.txt'), key=lambda p: p.stat().st_size)
+    size_file = prods[0].name if prods else ''
+    size = prods[0].stat().st_size if prods else 0
 
     with ThreadPoolExecutor(max_workers=jobs) as ex:
-        rows = list(ex.map(lambda b: _probe_one(b, version, size, timeout), [b for _, b in MIRRORS]))
+        rows = list(ex.map(lambda b: _probe_one(b, version, size_file, size, timeout), [b for _, b in MIRRORS]))
 
     names = {b: n for n, b in MIRRORS}
     for m in rows:
