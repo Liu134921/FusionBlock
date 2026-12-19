@@ -59,7 +59,7 @@ impl CheckResult {
     }
 }
 
-pub fn inspect(net: &[&Rule], raw: &[String]) -> CheckResult {
+pub fn inspect(net: &[&Rule], raw: &[std::rc::Rc<str>]) -> CheckResult {
     // 只借不拷：原来给每条规则 clone 一份 domain/raw，34 万条就是几十万次分配
     let mut pathy = 0usize;
     let mut extra: Vec<(String, String)> = Vec::new();
@@ -76,7 +76,7 @@ pub fn inspect(net: &[&Rule], raw: &[String]) -> CheckResult {
             pathy += 1;
             continue;
         }
-        plain.push((r.domain.as_str(), r.raw.as_str()));
+        plain.push((r.domain.as_str(), &*r.raw));
     }
     for (d, l) in extra.iter() {
         plain.push((d.as_str(), l.as_str()));

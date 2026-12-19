@@ -45,6 +45,15 @@ pub fn build_lite(
         exc: 0,
         generic: 0,
     };
+    // 源名 -> 编号，共识判定按编号算
+    let ad_mask: Option<u64> = ad_sources.map(|names| {
+        names.iter().fold(0u64, |m, n| {
+            match parsed.source_names.iter().position(|x| x == n) {
+                Some(i) => m | (1u64 << i),
+                None => m,
+            }
+        })
+    });
     let mut core: HashSet<String> = HashSet::new();
     for (domain, sources) in parsed.domain_sources.iter() {
         match ad_sources {
@@ -52,12 +61,13 @@ pub fn build_lite(
                 core.insert(domain.clone());
                 st.dedicated += 1;
             }
-            Some(ads) => {
-                let from_ads = sources.iter().any(|s| ads.contains(s));
+            Some(_) => {
+                let ads = ad_mask.unwrap();
+                let from_ads = sources & ads != 0;
                 if !from_ads {
                     core.insert(domain.clone());
                     st.dedicated += 1;
-                } else if sources.len() >= CONSENSUS {
+                } else if sources.count_ones() >= CONSENSUS as u32 {
                     core.insert(domain.clone());
                     st.consensus += 1;
                 } else if is_adword(domain) {

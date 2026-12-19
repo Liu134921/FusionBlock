@@ -19,8 +19,7 @@ pub struct Rule {
     pub kind: Kind,
     pub domain: String,
     pub mods: Vec<String>,
-    pub raw: String,
-    pub source: String,
+    pub raw: std::rc::Rc<str>,
 }
 
 impl Rule {
@@ -47,9 +46,12 @@ pub struct Parsed {
     pub net: Vec<Rule>,
     pub exc: Vec<Rule>,
     pub cosmetic: Vec<String>,
-    pub raw: Vec<String>,
-    /// 域名 -> 声明过它的源文件名（去重前统计，给 Lite 的跨源共识用）
-    pub domain_sources: HashMap<String, HashSet<String>>,
+    pub raw: Vec<std::rc::Rc<str>>,
+    /// 域名 -> 声明过它的源编号位图（去重前统计，给 Lite 的跨源共识用）。
+    /// 用 u64 位图而不是 HashSet：50 万个域名，每个都建一个 HashSet 就是 50 万次分配。
+    pub domain_sources: HashMap<String, u64>,
+    /// 源编号 -> 源文件名。52 万条规则共用一个编号，不再每条存一份文件名
+    pub source_names: Vec<String>,
     pub stats: Stats,
 }
 
@@ -367,8 +369,70 @@ pub fn norm_host(s: &str) -> String {
     s.to_lowercase().trim_end_matches('.').to_string()
 }
 
+/// 等价于 `^(?:[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?\.)+[a-z]{2,}$`，
+/// 手写是为了躲开每行一次正则。输入已经过 norm_host，全是小写。
 fn is_bare_domain(s: &str) -> bool {
-    bare_re().is_match(s)
+    if s.is_empty() || s.len() > 253 {
+        return false;
+    }
+    let mut labels = s.split('.').peekable();
+    let mut count = 0usize;
+    let mut last = "";
+    while let Some(lb) = labels.next() {
+        if labels.peek().is_none() {
+            last = lb;
+            break;
+        }
+        let b = lb.as_bytes();
+        if b.is_empty() {
+            return false;
+        }
+        let head = b[0];
+        let tail = b[b.len() - 1];
+        let alnum = |c: u8| c.is_ascii_lowercase() || c.is_ascii_digit();
+        if !alnum(head) || !alnum(tail) {
+            return false;
+        }
+        if !b.iter().all(|&c| alnum(c) || c == b'_' || c == b'-') {
+            return false;
+        }
+        count += 1;
+    }
+    if count == 0 || last.len() < 2 {
+        return false;
+    }
+    last.bytes().all(|c| c.is_ascii_lowercase())
+}
+
+/// `0.0.0.0 host` / `127.0.0.1 host` / `::1 host`，只认单个 host
+fn hosts_host(l: &str) -> Option<&str> {
+    let rest = l
+        .strip_prefix("0.0.0.0")
+        .or_else(|| l.strip_prefix("127.0.0.1"))
+        .or_else(|| l.strip_prefix("::1"))?;
+    let after = rest.trim_start_matches(|c: char| c.is_whitespace());
+    if after.len() == rest.len() {
+        return None;
+    }
+    let mut it = after.split_ascii_whitespace();
+    let host = it.next()?;
+    if it.next().is_some() {
+        return None;
+    }
+    Some(host)
+}
+
+/// 拆 `||` 后面的域名与尾巴：域名到第一个 `^ / $ |` 为止
+fn split_dom(body: &str) -> Option<(&str, &str)> {
+    let s = body.strip_prefix("||")?;
+    let idx = s
+        .as_bytes()
+        .iter()
+        .position(|c| matches!(c, b'^' | b'/' | b'$' | b'|'))?;
+    if idx == 0 {
+        return None;
+    }
+    Some((&s[..idx], &s[idx..]))
 }
 
 /// 把路径规则尾部的 `$important` 拆出来。拆不动就原样返回。
@@ -382,10 +446,19 @@ fn split_tail_modifiers(rest: &str) -> (String, Vec<String>) {
     if head.is_empty() || tail.is_empty() {
         return (rest.to_string(), Vec::new());
     }
-    if !tail.split(',').all(|t| tail_mod_re().is_match(&t.to_lowercase())) {
+    if !tail.split(',').all(tail_mod_ok) {
         return (rest.to_string(), Vec::new());
     }
     (head.to_string(), parse_modifiers(Some(tail)))
+}
+
+/// 等价于 `^[a-z0-9_.~/=,-]+$`，不分配
+fn tail_mod_ok(t: &str) -> bool {
+    !t.is_empty()
+        && t.bytes().all(|c| {
+            let c = c.to_ascii_lowercase();
+            c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, b'_' | b'.' | b'~' | b'/' | b'=' | b',' | b'-')
+        })
 }
 
 fn parse_modifiers(group: Option<&str>) -> Vec<String> {
@@ -485,7 +558,7 @@ fn convert_ublock(line: &str, st: &mut Stats) -> String {
 
 pub struct Parser {
     pub parsed: Parsed,
-    seen: HashSet<String>,
+    seen: HashSet<std::rc::Rc<str>>,
     pub limit: Option<usize>,
 }
 
@@ -499,12 +572,13 @@ impl Parser {
     }
 
     pub fn feed(&mut self, path: &str, source: &str) {
+        let sid = self.intern_source(source);
         let text = std::fs::read(path)
             .map(|b| String::from_utf8_lossy(&b).into_owned())
             .unwrap_or_default();
         let mut n = 0usize;
         for line in text.split_inclusive('\n') {
-            if self.line(line, source) {
+            if self.line(line, sid) {
                 n += 1;
             }
             if let Some(l) = self.limit {
@@ -516,13 +590,22 @@ impl Parser {
     }
 
     pub fn feed_text(&mut self, text: &str, source: &str) {
+        let sid = self.intern_source(source);
         for line in text.split_inclusive('\n') {
-            self.line(line, source);
+            self.line(line, sid);
         }
     }
 
+    fn intern_source(&mut self, name: &str) -> u32 {
+        if let Some(i) = self.parsed.source_names.iter().position(|n| n == name) {
+            return i as u32;
+        }
+        self.parsed.source_names.push(name.to_string());
+        (self.parsed.source_names.len() - 1) as u32
+    }
+
     /// 归不了类的原样留着：AdGuard 解析器认得，动它反而改变语义
-    fn keep_raw(&mut self, l: String) {
+    fn keep_raw(&mut self, l: std::rc::Rc<str>) {
         let head = l.split('$').next().unwrap_or("");
         if head.contains(' ') || head.contains('\t') {
             self.parsed.stats.add("注释杂项", 1);
@@ -531,21 +614,17 @@ impl Parser {
         self.parsed.raw.push(l);
     }
 
-    fn add_domain(&mut self, domain: &str, mods: Vec<String>, raw: &str, is_exc: bool, source: &str) {
+    fn add_domain(&mut self, domain: &str, mods: Vec<String>, raw: std::rc::Rc<str>, is_exc: bool, sid: u32) {
+        let d = norm_host(domain);
+        if !is_exc {
+            *self.parsed.domain_sources.entry(d.clone()).or_default() |= 1u64 << sid;
+        }
         let rule = Rule {
             kind: if is_exc { Kind::Exc } else { Kind::Net },
-            domain: norm_host(domain),
+            domain: d,
             mods,
-            raw: raw.to_string(),
-            source: source.to_string(),
+            raw,
         };
-        if !is_exc {
-            self.parsed
-                .domain_sources
-                .entry(rule.domain.clone())
-                .or_default()
-                .insert(source.to_string());
-        }
         if is_exc {
             self.parsed.exc.push(rule);
         } else {
@@ -553,13 +632,12 @@ impl Parser {
         }
     }
 
-    fn add_path(&mut self, domain: &str, _path: &str, mods: Vec<String>, raw: &str, is_exc: bool, source: &str) {
+    fn add_path(&mut self, domain: &str, _path: &str, mods: Vec<String>, raw: std::rc::Rc<str>, is_exc: bool) {
         let rule = Rule {
             kind: if is_exc { Kind::ExcPath } else { Kind::Path },
             domain: domain.to_string(),
             mods,
-            raw: raw.to_string(),
-            source: source.to_string(),
+            raw,
         };
         if is_exc {
             self.parsed.exc.push(rule);
@@ -568,14 +646,13 @@ impl Parser {
         }
     }
 
-    fn line(&mut self, line: &str, source: &str) -> bool {
-        let mut l = line.trim().to_string();
-        if l.is_empty() {
+    fn line(&mut self, line: &str, sid: u32) -> bool {
+        // 只借用上游文件里的那一行，除非转换真的改了内容，否则不复制
+        let trimmed = line.trim().trim_start_matches('\u{feff}');
+        if trimmed.is_empty() {
             return false;
         }
-        if l.starts_with('\u{feff}') {
-            l = l.trim_start_matches('\u{feff}').to_string();
-        }
+        let mut l: std::borrow::Cow<str> = std::borrow::Cow::Borrowed(trimmed);
         if l.is_empty() {
             return false;
         }
@@ -584,19 +661,19 @@ impl Parser {
             return false;
         }
         if l.contains("##+js(") {
-            l = convert_ublock(&l, &mut self.parsed.stats);
+            l = std::borrow::Cow::Owned(convert_ublock(&l, &mut self.parsed.stats));
             if l.is_empty() {
                 return false;
             }
         }
         if l.contains("#$#") {
-            l = convert_proc(&l, &mut self.parsed.stats);
+            l = std::borrow::Cow::Owned(convert_proc(&l, &mut self.parsed.stats));
             if l.is_empty() {
                 return false;
             }
         }
         if l.contains("##^") {
-            l = convert_has_text(&l, &mut self.parsed.stats);
+            l = std::borrow::Cow::Owned(convert_has_text(&l, &mut self.parsed.stats));
             if l.is_empty() {
                 return false;
             }
@@ -609,22 +686,22 @@ impl Parser {
             self.parsed.stats.add("scriptlet丢弃", 1);
             return false;
         }
-        if l.chars().count() > MAXLEN {
+        if l.len() > MAXLEN && l.chars().count() > MAXLEN {
             self.parsed.stats.add("超长丢弃", 1);
             return false;
         }
 
         // hosts 行首字符必然是 0 / 1 / :
         if matches!(first, '0' | '1' | ':') {
-            let mut cap = hosts_re().captures(&l);
+            let mut cap = hosts_host(&l);
             if cap.is_none() && l.contains('#') {
                 let head = l.split('#').next().unwrap().trim_end();
-                cap = hosts_re().captures(head);
+                cap = hosts_host(head);
             }
             if let Some(c) = cap {
-                let d = norm_host(&c[1]);
+                let d = norm_host(c);
                 if !d.is_empty() && d.contains('.') {
-                    l = format!("||{}^", d);
+                    l = std::borrow::Cow::Owned(format!("||{}^", d));
                     self.parsed.stats.add("hosts归一", 1);
                 } else {
                     return false;
@@ -634,24 +711,24 @@ impl Parser {
 
         // 纯域名行：跨源重复也要记来源，Lite 的跨源共识就靠这里
         if l.starts_with("||") && l.ends_with('^') && l.len() >= 3 {
-            self.parsed
+            *self
+                .parsed
                 .domain_sources
                 .entry(l[2..l.len() - 1].to_string())
-                .or_default()
-                .insert(source.to_string());
+                .or_default() |= 1u64 << sid;
         }
 
-        if self.seen.contains(&l) {
+        let shared: std::rc::Rc<str> = std::rc::Rc::from(l.as_ref());
+        if !self.seen.insert(shared.clone()) {
             self.parsed.stats.add("重复行", 1);
             return false;
         }
-        self.seen.insert(l.clone());
 
         // 元素隐藏规则必含 '#'
         if l.contains('#') && !l.starts_with("||") {
             match cosmetic_ok(&l) {
                 Some(true) => {
-                    self.parsed.cosmetic.push(l);
+                    self.parsed.cosmetic.push(l.into_owned());
                     return false;
                 }
                 Some(false) => {
@@ -663,29 +740,35 @@ impl Parser {
         }
 
         let is_exc = l.starts_with("@@");
-        let body = if is_exc { l[2..].to_string() } else { l.clone() };
+        let body: &str = if is_exc { &l[2..] } else { &l };
 
         if body.starts_with("||") {
-            if let Some(m) = dom_re().captures(&body) {
-                let mods = parse_modifiers(m.get(2).map(|x| x.as_str()));
-                let d = m[1].to_string();
-                let raw = l.clone();
-                self.add_domain(&d, mods, &raw, is_exc, source);
-                return true;
-            }
-            if let Some(m) = dom_path_re().captures(&body) {
-                let rest = m.get(2).map(|x| x.as_str()).unwrap_or("");
-                let (path, mods) = split_tail_modifiers(rest);
-                if path.chars().any(|c| c.is_whitespace()) {
-                    self.parsed.stats.add("注释杂项", 1);
-                    return false;
+            if let Some((dom, tail)) = split_dom(&body) {
+                // `||dom^`、`||dom^$mods`；`$` 后面不许有空白
+                let plain = tail == "^";
+                let with_mods = tail
+                    .strip_prefix("^$")
+                    .filter(|r| !r.bytes().any(|c| c.is_ascii_whitespace()))
+                    .map(|_| &tail[1..]);
+                if plain || with_mods.is_some() {
+                    let mods = parse_modifiers(if plain { None } else { with_mods });
+                    let d = dom.to_string();
+                    self.add_domain(&d, mods, shared.clone(), is_exc, sid);
+                    return true;
                 }
-                let d = norm_host(&m[1]);
-                let raw = l.clone();
-                self.add_path(&d, &path, mods, &raw, is_exc, source);
-                return true;
+                // `||dom/path`、`||dom^/path` 这类带路径的
+                if tail.starts_with('/') || tail.starts_with('^') {
+                    let (path, mods) = split_tail_modifiers(tail);
+                    if path.chars().any(|c| c.is_whitespace()) {
+                        self.parsed.stats.add("注释杂项", 1);
+                        return false;
+                    }
+                    let d = norm_host(dom);
+                    self.add_path(&d, &path, mods, shared.clone(), is_exc);
+                    return true;
+                }
             }
-            self.keep_raw(l);
+            self.keep_raw(shared.clone());
             return true;
         }
 
@@ -700,13 +783,12 @@ impl Parser {
                         self.parsed.stats.add("注释杂项", 1);
                         return false;
                     }
-                    let raw = l.clone();
-                    self.add_path(&host.to_lowercase(), &path, mods, &raw, is_exc, source);
+                    self.add_path(&host.to_lowercase(), &path, mods, shared.clone(), is_exc);
                 } else {
-                    self.keep_raw(l);
+                    self.keep_raw(shared.clone());
                 }
             } else {
-                self.keep_raw(l);
+                self.keep_raw(shared.clone());
             }
             return true;
         }
@@ -722,7 +804,7 @@ impl Parser {
             let inner = &l[9..l.len() - 1];
             (inner.split('/').map(|s| s.to_string()).collect(), "dnsmasq归一")
         } else {
-            (vec![l.clone()], "域名归一")
+            (vec![l.to_string()], "域名归一")
         };
 
         let mut forms: Vec<String> = Vec::new();
@@ -730,30 +812,26 @@ impl Parser {
             let c = norm_host(c);
             if !is_bare_domain(&c) {
                 forms.clear();
-                self.keep_raw(l);
+                self.keep_raw(shared.clone());
                 return true;
             }
             forms.push(format!("||{}^", c));
         }
         for f in forms {
             let dom = f[2..f.len() - 1].to_string();
-            self.parsed
-                .domain_sources
-                .entry(dom.clone())
-                .or_default()
-                .insert(source.to_string());
-            if self.seen.contains(&f) {
+            *self.parsed.domain_sources.entry(dom.clone()).or_default() |= 1u64 << sid;
+            if self.seen.contains(f.as_str()) {
                 self.parsed.stats.add("重复行", 1);
                 continue;
             }
-            self.seen.insert(f.clone());
             self.parsed.stats.add(tag, 1);
+            let raw: std::rc::Rc<str> = std::rc::Rc::from(f.as_str());
+            self.seen.insert(raw.clone());
             self.parsed.net.push(Rule {
                 kind: Kind::Net,
                 domain: dom,
                 mods: Vec::new(),
-                raw: f,
-                source: source.to_string(),
+                raw,
             });
         }
         true

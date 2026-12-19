@@ -9,7 +9,6 @@
 use regex::Regex;
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::Path;
 use std::sync::OnceLock;
 
 struct Mod {

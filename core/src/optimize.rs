@@ -21,7 +21,7 @@ fn scoped(r: &Rule) -> bool {
 }
 
 fn wechat(r: &Rule) -> bool {
-    EXCLUDE.contains(&r.raw.as_str())
+    EXCLUDE.contains(&&*r.raw)
         || r.domain == WX_ROOT
         || r.domain.ends_with(".wxs.qq.com")
 }
@@ -49,13 +49,13 @@ fn hit_parent(domain: &str, table: &HashSet<String>) -> Option<String> {
 fn static_reason(r: &Rule, exset: &HashSet<String>) -> Option<(String, String)> {
     let d = r.domain.as_str();
     if DANGER.contains(&d) && !scoped(r) {
-        return Some(("危险宽泛".into(), r.raw.clone()));
+        return Some(("危险宽泛".into(), r.raw.to_string()));
     }
     if d == ROOT_GUARD && r.is_global_domain() && !scoped(r) {
         return Some(("父域保护".into(), format!("{}   <-{}", r.raw, ROOT_GUARD_WHY)));
     }
     if wechat(r) {
-        return Some(("微信保护".into(), r.raw.clone()));
+        return Some(("微信保护".into(), r.raw.to_string()));
     }
     if !r.has("important") {
         if let Some(hit) = hit_suffix(d, exset) {
