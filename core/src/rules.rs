@@ -99,6 +99,58 @@ fn url_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"^[|]?https?://([^/^]+)").unwrap())
 }
+fn fix_no_caret() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| Regex::new(r"^\|\|[a-z0-9._*-]+$").unwrap())
+}
+
+fn fix_lead_dot() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| Regex::new(r"^\.[a-z0-9.-]+\^").unwrap())
+}
+
+fn fix_bare_ip() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| Regex::new(r"^(\d{1,3}(?:\.\d{1,3}){3})\^?(\$[^$]*)?$").unwrap())
+}
+
+const COS_MARKERS: [&str; 8] = ["#@?#", "#@$#", "#@%#", "#@#", "#?#", "#$#", "#%#", "##"];
+
+/// 把常见的断写法补成 AdGuard 认得的形式。补不了的留给后面丢。
+fn repair(l: &str, st: &mut Stats) -> String {
+    if l.starts_with("||") {
+        if fix_no_caret().is_match(l) {
+            st.add("语法修复", 1);
+            return format!("{}^", l);
+        }
+        return l.to_string();
+    }
+    if l.starts_with('.') && fix_lead_dot().is_match(l) {
+        st.add("语法修复", 1);
+        return format!("||{}", &l[1..]);
+    }
+    if let Some(m) = fix_bare_ip().captures(l) {
+        st.add("语法修复", 1);
+        let tail = m.get(2).map(|x| x.as_str()).unwrap_or("");
+        return format!("||{}^", &m[1]) + tail;
+    }
+    l.to_string()
+}
+
+/// None 表示不是元素隐藏规则；Some(true) 留，Some(false) 语法错。
+fn cosmetic_ok(l: &str) -> Option<bool> {
+    let i = l.find('#')?;
+    let rest = &l[i..];
+    let marker = COS_MARKERS.iter().find(|m| rest.starts_with(**m))?;
+    if rest[marker.len()..].trim().is_empty() {
+        return Some(false);
+    }
+    if i == 0 {
+        return Some(*marker == "##");
+    }
+    Some(true)
+}
+
 fn cos_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"##|#@#|#\$#|#%#|#\?#").unwrap())
@@ -246,6 +298,15 @@ impl Parser {
         }
     }
 
+    /// 剩下的是没法归一的杂项；只留 AdGuard 认的正则规则，其余丢掉。
+    fn keep_raw(&mut self, l: String) {
+        if l.len() > 2 && l.starts_with('/') && l.ends_with('/') {
+            self.parsed.raw.push(l);
+        } else {
+            self.parsed.stats.add("语法丢弃", 1);
+        }
+    }
+
     fn add_domain(&mut self, domain: &str, mods: Vec<String>, raw: &str, is_exc: bool, source: &str) {
         let rule = Rule {
             kind: if is_exc { Kind::Exc } else { Kind::Net },
@@ -294,6 +355,7 @@ impl Parser {
         if l.is_empty() {
             return false;
         }
+        l = repair(&l, &mut self.parsed.stats);
         let first = l.chars().next().unwrap();
         if first == '!' || first == '[' {
             return false;
@@ -344,9 +406,16 @@ impl Parser {
 
         // 元素隐藏规则必含 '#'
         if l.contains('#') && !l.starts_with("||") {
-            if cos_re().is_match(&l) {
-                self.parsed.cosmetic.push(l);
-                return false;
+            match cosmetic_ok(&l) {
+                Some(true) => {
+                    self.parsed.cosmetic.push(l);
+                    return false;
+                }
+                Some(false) => {
+                    self.parsed.stats.add("语法丢弃", 1);
+                    return false;
+                }
+                None => {}
             }
         }
 
@@ -369,7 +438,7 @@ impl Parser {
                 self.add_path(&d, &path, mods, &raw, is_exc, source);
                 return true;
             }
-            self.parsed.raw.push(l);
+            self.keep_raw(l);
             return true;
         }
 
@@ -383,10 +452,10 @@ impl Parser {
                     let raw = l.clone();
                     self.add_path(&host.to_lowercase(), &path, mods, &raw, is_exc, source);
                 } else {
-                    self.parsed.raw.push(l);
+                    self.keep_raw(l);
                 }
             } else {
-                self.parsed.raw.push(l);
+                self.keep_raw(l);
             }
             return true;
         }
@@ -410,7 +479,7 @@ impl Parser {
             let c = norm_host(c);
             if !is_bare_domain(&c) {
                 forms.clear();
-                self.parsed.raw.push(l);
+                self.keep_raw(l);
                 return true;
             }
             forms.push(format!("||{}^", c));

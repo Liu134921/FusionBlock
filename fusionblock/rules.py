@@ -30,6 +30,13 @@ DOM_PATH_RE = re.compile(r'^\|\|([^\^/$|]+)([/^].*)$')
 URL_RE = re.compile(r'^[|]?https?://([^/^]+)')
 COS_RE = re.compile(r'##|#@#|#\$#|#%#|#\?#')
 
+# 元素隐藏的修饰记号，长的排前面，避免 '##' 先吃掉 '#@#'
+COS_MARKERS = ('#@?#', '#@$#', '#@%#', '#@#', '#?#', '#$#', '#%#', '##')
+# 能补成合法 AdGuard 语法的几种断法
+FIX_NO_CARET = re.compile(r'^\|\|[a-z0-9._*-]+$')
+FIX_LEAD_DOT = re.compile(r'^\.[a-z0-9.-]+\^')
+FIX_BARE_IP = re.compile(r'^(\d{1,3}(?:\.\d{1,3}){3})\^?(\$[^$]*)?$')
+
 # uBlock -> AdGuard scriptlet 语法
 SCRIPTLET_MAP = {
     'acis': 'abort-current-inline-script',
@@ -186,6 +193,47 @@ class Parser:
 
     # ---------- 单行 ----------
 
+    def _repair(self, l: str, st) -> str:
+        """把常见的断写法补成 AdGuard 能认的形式；补不了的交给后面丢弃。"""
+        if l.startswith('||'):
+            if FIX_NO_CARET.match(l):
+                st['语法修复'] += 1
+                return l + '^'
+            return l
+        if l.startswith('.'):
+            if FIX_LEAD_DOT.match(l):
+                st['语法修复'] += 1
+                return '||' + l[1:]
+            return l
+        m = FIX_BARE_IP.match(l)
+        if m:
+            st['语法修复'] += 1
+            return '||%s^%s' % (m.group(1), m.group(2) or '')
+        return l
+
+    def _cosmetic_ok(self, l: str) -> bool | None:
+        """True 留、False 语法错要丢、None 不是元素隐藏规则。"""
+        i = l.find('#')
+        if i < 0:
+            return None
+        rest = l[i:]
+        marker = next((m for m in COS_MARKERS if rest.startswith(m)), None)
+        if marker is None:
+            return None
+        if not rest[len(marker):].strip():
+            return False
+        if not l[:i]:
+            # 无域名的 #?# / #$# / #%# / #@# AdGuard 不认，只有通用 ## 有效
+            return marker == '##'
+        return True
+
+    def _keep_raw(self, l: str, st) -> None:
+        """剩下的是没法归一的杂项；只留 AdGuard 认的正则规则，其余丢掉。"""
+        if len(l) > 2 and l.startswith('/') and l.endswith('/'):
+            self.parsed.raw.append(l)
+        else:
+            st['语法丢弃'] += 1
+
     def _line(self, line: str, source: str) -> bool:
         st = self.parsed.stats
         l = line.strip()
@@ -193,6 +241,7 @@ class Parser:
             return False
         if l[0] == '\ufeff':
             l = l[1:]
+        l = self._repair(l, st)
         if not l or l[0] in '![':
             return False
         if '##+js(' in l:
@@ -227,8 +276,12 @@ class Parser:
 
         # 元素隐藏规则必含 '#'
         if '#' in l and not l.startswith('||'):
-            if COS_RE.search(l):
+            ok = self._cosmetic_ok(l)
+            if ok is True:
                 self.parsed.cosmetic.append(l)
+                return False
+            if ok is False:
+                st['语法丢弃'] += 1
                 return False
 
         is_exc = l.startswith('@@')
@@ -245,7 +298,7 @@ class Parser:
                 path, mods = split_tail_modifiers(m.group(2))
                 self._add_path(norm_host(m.group(1)), path, mods, l, is_exc, source)
                 return True
-            self.parsed.raw.append(l)
+            self._keep_raw(l, st)
             return True
 
         if (body.startswith('|http')
@@ -255,7 +308,7 @@ class Parser:
                 path, mods = split_tail_modifiers(body[m.end():])
                 self._add_path(m.group(1).lower(), path, mods, l, is_exc, source)
             else:
-                self.parsed.raw.append(l)
+                self._keep_raw(l, st)
             return True
 
         # 注释杂项 / 纯域名 / 通配符 / dnsmasq
@@ -277,7 +330,7 @@ class Parser:
                 break
             forms.append('||%s^' % c)
         if not forms:
-            self.parsed.raw.append(l)
+            self._keep_raw(l, st)
             return True
         for f in forms:
             dom = f[2:-1]
