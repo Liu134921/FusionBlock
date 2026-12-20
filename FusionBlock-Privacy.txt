@@ -1,6 +1,6 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.20.0523
+! Version: 2026.12.20.1148
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -871,7 +871,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52602) =====
+! ===== 网络规则 (52603) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -14290,6 +14290,7 @@
 ||delfi.lv/t/p.js
 ||delicatecascade.com^
 ||deliciousducks.com^
+||deliciousrev.com^
 ||delidatax.net^$third-party
 ||delikoko.openapp.link^
 ||deliveroo.com^*/events
