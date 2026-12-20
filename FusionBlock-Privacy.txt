@@ -1,6 +1,6 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.20.1148
+! Version: 2026.12.20.2205
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -871,7 +871,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52603) =====
+! ===== 网络规则 (52606) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -6622,6 +6622,7 @@
 ||analytics-static.ugc.bazaarvoice.com^
 ||analytics-tracker.thescore.com^
 ||analytics-tracking.meetup.com^
+||analytics-v2.eip.telegraph.co.uk^
 ||analytics-wcms.joins.net^
 ||analytics-zone-1.api.leadfamly.com^
 ||analytics.163.com^
@@ -9936,6 +9937,7 @@
 ||bmrg.reflected.net^
 ||bmst.pw^
 ||bmtrcs.com^
+||bmwblog.com/1MvdRufwopDv.js
 ||bmwebm.org^
 ||bmyudk.clarins.de^
 ||bmzuyj.nifty.com^
@@ -15065,6 +15067,7 @@
 ||douyucdn.cn/fish3/1.gif
 ||downeconomywp.advancedtech.com^
 ||download-staging.planify.io^
+||download.amd.com/js/analytics/analyticscore-min.js
 ||download.backpackergame.com^
 ||download.bonnti.com^
 ||download.coinseed.co^
