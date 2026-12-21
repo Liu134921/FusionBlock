@@ -1,6 +1,6 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.21.1210
+! Version: 2026.12.22.0137
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -871,7 +871,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52611) =====
+! ===== 网络规则 (52614) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -17592,6 +17592,7 @@
 ||finaloptics.com^
 ||finalyticsdata.com^$third-party
 ||financefear.com^
+||financepunch.com^
 ||financialeducation-info.uchicago.edu^
 ||financialservices.nada.org^
 ||financialservices.teranet.ca^
@@ -17650,6 +17651,7 @@
 ||fitnesssponsor.com^
 ||fitwithalpine.com^
 ||fitymi.app/js/script.js
+||fivebits.net^
 ||fiveplusthree.com^
 ||fiverr.com/api/v1/activities
 ||fiverr.com/px/client/PXK3bezZfO/main.min.js
@@ -43209,6 +43211,7 @@
 ||stats.multiply.cloud^
 ||stats.musicuniverse.education^
 ||stats.myherocard.com^
+||stats.myibtimes.com^
 ||stats.napaconnect.ca^
 ||stats.navedislam.com^
 ||stats.nddmed.com^
