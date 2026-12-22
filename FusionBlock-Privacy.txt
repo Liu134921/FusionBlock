@@ -1,12 +1,12 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.22.0137
+! Version: 2026.12.22.1342
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
 ! License: 脚本 MIT，规则版权归各上游作者
 
-! ===== 例外规则 (862) =====
+! ===== 例外规则 (863) =====
 
 @@|http://r.i.ua/s?*&p*&l$image,domain=swordmaster.org
 @@||1.1.1.1/cdn-cgi/trace$xmlhttprequest,domain=myair.resmed.com|one.one.one.one
@@ -270,6 +270,7 @@
 @@||dd.wizzair.com.first-party-js.datadome.co^$domain=wizzair.com
 @@||ddbm2.paypal.com.first-party-js.datadome.co^$script,xmlhttprequest,domain=id.venmo.com
 @@||dekra-akademie.de/resource/*/eCom_FrontendV3/assets/js/gtm.js$~third-party
+@@||delivery.rocketcdn.me/wp-content/cache/min/1/wp-content/themes/gurus/elements/widgets/js/counter.js$script,domain=go-next.de
 @@||delivery.satr.jp^$script,domain=mieru-ca.com
 @@||delta.com/dlhome/ruxitagentjs$~third-party
 @@||deteql.net/recommend/provision?$xmlhttprequest,domain=t-fashion.jp
@@ -871,7 +872,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52614) =====
+! ===== 网络规则 (52623) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -9367,6 +9368,7 @@
 ||banner.appsflyersdk.com^
 ||bannerave.com^
 ||banstat.nadavi.net^
+||banyanweb.com^
 ||bapages.carte-gr.total.fr^
 ||baptisttop1000.com^$third-party
 ||baqend.com/v1/rum/
@@ -9888,6 +9890,7 @@
 ||bloomreach.co^
 ||bloomreach.com/js/brweb.min.js
 ||bloomsend.com^
+||bloomsfair.com^
 ||blozoo.info/js/ranktool/
 ||blozoo.info/js/reversetool/
 ||blsoof.wirwinzer.de^
@@ -9982,6 +9985,7 @@
 ||boei.help/pageview/
 ||boelsl.lastijerasmagicas.com^
 ||boewzj.meiji-jisho.com^
+||bogusreality.com^
 ||boiledegglabs.com^
 ||boilingbeetle.com^
 ||boilingcredit.com^
@@ -10035,6 +10039,7 @@
 ||boomtrain.com/identify/resolve?
 ||boostbehavior.com^
 ||booster.osnova.io^
+||boosterfunnel.com^
 ||bopmkf.lolahome.es^
 ||boqufs.2nn.jp^
 ||boredcrown.com^
@@ -10927,6 +10932,7 @@
 ||cattlecommittee.com^
 ||cauldronfest.com^
 ||causecherry.com^
+||causeguru.com^
 ||cautiouscherries.com^
 ||cautiouscrate.com^
 ||cautiouscredit.com^
@@ -12100,6 +12106,7 @@
 ||community.fusesource.com^
 ||community.keeperz.app^
 ||community.netweather.tv/4p9v/
+||commzen.com^
 ||company-target.com^$third-party
 ||compare-static.flightconnections.com/tag.js
 ||compare.easyviaggio.com^
@@ -14810,6 +14817,7 @@
 ||discovery.evvnt.com/prd/evvnt_discovery_plugin-latest.min.js
 ||discreetfield.com^
 ||discreetquarter.com^
+||discusfishinfo.com^
 ||dispatchunique.com^
 ||dispeldesign.com^
 ||displaymarketplace.com^$third-party
@@ -15752,6 +15760,7 @@
 ||education.ricoh.ch^
 ||education.ricoh.fr^
 ||education.velocify.com^
+||educationbyte.com^
 ||educationcar.com^
 ||educationlink.clear360.com^
 ||educontinua.javeriana.edu.co^
@@ -17141,6 +17150,7 @@
 ||exhibition.edm.globalsources.com^
 ||exhibitsneeze.com^
 ||eximius.epoise.com^
+||existholistic.com^
 ||exitachieve.myre.io^
 ||exitblocked.com^
 ||exitintel.com/log/$third-party
