@@ -1,6 +1,6 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.22.2335
+! Version: 2026.12.23.0515
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -872,7 +872,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52628) =====
+! ===== 网络规则 (52632) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -8921,9 +8921,11 @@
 ||auto.ru/-/ajax/$~xmlhttprequest
 ||auto.ru/cookiesync/
 ||autoaffiliatenetwork.com^$third-party
+||autoanew.com^
 ||autoappearancetraining.com^
 ||autoaudience.com^$third-party
 ||autoblog.com/.api/admiral
+||autoeffort.com^
 ||autohome.com.cn/impress?
 ||autoid.com^$third-party
 ||autoimmunity.thermo.com^
@@ -8942,6 +8944,7 @@
 ||automotive-business.vodafone.com^
 ||automotive.autodeskcommunications.com^
 ||automotive.balluff.com^
+||autoowns.com^
 ||autoscout24.de^$ping
 ||autotrader.com/*/pep?pixallId
 ||autotrader.com/pixall/
@@ -17696,6 +17699,7 @@
 ||flaghit.com^$third-party
 ||flagr.worldstarhiphop.com/api/v1/evaluation
 ||flags.es^$third-party
+||flagsflyforever.com^
 ||flakyfeast.com^
 ||flameuncle.com^
 ||flare-analytics.com^$third-party
