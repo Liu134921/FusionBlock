@@ -1,6 +1,6 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.22.1342
+! Version: 2026.12.22.2335
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -872,7 +872,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52623) =====
+! ===== 网络规则 (52628) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -7135,6 +7135,7 @@
 ||analytics.turk.pro^$third-party
 ||analytics.turnertv.com^
 ||analytics.tver.jp^
+||analytics.twitter.com^
 ||analytics.ubs.com^
 ||analytics.uhhospitals.org^
 ||analytics.underarmour.com^
@@ -8716,6 +8717,7 @@
 ||assets.garron.me^
 ||assets.hearstapps.com/commerce/release/affiliate-bundle.
 ||assets.jimstatic.com/at.js
+||assets.mailerlite.com/jsonp/*/track-view
 ||assets.market-storefront.envato-static.com/storefront/assets/gtm_measurements-
 ||assets.mikeroulston.com^
 ||assets.minutemediacdn.com/mm-cwv-tracker/
@@ -14307,6 +14309,7 @@
 ||delidatax.net^$third-party
 ||delikoko.openapp.link^
 ||deliveroo.com^*/events
+||delivery.consentmanager.net/delivery/consent.php?id=$image
 ||delivery.email-pepipost.branch.rocks^
 ||delivery.lululemon.com^
 ||delivery.marketing.boutiqaat.com^
@@ -29501,6 +29504,7 @@
 ||metrics.trendmicro.co.jp^
 ||metrics.trendmicro.com^
 ||metrics.trendyol.com^
+||metrics.tresorit.com^
 ||metrics.trovix.com^
 ||metrics.trucker.com^
 ||metrics.tryg.dk^
@@ -51259,6 +51263,7 @@
 ||webanalytics.proff.no^
 ||webanalyticsssl.websense.com^
 ||webapi.3cx.com^
+||webapi.tresorit.com/v1/weblogformdata/
 ||webapp.e-post.smn.no^
 ||webbff.eu.4game.com/api/exporter/events
 ||webbff.ru.4game.ru/api/exporter/events
@@ -53521,7 +53526,7 @@ tweaktown.com#%#//scriptlet('abort-current-inline-script', 'decodeURI', 'QS02')
 usaa.com#%#//scriptlet('set-cookie', 'GPC', '1', '', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
-! ===== 原样保留 (3575) =====
+! ===== 原样保留 (3576) =====
 
 $third-party,xmlhttprequest,domain=opensubtitles.org
 %2Fevent.gif%3F
@@ -55101,6 +55106,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /gtm4wp-$script
 /gtmDataLayer.js
 /gtmTracking.js
+/gtmetrics/*
 /gv-analytics/riveted.js
 /h.gif?
 /hawk.js
