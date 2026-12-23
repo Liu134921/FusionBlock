@@ -1,14 +1,14 @@
 == 输入
-   域名规则 486730 / 路径规则 18866 / 例外 13992 / 元素隐藏 80261 / 原样保留 11591
-   载入阶段：{'重复行': 631233, '域名归一': 484, 'scriptlet丢弃': 4213, '注释杂项': 4948, 'uBO过程丢弃': 1659, '超长丢弃': 35, 'scriptlet未映射': 2394, 'scriptlet转换': 2852, 'wildcard归一': 228750, 'uBO过程转换': 650, 'hosts归一': 93705}
+   域名规则 486804 / 路径规则 18872 / 例外 13989 / 元素隐藏 80265 / 原样保留 11592
+   载入阶段：{'重复行': 631950, '域名归一': 484, 'scriptlet丢弃': 4213, '注释杂项': 4947, 'uBO过程丢弃': 1663, '超长丢弃': 35, 'scriptlet未映射': 2394, 'scriptlet转换': 2853, 'wildcard归一': 228706, 'uBO过程转换': 652, 'hosts归一': 93705}
 
 == 优化
-   祖先覆盖   -73993
-   修饰符冗余  -10141
+   祖先覆盖   -73994
+   修饰符冗余  -10142
    例外覆盖   -51
    危险宽泛   -35
    微信保护   -8
-   合计删除 84228，保留 421368（83.3%）
+   合计删除 84230，保留 421446（83.3%）
 
 == 样例
    [修饰符冗余]
@@ -51,15 +51,15 @@
    appsflyersdk.com                           3685 条
    actonservice.com                           2967 条
    data.adobedc.net                           2651 条
-   pages.dev                                  2211 条
-   web.app                                    2210 条
+   web.app                                    2209 条
+   pages.dev                                  2193 条
    cloudfront.net                             2011 条
    firebaseapp.com                            1927 条
    112.2o7.net                                1675 条
    com.ssl.sc.omtrdc.net                      1567 条
    actonsoftware.com                          1457 条
    eu.cc                                      1162 条
-   vercel.app                                 1126 条
-   weebly.com                                 1122 条
-   r2.dev                                     1104 条
+   vercel.app                                 1129 条
+   weebly.com                                 1102 条
+   r2.dev                                     1098 条
    cdn.optimizely.com                         1098 条

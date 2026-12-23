@@ -1,6 +1,6 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.23.0515
+! Version: 2026.12.23.1255
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -872,7 +872,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52632) =====
+! ===== 网络规则 (52635) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -8156,6 +8156,8 @@
 ||app.rclb.pl^
 ||app.realnewsnow.com^
 ||app.recruit.caterermail.com^
+||app.refericon.pl/api/campaigns/*/event
+||app.refericon.pl/api/campaigns/*/visit
 ||app.renozee.com^
 ||app.reply.perkinelmer.com^
 ||app.resources.netiq.com^
@@ -11865,6 +11867,7 @@
 ||coherentpath.com/tracker/
 ||cohesionapps.com^$third-party
 ||cohesive.actonservice.com^
+||cohesivemind.com^
 ||coin-have.com^$third-party
 ||coincarp.com/cdn-cgi/trace
 ||coincarp.com/script/events.js
@@ -15031,6 +15034,7 @@
 ||doeeyeddear.com^
 ||dogbedscentral.com^$redirect=noopjs,script
 ||dogcollarfavourbluff.com^
+||doghunter.net^
 ||doh.cq0.co^
 ||dohmen.actonservice.com^
 ||dojomojo.com^$third-party
@@ -34548,7 +34552,6 @@
 ||referafriend.box.com^
 ||referer.org^$third-party
 ||referforex.com^$third-party
-||refericon.pl^$third-party
 ||referral-ca.mixtiles.com^
 ||referral.50fin.in^
 ||referral.avena.io^

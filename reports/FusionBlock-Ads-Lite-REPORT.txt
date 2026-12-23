@@ -1,11 +1,11 @@
 == 输入
-   域名规则 127067 / 路径规则 0 / 例外 125 / 元素隐藏 0 / 原样保留 0
+   域名规则 127267 / 路径规则 0 / 例外 125 / 元素隐藏 0 / 原样保留 0
 
 == 优化
    例外覆盖   -24
-   修饰符冗余  -8
+   修饰符冗余  -7
    微信保护   -5
-   合计删除 37，保留 127030（100.0%）
+   合计删除 36，保留 127231（100.0%）
 
 == 样例
    [例外覆盖]
@@ -26,8 +26,8 @@
       ||betus.com.pa^$all   <-已由 ||betus.com.pa^ 覆盖
       ||happyleafmotion.com^$all   <-已由 ||happyleafmotion.com^ 覆盖
       ||heroagigo.com^$all   <-已由 ||heroagigo.com^ 覆盖
-      ||impreslvedate.com^$all   <-已由 ||impreslvedate.com^ 覆盖
       ||ipfounder.net^$all   <-已由 ||ipfounder.net^ 覆盖
+      ||plump-plastic.com^$all   <-已由 ||plump-plastic.com^ 覆盖
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
    baidu.com                                  86 条
