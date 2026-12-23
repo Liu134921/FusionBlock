@@ -1,6 +1,6 @@
 ! Title: FusionBlock Annoyance
 ! Description: Cookie 横幅、订阅弹窗、社交按钮。桌面端收益最大
-! Version: 2026.12.23.2332
+! Version: 2026.12.24.0505
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -4589,7 +4589,7 @@
 ||ztat.net/pnl/consent-ui/latest/zalando/consent.js
 ||zyratalk.com/contractorschatbot/$media
 
-! ===== 元素隐藏 (57862) =====
+! ===== 元素隐藏 (57863) =====
 
 ###-CookieConsentContainer
 ###ACCETTA_COOKIES
@@ -60325,6 +60325,7 @@ valtiokonttori.fi#%#//scriptlet('set-cookie', 'cookieconsent_dismissed', 'no')
 valtiolle.fi#%#//scriptlet('hide-in-shadow-dom', 'ip-share-button')
 value-press.com###scrollMenuSns
 value-press.com###spSocialWrap
+valyuta.az##main div.border-t:has(> h3 + div > a[href^="https://www.facebook.com/sharer/sharer.php"])
 vamtlgrm.com##.telegram-share
 vanceai.com##.install-app
 vancouverisawesome.com##.widget-wysiwyg

@@ -1,12 +1,12 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.23.2332
+! Version: 2026.12.24.0505
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
 ! License: 脚本 MIT，规则版权归各上游作者
 
-! ===== 例外规则 (863) =====
+! ===== 例外规则 (865) =====
 
 @@|http://r.i.ua/s?*&p*&l$image,domain=swordmaster.org
 @@||1.1.1.1/cdn-cgi/trace$xmlhttprequest,domain=myair.resmed.com|one.one.one.one
@@ -307,6 +307,7 @@
 @@||ensighten.com^*/code/$script
 @@||ensighten.com^*/scode/$script,domain=norton.com
 @@||ensighten.com^*/serverComponent.php?$script
+@@||eportal.pmf.uns.ac.rs/app/js/modules/piwik.js$script,domain=uns.ac.rs
 @@||epstore.com/file_includes.php?path=*/pageview.js$script,~third-party
 @@||etsy.com/api/v3/ajax/bespoke/*log_performance_metrics=$~third-party
 @@||ev.tpocdm.com^$xmlhttprequest,domain=wowma.jp
@@ -590,6 +591,7 @@
 @@||paypal.com/xoplatform/logger/api/logger$domain=play.leagueofkingdoms.com
 @@||paypalobjects.com/*/pageView.js$script,domain=paypal.com
 @@||paypalobjects.com/web/*/gAnalytics.js$script,domain=paypal.com
+@@||pc.wooricard.com/dcpc/js/cmn/nlogger.js$~third-party
 @@||pcoptimizedsettings.com/wp-content/plugins/koko-analytics/$~third-party
 @@||pcoptimizedsettings.com/wp-content/uploads/breeze/google/gtag.js$~third-party
 @@||petdrugsonline.co.uk/scripts/gtm.js$~third-party
@@ -872,7 +874,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52637) =====
+! ===== 网络规则 (52646) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -8946,6 +8948,7 @@
 ||automotive-business.vodafone.com^
 ||automotive.autodeskcommunications.com^
 ||automotive.balluff.com^
+||autoooze.com^
 ||autoowns.com^
 ||autoscout24.de^$ping
 ||autotrader.com/*/pep?pixallId
@@ -11911,6 +11914,7 @@
 ||collect.cap.ch^
 ||collect.chaordicsystems.com^
 ||collect.cloudsponge.com^
+||collect.daangn.com^
 ||collect.deel.com^
 ||collect.elvia.ch^
 ||collect.ezidox.com^
@@ -17578,6 +17582,7 @@
 ||fi.on-channel.com^
 ||fiawmk.empik.com^
 ||fiber.zayo.com^
+||fictioncoop.com^
 ||fideuram.it/js/cookie-manager/tracking-scripts.js
 ||fiduciaryfirst.actonservice.com^
 ||fieldconfig.com^
@@ -17791,6 +17796,7 @@
 ||flya.me/eventtrack
 ||flyflightstar.com^
 ||flyingpt.com^$third-party
+||flyrighttees.com^
 ||flystranger.com^
 ||flysupercars.com^
 ||flyyoung.net^
@@ -17949,6 +17955,7 @@
 ||forpci3.siege-corp.com^
 ||fortbeach.com^
 ||forter.com^$third-party
+||forthsocial.com^
 ||fortunatemark.com^
 ||fortune.com/comscore-json/
 ||fortvision.com^$third-party
@@ -18164,6 +18171,7 @@
 ||friendbuy.com^$third-party
 ||friendlycrayon.com^
 ||friendlyfold.com^
+||friendlylook.com^
 ||friends.hyll.com^
 ||frodx.com^$third-party
 ||frog.editorx.com^
@@ -18458,6 +18466,7 @@
 ||ganon.yahoo.com^
 ||gardenovens.com^
 ||gardpro.com/api/collect
+||garterbox.com^
 ||garvum.julesb.co.uk^
 ||gas-sensing.spec-sensors.com^
 ||gaslessgrapes.com^
@@ -18946,6 +18955,7 @@
 ||globalcommunications.sc.com^
 ||globale-analytics-sdk.global-e.com^
 ||globaleloqua.americanexpress.com^
+||globalgloss.com^
 ||globallearningsystems.actonservice.com^
 ||globalmed.actonservice.com^
 ||globalorders.net^
@@ -51766,6 +51776,7 @@
 ||workers.dev/js/script.js
 ||workforcetrends.advancedtech.com^
 ||workhorsefunds.com^
+||workingeagle.com^
 ||workoperation.com^
 ||workplace.ricoh.de^
 ||workplace.ricoh.ie^
