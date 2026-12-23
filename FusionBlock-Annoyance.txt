@@ -1,12 +1,12 @@
 ! Title: FusionBlock Annoyance
 ! Description: Cookie 横幅、订阅弹窗、社交按钮。桌面端收益最大
-! Version: 2026.12.23.1255
+! Version: 2026.12.23.2332
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
 ! License: 脚本 MIT，规则版权归各上游作者
 
-! ===== 例外规则 (1892) =====
+! ===== 例外规则 (1893) =====
 
 @@|https://api-secure.solvemedia.com^$script
 @@||10minuteschool.com/wp-content/plugins/duracelltomi-google-tag-manager/js/gtm4wp-download-tracker.js$1p
@@ -1701,6 +1701,7 @@
 @@||thetoc.gr/Content/images/blank.gif$image,1p
 @@||ticketonline.de^$frame,domain=stage-entertainment.de
 @@||tierlists.com/detroitchicago/tulsa.js^$script,1p
+@@||tili.sanoma.fi^$cname
 @@||tinder.com/static/build/chunks/CookiePolicyBanner-$script
 @@||tiom.pl/static/js/cookieconsent.min.js$~third-party
 @@||tiwag.at/typo3conf/ext/bh/Resources/*/cookie-popup.$~third-party
@@ -4588,7 +4589,7 @@
 ||ztat.net/pnl/consent-ui/latest/zalando/consent.js
 ||zyratalk.com/contractorschatbot/$media
 
-! ===== 元素隐藏 (57856) =====
+! ===== 元素隐藏 (57862) =====
 
 ###-CookieConsentContainer
 ###ACCETTA_COOKIES
@@ -34077,6 +34078,7 @@ almi-dostavka.by,cityfarm.spb.ru,personal-care.ru,xn----8sbmjqgsa2a.xn--p1ai##.s
 alo.bg###consentnew
 alo.rs,blic.rs,bloombergadria.com,gpnbonus.ru,informer.rs,newsmaxbalkans.al,newsmaxbalkans.com,newsmaxpolska.pl,republika.rs,tanjug.rs##.single-news-share
 aloalo.hr,gumiimpex.hr,ljekarna-pablo.hr,mobyfix.hr##.gdpr-container-wrapper
+alodokter.com##share-button-mobile
 alohabrowser.app,alohabrowser.com#%#//scriptlet('set-cookie', 'acceptCookie', '1')
 alohaprofile.com#?#.md\:right-\[40px\]:has-text(By continuing to use our site)
 alohatube.com##.shoring.cat-bottom
@@ -36879,6 +36881,7 @@ bloomberg.com##.navi-terms-of-service
 bloomberg.com##.share-article-button
 bloomberg.com##div:has(> [class*="PreferUs_preferUsTextButton__"])
 bloomberg.com##div[class^="share-article-button__"]
+bloomberg.com##div[data-component="social-share"]
 bloomberg.com##figure:style(opacity: 1 !important;)
 bloomberg.com##ul[aria-label="Social Media Share Buttons"]
 bloomberglinea.com,bloomberglinea.com.br##.ts-share-bar-custom
@@ -37299,7 +37302,7 @@ bridestoday.in##.socialicon-list
 briefly.co.za##.call_to_action
 brieftaubenshop.de###cs_preview_popup
 brighamandwomens.org,brighamandwomensfaulkner.org,massgeneral.org##.footer__notice
-bright.nl,gpblog.com,voetbalnieuws.nl,voetbalprimeur.nl##div[class^="ShareBlock_"]
+bright.nl,gpblog.com,voetbalnieuws.nl,voetbalprimeur.nl,x5.tech##div[class^="ShareBlock_"]
 brightdays.jp##.social_bookmark_line
 brighteon.com###NewsletterSocial
 brighteon.com##.ButtonShare
@@ -38020,7 +38023,7 @@ cars.com,invezz.com##.email-capture
 carsales.com.au##.more-articles-placeholder
 carsales.com.au##.sign-up-widget-placeholder
 carsales.com.au#%#//scriptlet('set-cookie', 'csnGDPR', 'true')
-carsandbids.com##.promo-bar
+carsandbids.com,propublica.org##.promo-bar
 carsauce.com##.cta46_card
 carsauce.com##.cta46_component
 carscoops.com##.follow-carscoops-container
@@ -45441,6 +45444,7 @@ hifi-punkten.se,larsbengtsson.se,ljudmakarn.se#%#//scriptlet('set-cookie', 'cook
 hificentre.com###shopify-section-static_site_popup
 hifitest.de#%#//scriptlet('set-cookie', 'cookie-set-popup', '0', '', 'reload', '1')
 higashinada-journal.com,pokemon-matome.net##.copy_btn
+highalert.org.nz##.cta-block
 highliferoleplay.net#%#//scriptlet('set-cookie', 'HighLife-cookie-accept', 'true')
 highlights.legaseriea.it#@##cl-consent
 highlights.legaseriea.it#@#.cl-consent
@@ -48197,6 +48201,7 @@ laleggepertutti.it##.footer-top-feild
 laleggepertutti.it,landrover.be,landrover.ch,landrover.com.br,landrover.com.cn,landrover.dk,landrover.es,landrover.fr,landrover.hu,landrover.it,landrover.lv,landrover.nl,landrover.pt,landrover.se,landroverkz.com,lantidiplomatico.it,laola1.at,laprensagrafica.com,larian.com,lastampa.it,laverita.info,lavozdegalicia.es,lifegate.it,lifezette.com,londrinasexy.com.br,ltn.com.tw,maannews.net,mail.ru,mediacorp.sg,mediagol.it,megasesso.com,melty.fr,menews.org,metropolitano.it,milesplit.com,mmegi.bw,mobilita.org,monacomatin.mc,mondoudinese.it,money.com##.share
 laliberte.ch##.bandeau
 lalibre.be##.ap-Button
+lalibre.be##.ap-StoryElement button.ap-Button:has(> svg.fa-share-nodes)
 lamag.com##.m-detail--body-iframe-embed
 lamaisondusureau.com##.cmp-popin
 lamanchelibre.fr###articleFormNL
@@ -49088,6 +49093,7 @@ luzmedia.co,therover.ca##.indietech-support-widget
 lvnews.org.ua,tenews.org.ua#$##ourSocial { display: none!important; }
 lvportals.lv##.iShare
 lvvwd.com,snwa.com###PolicyNotice
+lvz.de##.trm-socialicons
 lvz.de##div[data-testid="share-toggle-button"]
 lwlies.com##.addthis_toolbox
 lwlies.com##.cleanslate
@@ -54161,6 +54167,7 @@ propublica.org##.site-header__banner
 propublica.org##.syndicated-modal
 propublica.org##.wp-block-propublica-callout
 propublica.org##.wp-block-propublica-donate-cta
+propublica.org##.wp-block-propublica-promo-letter
 propublica.org#?#.bb-aside:has-text(Get in Touch)
 proracing24.com##.tcookie
 prorail.nl##.prorail-cookie-popup
