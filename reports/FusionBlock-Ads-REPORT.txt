@@ -1,14 +1,14 @@
 == 输入
-   域名规则 486834 / 路径规则 18880 / 例外 13983 / 元素隐藏 80308 / 原样保留 11594
-   载入阶段：{'重复行': 630399, '域名归一': 485, 'scriptlet丢弃': 4213, '注释杂项': 4950, 'uBO过程丢弃': 1664, '超长丢弃': 36, 'scriptlet未映射': 2397, 'scriptlet转换': 2856, 'wildcard归一': 229486, 'uBO过程转换': 652, 'hosts归一': 93705}
+   域名规则 487358 / 路径规则 18880 / 例外 13984 / 元素隐藏 80323 / 原样保留 11594
+   载入阶段：{'重复行': 631297, '域名归一': 485, 'scriptlet丢弃': 4213, '注释杂项': 4950, 'uBO过程丢弃': 1664, '超长丢弃': 36, 'scriptlet未映射': 2397, 'scriptlet转换': 2855, 'wildcard归一': 229419, 'uBO过程转换': 652, 'hosts归一': 93705}
 
 == 优化
-   祖先覆盖   -73045
-   修饰符冗余  -10133
+   祖先覆盖   -73189
+   修饰符冗余  -10131
    例外覆盖   -50
    危险宽泛   -35
    微信保护   -8
-   合计删除 83271，保留 422443（83.5%）
+   合计删除 83413，保留 422825（83.5%）
 
 == 样例
    [修饰符冗余]
@@ -48,18 +48,18 @@
       ||*/cdn.js^$script,rewrite=abp-resource:blank-js,domain=fandom.com
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
-   appsflyersdk.com                           3679 条
+   appsflyersdk.com                           3686 条
    actonservice.com                           2967 条
    data.adobedc.net                           2651 条
-   pages.dev                                  2214 条
+   pages.dev                                  2224 条
    web.app                                    2210 条
-   cloudfront.net                             2017 条
-   firebaseapp.com                            1927 条
+   cloudfront.net                             2018 条
+   firebaseapp.com                            1926 条
    112.2o7.net                                1674 条
    com.ssl.sc.omtrdc.net                      1567 条
    actonsoftware.com                          1457 条
    eu.cc                                      1163 条
-   vercel.app                                 1100 条
    cdn.optimizely.com                         1098 条
+   vercel.app                                 1096 条
    r2.dev                                     1089 条
-   weebly.com                                 1082 条
+   weebly.com                                 1080 条

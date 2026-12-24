@@ -1,6 +1,6 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.24.1300
+! Version: 2026.12.24.2327
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -874,7 +874,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52653) =====
+! ===== 网络规则 (52658) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -26096,6 +26096,7 @@
 ||manilazoo.com^
 ||manomano.*/api/v1/sp-tracking/
 ||manscaped.com/rud-dataplane/
+||mansempire.com^
 ||manua.ls/gtag
 ||manufacturing.autodeskcommunications.com^
 ||manydiamonds.com^
@@ -30840,6 +30841,7 @@
 ||next.rikunabi.com/api/logRecommendRealtimeI2AV2
 ||nextdoor.*/ajax/ping_ndas/
 ||nextdoor.com/events/
+||nextfemale.com^
 ||nextsmarty.com^
 ||nextstat.com^$third-party
 ||nexttopchef.com^
@@ -33319,6 +33321,7 @@
 ||posgrados-unisabana-edu-co-1207474081.p04.elqsandbox.com^
 ||posgrados.unisabana.edu.co^
 ||poshmark.com/trck/
+||poshtubs.com^
 ||possibilities.theajinetwork.com^
 ||possibleboats.com^
 ||possiblepencil.com^
@@ -41004,6 +41007,7 @@
 ||smwvlc.intermixonline.com^
 ||smxmlr.shimojima.jp^
 ||smy.iheart.com^
+||snackmittens.com^
 ||snacksalive.com^
 ||snacktoken.com^
 ||snakenecklace.com^
@@ -50756,6 +50760,7 @@
 ||voicepins.com^
 ||voicewinds.com^
 ||void.nicopr.fr/rec$method=POST
+||voidcolor.com^
 ||voidemail.org/js/track.js
 ||voidgoo.com^
 ||voiply.actonservice.com^
