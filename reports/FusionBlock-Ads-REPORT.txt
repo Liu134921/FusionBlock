@@ -1,23 +1,23 @@
 == 输入
-   域名规则 487663 / 路径规则 18880 / 例外 13990 / 元素隐藏 80313 / 原样保留 11592
-   载入阶段：{'重复行': 631978, '域名归一': 485, 'scriptlet丢弃': 4213, '注释杂项': 4950, 'uBO过程丢弃': 1661, '超长丢弃': 36, 'scriptlet未映射': 2395, 'scriptlet转换': 2853, 'wildcard归一': 229223, 'uBO过程转换': 652, 'hosts归一': 93705}
+   域名规则 486834 / 路径规则 18880 / 例外 13983 / 元素隐藏 80308 / 原样保留 11594
+   载入阶段：{'重复行': 630399, '域名归一': 485, 'scriptlet丢弃': 4213, '注释杂项': 4950, 'uBO过程丢弃': 1664, '超长丢弃': 36, 'scriptlet未映射': 2397, 'scriptlet转换': 2856, 'wildcard归一': 229486, 'uBO过程转换': 652, 'hosts归一': 93705}
 
 == 优化
-   祖先覆盖   -74071
-   修饰符冗余  -10134
+   祖先覆盖   -73045
+   修饰符冗余  -10133
    例外覆盖   -50
    危险宽泛   -35
    微信保护   -8
-   合计删除 84298，保留 422245（83.4%）
+   合计删除 83271，保留 422443（83.5%）
 
 == 样例
    [修饰符冗余]
+      ||agentlik.az^$third-party   <-已由 ||agentlik.az^ 覆盖
       ||ipfounder.net^$all   <-已由 ||ipfounder.net^ 覆盖
       ||grandiose-object.com^$third-party   <-已由 ||grandiose-object.com^ 覆盖
       ||heroagigo.com^$all   <-已由 ||heroagigo.com^ 覆盖
       ||plump-plastic.com^$all   <-已由 ||plump-plastic.com^ 覆盖
       ||app.mirozen.com^$third-party   <-已由 ||app.mirozen.com^ 覆盖
-      ||adfractal.com^$all   <-已由 ||adfractal.com^ 覆盖
    [祖先覆盖]
       ||xhvideo.saawsedge.com^   <-已由 ||saawsedge.com^ 覆盖
       ||xml.pops.gg^   <-已由 ||pops.gg^ 覆盖
@@ -51,15 +51,15 @@
    appsflyersdk.com                           3679 条
    actonservice.com                           2967 条
    data.adobedc.net                           2651 条
-   web.app                                    2209 条
-   pages.dev                                  2204 条
-   cloudfront.net                             2011 条
+   pages.dev                                  2214 条
+   web.app                                    2210 条
+   cloudfront.net                             2017 条
    firebaseapp.com                            1927 条
    112.2o7.net                                1674 条
    com.ssl.sc.omtrdc.net                      1567 条
    actonsoftware.com                          1457 条
    eu.cc                                      1163 条
-   vercel.app                                 1124 条
-   weebly.com                                 1103 条
-   r2.dev                                     1100 条
+   vercel.app                                 1100 条
    cdn.optimizely.com                         1098 条
+   r2.dev                                     1089 条
+   weebly.com                                 1082 条
