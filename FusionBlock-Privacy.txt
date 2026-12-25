@@ -1,6 +1,6 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.25.2329
+! Version: 2026.12.26.0507
 ! Expires: 7 days
 ! Homepage: https://fusionblock.gravlens.zh.kg/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -873,7 +873,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52685) =====
+! ===== 网络规则 (52692) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -8533,6 +8533,7 @@
 ||apssdc.epoise.com^
 ||apssdctest.epoise.com^
 ||aptare.actonservice.com^
+||aptimesi.cmsfly.com^
 ||aptoide-mmp.aptoide.com^
 ||aptrinsic.com^$third-party
 ||apwip-dev.actonservice.com^
@@ -19601,6 +19602,7 @@
 ||goldenhelix.actonservice.com^
 ||goldenpaints.actonservice.com^
 ||goldfishgrowth.com^
+||goldrevue.com^
 ||goldsilbershop.de/go.cgi?
 ||goldstats.com^$third-party
 ||goldstudies.com^
@@ -20109,6 +20111,7 @@
 ||heartbreakingmind.com^
 ||heartflow.actonservice.com^
 ||hearthow.com^
+||heateon.com^
 ||heathstyle.com^
 ||heatmap.com^$third-party
 ||heatmap.it^$third-party
@@ -20452,6 +20455,7 @@
 ||hostelworld.com/metrics/
 ||hostinger.com/api-proxy/api/sentry/
 ||hostip.info^$third-party
+||hostwaves.com^
 ||hot-count.com^$third-party
 ||hotel-marketing.hrs.com^
 ||hotelcloset.com^
@@ -25841,6 +25845,7 @@
 ||m-pathy.com^$third-party
 ||m-t.io^$third-party
 ||m-t.topya.com^
+||m-tag.tver.jp^
 ||m-test.papertrail.io^
 ||m.1gr.cz^
 ||m.acmgloballab.com^
@@ -33686,6 +33691,7 @@
 ||prx6.destinia.ch^
 ||przucu.elkjop.no^
 ||ps.ex.co/cookie_sync
+||ps.log.rw^
 ||ps.pmu.fr^
 ||psbiaf.converse.com^
 ||psfcnf.ochsnersport.ch^
@@ -50992,6 +50998,7 @@
 ||waitrose.com/gDaVC7/
 ||wal.wolfram.com^
 ||walbusch.de^$ping
+||walkingsmiles.com^
 ||walkourworld.com^
 ||walla.co.il/CountsHP.asp?
 ||walla.co.il/impression/
@@ -53584,7 +53591,7 @@ tweaktown.com#%#//scriptlet('abort-current-inline-script', 'decodeURI', 'QS02')
 usaa.com#%#//scriptlet('set-cookie', 'GPC', '1', '', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
-! ===== 原样保留 (3576) =====
+! ===== 原样保留 (3577) =====
 
 $third-party,xmlhttprequest,domain=opensubtitles.org
 %2Fevent.gif%3F
@@ -56253,7 +56260,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /smart-pixel.min.js
 /smartTag.bundle.js
 /smartpixel-1.js
-/smartpixel.$domain=~smartpixel.com|~smartpixel.tv
+/smartpixel.$domain=~smartpixel.com|~smartpixel.com.do|~smartpixel.tv
 /smarttag/smarttag-
 /smetrics.*/b/ss/*
 /smetrics.*/id?
@@ -56843,6 +56850,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /web-pixel-shopify-app-pixel@
 /web-pixel-shopify-custom-pixel@
 /web-pixels@*/web-pixel-*/sandbox/modern/*
+/web-reports?context=
 /web-vitals-analytics.js
 /web-vitals-ga4.js
 /web-vitals-with-attribution.js
