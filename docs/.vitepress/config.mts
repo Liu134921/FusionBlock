@@ -1,4 +1,3 @@
-import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
@@ -23,16 +22,6 @@ export default defineConfig({
   ignoreDeadLinks: false,
   markdown: {
     theme: { light: 'catppuccin-latte', dark: 'catppuccin-mocha' }
-  },
-  vite: {
-    resolve: {
-      alias: [
-        {
-          find: /^.*\/VPSwitchAppearance\.vue$/,
-          replacement: fileURLToPath(new URL('./theme/VPSwitchAppearance.vue', import.meta.url))
-        }
-      ]
-    }
   },
   themeConfig: {
     logo: '/favicon.svg?v=2',
