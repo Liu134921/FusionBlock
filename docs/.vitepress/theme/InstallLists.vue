@@ -206,11 +206,6 @@ function urlParts(url) {
   --il-accent: #1e66f5;
   --il-soft: rgba(30, 102, 245, 0.08);
 }
-.dark .il-script {
-  --il-accent: #89b4fa;
-  --il-soft: rgba(137, 180, 250, 0.1);
-}
-
 .il-head {
   display: flex;
   flex-wrap: wrap;
@@ -322,35 +317,22 @@ function urlParts(url) {
   color: var(--il-accent);
 }
 
-.dark .il {
-  --il-code-bg: #202030;
-  --il-code-border: rgba(205, 214, 244, 0.1);
-  border-color: rgba(205, 214, 244, 0.1);
-  background: #252536;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
-}
-
-.dark .il-item + .il-item {
-  border-top-color: rgba(205, 214, 244, 0.1);
-}
-
 .dark .il-privacy {
-  --il-accent: #94e2d5;
-  --il-soft: rgba(148, 226, 213, 0.1);
+  --il-accent: var(--ctp-mocha-teal);
+  --il-soft: hsla(189, 71%, 73%, 0.12);
 }
 .dark .il-phishing {
-  --il-accent: #f9e2af;
-  --il-soft: rgba(249, 226, 175, 0.1);
+  --il-accent: var(--ctp-mocha-yellow);
+  --il-soft: hsla(41, 86%, 83%, 0.12);
 }
 .dark .il-annoyance {
-  --il-accent: #cba6f7;
-  --il-soft: rgba(203, 166, 247, 0.1);
+  --il-accent: var(--ctp-mocha-mauve);
+  --il-soft: hsla(267, 84%, 81%, 0.12);
 }
 
-.dark .il-copy {
-  border-color: rgba(205, 214, 244, 0.14);
-  background: #2a2a3c;
-  color: #c7d0e6;
+.dark .il-script {
+  --il-accent: var(--ctp-mocha-blue);
+  --il-soft: hsla(217, 92%, 76%, 0.12);
 }
 
 @media (max-width: 640px) {
