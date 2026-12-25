@@ -1,12 +1,12 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.25.0503
+! Version: 2026.12.25.1249
 ! Expires: 7 days
 ! Homepage: https://liu134921.github.io/FusionBlock/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
 ! License: 脚本 MIT，规则版权归各上游作者
 
-! ===== 例外规则 (865) =====
+! ===== 例外规则 (866) =====
 
 @@|http://r.i.ua/s?*&p*&l$image,domain=swordmaster.org
 @@||1.1.1.1/cdn-cgi/trace$xmlhttprequest,domain=myair.resmed.com|one.one.one.one
@@ -261,6 +261,7 @@
 @@||dc.services.visualstudio.com/v2/track$xmlhttprequest,domain=aiskillsnavigator.microsoft.com
 @@||dd.auspost.com.au/tags.js$script,~third-party
 @@||dd.blackhawknetwork.com.first-party-js.datadome.co^$domain=redeem.rewardlink.com
+@@||dd.blackhawknetwork.com/tags.js$script,domain=kegsteakhouse.cashstar.com
 @@||dd.goflink.com.first-party-js.datadome.co^$domain=goflink.com
 @@||dd.jaycar.com.au.first-party-js.datadome.co^$script,third-party,domain=jaycar.com.au
 @@||dd.qa.moneygram.com.first-party-js.datadome.co^$script,xmlhttprequest,domain=moneygram.com
@@ -874,7 +875,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52663) =====
+! ===== 网络规则 (52671) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -18269,6 +18270,7 @@
 ||fullcircleinsights.com^$third-party
 ||fullerton-app.hotdoc.com.au^
 ||fulllab.com.br^$third-party
+||fullpeek.com^
 ||fullrestore.net^
 ||fullscreen.nz/v1/tracking/$domain=threenow.co.nz
 ||fullstory.com^$third-party
@@ -18279,6 +18281,7 @@
 ||functionalfeather.com^
 ||fundguidebook.com^
 ||fundraising.centuryresources.com^
+||fundsrevealed.com^
 ||funkpit.com^
 ||funnelbox.actonservice.com^
 ||funneld.com^$third-party
@@ -25376,6 +25379,8 @@
 ||log.rhythmtowers.com^
 ||log.rutube.ru^
 ||log.seekda.com^
+||log.shortbread.analytics.console.aws.a2z.com^
+||log.shortbread.console.api.aws^
 ||log.sina.cn^
 ||log.snapdeal.com^
 ||log.strawpoll.com^
@@ -32831,6 +32836,7 @@
 ||pix.telekom-dienste.de^
 ||pix.telekom.com^
 ||pix.telekom.de^
+||pix11.com/CvbtpUrj/init.js
 ||pixad.com.tr^$third-party
 ||pixanalytics.com^$third-party
 ||pixel-a.basis.net^
@@ -44045,6 +44051,7 @@
 ||summary.instaread.co^
 ||summerhamster.com^
 ||summerobject.com^
+||summerroofer.com^
 ||summit.edm.globalsources.com^
 ||sumo.com^$third-party
 ||sumologic.com^$third-party,domain=~sumologic.net
@@ -46207,6 +46214,8 @@
 ||toolforthought.com^
 ||tools.ricoh.co.uk^
 ||tools.ricoh.de^
+||tools.shortbread.analytics.console.aws.a2z.com^
+||tools.shortbread.panorama.console.api.aws^
 ||toonboom.actonservice.com^
 ||toonboomanimation.actonservice.com^
 ||top-bloggers.com^$third-party
