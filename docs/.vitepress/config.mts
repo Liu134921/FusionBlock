@@ -5,7 +5,7 @@ export default defineConfig({
   title: 'FusionBlock',
   description: '25 份上游合并成的四份 AdGuard 列表，去掉重复和会误伤的规则，每 8 小时重建。',
   base: '/',
-  appearance: 'force-auto',
+  appearance: true,
   head: [
     // 图标换过一次（旧版是 F 字）。浏览器对 favicon 缓存极粘，链接带版本号强制刷新
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' }],
