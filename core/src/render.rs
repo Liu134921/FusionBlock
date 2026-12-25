@@ -28,7 +28,7 @@ pub fn render_product(
     lines.push(format!("! Description: {}", pkg_desc));
     lines.push(format!("! Version: {}", stamp));
     lines.push("! Expires: 7 days".to_string());
-    lines.push("! Homepage: https://liu134921.github.io/FusionBlock/".to_string());
+    lines.push("! Homepage: https://fusionblock.gravlens.zh.kg/".to_string());
     lines.push("! Issues: https://github.com/Liu134921/FusionBlock/issues".to_string());
     lines.push("! License: 脚本 MIT，规则版权归各上游作者".to_string());
     lines.push(String::new());

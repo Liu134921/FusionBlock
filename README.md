@@ -15,7 +15,7 @@
 
 ## 安装
 
-详情见文档站的[安装](https://liu134921.github.io/FusionBlock/install.html)页。
+详情见文档站的[安装](https://fusionblock.gravlens.zh.kg/install.html)页。
 
 ### Normal
 
@@ -100,7 +100,7 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 ## 增强脚本
 
 ```
-https://liu134921.github.io/FusionBlock/enhance.user.js
+https://fusionblock.gravlens.zh.kg/enhance.user.js
 ```
 
 打不开 github.io 就用代理地址：

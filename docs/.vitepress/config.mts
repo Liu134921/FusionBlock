@@ -4,17 +4,17 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'FusionBlock',
   description: '25 份上游合并成的四份 AdGuard 列表，去掉重复和会误伤的规则，每 8 小时重建。',
-  base: '/FusionBlock/',
+  base: '/',
   head: [
     // 图标换过一次（旧版是 F 字）。浏览器对 favicon 缓存极粘，链接带版本号强制刷新
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/FusionBlock/favicon.svg?v=2' }],
-    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/FusionBlock/favicon-32.png?v=2' }],
-    ['link', { rel: 'icon', type: 'image/x-icon', href: '/FusionBlock/favicon.ico?v=2' }],
-    ['link', { rel: 'apple-touch-icon', href: '/FusionBlock/apple-touch-icon.png?v=2' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png?v=2' }],
+    ['link', { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=2' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=2' }],
     ['meta', { name: 'color-scheme', content: 'light dark' }],
     ['meta', { name: 'theme-color', content: '#eff1f5', media: '(prefers-color-scheme: light)' }],
     ['meta', { name: 'theme-color', content: '#1f1f2e', media: '(prefers-color-scheme: dark)' }],
-    ['link', { rel: 'preload', as: 'font', type: 'font/woff2', href: '/FusionBlock/assets/fonts/lxgw-wenkai-regular.woff2', crossorigin: '' }],
+    ['link', { rel: 'preload', as: 'font', type: 'font/woff2', href: '/assets/fonts/lxgw-wenkai-regular.woff2', crossorigin: '' }],
     // 慢网时 CSS 还没到，也先铺对底色，避免深色模式闪白
     ['style', {}, 'html{background:#eff1f5}html.dark{background:#1f1f2e}body{margin:0}']
   ],

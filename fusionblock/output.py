@@ -14,7 +14,7 @@ from .rules import Parsed, Rule
 
 HEADER = [
     '! Expires: 7 days',
-    '! Homepage: https://liu134921.github.io/FusionBlock/',
+    '! Homepage: https://fusionblock.gravlens.zh.kg/',
     '! Issues: https://github.com/Liu134921/FusionBlock/issues',
     '! License: 脚本 MIT，规则版权归各上游作者',
 ]

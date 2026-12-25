@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name         FusionBlock 增强
 // @name:zh-CN   FusionBlock 增强
-// @namespace    https://liu134921.github.io/FusionBlock/
-// @version      2.2.6
+// @namespace    https://fusionblock.gravlens.zh.kg/
+// @version      2.2.7
 // @description  拆反广告拦截遮罩、拦弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、抹掉跟踪参数。配合 FusionBlock 过滤器使用。
 // @author       Gravlens
-// @homepageURL  https://liu134921.github.io/FusionBlock/
-// @updateURL    https://liu134921.github.io/FusionBlock/enhance.user.js
-// @downloadURL  https://liu134921.github.io/FusionBlock/enhance.user.js
+// @homepageURL  https://fusionblock.gravlens.zh.kg/
+// @updateURL    https://fusionblock.gravlens.zh.kg/enhance.user.js
+// @downloadURL  https://fusionblock.gravlens.zh.kg/enhance.user.js
 // @match        *://*/*
 // @run-at       document-start
 // @grant        unsafeWindow
