@@ -230,13 +230,6 @@
   --vp-home-hero-name-background: linear-gradient(120deg, var(--ctp-mocha-green), var(--ctp-mocha-teal));
 }
 
-/* 默认的明暗开关只有两态，换成自带的 自动 / 亮色 / 暗色 三态控件 */
-.VPNavBarAppearance,
-.VPNavScreenAppearance,
-.VPNavBarExtra .item.appearance {
-  display: none !important;
-}
-
 ::selection {
   background: var(--vp-c-brand-1);
   color: #1e1e2e;

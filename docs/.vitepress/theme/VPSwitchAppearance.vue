@@ -2,8 +2,6 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 
-defineProps<{ variant: 'bar' | 'screen' }>()
-
 const KEY = 'vitepress-theme-appearance'
 const { isDark } = useData()
 
@@ -53,10 +51,6 @@ onMounted(() => {
   window.addEventListener('storage', syncMode)
   themeMeta = Array.from(document.querySelectorAll('meta[name="theme-color"]'))
   syncThemeColor()
-  // 折叠菜单里原来放两态开关的那一组也一起藏掉，避免留一条分隔线
-  document.querySelectorAll('.VPNavBarExtra .group').forEach((el) => {
-    if (el.querySelector('.item.appearance')) (el as HTMLElement).style.display = 'none'
-  })
 })
 
 onBeforeUnmount(() => {
@@ -65,21 +59,18 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="am" :class="`am-${variant}`">
-    <span v-if="variant === 'screen'" class="am-label">主题</span>
-    <div class="am-seg" role="group" aria-label="主题模式">
-      <button
-        v-for="m in modes"
-        :key="m.id"
-        type="button"
-        :class="{ 'is-active': mode === m.id }"
-        :aria-pressed="mode === m.id"
-        :title="m.title"
-        @click="setMode(m.id)"
-      >
-        {{ m.label }}
-      </button>
-    </div>
+  <div class="am-seg" role="group" aria-label="主题模式">
+    <button
+      v-for="m in modes"
+      :key="m.id"
+      type="button"
+      :class="{ 'is-active': mode === m.id }"
+      :aria-pressed="mode === m.id"
+      :title="m.title"
+      @click="setMode(m.id)"
+    >
+      {{ m.label }}
+    </button>
   </div>
 </template>
 
@@ -95,8 +86,8 @@ onBeforeUnmount(() => {
 }
 
 .am-seg button {
-  height: 24px;
-  padding: 0 8px;
+  height: 26px;
+  padding: 0 9px;
   border: 1px solid transparent;
   border-radius: 7px;
   background: transparent;
@@ -118,40 +109,5 @@ onBeforeUnmount(() => {
   border-color: var(--vp-c-brand-1);
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
-}
-
-.am-bar {
-  display: flex;
-  align-items: center;
-  margin-left: 8px;
-}
-
-.am-screen {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 16px;
-  padding: 12px 14px 12px 16px;
-  border-radius: 8px;
-  background: var(--vp-c-bg-soft);
-}
-
-.am-label {
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 24px;
-  color: var(--vp-c-text-2);
-}
-
-.am-screen .am-seg button {
-  height: 28px;
-  padding: 0 10px;
-}
-
-@media (max-width: 767px) {
-  .am-bar {
-    display: none;
-  }
 }
 </style>
