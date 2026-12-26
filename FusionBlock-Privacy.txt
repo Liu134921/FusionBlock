@@ -1,6 +1,6 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.26.0507
+! Version: 2026.12.26.1245
 ! Expires: 7 days
 ! Homepage: https://fusionblock.gravlens.zh.kg/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -873,7 +873,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52692) =====
+! ===== 网络规则 (52700) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -16382,6 +16382,7 @@
 ||embed.reddit.com/svc/shreddit
 ||embeddedanalytics.com^$third-party
 ||embedme.top/embed/extra
+||embedo.cc/api/beacon
 ||embellishedmeadow.com^
 ||emberwhisper.com^
 ||embknh.perriconemd.com^
@@ -20189,6 +20190,7 @@
 ||hexagon-analytics.com^$third-party
 ||heyaxr.fashiondays.bg^
 ||heycomputers.com^
+||heycrate.com^
 ||heyday.io/idx/
 ||heyflow.co/pixel/
 ||heyhotshots.com^
@@ -20281,6 +20283,7 @@
 ||hitcount.dk^$third-party
 ||hitcountersonline.com^$third-party
 ||hitcounterstats.com^$third-party
+||hiteast.net^
 ||hitgraph.jp^$third-party
 ||hitmaster.de^$third-party
 ||hitmatic.com^$third-party
@@ -32729,6 +32732,7 @@
 ||photography.hursey.com^
 ||photohints.com^
 ||photorank.me^$third-party
+||photos.pixlee.co^
 ||photosubscribe.com^
 ||phpmyadmin.toolmonger.net.jumia.co.tz^
 ||phpstat.cntcm.com.cn^
@@ -32994,6 +32998,7 @@
 ||pl.weinshops.online^
 ||pla.fwdcdn.com^
 ||pla.pearlinsurance.com^
+||pla.uqload.vc^
 ||pla.wigglepixel.nl^
 ||placeframe.com^
 ||placemypixel.com^$third-party
@@ -42160,6 +42165,7 @@
 ||sst.fdiintelligence.com^
 ||sst.koelewijn.nl^
 ||sst.leroymerlin.pl^
+||sst.merchology.com^
 ||sst.shopware.com^
 ||sst.vrijopnaam.nl^
 ||sstat.3pagen.at^
@@ -42718,6 +42724,7 @@
 ||stat24.com^$third-party
 ||stat24.ru^$third-party
 ||statad.ru/tracker.js
+||statcatch.com^
 ||statcounter.com^$third-party
 ||statcounterfree.com^$third-party
 ||statdb.pressflex.com^
@@ -48685,6 +48692,7 @@
 ||trail.thomsonreuters.com^
 ||trail.thomsonreuters.in^
 ||trailheadapp.com^$third-party
+||trailsec.com^
 ||training.hager.co.uk^
 ||training.indigobusiness.co.uk^
 ||training.thunderhead.com^
@@ -53591,7 +53599,7 @@ tweaktown.com#%#//scriptlet('abort-current-inline-script', 'decodeURI', 'QS02')
 usaa.com#%#//scriptlet('set-cookie', 'GPC', '1', '', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
-! ===== 原样保留 (3577) =====
+! ===== 原样保留 (3578) =====
 
 $third-party,xmlhttprequest,domain=opensubtitles.org
 %2Fevent.gif%3F
@@ -55281,6 +55289,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /index.track?
 /indextools.js
 /ingest/array/*/config.js
+/ingest/e/*$~third-party,xmlhttprequest
 /ingest/i/v0/*
 /init?*&fallbackUserId=
 /inline-pixel.js
