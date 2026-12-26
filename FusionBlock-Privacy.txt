@@ -1,6 +1,6 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.26.1245
+! Version: 2026.12.26.2242
 ! Expires: 7 days
 ! Homepage: https://fusionblock.gravlens.zh.kg/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -873,7 +873,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52700) =====
+! ===== 网络规则 (52706) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -6140,6 +6140,7 @@
 ||agxwhz.bloomingdales.sa^
 ||ahachi.dietnavi.com^
 ||ahachi.dreamdenki.jp^
+||ahaphim.com^
 ||ahbyjm.fiever.com.br^
 ||aheadday.com^
 ||aheadgrow.com^
@@ -8759,6 +8760,7 @@
 ||assistancetrack.changehealthcare.com^
 ||assistant.dg1.com^
 ||assistant.watson.appdomain.cloud/analytics/
+||assistingauto.com^
 ||association.locktonaffinity.net^
 ||assoctrac.com^$third-party
 ||assure360.actonservice.com^
@@ -21544,6 +21546,8 @@
 ||incapdns.net/monitor.js
 ||incentivesnetwork.net^$third-party
 ||incisive.actonservice.com^
+||incogni.com/api/web-vitals
+||incogni.com/fpomup/
 ||incomaker.com//tracking/
 ||incomehippo.com^
 ||incompetentjoke.com^
@@ -23674,6 +23678,7 @@
 ||kristechwire.actonservice.com^
 ||krm22.actonservice.com^
 ||kroger.com/clickstream/
+||kron4.com/CvbtpUrj/init.js
 ||kropka.onet.pl^
 ||krskux.newhaircaps.com.br^
 ||krushmedia.com^$third-party
@@ -30553,6 +30558,7 @@
 ||nasscom.epoise.com^
 ||nasscomtest.epoise.com^
 ||nastydollars.com/trk/
+||nasubi-no-oniwa.com/daitai/measure.js
 ||nasza-klasa.pl^*/pp_gemius
 ||natero.com^$third-party
 ||nationalaccounts.adp.com^
@@ -53599,7 +53605,7 @@ tweaktown.com#%#//scriptlet('abort-current-inline-script', 'decodeURI', 'QS02')
 usaa.com#%#//scriptlet('set-cookie', 'GPC', '1', '', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
-! ===== 原样保留 (3578) =====
+! ===== 原样保留 (3580) =====
 
 $third-party,xmlhttprequest,domain=opensubtitles.org
 %2Fevent.gif%3F
@@ -57021,6 +57027,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 ://cmpworker.
 ://collect.*/pageview
 ://collector.*/event
+://cp.*/now.js
 ://data.*/v1/interact?
 ://data.*=L2cvY29sbGVjd
 ://datacollector.*/event
@@ -57151,6 +57158,7 @@ omni.soundestlink.com$image
 ||api-v4.trbo.com*plvid=$third-party,xmlhttprequest
 ||aplus.aliexpress.$image,ping,~third-party
 ||aviasales.*-analytics.
+||bathchannel.com
 ||bc.geocities.
 ||coinimp.com$third-party
 ||coinimp.net$third-party

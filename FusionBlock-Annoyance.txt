@@ -1,6 +1,6 @@
 ! Title: FusionBlock Annoyance
 ! Description: Cookie 横幅、订阅弹窗、社交按钮。桌面端收益最大
-! Version: 2026.12.26.1245
+! Version: 2026.12.26.2242
 ! Expires: 7 days
 ! Homepage: https://fusionblock.gravlens.zh.kg/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -1902,7 +1902,7 @@
 @@||zoominfo.com/_next/*/privacy-policy.json$~third-party
 @@||zqtk.net^$script,domain=wsj.com
 
-! ===== 网络规则 (2682) =====
+! ===== 网络规则 (2684) =====
 
 |https://$frame,3p,domain=series9.to,badfilter
 |https://$script,3p,domain=cloudvideo.tv,badfilter
@@ -2895,6 +2895,7 @@
 ||g.doubleclick.net/pagead/managed/js/gpt/$script,domain=kino.de,important
 ||g.doubleclick.net/tag/js/gpt.js$script,xhr,redirect=googletagservices_gpt.js:5,domain=wralsportsfan.com,important
 ||g.doubleclick.net/tag/js/gpt.js$script,xmlhttprequest,domain=kino.de,important
+||g.fastcdn.co/js/cm.js
 ||gacraft.jp^$third-party
 ||gadgetsnow.com/sw.cms
 ||gameball.co^$third-party
@@ -3089,6 +3090,7 @@
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=ekstrabladet.dk
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=mnetplus.world
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=root.cz
+||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=thegatewaypundit.com
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=noopjs,domain=minishort.com
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=20min.ch
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=4gtv.tv,important
@@ -4587,7 +4589,7 @@
 ||ztat.net/pnl/consent-ui/latest/zalando/consent.js
 ||zyratalk.com/contractorschatbot/$media
 
-! ===== 元素隐藏 (57799) =====
+! ===== 元素隐藏 (57805) =====
 
 ###-CookieConsentContainer
 ###ACCETTA_COOKIES
@@ -37994,7 +37996,7 @@ carnewschina.com##.tdi_134.vc_column
 carnewschina.com##.telegram-scrolling
 carnewschina.com#?#.article_detail__top_stories:has-text(Follow us for ev updates)
 carnewschina.com,macitynet.it##.tds-button
-caro.co.il##div[aria-label="הודעת עוגיות"]
+caro.co.il,tzvikafarm.com##div[aria-label="הודעת עוגיות"]
 carolinacountry.com###ampz_flyin
 carolinacountry.com##.element-joomlamodule
 carrefour.pf##.bBXpsZ
@@ -43108,6 +43110,7 @@ flickr.com##.fluid-share-cameraroll-view
 flickr.com##.fluid-share-photo-view
 flickr.com##.upgrade-to-pro-cta
 flicks.com.au##.blog-meta__share
+flightatlas.org##.fa-welcome-card
 flightaware.com###cookieDisclaimerContainer
 flightglobal.com##.newsletterSignup-widget
 flightradar24.com##.applink-container
@@ -45601,7 +45604,7 @@ homes.panasonic.com##.phg-share-sns
 homestore.zola.com##.email-capture-component
 hometheater.co.il,isitdownrightnow.com###likebox
 hometogo.se##[data-test="cookie-consent-notification"]
-homify.vn,huellendirekt.de,kmudigital.at,kontostand.at,mazda-autohaus-volz-saarbruecken.de,sap-press.com,serveminecraft.net,spares2repair.co.uk,ukrinform.net,ukrinform.ua,vrtranspoint.fi,xcine-tv.com,zukunft-jetzt.deutsche-rentenversicherung.de#@##cookie-banner
+homify.vn,huellendirekt.de,kmudigital.at,kontostand.at,mazda-autohaus-volz-saarbruecken.de,sap-press.com,serveminecraft.net,skatteetaten.no,spares2repair.co.uk,ukrinform.net,ukrinform.ua,vrtranspoint.fi,xcine-tv.com,zukunft-jetzt.deutsche-rentenversicherung.de#@##cookie-banner
 hominis.media##.share-modal-open
 hominis.media##li:has(> a.share-modal-open)
 honda.com.br##.info-notification
@@ -46238,6 +46241,7 @@ inc42.com##.social-media-recommendations
 incanto.eu##.js-footer
 incestgames.net##.ev_th_ch
 incisozluk.com.tr##div.paylas
+incogni.com##.GVD6AG_cookieConsent
 incogni.com##._cookie-consent_tpc72_1
 incom.ru###use_cookies_message-block
 incomputer.cz###ctl00_ewpz1_mainTemplateCtrl_footer_FormCookiesManager1_pnCmNavBar
@@ -47744,7 +47748,9 @@ knowablemagazine.org,leouve.com.br,mdpi.com,newskarnataka.com,ric.com.br,securit
 knowbe4.com###COOKIE-CONFIRM-TOASTER
 knowledgehut.com#?#.invisible > .items-center.group:has(> .icon-share-small)
 knowledgehut.com#?#div[class^="slug___StyledDiv-"] > .flex > .text-sm:contains(/^Share This Article$/)
+knowunity.de##.data-\[state\=open\]\:animate-kn-marketing-scrim-in
 knowunity.de##.jYccXc
+knowunity.de##[data-cy="kn-consent-sheet"]
 knowyourmeme.com##.beehiiv-newsletter-signup-container
 knowyourmeme.com##.cbox-smedia
 knowyourmeme.com##.fb-page-like
@@ -50020,7 +50026,7 @@ metro.co.uk##.share-buttons-floaty
 metro.co.uk##.share-item-facebook
 metro.co.uk##.share-item-twitter
 metro.co.uk##.spot-im-spotlight
-metro.de,oreo.com,swedbank.se#@#.cookie-container
+metro.de,oreo.com,skatteetaten.no,swedbank.se#@#.cookie-container
 metro.us##.sticky-media
 metro.us##.subscribe-section-container
 metro1.com.br##.Layout__WhatsappButton-xs74wc-0
@@ -56110,6 +56116,7 @@ shbarcelona.com##.footer_network
 sheets.works###emailFloat
 sheets.works###stickyEmailBar
 shefinds.com##div[class*="page-social-wrap"]
+shegale.com###cccp-modal-wrapper
 shein.co.uk,shein.com,shein.com.co,shein.com.mx##.c-onetrust-backup
 shein.com##.S-modal__dialog.S-modal
 shein.com##.c-vue-coupon
@@ -56172,6 +56179,7 @@ shop.benesse.ne.jp##.item-detail-sns
 shop.bernhardtmoden.de##.ssts_lightbox_dark
 shop.bernhardtmoden.de##.ssts_lightbox_wrapper
 shop.by##.Page__CookiesPopup
+shop.dalton-winery.com###ns-cookie-banner
 shop.elbers-hof.de#%#//scriptlet('set-cookie', 'cb_accepted', '1')
 shop.elbers-hof.de#%#//scriptlet('set-cookie', 'cb_validCookies', '1')
 shop.elsevier.com##.enq2el0
