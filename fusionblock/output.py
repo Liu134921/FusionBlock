@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from .compress import compress_exception_lines, compress_network_lines
 from .manifest import Package
 from .rules import Parsed, Rule
 
@@ -25,8 +26,8 @@ def _unique(lines) -> list[str]:
 
 
 def render_product(pkg: Package, parsed: Parsed, kept: list[Rule], stamp: str) -> str:
-    exc = _unique(r.raw for r in parsed.exc)
-    net = _unique(r.raw for r in kept)
+    exc = compress_exception_lines(parsed)
+    net = compress_network_lines(parsed, kept)
     cos = _unique(parsed.cosmetic)
     raw = _unique(parsed.raw)
 

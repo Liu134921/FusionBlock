@@ -1,6 +1,7 @@
 //! fbcore：FusionBlock 的构建核心。解析、化简、Lite 抽取、元素隐藏归并、渲染、体检。
 
 mod check;
+mod compress;
 mod cosmetic;
 mod lite;
 mod optimize;

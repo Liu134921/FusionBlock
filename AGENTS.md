@@ -33,10 +33,11 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 | `fusionblock/fetch.py` | 并发拉取 + 内容校验 + 条件请求缓存；`GH_FALLBACK=1` 走镜像 | 人 |
 | `fusionblock/rules.py` | 规则文本 -> `Rule` 的唯一解析入口；optimize / 体检共用 | 人 |
 | `fusionblock/optimize.py` | 合并 / 去重 / 等价化简（纯函数，不碰文件） | 人 |
+| `fusionblock/compress.py` | 产物压缩：纯域名网络/例外打包成 `*$to=` / `@@*$to=`（Rust 对应 `core/src/compress.rs`） | 人 |
 | `fusionblock/lite.py` | Lite 包（每份 Normal 各一个 `-Lite`）：只域名层；Ads-Lite 按跨源共识过滤，其余只砍非域名层，Annoyance-Lite 留通用元素隐藏，例外全留 | 人 |
 | `fusionblock/report.py` | 优化报告渲染 | 人 |
 | `fusionblock/output.py` | 产物与报告格式、原子写 | 人 |
-| `fusionblock/check.py` | 关键服务体检，产出 `*-CHECK.txt`；加关键域名改这里的 `KEY` | 人 |
+| `fusionblock/check.py` | 关键服务体检，产出 `*-CHECK.txt`；会先把 `*$to=` 压缩行展开再查；加关键域名改这里的 `KEY` | 人 |
 | `fusionblock/latest.py` | 生成 `latest.json` 构建摘要 | 人 |
 | `fusionblock/cli.py` | `python3 -m fusionblock` 的命令入口与流水线编排 | 人 |
 | `fusionblock/build_cache.py` | 无变更快速跳过：比对 `.build-cache.json` 与 fetch 写入的输入摘要，一致且产物齐全就直接退出 | 人 |
@@ -230,7 +231,7 @@ done
 
 给域名加白时，在 `tools/data/cn_protect.txt` 里为该条留一行注释写明证据（CNAME 落点 / HTTP 响应特征 / 同族对照结论）。**没有证据的加白要显式标注为"预防性保护"，不得写成事实判断。** 风险不对称时可以选择预防性保护（如微信域），但必须让用户知道这不是验证结论。
 
-## Equivalence Contract（`fusionblock/optimize.py`）
+## Equivalence Contract（`fusionblock/optimize.py` / `compress.py` / `cosmetic.py`）
 
 改化简器前必读。核心不变量：
 
@@ -242,6 +243,9 @@ done
 5. **`MAXLEN = 8000`**：AdGuard 会静默丢弃超长规则，主动丢弃并计入报告是设计行为，不是 bug。
 6. **`merge_candidates()` 只出报告不动手。** 子域合并成父域属于**扩大拦截范围**，会误杀。量化依据见下节。
 7. **手写例外文件里只能有 `@@`**，出现拦截规则就是 bug —— 它会被当普通规则拦进去，扩大拦截范围。`tests/test_manifest.py` 和 `tests/test_pipeline.py` 盯着「例外进产物例外段」这条链路。
+8. **`compress.py` 的 `$to` 打包必须保持逐规则等价。** 只打包原始文本为 `||domain^` / `@@||domain^$suffix` 的纯 ASCII 域名规则；被 `$badfilter` 指向的域名不参与打包（否则 `$badfilter` 取消不了改名后的规则）；含 `$denyallow` 等不能与 `$to` 同用的修饰符不打包；单行不超过 `MAXLEN = 8000`，超长拆块。兼容性：AdGuard CoreLibs 1.12+、浏览器扩展 TSUrlFilter 2.1.3+ 支持 `$to`，旧版客户端或其它实现不保证识别。
+9. **`cosmetic.py` 只合并普通 CSS 的 `##` 选择器列表。** `#@#` 例外保持单词选择器写法；任何在 `#@#` 里出现过的选择器不得并入正选择器列表（TSUrlFilter 按整条选择器匹配例外，合并后例外会失效）。含扩展伪类、`+js(`、`{...}`（如 `{remove:true;}`）的选择器原样保留。同域跨域合并仍受 `MAX_DOMAINS = 40` 与 `MAXLEN = 8000` 限制。
+10. **统计口径分两套。** 报告和构建日志里的网络/例外/元素隐藏数字是压缩前的语义规则数；`latest.json` 的 `rules` 读产物实际行数（压缩后）。两者不同属预期。改压缩逻辑后先跑 pytest，再同 `--stamp` 各跑一遍 Python / Rust 做 `cmp`，最后用 `@adguard/tsurlfilter` 核对转换错误为 0、抽样请求与旧产物无差异。
 
 ### `exset` 那个坑（已修，别再改回去）
 

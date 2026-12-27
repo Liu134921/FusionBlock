@@ -11,9 +11,9 @@
     "adguard_base": {
       "url": "https://filters.adtidy.org/android/filters/2_optimized.txt",
       "file": "adguard_base.txt",
-            "lite_url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+      "lite_url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
       "lite_file": "adguard_dns.txt",
-"group": "原有源"
+      "group": "原有源"
     },
     "adguard_mobile": {
       "url": "https://filters.adtidy.org/android/filters/11_optimized.txt",
@@ -38,9 +38,9 @@
     "heidai": {
       "url": "raw://217heidai/adblockfilters/main/rules/adblockfilters.txt",
       "file": "heidai.txt",
-            "lite_url": "raw://217heidai/adblockfilters/main/rules/adblockfilterslite.txt",
+      "lite_url": "raw://217heidai/adblockfilters/main/rules/adblockfilterslite.txt",
       "lite_file": "heidai_lite.txt",
-"group": "原有源"
+      "group": "原有源"
     },
     "xinggsf": {
       "url": "raw://xinggsf/Adblock-Plus-Rule/master/rule.txt",
@@ -87,17 +87,17 @@
     "oisd_big": {
       "url": "raw://sjhgvr/oisd/main/domainswild_big.txt",
       "file": "oisd_big.txt",
-            "lite_url": "https://small.oisd.nl/",
+      "lite_url": "https://small.oisd.nl/",
       "lite_file": "oisd_small.txt",
-"group": "内容规则",
+      "group": "内容规则",
       "note": "OISD big，域名通配格式；原 Small 的同源升级版"
     },
     "hagezi_pro": {
       "url": "raw://hagezi/dns-blocklists/main/wildcard/pro.txt",
       "file": "hagezi_pro.txt",
-            "lite_url": "raw://hagezi/dns-blocklists/main/wildcard/light.txt",
+      "lite_url": "raw://hagezi/dns-blocklists/main/wildcard/light.txt",
       "lite_file": "hagezi_pro_light.txt",
-"group": "内容规则",
+      "group": "内容规则",
       "note": "HaGeZi Multi PRO 的域名通配版，补 OISD 覆盖不到的后缀"
     },
     "antiad": {
@@ -174,7 +174,7 @@
     "Ads": {
       "builder": "optimize",
       "title": "FusionBlock Ads",
-      "desc": "广告、开屏、视频贴片、追踪域。国内常见服务的误杀已经处理过",
+      "desc": "广告、开屏、贴片、追踪域",
       "sources": [
         "adguard_base",
         "adguard_mobile",
@@ -206,7 +206,7 @@
     "Privacy": {
       "builder": "optimize",
       "title": "FusionBlock Privacy",
-      "desc": "跨站追踪与统计上报。装了 Ads 再加它，提升有限",
+      "desc": "跨站追踪和统计上报",
       "sources": [
         "EasyPrivacy"
       ],
@@ -215,7 +215,7 @@
     "Phishing": {
       "builder": "optimize",
       "title": "FusionBlock Phishing",
-      "desc": "钓鱼站与仿冒登录页",
+      "desc": "钓鱼站和仿冒登录页",
       "sources": [
         "Phishing"
       ],
@@ -224,7 +224,7 @@
     "Annoyance": {
       "builder": "optimize",
       "title": "FusionBlock Annoyance",
-      "desc": "Cookie 横幅、订阅弹窗、社交按钮。桌面端收益最大",
+      "desc": "Cookie 横幅、弹窗、社交按钮",
       "sources": [
         "fanboy_annoyance",
         "fanboy_cookie",
@@ -238,7 +238,7 @@
     "Ads-Lite": {
       "builder": "lite",
       "title": "FusionBlock Ads Lite",
-      "desc": "Ads 的 Lite：只剩域名层，拦得少，误拦也少。和 Ads 二选一，别叠加",
+      "desc": "Ads 的域名层精简版，与 Ads 二选一",
       "sources": [
         "adguard_base",
         "adguard_mobile",
@@ -270,7 +270,7 @@
     "Privacy-Lite": {
       "builder": "lite",
       "title": "FusionBlock Privacy Lite",
-      "desc": "Privacy 的 Lite：只剩域名层。和 Privacy 二选一，别叠加",
+      "desc": "Privacy 的域名层精简版，与 Privacy 二选一",
       "sources": [
         "EasyPrivacy"
       ],
@@ -279,7 +279,7 @@
     "Phishing-Lite": {
       "builder": "lite",
       "title": "FusionBlock Phishing Lite",
-      "desc": "Phishing 的 Lite：只剩域名层。和 Phishing 二选一，别叠加",
+      "desc": "Phishing 的域名层精简版，与 Phishing 二选一",
       "sources": [
         "Phishing"
       ],
@@ -288,7 +288,7 @@
     "Annoyance-Lite": {
       "builder": "lite",
       "title": "FusionBlock Annoyance Lite",
-      "desc": "Annoyance 的 Lite：域名层照留，元素隐藏只留通用规则。和 Annoyance 二选一，别叠加",
+      "desc": "Annoyance 的域名层精简版，与 Annoyance 二选一",
       "sources": [
         "fanboy_annoyance",
         "fanboy_cookie",

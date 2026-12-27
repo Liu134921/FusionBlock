@@ -49,9 +49,8 @@ def test_full_pipeline(tmp_path, capsys):
     product = tmp_path / 'FusionBlock-Ads.txt'
     text = product.read_text(encoding='utf-8')
     assert '! Version: 2026.12.13.0000' in text
-    assert '@@||ads.example^' in text
-    assert '||cdn.example^' in text
-    assert '||img1.126.net^' in text
+    assert '@@*$to=ads.example|keep.example' in text
+    assert '*$to=cdn.example|img1.126.net' in text
     assert (tmp_path / 'reports' / 'FusionBlock-Ads-REPORT.txt').is_file()
 
     counts = run_checks(man)

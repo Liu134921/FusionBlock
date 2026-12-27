@@ -154,10 +154,32 @@ def render(name: str, res: CheckResult) -> str:
     return '\n'.join(out)
 
 
+def _expand_to_lines(text: str) -> str:
+    """把产物里的 `*$to=` 批量行展开回普通域名行，供独立体检解析。"""
+    out: list[str] = []
+    for line in text.splitlines():
+        s = line.strip()
+        prefix = '@@*$to=' if s.startswith('@@*$to=') else ('*$to=' if s.startswith('*$to=') else '')
+        if not prefix:
+            out.append(line)
+            continue
+        body = s[len(prefix):]
+        if ',' in body:
+            doms, mods = body.split(',', 1)
+        else:
+            doms, mods = body, ''
+        head = '@@||' if prefix.startswith('@@') else '||'
+        tail = ('$' + mods) if mods else ''
+        for d in doms.split('|'):
+            if d:
+                out.append('%s%s^%s' % (head, d, tail))
+    return '\n'.join(out)
+
+
 def check_file(product: Path | str, report_path: Path | str | None = None) -> tuple[CheckResult, str]:
-    from .rules import parse_files
+    from .rules import parse_text
     product = Path(product)
-    parsed = parse_files([product])
+    parsed = parse_text(_expand_to_lines(product.read_text(encoding='utf-8', errors='ignore')))
     res = inspect(parsed)
     text = render(product.name, res)
     if report_path is None:

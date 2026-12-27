@@ -1,17 +1,17 @@
 # FusionBlock
 
-> AdGuard 专用的广告拦截规则。27 份公开上游合并成四份，去掉重复和会误伤的规则，每 8 小时重建。
+> AdGuard 广告拦截规则，27 份上游并成 4 份，每 8 小时重建。
 
 [![Build FusionBlock](https://github.com/Liu134921/FusionBlock/actions/workflows/build.yml/badge.svg)](https://github.com/Liu134921/FusionBlock/actions/workflows/build.yml)
 [![最新构建](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLiu134921%2FFusionBlock%2Fmain%2Flatest.json&label=%E6%9C%80%E6%96%B0%E6%9E%84%E5%BB%BA&query=%24.version)](https://github.com/Liu134921/FusionBlock/blob/main/latest.json)
 
 ## 简介
 
-按用途分四份：广告、隐私、钓鱼、骚扰。每份再配一个 Lite。
+四份：广告、隐私、钓鱼、骚扰。每份配一个 Lite。
 
 ## 内容
 
-拦网页横幅、App 开屏、视频贴片、统计埋点、跨站追踪、Cookie 横幅、已知的钓鱼和诈骗域名。只提供 **AdGuard / Adblock 语法**，分 Normal 和 Lite 两档。
+拦广告、追踪、钓鱼和页面骚扰元素。只提供 **AdGuard / Adblock 语法**，分 Normal 和 Lite 两档。
 
 ## 安装
 

@@ -56,3 +56,21 @@ def test_chunking_caps_line_length():
 def test_idempotent():
     once = merge(['b.com##.ad', 'a.com##.ad', 'c.com##.x'])
     assert merge(once) == once
+
+def test_selector_with_exception_not_combined():
+    out = merge([
+        'a.com##.keep',
+        'a.com##.other',
+        'a.com#@#.keep',
+    ])
+    assert 'a.com##.keep' in out
+    assert 'a.com#@#.keep' in out
+    assert 'a.com##.other' in out
+    assert 'a.com##.keep, .other' not in out
+
+
+def test_exception_selectors_not_combined():
+    out = merge(['a.com##.x', 'a.com#@#.x', 'a.com#@#.y'])
+    assert 'a.com#@#.x' in out
+    assert 'a.com#@#.y' in out
+    assert 'a.com#@#.x, .y' not in out

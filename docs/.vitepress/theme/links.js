@@ -14,7 +14,7 @@ export const ITEMS = {
     tag: '必装',
     role: '广告拦截主列表',
     best: '全平台',
-    note: '横幅、开屏、视频贴片，手写例外和登录保护都在这一份里。'
+    note: '横幅、开屏、贴片、追踪域。'
   },
   Privacy: {
     name: '隐私',
@@ -24,7 +24,7 @@ export const ITEMS = {
     tag: '建议',
     role: '隐私与追踪',
     best: '跨站追踪明显',
-    note: '统计埋点、跨站追踪脚本，基于 EasyPrivacy。'
+    note: '跨站追踪和统计上报。'
   },
   Phishing: {
     name: '钓鱼',
@@ -34,7 +34,7 @@ export const ITEMS = {
     tag: '建议',
     role: '钓鱼与仿冒',
     best: '有仿冒风险',
-    note: '仿冒登录页、诈骗域名，基于 malware-filter。'
+    note: '钓鱼站和仿冒登录页。'
   },
   Annoyance: {
     name: '骚扰',
@@ -44,7 +44,7 @@ export const ITEMS = {
     tag: '可选',
     role: '页面骚扰元素',
     best: '桌面端为主',
-    note: 'Cookie 横幅、订阅弹窗、社交按钮。移动端收益小一些。'
+    note: 'Cookie 横幅、弹窗、社交按钮。'
   }
 }
 
@@ -58,7 +58,7 @@ export const LITE = {
     url: RAW + 'FusionBlock-Ads-Lite.txt',
     key: 'Ads-Lite',
     tag: '低配',
-    note: '只剩域名层。只收三份以上上游同时拦的域，或域名整段命中广告词的域。'
+    note: '只留域名层，与广告二选一。'
   },
   Privacy: {
     name: '隐私 Lite',
@@ -66,7 +66,7 @@ export const LITE = {
     url: RAW + 'FusionBlock-Privacy-Lite.txt',
     key: 'Privacy-Lite',
     tag: '低配',
-    note: '只剩域名层，路径规则不出。'
+    note: '只留域名层，与隐私二选一。'
   },
   Phishing: {
     name: '钓鱼 Lite',
@@ -74,7 +74,7 @@ export const LITE = {
     url: RAW + 'FusionBlock-Phishing-Lite.txt',
     key: 'Phishing-Lite',
     tag: '低配',
-    note: '只剩域名层，路径级规则去掉。'
+    note: '只留域名层，与钓鱼二选一。'
   },
   Annoyance: {
     name: '骚扰 Lite',
@@ -82,7 +82,7 @@ export const LITE = {
     url: RAW + 'FusionBlock-Annoyance-Lite.txt',
     key: 'Annoyance-Lite',
     tag: '低配',
-    note: '域名层照留，元素隐藏只留不带域名的通用规则。'
+    note: '留域名层和通用元素隐藏，与骚扰二选一。'
   }
 }
 

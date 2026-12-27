@@ -1,5 +1,6 @@
 //! 产物与报告渲染。格式与 fusionblock/output.py、report.py 逐字节对齐。
 
+use crate::compress;
 use crate::optimize::OptResult;
 use crate::rules::Parsed;
 
@@ -18,8 +19,8 @@ pub fn render_product(
     cosmetic: &[String],
     stamp: &str,
 ) -> String {
-    let exc = unique_sorted(parsed.exc.iter().map(|r| r.raw.to_string()));
-    let net = unique_sorted(kept.iter().map(|i| parsed.net[*i].raw.to_string()));
+    let exc = compress::compress_exception_lines(parsed);
+    let net = compress::compress_network_lines(parsed, kept);
     let cos = unique_sorted(cosmetic.iter().cloned());
     let raw = unique_sorted(parsed.raw.iter().map(|r| r.to_string()));
 
