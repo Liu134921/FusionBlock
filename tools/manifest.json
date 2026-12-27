@@ -25,16 +25,6 @@
       "file": "adguard_chinese.txt",
       "group": "原有源"
     },
-    "easylistchina": {
-      "url": "https://easylist-downloads.adblockplus.org/easylistchina.txt",
-      "file": "easylistchina.txt",
-      "group": "原有源"
-    },
-    "hagezi_light": {
-      "url": "raw://hagezi/dns-blocklists/main/adblock/light.txt",
-      "file": "hagezi_light.txt",
-      "group": "原有源"
-    },
     "heidai": {
       "url": "raw://217heidai/adblockfilters/main/rules/adblockfilters.txt",
       "file": "heidai.txt",
@@ -117,11 +107,6 @@
       "file": "fanboy_annoyance.txt",
       "group": "骚扰元素"
     },
-    "fanboy_cookie": {
-      "url": "https://secure.fanboy.co.nz/fanboy-cookiemonster.txt",
-      "file": "fanboy_cookie.txt",
-      "group": "骚扰元素"
-    },
     "adguard_social": {
       "url": "https://filters.adtidy.org/android/filters/4_optimized.txt",
       "file": "adguard_social.txt",
@@ -130,21 +115,6 @@
     "stevenblack": {
       "url": "raw://StevenBlack/hosts/master/hosts",
       "file": "stevenblack.txt",
-      "group": "域名层补充"
-    },
-    "tiuxo_ads": {
-      "url": "raw://tiuxo/hosts/master/ads",
-      "file": "tiuxo_ads.txt",
-      "group": "域名层补充"
-    },
-    "disconnect_ads": {
-      "url": "https://s3.amazonaws.com/lists.disconnect.me/simple_ad.txt",
-      "file": "disconnect_ads.txt",
-      "group": "域名层补充"
-    },
-    "disconnect_malvert": {
-      "url": "https://s3.amazonaws.com/lists.disconnect.me/simple_malvertising.txt",
-      "file": "disconnect_malvert.txt",
       "group": "域名层补充"
     },
     "dan_pollock": {
@@ -158,6 +128,49 @@
       "file": "cats_team.txt",
       "group": "国内补充",
       "note": "Cats-Team AdRules（标准版）：EasyList/EasyList China 等合并 + 自有规则，含国内 App 广告 SDK 与大量元素隐藏；每日更新"
+    },
+    "shadowwhisperer_tracking": {
+      "url": "raw://ShadowWhisperer/BlockLists/master/Lists/Tracking",
+      "file": "shadowwhisperer_tracking.txt",
+      "group": "隐私追踪",
+      "note": "ShadowWhisperer Tracking：统计、诊断、指标、位置和公网 IP 探测域；AdGuard HostlistsRegistry 收录"
+    },
+    "phishing_army": {
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_18.txt",
+      "file": "phishing_army.txt",
+      "group": "安全补充",
+      "note": "Phishing Army：AdGuard HostlistsRegistry 收录的钓鱼域名列表"
+    },
+    "adguard_scam": {
+      "url": "https://filters.adtidy.org/extension/chromium/filters/256.txt",
+      "file": "adguard_scam.txt",
+      "group": "安全补充",
+      "note": "AdGuard Scam Blocklist by DurableNapkin（filter 256）"
+    },
+    "adguard_cookie": {
+      "url": "https://filters.adtidy.org/android/filters/18_optimized.txt",
+      "file": "adguard_cookie.txt",
+      "group": "骚扰元素"
+    },
+    "adguard_popups": {
+      "url": "https://filters.adtidy.org/android/filters/19_optimized.txt",
+      "file": "adguard_popups.txt",
+      "group": "骚扰元素"
+    },
+    "adguard_mobile_banners": {
+      "url": "https://filters.adtidy.org/android/filters/20_optimized.txt",
+      "file": "adguard_mobile_banners.txt",
+      "group": "骚扰元素"
+    },
+    "adguard_other_annoyances": {
+      "url": "https://filters.adtidy.org/android/filters/21_optimized.txt",
+      "file": "adguard_other_annoyances.txt",
+      "group": "骚扰元素"
+    },
+    "adguard_widgets": {
+      "url": "https://filters.adtidy.org/android/filters/22_optimized.txt",
+      "file": "adguard_widgets.txt",
+      "group": "骚扰元素"
     }
   },
   "inputs": {
@@ -168,6 +181,10 @@
     "cn_protect": {
       "file": "tools/data/cn_protect.txt",
       "note": "国内关键服务实证保护，同上"
+    },
+    "privacy_protect": {
+      "file": "tools/data/privacy_protect.txt",
+      "note": "Privacy 专用误伤保护例外，仅喂给 Privacy / Privacy-Lite"
     }
   },
   "packages": {
@@ -179,20 +196,13 @@
         "adguard_base",
         "adguard_mobile",
         "adguard_chinese",
-        "easylistchina",
-        "hagezi_light",
         "heidai",
         "xinggsf",
         "easylist",
         "awavenue",
-        "cjx_annoyance",
-        "ublock_privacy",
         "oisd_big",
         "hagezi_pro",
         "stevenblack",
-        "tiuxo_ads",
-        "disconnect_ads",
-        "disconnect_malvert",
         "dan_pollock",
         "antiad",
         "halflife",
@@ -208,16 +218,21 @@
       "title": "FusionBlock Privacy",
       "desc": "跨站追踪和统计上报",
       "sources": [
-        "EasyPrivacy"
+        "EasyPrivacy",
+        "ublock_privacy",
+        "shadowwhisperer_tracking",
+        "privacy_protect"
       ],
       "check": true
     },
     "Phishing": {
       "builder": "optimize",
       "title": "FusionBlock Phishing",
-      "desc": "钓鱼站和仿冒登录页",
+      "desc": "钓鱼、仿冒和诈骗站点",
       "sources": [
-        "Phishing"
+        "Phishing",
+        "phishing_army",
+        "adguard_scam"
       ],
       "check": true
     },
@@ -227,8 +242,13 @@
       "desc": "Cookie 横幅、弹窗、社交按钮",
       "sources": [
         "fanboy_annoyance",
-        "fanboy_cookie",
         "adguard_social",
+        "cjx_annoyance",
+        "adguard_cookie",
+        "adguard_popups",
+        "adguard_mobile_banners",
+        "adguard_other_annoyances",
+        "adguard_widgets",
         "unbreak",
         "whitelist",
         "cn_protect"
@@ -243,20 +263,13 @@
         "adguard_base",
         "adguard_mobile",
         "adguard_chinese",
-        "easylistchina",
-        "hagezi_light",
         "heidai",
         "xinggsf",
         "easylist",
         "awavenue",
-        "cjx_annoyance",
-        "ublock_privacy",
         "oisd_big",
         "hagezi_pro",
         "stevenblack",
-        "tiuxo_ads",
-        "disconnect_ads",
-        "disconnect_malvert",
         "dan_pollock",
         "antiad",
         "halflife",
@@ -272,7 +285,10 @@
       "title": "FusionBlock Privacy Lite",
       "desc": "Privacy 的域名层精简版，与 Privacy 二选一",
       "sources": [
-        "EasyPrivacy"
+        "EasyPrivacy",
+        "ublock_privacy",
+        "shadowwhisperer_tracking",
+        "privacy_protect"
       ],
       "check": true
     },
@@ -281,7 +297,9 @@
       "title": "FusionBlock Phishing Lite",
       "desc": "Phishing 的域名层精简版，与 Phishing 二选一",
       "sources": [
-        "Phishing"
+        "Phishing",
+        "phishing_army",
+        "adguard_scam"
       ],
       "check": true
     },
@@ -291,8 +309,13 @@
       "desc": "Annoyance 的域名层精简版，与 Annoyance 二选一",
       "sources": [
         "fanboy_annoyance",
-        "fanboy_cookie",
         "adguard_social",
+        "cjx_annoyance",
+        "adguard_cookie",
+        "adguard_popups",
+        "adguard_mobile_banners",
+        "adguard_other_annoyances",
+        "adguard_widgets",
         "unbreak",
         "whitelist",
         "cn_protect"
@@ -313,6 +336,12 @@
     "adgk  上游最后提交 2023-03-23，停更两年以上，已移出（保留记录，勿再加回）",
     "adwars  上游最后提交 2023-11-18，停更两年以上，已移出（保留记录，勿再加回）",
     "goodbye_ads  上游最后提交 2024-11-22，停更两年以上，已移出（保留记录，勿再加回）",
-    "onehosts_lite  1Hosts Lite 上游最后提交 2026-09-03；带 1144 个父域整域规则，会吞掉其他源约 19834 条子域规则（等于替项目做父域合并），已移出"
+    "onehosts_lite  1Hosts Lite 上游最后提交 2026-09-03；带 1144 个父域整域规则，会吞掉其他源约 19834 条子域规则（等于替项目做父域合并），已移出",
+    "easylistchina  AdGuard Chinese 已包含 EasyList China，独立引入只多 3 个裸域、0 条独有元素隐藏/路径规则；已移出",
+    "fanboy_cookie  Fanboy Annoyances 已包含 EasyList Cookie，独立引入只剩 43 条独有元素隐藏；已移出",
+    "hagezi_light  HaGeZi Light 与 hagezi_pro 的 lite_file (hagezi_pro_light.txt) 是同一份；在 Ads-Lite 造成重复计票，在 Ads 只多 210 个未覆盖域；已移出，保留 hagezi_pro",
+    "tiuxo_ads  与现有聚合列表完全重合（0 个独有域）；已移出",
+    "disconnect_ads  与现有聚合列表完全重合（0 个独有域）；已移出",
+    "disconnect_malvert  仅 5 个独有域，99.8% 被现有源覆盖；已移出"
   ]
 }

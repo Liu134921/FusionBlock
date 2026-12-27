@@ -1,0 +1,5 @@
+! 作用域：只喂给 Privacy / Privacy-Lite。
+! 上游误伤保护：这些域不是纯追踪服务，不能整域拦。
+! ShadowWhisperer Tracking 把 amap.com 整域列为追踪域，拦了整个高德地图会打不开。
+! 只做整个 amap.com 的例外；Privacy 里其他高德追踪子域本来就被这条覆盖。
+@@||amap.com^

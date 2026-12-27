@@ -1,6 +1,6 @@
 # FusionBlock
 
-> AdGuard 广告拦截规则，27 份上游并成 4 份，每 8 小时重建。
+> AdGuard 广告拦截规则，29 份上游并成 4 份，每 8 小时重建。
 
 [![Build FusionBlock](https://github.com/Liu134921/FusionBlock/actions/workflows/build.yml/badge.svg)](https://github.com/Liu134921/FusionBlock/actions/workflows/build.yml)
 [![最新构建](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLiu134921%2FFusionBlock%2Fmain%2Flatest.json&label=%E6%9C%80%E6%96%B0%E6%9E%84%E5%BB%BA&query=%24.version)](https://github.com/Liu134921/FusionBlock/blob/main/latest.json)
@@ -75,13 +75,13 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 
 ## 上游源
 
-27 份上游：
+29 份上游：
 
-* [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) — Base / Mobile / Chinese / Social Media
+* [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) — Base / Mobile / Chinese / Social Media / Cookie / Popups / Mobile App Banners / Other Annoyances / Widgets
 * [EasyList](https://easylist.to/) — 国际主规则
-* [EasyList China](https://github.com/easylist/easylistchina)
 * [EasyPrivacy](https://easylist.to/) — 隐私与追踪
-* [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists) — Light、Multi PRO
+* [ShadowWhisperer Tracking List](https://github.com/ShadowWhisperer/BlockLists) — 统计、诊断、位置与公网 IP 探测域
+* [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists) — Multi PRO（Lite 用 Light）
 * [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)
 * [xinggsf/Adblock-Plus-Rule](https://github.com/xinggsf/Adblock-Plus-Rule) — 乘风规则
 * [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) — AWAvenue 秋风广告规则，国内 App 开屏与 SDK 广告
@@ -91,11 +91,11 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 * [anti-AD](https://anti-ad.net/) — AdGuard 专用中文补充，重点域名层
 * [HalfLife](https://github.com/sbwml/halflife-list) — 国内合并规则（乘风视频 / EasyList China / CJX）
 * [Cats-Team/AdRules](https://github.com/Cats-Team/AdRules) — 国内补充：国内 App 广告 SDK（含 Pangle 主域）+ 大量元素隐藏，每日更新
-* [Fanboy](https://secure.fanboy.co.nz/) — Annoyance / Cookie Monster
+* [Fanboy](https://secure.fanboy.co.nz/) — Annoyance
 * [malware-filter](https://gitlab.com/malware-filter/phishing-filter) — phishing
+* [Phishing Army](https://phishing.army/) — 钓鱼域名（AdGuard HostlistsRegistry 收录）
+* [DurableNapkin Scam Blocklist](https://github.com/durablenapkin/scamblocklist) — 诈骗站点（AdGuard filter 256）
 * [StevenBlack hosts](https://github.com/StevenBlack/hosts) — 通用 hosts 汇总
-* [tiuxo hosts](https://github.com/tiuxo/hosts) — 地区广告补充
-* [Disconnect](https://disconnect.me/) — ads / malvertising
 * [Dan Pollock's List](https://someonewhocares.org/hosts/zero/hosts) — 经典 hosts 广告与追踪域名（AdGuard HostlistsRegistry 收录）
 
 ## 增强脚本

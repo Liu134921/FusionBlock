@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'zh-CN',
   title: 'FusionBlock',
-  description: '27 份上游合并成的四份 AdGuard 列表，去掉重复和会误伤的规则，每 8 小时重建。',
+  description: '29 份上游合并成的四份 AdGuard 列表，去掉重复和会误伤的规则，每 8 小时重建。',
   base: '/',
   appearance: true,
   head: [

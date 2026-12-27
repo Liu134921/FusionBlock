@@ -34,7 +34,7 @@ export const ITEMS = {
     tag: '建议',
     role: '钓鱼与仿冒',
     best: '有仿冒风险',
-    note: '钓鱼站和仿冒登录页。'
+    note: '钓鱼、仿冒和诈骗站点。'
   },
   Annoyance: {
     name: '骚扰',
