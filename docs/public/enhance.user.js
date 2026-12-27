@@ -2,8 +2,8 @@
 // @name         FusionBlock 脚本 Lithium
 // @name:zh-CN   FusionBlock 脚本 Lithium
 // @namespace    https://fusionblock.gravlens.zh.kg/
-// @version      2.4.0
-// @description  拆反广告拦截遮罩、拦无手势弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、补清残留广告位、抹掉跟踪参数。适配 AdGuard 内置脚本扩展、Via 浏览器、Tampermonkey、Violentmonkey 等加载器。
+// @version      2.5.0
+// @description  拆反广告拦截遮罩、拦无手势弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、补清残留广告位、隐藏信息流广告卡片并收拢空白广告位、抹掉跟踪参数。适配 AdGuard 内置脚本扩展、Via 浏览器、Tampermonkey、Violentmonkey 等加载器。
 // @author       Gravlens
 // @homepageURL  https://fusionblock.gravlens.zh.kg/
 // @updateURL    https://fusionblock.gravlens.zh.kg/enhance.user.js
@@ -100,6 +100,14 @@
     'iframe[src*="criteo."]', 'iframe[src*="pubmatic.com"]', 'iframe[src*="rubiconproject.com"]',
     'iframe[src*="openx.net"]', 'iframe[src*="adsrvr.org"]', 'iframe[src*="advertising.com"]'
   ].join(',');
+
+  // 信息流卡片：先认“广告/赞助”这类小标签，再向上找卡片本身
+  var FEED_CARD_SELECTOR = [
+    'article', 'li', '[role="article"]',
+    '[class*="feed"]', '[class*="card"]', '[class*="post"]', '[class*="note"]',
+    '[class*="item"]', '[class*="stream"]', '[data-testid*="post"]', '[data-testid*="card"]'
+  ].join(',');
+  var FEED_LABEL_RE = /^(广告|赞助|推广|品牌推广|商业推广|赞助内容|广告内容|ad|ads|sponsored|promoted|advertisement)$/i;
 
   // 只清这类众所周知的投放/联盟参数，别的一概不动
   var TRACK_PARAMS = [
@@ -486,6 +494,47 @@
   }
 
   var adSeen = typeof WeakSet === 'function' ? new WeakSet() : null;
+  var feedSeen = typeof WeakSet === 'function' ? new WeakSet() : null;
+  var lastFeedScan = 0;
+
+  function hasVisibleChild(node) {
+    var kids = node.children || [];
+    for (var i = 0; i < kids.length; i++) {
+      var kid = kids[i];
+      try {
+        var cs = W.getComputedStyle(kid);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) continue;
+        var r = kid.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) continue;
+        if ((kid.textContent || '').trim()) return true;
+        var tag = kid.tagName;
+        if (tag === 'IMG' || tag === 'VIDEO' || tag === 'CANVAS' || tag === 'SVG' ||
+            tag === 'BUTTON' || tag === 'INPUT' || tag === 'IFRAME') return true;
+      } catch (e) { /* 忽略 */ }
+    }
+    var childNodes = node.childNodes || [];
+    for (var j = 0; j < childNodes.length; j++) {
+      if (childNodes[j].nodeType === 3 && (childNodes[j].nodeValue || '').trim()) return true;
+    }
+    return false;
+  }
+
+  // 广告位隐藏后，把空掉的包裹层一起收掉，别留一块白
+  function collapseShell(el) {
+    var node = el.parentElement;
+    for (var i = 0; i < 4 && node && node !== D.body && node !== D.documentElement; i++) {
+      var tag = node.tagName;
+      if (tag === 'MAIN' || tag === 'ARTICLE' || tag === 'SECTION' || tag === 'NAV' ||
+          tag === 'HEADER' || tag === 'FOOTER') break;
+      if (hasVisibleChild(node)) break;
+      try {
+        var r = node.getBoundingClientRect();
+        if (r.width > W.innerWidth * 0.98 && r.height > W.innerHeight * 0.5) break;
+      } catch (e) { /* 忽略 */ }
+      node.style.setProperty('display', 'none', 'important');
+      node = node.parentElement;
+    }
+  }
 
   function hideAdSlots() {
     var nodes;
@@ -506,12 +555,76 @@
         if (r.width * r.height > W.innerWidth * W.innerHeight * 0.6) continue;
       } catch (e) { /* 忽略 */ }
       el.style.setProperty('display', 'none', 'important');
+      collapseShell(el);
       n++;
     }
     return n;
   }
 
-  /* ================= 4. 页面杂物 ================= */
+  function findFeedCard(label) {
+    var node = label.parentElement;
+    var page = W.innerWidth * W.innerHeight;
+    var lr = null;
+    try { lr = label.getBoundingClientRect(); } catch (e) { /* 忽略 */ }
+    for (var i = 0; i < 8 && node && node !== D.body && node !== D.documentElement; i++) {
+      var tag = node.tagName;
+      var hit = tag === 'ARTICLE' || tag === 'LI' ||
+        (node.matches && node.matches(FEED_CARD_SELECTOR));
+      if (hit) {
+        try {
+          var r = node.getBoundingClientRect();
+          var area = r.width * r.height;
+          // 卡片尺寸别太大；带 h1 的正文页不碰；广告标签通常在卡片顶部
+          if (area > page * 0.01 && area < page * 0.55 &&
+              !node.querySelector('h1') &&
+              (!lr || lr.top - r.top < Math.min(120, r.height * 0.35))) {
+            return node;
+          }
+        } catch (e) { /* 忽略 */ }
+      }
+      node = node.parentElement;
+    }
+    return null;
+  }
+
+  function hideFeedAds() {
+    var nodes;
+    try {
+      nodes = D.querySelectorAll('span,em,i,b,strong,small,label,p,a,div[class*="tag"],div[class*="label"],div[class*="mark"],div[class*="badge"],div[class*="ad"]');
+    } catch (e) { return 0; }
+    var limit = Math.min(nodes.length, 4000);
+    var n = 0;
+    for (var i = 0; i < limit; i++) {
+      var el = nodes[i];
+      if (el.children && el.children.length) continue;
+      var t = '';
+      try { t = (el.textContent || '').replace(/\s+/g, ' ').trim(); } catch (e) { continue; }
+      if (!t || t.length > 12 || !FEED_LABEL_RE.test(t)) continue;
+      try { if (el.closest && el.closest('nav,footer')) continue; } catch (e) { /* 忽略 */ }
+      var card = findFeedCard(el);
+      if (!card) continue;
+      if (feedSeen) {
+        if (feedSeen.has(card)) continue;
+        feedSeen.add(card);
+      } else {
+        if (card.__fbFeed) continue;
+        card.__fbFeed = 1;
+      }
+      try {
+        if ((card.textContent || '').trim().length > 4000) continue;
+      } catch (e) { /* 忽略 */ }
+      card.style.setProperty('display', 'none', 'important');
+      n++;
+    }
+    return n;
+  }
+
+  function maybeHideFeedAds() {
+    var now = Date.now();
+    if (now - lastFeedScan < 800) return;
+    lastFeedScan = now;
+    hideFeedAds();
+  }
 
   function hideMatching(selectors) {
     var n = 0;
@@ -598,6 +711,7 @@
         hideMatching(COOKIE_SELECTORS);
         hideMatching(STICKY_AD_SELECTORS);
         hideAdSlots();
+        maybeHideFeedAds();
         // 只在自己拆掉遮罩时解锁；Cookie 横幅旁边常常还有正常弹窗要锁滚动
         if (a && !hasBlockingLayer()) unlockScroll();
       } catch (e) { /* 忽略 */ }
