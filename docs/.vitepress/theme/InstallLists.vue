@@ -18,20 +18,55 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
   canvas.height = Math.round(size * dpr)
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-  const trailLife = 0.18 + Math.random() * 0.05
+  const spriteSize = 10
+  const sprite = document.createElement('canvas')
+  sprite.width = Math.round(spriteSize * dpr)
+  sprite.height = Math.round(spriteSize * dpr)
+  const sctx = sprite.getContext('2d')
+
+  const trailLife = 0.2 + Math.random() * 0.06
   const spinDir = Math.random() < 0.5 ? 1 : -1
   let now = 0
   let frame = 0
   let rgb = [255, 255, 255]
   let solid = 'rgb(255,255,255)'
+  let spriteColor = ''
 
-  function refreshColor() {
+  function buildSprite() {
+    sctx.setTransform(1, 0, 0, 1, 0, 0)
+    sctx.clearRect(0, 0, sprite.width, sprite.height)
+    const scale = sprite.width / spriteSize
+    sctx.setTransform(scale, 0, 0, scale, 0, 0)
+    const half = spriteSize / 2
+
+    const glow = sctx.createRadialGradient(half, half, 0, half, half, 4.6)
+    glow.addColorStop(0, rgba(0.52))
+    glow.addColorStop(0.4, rgba(0.18))
+    glow.addColorStop(1, rgba(0))
+    sctx.fillStyle = glow
+    sctx.beginPath()
+    sctx.arc(half, half, 4.6, 0, TAU)
+    sctx.fill()
+
+    const core = sctx.createRadialGradient(half - 0.45, half - 0.45, 0, half, half, 1.5)
+    core.addColorStop(0, 'rgba(255,255,255,1)')
+    core.addColorStop(0.42, rgba(1))
+    core.addColorStop(1, rgba(0.35))
+    sctx.fillStyle = core
+    sctx.beginPath()
+    sctx.arc(half, half, 1.5, 0, TAU)
+    sctx.fill()
+  }
+
+  function refreshColor(force = false) {
     const raw = getComputedStyle(canvas).color || ''
+    if (raw === spriteColor && !force) return
     const m = raw.match(/[\d.]+/g)
-    if (m && m.length >= 3) {
-      rgb = [+m[0], +m[1], +m[2]]
-      solid = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`
-    }
+    if (!m || m.length < 3) return
+    rgb = [+m[0], +m[1], +m[2]]
+    solid = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`
+    spriteColor = raw
+    buildSprite()
   }
 
   const rgba = (a) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`
@@ -78,7 +113,7 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
   })
 
   function strokeArc(seg, u0, alpha) {
-    const steps = 14
+    const steps = 10
     ctx.globalAlpha = alpha
     ctx.beginPath()
     for (let i = 0; i <= steps; i++) {
@@ -103,9 +138,9 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
       strokeArc(p.next, 0, 0.2)
     }
     ctx.setLineDash([])
-    ctx.globalAlpha = 1
 
-    // 已经走过的弧形拖尾
+    // 弧形拖尾：每段只画一笔，电子本体用缓存贴图
+    ctx.strokeStyle = solid
     for (const p of particles) {
       const pts = p.trail
       for (let i = 1; i < pts.length; i++) {
@@ -118,33 +153,12 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
         ctx.beginPath()
         ctx.moveTo(a.x, a.y)
         ctx.lineTo(b.x, b.y)
-        ctx.strokeStyle = solid
-        ctx.globalAlpha = 0.66 * ease
-        ctx.lineWidth = 0.45 + 1.35 * fade
-        ctx.stroke()
-        ctx.globalAlpha = 0.14 * ease
-        ctx.lineWidth = 0.7 + 2.8 * fade
+        ctx.globalAlpha = 0.72 * ease
+        ctx.lineWidth = 0.55 + 1.65 * fade
         ctx.stroke()
       }
-
       ctx.globalAlpha = 1
-      const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 4.6)
-      glow.addColorStop(0, rgba(0.52))
-      glow.addColorStop(0.4, rgba(0.18))
-      glow.addColorStop(1, rgba(0))
-      ctx.fillStyle = glow
-      ctx.beginPath()
-      ctx.arc(p.x, p.y, 4.6, 0, TAU)
-      ctx.fill()
-
-      const core = ctx.createRadialGradient(p.x - 0.45, p.y - 0.45, 0, p.x, p.y, 1.5)
-      core.addColorStop(0, 'rgba(255,255,255,1)')
-      core.addColorStop(0.42, rgba(1))
-      core.addColorStop(1, rgba(0.35))
-      ctx.fillStyle = core
-      ctx.beginPath()
-      ctx.arc(p.x, p.y, 1.5, 0, TAU)
-      ctx.fill()
+      ctx.drawImage(sprite, p.x - spriteSize / 2, p.y - spriteSize / 2, spriteSize, spriteSize)
     }
     ctx.globalAlpha = 1
   }
@@ -182,21 +196,21 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
     draw()
   }
 
-  refreshColor()
+  refreshColor(true)
   draw()
-  return { step, draw }
+  return { canvas, step, draw, visible: true }
 }
 
 onMounted(() => {
   const fields = []
   if (neonCloud.value) {
     fields.push(createField(neonCloud.value, {
-      count: 10, minR: 2.4, maxR: 15.4, speedMin: 95, speedMax: 185,
+      count: 10, minR: 2.4, maxR: 15.4, speedMin: 55, speedMax: 110,
     }))
   }
   if (heliumCloud.value) {
     fields.push(createField(heliumCloud.value, {
-      count: 2, minR: 2.2, maxR: 15.2, speedMin: 105, speedMax: 195,
+      count: 2, minR: 2.2, maxR: 15.2, speedMin: 60, speedMax: 115,
     }))
   }
 
@@ -208,15 +222,66 @@ onMounted(() => {
   }
 
   let raf = 0
-  let last = performance.now()
+  let running = false
+  let last = 0
+  const anyActive = () => !document.hidden && fields.some((f) => f.visible !== false)
+
   const tick = (time) => {
+    if (!running) return
     const dt = Math.min(0.04, Math.max(0.001, (time - last) / 1000))
     last = time
-    for (const f of fields) f.step(dt)
+    let active = false
+    for (const f of fields) {
+      if (f.visible === false) continue
+      f.step(dt)
+      active = true
+    }
+    if (!active || document.hidden) {
+      running = false
+      raf = 0
+      return
+    }
     raf = requestAnimationFrame(tick)
   }
-  raf = requestAnimationFrame(tick)
-  stopClouds = () => cancelAnimationFrame(raf)
+
+  const start = () => {
+    if (running || !anyActive()) return
+    running = true
+    last = performance.now()
+    raf = requestAnimationFrame(tick)
+  }
+
+  const stop = () => {
+    running = false
+    if (raf) cancelAnimationFrame(raf)
+    raf = 0
+  }
+
+  let io = null
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const f = fields.find((x) => x.canvas === entry.target)
+        if (f) f.visible = entry.isIntersecting
+      }
+      if (anyActive()) start()
+      else stop()
+    }, { threshold: 0.01 })
+    for (const f of fields) io.observe(f.canvas)
+  }
+
+  const onVis = () => {
+    if (document.hidden) stop()
+    else start()
+  }
+  document.addEventListener('visibilitychange', onVis)
+  start()
+
+  stopClouds = () => {
+    stop()
+    document.removeEventListener('visibilitychange', onVis)
+    if (io) io.disconnect()
+  }
 })
 
 onBeforeUnmount(() => {
