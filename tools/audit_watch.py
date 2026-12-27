@@ -15,8 +15,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CHECK = ROOT / 'reports' / 'FusionBlock-Ads-CHECK.txt'
-PRODUCT = ROOT / 'FusionBlock-Ads.txt'
+CHECK = ROOT / 'reports' / 'FusionBlock-Ads-Neon-CHECK.txt'
+PRODUCT = ROOT / 'FusionBlock-Ads-Neon.txt'
 
 # 看着像“功能入口”的子域关键词，人工重点看
 SUSPECT = re.compile(
@@ -64,14 +64,31 @@ def rules_under(domain: str, rules: list[str]) -> list[str]:
     return hits
 
 
+def load_rules() -> list[str]:
+    """读出被拦截规则，并把 `*$to=a|b|...` 批量行展开成单域规则。"""
+    rules = []
+    for line in PRODUCT.read_text(encoding='utf-8').splitlines():
+        line = line.strip()
+        if not line or line.startswith('!') or line.startswith('@@'):
+            continue
+        if '*$to=' in line:
+            tail = line.split('$to=', 1)[1].split(',', 1)[0]
+            for host in tail.split('|'):
+                host = host.strip()
+                if host:
+                    rules.append('||%s^' % host)
+        elif line.startswith('||'):
+            rules.append(line)
+    return rules
+
+
 def main() -> int:
-    rules = [l for l in PRODUCT.read_text(encoding='utf-8').splitlines()
-             if l.startswith('||')]
+    rules = load_rules()
     prot = protected()
     gs = groups()
     print('# 「关注」组全量清单')
     print()
-    print('来源：reports/FusionBlock-Ads-CHECK.txt 的 watch 段 + FusionBlock-Ads.txt 的||规则。')
+    print('来源：reports/FusionBlock-Ads-Neon-CHECK.txt 的 watch 段 + FusionBlock-Ads-Neon.txt 的域名规则。')
     print('每组给出被拦的全部子域。「嫌疑」列是名字看起来像功能入口、需要人工确认的那些。')
     print()
     print('判定标准（按顺序）：')

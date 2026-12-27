@@ -441,7 +441,6 @@ fn finish(
     let kept: &[usize] = &result.kept;
 
     let report = render::render_optimize(&work, &result);
-    eprintln!("=== {}\n{}", name, report);
 
     let tc = std::time::Instant::now();
     let (merged_all, cstats) = cosmetic::merge_cosmetic(&work.cosmetic);
@@ -474,14 +473,18 @@ fn finish(
     }
 
     let stem = format!("FusionBlock-{}", name);
-    atomic_write(
-        &man.root.join("reports").join(format!("{}-REPORT.txt", stem)),
-        &(report + "\n"),
-    );
-
     let size = fs::metadata(&out_path).map(|m| m.len()).unwrap_or(0);
     let mb = size as f64 / 1048576.0;
     let rules = compress::effective_rule_count(&product);
+    let report_text = format!(
+        "{}\n\n== 产物\n   实际有效条目 {}（压缩后，与 latest.json 一致）\n",
+        report, rules
+    );
+    atomic_write(
+        &man.root.join("reports").join(format!("{}-REPORT.txt", stem)),
+        &report_text,
+    );
+    eprintln!("=== {}\n{}", name, report_text);
 
     let mut entry = serde_json::Map::new();
     entry.insert("name".into(), Value::String(name.to_string()));

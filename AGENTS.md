@@ -219,7 +219,7 @@ python3 -m pytest tests/ -q
 ```bash
 for i in 1 2 3 4 5 6 7 8; do
   d="img$i.126.net"
-  grep -qxF "||$d^" FusionBlock-Ads.txt && echo "$d 在列表" || echo "$d 不在"
+  grep -qxF "||$d^" FusionBlock-Ads-Neon.txt && echo "$d 在列表" || echo "$d 不在"
 done
 ```
 
@@ -274,7 +274,7 @@ exset = {r.domain for r in exc if r.kind is Kind.NET}                       # �
 
 ```bash
 cat latest.json                                  # 各包行数 / MB / 体检三类计数
-ls reports/ && head -30 reports/FusionBlock-Ads-REPORT.txt
+ls reports/ && head -30 reports/FusionBlock-Ads-Neon-REPORT.txt
 ```
 
 留下的只是**不会随构建变化的结论**：

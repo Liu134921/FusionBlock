@@ -21,7 +21,7 @@ def render_optimize(parsed: Parsed, result: OptResult) -> str:
     for k, v in result.stats.most_common():
         rep.append('   %-6s -%d' % (k, v))
     total = len(net)
-    rep.append('   合计删除 %d，保留 %d（%.1f%%）'
+    rep.append('   合计删除 %d，保留网络规则 %d（%.1f%%，压缩前）'
                % (total - len(result.kept), len(result.kept),
                   100.0 * len(result.kept) / max(1, total)))
     rep.append('')

@@ -56,6 +56,9 @@ def test_full_pipeline(tmp_path, capsys):
     counts = run_checks(man)
     assert counts['Ads']['severe'] == 0
     assert counts['Ads']['watch'] >= 1
+    report_text = (tmp_path / 'reports' / 'FusionBlock-Ads-REPORT.txt').read_text(encoding='utf-8')
+    assert '保留网络规则' in report_text
+    assert '实际有效条目 4（压缩后，与 latest.json 一致）' in report_text
     assert (tmp_path / 'reports' / 'FusionBlock-Ads-CHECK.txt').is_file()
 
     data = latest.write(man, counts)

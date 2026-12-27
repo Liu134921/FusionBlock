@@ -89,7 +89,7 @@ pub fn render_optimize(parsed: &Parsed, result: &OptResult) -> String {
     let total = net.len();
     let kept = result.kept.len();
     let pct = 100.0 * kept as f64 / total.max(1) as f64;
-    rep.push(format!("   合计删除 {}，保留 {}（{:.1}%）", total - kept, kept, pct));
+    rep.push(format!("   合计删除 {}，保留网络规则 {}（{:.1}%，压缩前）", total - kept, kept, pct));
     rep.push(String::new());
 
     rep.push("== 样例".to_string());

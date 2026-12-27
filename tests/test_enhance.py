@@ -208,7 +208,7 @@ def run_feed_hide(has_subscribe):
     var card = {
       tagName: 'ARTICLE',
       parentElement: body,
-      textContent: '广告 494857 条目 一键添加至 AdGuard',
+      textContent: '广告 条目 一键添加至 AdGuard',
       style: {setProperty: function (k, v) { if (k === 'display' && v === 'none') hidden = true; }},
       matches: function () { return true; },
       querySelector: function (sel) {

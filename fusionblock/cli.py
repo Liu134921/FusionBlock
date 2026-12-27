@@ -155,13 +155,17 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
         atomic_write(out_path, product)
 
         report_dir = man.root / 'reports'
+        actual_rules = latest_mod.count_rules(out_path)
         report_text = render_optimize(parsed, result)
+        report_text += ('\n\n== 产物\n   实际有效条目 %d（压缩后，与 latest.json 一致）'
+                        % actual_rules)
         atomic_write(report_dir / ('%s-REPORT.txt' % out_path.stem), report_text + '\n')
 
         if views is not None:
             views[name] = Parsed(net=list(result.kept), exc=out.exc,
                                  cosmetic=out.cosmetic, raw=out.raw)
         outcomes[name] = {
+            'rules': actual_rules,
             'net': len(result.kept),
             'exc': len(parsed.exc),
             'cosmetic': len(parsed.cosmetic),

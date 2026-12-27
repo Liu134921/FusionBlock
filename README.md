@@ -104,7 +104,7 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 https://fusionblock.gravlens.zh.kg/enhance.user.js
 ```
 
-打不开 github.io 就用代理地址：
+站点打不开就用代理地址：
 
 ```
 https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/docs/public/enhance.user.js

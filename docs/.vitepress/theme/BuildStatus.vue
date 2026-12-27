@@ -30,16 +30,16 @@ const check = computed(() => (data.value && data.value.check) || null)
     <div class="bs-files">
       <div v-for="(f, k) in data.files" :key="k" class="bs-file">
         <span class="bs-name">{{ NAMES[k] || k }}</span>
-        <span class="bs-rules">{{ f.rules.toLocaleString('en-US') }}<i> 条</i></span>
+        <span class="bs-rules">{{ f.rules.toLocaleString('en-US') }}<i> 条目</i></span>
         <span class="bs-mb">{{ f.mb }} MB</span>
       </div>
     </div>
     <div v-if="detailed && check" class="bs-check">
       <div v-for="(c, k) in check" :key="k" class="bs-check-item">
-        <span class="bs-check-name">{{ k }} 体检</span>
+        <span class="bs-check-name">{{ NAMES[k] || k }} 体检</span>
         <span class="bs-check-num severe">严重 {{ c.severe }}</span>
         <span class="bs-check-num">关注 {{ c.watch }}</span>
-        <span class="bs-check-num">功能域 {{ c.known_func }}</span>
+        <span class="bs-check-num">已知功能域 {{ c.known_func }}</span>
       </div>
     </div>
   </div>

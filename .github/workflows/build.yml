@@ -52,6 +52,9 @@ jobs:
       - name: Syntax check
         run: ./core/target/release/fbcore syntax FusionBlock-*.txt
 
+      - name: Refresh watch audit
+        run: python3 tools/audit_watch.py > reports/watch-audit.md
+
       - name: Commit
         run: |
           git config user.name 'Liu134921'

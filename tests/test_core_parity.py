@@ -37,13 +37,16 @@ def test_products_match(tmp_path):
     man = Manifest.from_dict(data, root=tmp_path)
     build_packages(man, ['Ads'], '2026.12.13.0000')
     py_text = (tmp_path / 'FusionBlock-Ads.txt').read_text(encoding='utf-8')
+    py_report = (tmp_path / 'reports' / 'FusionBlock-Ads-REPORT.txt').read_text(encoding='utf-8')
 
     subprocess.run([str(CORE), 'build', '--root', str(tmp_path),
                     '--manifest', str(tmp_path / 'tools' / 'manifest.json'),
                     '--stamp', '2026.12.13.0000', '--packages', 'Ads'],
                    check=True, stdout=subprocess.DEVNULL)
     rs_text = (tmp_path / 'FusionBlock-Ads.txt').read_text(encoding='utf-8')
+    rs_report = (tmp_path / 'reports' / 'FusionBlock-Ads-REPORT.txt').read_text(encoding='utf-8')
     assert rs_text == py_text
+    assert rs_report == py_report
 
     from fusionblock.latest import count_rules
     counted = subprocess.check_output(
