@@ -39,6 +39,7 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 | `fusionblock/check.py` | 关键服务体检，产出 `*-CHECK.txt`；加关键域名改这里的 `KEY` | 人 |
 | `fusionblock/latest.py` | 生成 `latest.json` 构建摘要 | 人 |
 | `fusionblock/cli.py` | `python3 -m fusionblock` 的命令入口与流水线编排 | 人 |
+| `fusionblock/build_cache.py` | 无变更快速跳过：比对 `.build-cache.json` 与 fetch 写入的输入摘要，一致且产物齐全就直接退出 | 人 |
 | `tools/data/whitelist.txt` | 手写通用例外（只有 `@@`），作为源并进产物的「例外规则」段 | 人 |
 | `tools/data/cn_protect.txt` | 经 DNS/HTTP 实证的国内服务保护例外 | 人，每条都要有证据 |
 | `tests/` | 回归测试：化简语义、格式归一、manifest 校验、体检判定、Lite 取舍、端到端流水线 | 人 |
@@ -89,6 +90,7 @@ python3 -m fusionblock manifest args Ads | paste -sd' ' -  # Ads 包吃哪些源
 - 构建：`cd core && cargo build --release`（release 开了 lto + panic=abort）。
 - 改化简或解析逻辑时**两边一起改**，然后验等价：同一 `--stamp` 各跑一遍，`cmp FusionBlock-*.txt`。`tests/test_core_parity.py` 用一个小仓库锁这件事，二进制不在就跳过。
 - `FB_TIMING=1` 打分段耗时到 stderr，正常构建别开。
+- **无变更跳过**：`all --no-fetch` 先比对 `.build-cache.json` 与 `lists/.input-digests.json`；输入、构建代码都没变且产物齐全就 0s 级退出，不重写文件。改过 `fusionblock/`、`core/`、manifest 或任一上游内容会自动回落完整构建。`.build-cache.json` 由构建自动更新并提交，别手改。
 
 ```bash
 python3 -m fusionblock all --no-fetch                    # 走 Rust

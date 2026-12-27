@@ -295,6 +295,11 @@ def cmd_all(args) -> int:
     except RuntimeError as e:
         print('[latest] %s' % e, file=sys.stderr)
         return 1 if set(names) == set(man.packages) else 0
+    if set(names) == set(man.packages) and not args.dry and not args.limit:
+        from .build_cache import save_state
+        save_state(man.root,
+                   json.loads((man.root / 'tools' / 'manifest.json').read_text(encoding='utf-8')),
+                   stamp)
     print('=== latest.json 已更新')
     return 0
 

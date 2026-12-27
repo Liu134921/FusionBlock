@@ -12,6 +12,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
@@ -28,6 +29,7 @@ USER_AGENT = ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
               '(KHTML, like Gecko) Chrome/120 Safari/537.36')
 GH_MIRROR = 'https://v4.gh-proxy.org/'
 CACHE_NAME = '.fetch-cache.json'
+DIGEST_NAME = '.input-digests.json'
 
 # 规则样行：命中任一前缀即可；纯域名单独判
 _RULE_HEADS = ('||', '@@', '##', '#@#', '#$#', '#?#', '#%#',
@@ -142,10 +144,15 @@ def fetch_one(src: Source, lists: Path, cache: dict,
 
         if status == 304:
             if dst.is_file():
-                ok, why = _validate(dst.read_bytes(), src)
+                local = dst.read_bytes()
+                ok, why = _validate(local, src)
                 if ok:
+                    entry = dict(cached)
+                    entry.update(url=url, size=len(local),
+                                 sha256=hashlib.sha256(local).hexdigest())
+                    cache[src.file] = entry
                     return FetchResult(src.name, src.file, src.group, 'cached',
-                                       dst.stat().st_size, 304, '304 未变化')
+                                       len(local), 304, '304 未变化')
                 last_detail = '304 但本地副本不合法：%s' % why
                 etag = last_modified = None   # 下一轮无条件重拉
                 continue
@@ -174,7 +181,8 @@ def fetch_one(src: Source, lists: Path, cache: dict,
         os.replace(tmp, dst)
         cache[src.file] = {'url': url, 'etag': headers.get('ETag'),
                            'last_modified': headers.get('Last-Modified'),
-                           'size': len(data)}
+                           'size': len(data),
+                           'sha256': hashlib.sha256(data).hexdigest()}
         return FetchResult(src.name, src.file, src.group, 'ok', len(data), status,
                            '%dB' % len(data))
 
@@ -207,7 +215,32 @@ def fetch_all(man: Manifest, jobs: int = 6, timeout: int = 120,
             results = [fut.result() for fut, _ in futures]
 
     _save_cache(lists, cache)
+    _write_digests(man, cache)
     return results
+
+
+def _write_digests(man: Manifest, cache: dict) -> None:
+    """把本次拉取的文件摘要落盘，构建阶段据此判断能否直接跳过。"""
+    lists = man.root / 'lists'
+    files = set()
+    for src in man.sources.values():
+        files.add(src.file)
+        if src.has_lite:
+            files.add(src.lite_file)
+    digests: dict[str, dict] = {}
+    for name in sorted(files):
+        path = lists / name
+        if not path.is_file():
+            continue
+        entry = cache.get(name) or {}
+        sha = entry.get('sha256') or hashlib.sha256(path.read_bytes()).hexdigest()
+        st = path.stat()
+        digests[name] = {'sha256': sha, 'size': st.st_size,
+                         'mtime_ns': st.st_mtime_ns}
+    tmp = lists / (DIGEST_NAME + '.part')
+    tmp.write_text(json.dumps(digests, ensure_ascii=False, indent=1, sort_keys=True),
+                   encoding='utf-8')
+    os.replace(tmp, lists / DIGEST_NAME)
 
 
 def missing_inputs(man: Manifest) -> list[str]:
