@@ -184,13 +184,13 @@
     },
     "privacy_protect": {
       "file": "tools/data/privacy_protect.txt",
-      "note": "Privacy 专用误伤保护例外，仅喂给 Privacy / Privacy-Helium"
+      "note": "Privacy 专用误伤保护例外，仅喂给 Privacy-Neon / Privacy-Helium"
     }
   },
   "packages": {
-    "Ads": {
+    "Ads-Neon": {
       "builder": "optimize",
-      "title": "FusionBlock Ads",
+      "title": "FusionBlock Ads Neon",
       "desc": "广告、开屏、贴片、追踪域",
       "sources": [
         "adguard_base",
@@ -213,9 +213,9 @@
       ],
       "check": true
     },
-    "Privacy": {
+    "Privacy-Neon": {
       "builder": "optimize",
-      "title": "FusionBlock Privacy",
+      "title": "FusionBlock Privacy Neon",
       "desc": "跨站追踪和统计上报",
       "sources": [
         "EasyPrivacy",
@@ -225,9 +225,9 @@
       ],
       "check": true
     },
-    "Phishing": {
+    "Phishing-Neon": {
       "builder": "optimize",
-      "title": "FusionBlock Phishing",
+      "title": "FusionBlock Phishing Neon",
       "desc": "钓鱼、仿冒和诈骗站点",
       "sources": [
         "Phishing",
@@ -236,9 +236,9 @@
       ],
       "check": true
     },
-    "Annoyance": {
+    "Annoyance-Neon": {
       "builder": "optimize",
-      "title": "FusionBlock Annoyance",
+      "title": "FusionBlock Annoyance Neon",
       "desc": "Cookie 横幅、弹窗、社交按钮",
       "sources": [
         "fanboy_annoyance",
@@ -258,7 +258,7 @@
     "Ads-Helium": {
       "builder": "helium",
       "title": "FusionBlock Ads Helium",
-      "desc": "Ads 的域名层轻量版，与 Ads 二选一",
+      "desc": "Ads 的域名层轻量版，与 Ads-Neon 二选一",
       "sources": [
         "adguard_base",
         "adguard_mobile",
@@ -283,7 +283,7 @@
     "Privacy-Helium": {
       "builder": "helium",
       "title": "FusionBlock Privacy Helium",
-      "desc": "Privacy 的域名层轻量版，与 Privacy 二选一",
+      "desc": "Privacy 的域名层轻量版，与 Privacy-Neon 二选一",
       "sources": [
         "EasyPrivacy",
         "ublock_privacy",
@@ -295,7 +295,7 @@
     "Phishing-Helium": {
       "builder": "helium",
       "title": "FusionBlock Phishing Helium",
-      "desc": "Phishing 的域名层轻量版，与 Phishing 二选一",
+      "desc": "Phishing 的域名层轻量版，与 Phishing-Neon 二选一",
       "sources": [
         "Phishing",
         "phishing_army",
@@ -306,7 +306,7 @@
     "Annoyance-Helium": {
       "builder": "helium",
       "title": "FusionBlock Annoyance Helium",
-      "desc": "Annoyance 的域名层轻量版，与 Annoyance 二选一",
+      "desc": "Annoyance 的域名层轻量版，与 Annoyance-Neon 二选一",
       "sources": [
         "fanboy_annoyance",
         "adguard_social",
@@ -339,7 +339,7 @@
     "onehosts_lite  1Hosts Lite 上游最后提交 2026-09-03；带 1144 个父域整域规则，会吞掉其他源约 19834 条子域规则（等于替项目做父域合并），已移出",
     "easylistchina  AdGuard Chinese 已包含 EasyList China，独立引入只多 3 个裸域、0 条独有元素隐藏/路径规则；已移出",
     "fanboy_cookie  Fanboy Annoyances 已包含 EasyList Cookie，独立引入只剩 43 条独有元素隐藏；已移出",
-    "hagezi_light  HaGeZi Light 与 hagezi_pro 的 lite_file (hagezi_pro_light.txt) 是同一份；在 Ads-Helium 造成重复计票，在 Ads 只多 210 个未覆盖域；已移出，保留 hagezi_pro",
+    "hagezi_light  HaGeZi Light 与 hagezi_pro 的 lite_file (hagezi_pro_light.txt) 是同一份；在 Ads-Helium 造成重复计票，在 Ads-Neon 只多 210 个未覆盖域；已移出，保留 hagezi_pro",
     "tiuxo_ads  与现有聚合列表完全重合（0 个独有域）；已移出",
     "disconnect_ads  与现有聚合列表完全重合（0 个独有域）；已移出",
     "disconnect_malvert  仅 5 个独有域，99.8% 被现有源覆盖；已移出"

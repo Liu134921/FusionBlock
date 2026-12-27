@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Helium：Normal 每一份列表都配一份对应的轻量版。
+"""Helium：Neon 每一份列表都配一份对应的轻量版。
 
-Helium 不是「四份合一」，也不是「Normal 减去 Helium」的差集——Ads 有 Ads 的 Helium，
-Privacy 有 Privacy 的 Helium，各份独立，和同名的 Normal 二选一、不叠加。
+Helium 不是「四份合一」，也不是「Neon 减去 Helium」的差集——Ads 有 Ads 的 Helium，
+Privacy 有 Privacy 的 Helium，各份独立，和同名的 Neon 二选一、不叠加。
 
 三条写死的取舍（对所有 Helium 包一致）：
 

@@ -209,7 +209,8 @@ fn main() {
     let hand: HashSet<String> = man.inputs.values().cloned().collect();
     let ads_files: HashSet<String> = man
         .packages
-        .get("Ads")
+        .get("Ads-Neon")
+        .or_else(|| man.packages.get("Ads"))
         .map(|p| {
             p.sources
                 .iter()
@@ -219,9 +220,15 @@ fn main() {
         })
         .unwrap_or_default();
 
+    let family = |name: &str| -> String {
+        name.strip_suffix("-Helium")
+            .or_else(|| name.strip_suffix("-Neon"))
+            .unwrap_or(name)
+            .to_string()
+    };
     let mut bases: Vec<String> = Vec::new();
     for name in man.packages.keys() {
-        let base = name.strip_suffix("-Helium").unwrap_or(name).to_string();
+        let base = family(name);
         if !bases.contains(&base) {
             bases.push(base);
         }
@@ -234,11 +241,19 @@ fn main() {
 
     for base in bases.iter() {
         let t_base = std::time::Instant::now();
-        let normal = man.packages.get(base);
+        let neon_key = format!("{}-Neon", base);
+        let normal_name = if man.packages.contains_key(&neon_key) {
+            neon_key
+        } else {
+            base.clone()
+        };
+        let normal = man.packages.get(&normal_name);
         let helium_name = format!("{}-Helium", base);
         let he_pkg = man.packages.get(&helium_name);
         if let Some(list) = &only {
-            let has_n = normal.map(|_| list.iter().any(|x| x == base)).unwrap_or(false);
+            let has_n = normal
+                .map(|_| list.iter().any(|x| x == &normal_name))
+                .unwrap_or(false);
             let has_h = he_pkg
                 .map(|_| list.iter().any(|x| x == &helium_name))
                 .unwrap_or(false);
@@ -259,7 +274,10 @@ fn main() {
         };
 
         let w_norm = normal.is_some()
-            && only.as_ref().map(|l| l.iter().any(|x| x == base)).unwrap_or(true);
+            && only
+                .as_ref()
+                .map(|l| l.iter().any(|x| x == &normal_name))
+                .unwrap_or(true);
         let w_helium = he_pkg.is_some()
             && only
                 .as_ref()
@@ -269,7 +287,7 @@ fn main() {
             continue;
         }
 
-        // 缺输入检查：Normal 要全量文件，Helium 要上游精简变体（没有变体的源仍用全量）
+        // 缺输入检查：Neon 要全量文件，Helium 要上游精简变体（没有变体的源仍用全量）
         let mut absent = false;
         for s in srcs.iter() {
             for lite in [false, true] {
@@ -366,7 +384,7 @@ fn main() {
 
         if let Some(pkg) = normal {
             if w_norm {
-                finish(&man, base, pkg, parsed_norm.unwrap(), &stamp, &mut summary);
+                finish(&man, &normal_name, pkg, parsed_norm.unwrap(), &stamp, &mut summary);
             }
         }
         if timing {

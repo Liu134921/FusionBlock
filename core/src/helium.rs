@@ -1,4 +1,4 @@
-//! Helium：同名 Normal 各配一份轻量版。只留纯域名层，Ads 额外按跨源共识筛。
+//! Helium：同名 Neon 各配一份轻量版。只留纯域名层，Ads 额外按跨源共识筛。
 
 use crate::rules::{Kind, Parsed, Rule};
 use std::collections::HashSet;

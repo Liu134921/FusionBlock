@@ -87,10 +87,15 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
     outcomes: dict[str, dict] = {}
     errors: list[str] = []
 
-    # 同名 Helium 紧跟在 Normal 后面构建：解析结果能直接复用，不用把同一批上游再读一遍
+    # 同名 Helium 紧跟在 Neon 后面构建：解析结果能直接复用，不用把同一批上游再读一遍
+    def family(n: str) -> str:
+        for suffix in ('-Neon', '-Helium'):
+            if n.endswith(suffix):
+                return n[:-len(suffix)]
+        return n
+
     def order(n: str) -> tuple[str, bool]:
-        helium = n.endswith('-Helium')
-        return (n[:-7] if helium else n, helium)
+        return (family(n), n.endswith('-Helium'))
 
     names = sorted(names, key=order)
     cache_key: tuple | None = None
@@ -111,7 +116,7 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
             cache_key = key
         parsed = cache
         if pkg.builder == 'helium':
-            base = name[:-len('-Helium')] if name.endswith('-Helium') else name
+            base = family(name)
             ad_sources = None
             if base == 'Ads':
                 # 按这个 Helium 包自己的输入算共识；Helium 吃的是上游精简变体，

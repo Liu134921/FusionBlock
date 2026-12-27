@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Helium 的取舍逻辑：每份 Normal 各有一份对应的 Helium，只留域名层。"""
+"""Helium 的取舍逻辑：每份 Neon 各有一份对应的 Helium，只留域名层。"""
 from fusionblock.helium import _is_adword_domain, build_helium
 from fusionblock.rules import Kind, Parsed, Rule
 

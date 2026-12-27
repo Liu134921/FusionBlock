@@ -11,7 +11,8 @@ const props = defineProps({
 const data = ref(latestSnapshot)
 
 const NAMES = {
-  Ads: '广告', Privacy: '隐私', Phishing: '钓鱼', Annoyance: '骚扰',
+  'Ads-Neon': '广告 Neon', 'Privacy-Neon': '隐私 Neon',
+  'Phishing-Neon': '钓鱼 Neon', 'Annoyance-Neon': '骚扰 Neon',
   'Ads-Helium': '广告 Helium', 'Privacy-Helium': '隐私 Helium',
   'Phishing-Helium': '钓鱼 Helium', 'Annoyance-Helium': '骚扰 Helium'
 }

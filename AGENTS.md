@@ -34,7 +34,7 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 | `fusionblock/rules.py` | 规则文本 -> `Rule` 的唯一解析入口；optimize / 体检共用 | 人 |
 | `fusionblock/optimize.py` | 合并 / 去重 / 等价化简（纯函数，不碰文件） | 人 |
 | `fusionblock/compress.py` | 产物压缩：纯域名网络/例外打包成 `*$to=` / `@@*$to=`（Rust 对应 `core/src/compress.rs`） | 人 |
-| `fusionblock/helium.py` | Helium 包（每份 Normal 各一个 `-Helium`）：只域名层；Ads-Helium 按跨源共识过滤，其余只砍非域名层，Annoyance-Helium 留通用元素隐藏，例外全留 | 人 |
+| `fusionblock/helium.py` | Helium 包（每份 Neon 各一个 `-Helium`）：只域名层；Ads-Helium 按跨源共识过滤，其余只砍非域名层，Annoyance-Helium 留通用元素隐藏，例外全留 | 人 |
 | `fusionblock/report.py` | 优化报告渲染 | 人 |
 | `fusionblock/output.py` | 产物与报告格式、原子写 | 人 |
 | `fusionblock/check.py` | 关键服务体检，产出 `*-CHECK.txt`；会先把 `*$to=` 压缩行展开再查；加关键域名改这里的 `KEY` | 人 |
@@ -61,7 +61,7 @@ python3 -m fusionblock fetch
                             每条源独立校验（HTTP/体积/非 HTML/规则样行），缺源即中止
    ↓
 python3 -m fusionblock all --no-fetch
-   ├─ build              ── 八个包（四份 Normal + 各自对应的 -Helium）+ reports/*-REPORT.txt，
+   ├─ build              ── 八个包（四份 Neon + 各自对应的 -Helium）+ reports/*-REPORT.txt，
    │                        全部由 manifest 的 packages 驱动；`builder: helium` 走 fusionblock/helium.py
    │                        手写例外（whitelist + cn_protect）作为源并进「例外规则」段；
    │                        各上游自带的 @@ 同样归到那一段，不另出独立白名单订阅

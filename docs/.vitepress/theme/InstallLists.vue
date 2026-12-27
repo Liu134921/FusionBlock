@@ -1,5 +1,5 @@
 <script setup>
-import { ADBLOCK, ITEMS, HELIUM, SCRIPT, subscribeUrl, useCopy, useLive } from './links'
+import { ADBLOCK, NEON, HELIUM, SCRIPT, subscribeUrl, useCopy, useLive } from './links'
 
 const { meta } = useLive()
 const { copied, copy } = useCopy()
@@ -12,10 +12,10 @@ function urlParts(url) {
 
 <template>
   <div class="il-wrap">
-    <section class="il" aria-label="Normal 四份">
+    <section class="il" aria-label="Neon 四份">
       <header class="il-group">
-        <span class="il-group-name">Normal</span>
-        <span class="il-group-sub">全量</span>
+        <span class="il-group-name">Neon</span>
+        <span class="il-group-sub">完整版</span>
       </header>
 
       <article
@@ -26,23 +26,23 @@ function urlParts(url) {
       >
         <header class="il-head">
           <span class="il-dot" aria-hidden="true"></span>
-          <span class="il-name">{{ ITEMS[id].name }}</span>
-          <span class="il-tag">{{ ITEMS[id].tag }}</span>
-          <span v-if="meta(ITEMS[id])" class="il-meta">{{ meta(ITEMS[id]) }}</span>
+          <span class="il-name">{{ NEON[id].name }}</span>
+          <span class="il-tag">{{ NEON[id].tag }}</span>
+          <span v-if="meta(NEON[id])" class="il-meta">{{ meta(NEON[id]) }}</span>
         </header>
 
         <div class="il-url">
-          <code class="il-url-text"><template v-for="(part, i) in urlParts(ITEMS[id].url)" :key="i">{{ part }}<wbr></template></code>
+          <code class="il-url-text"><template v-for="(part, i) in urlParts(NEON[id].url)" :key="i">{{ part }}<wbr></template></code>
           <button
             type="button"
             class="il-copy"
-            :class="{ done: copied === ITEMS[id].url }"
-            :aria-label="'复制 ' + ITEMS[id].name + ' 地址'"
-            @click="copy(ITEMS[id].url)"
-          >{{ copied === ITEMS[id].url ? '已复制' : '复制' }}</button>
+            :class="{ done: copied === NEON[id].url }"
+            :aria-label="'复制 ' + NEON[id].name + ' 地址'"
+            @click="copy(NEON[id].url)"
+          >{{ copied === NEON[id].url ? '已复制' : '复制' }}</button>
         </div>
 
-        <a class="il-add" :href="subscribeUrl(ITEMS[id])">
+        <a class="il-add" :href="subscribeUrl(NEON[id])">
           一键添加至 AdGuard <span aria-hidden="true">↗</span>
         </a>
       </article>

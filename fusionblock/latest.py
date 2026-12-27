@@ -42,7 +42,8 @@ def collect(man: Manifest,
         raise RuntimeError('latest.json: 缺产物 %s —— 先跑 python3 -m fusionblock build'
                            % ' '.join(missing))
 
-    primary = 'Ads' if 'Ads' in products else next(iter(products))
+    primary = ('Ads-Neon' if 'Ads-Neon' in products else
+               'Ads' if 'Ads' in products else next(iter(products)))
     data: dict = {'version': stamp_of(products[primary]), 'files': {}, 'check': {}}
     for name, path in products.items():
         data['files'][name] = {'rules': count_rules(path),

@@ -7,40 +7,40 @@
 
 ## 简介
 
-四份：广告、隐私、钓鱼、骚扰。每份配一个 Helium（轻量、稳定）。
+四份：广告、隐私、钓鱼、骚扰。每份分 Neon（完整版）和 Helium（轻量、稳定）。
 
 ## 内容
 
-拦广告、追踪、钓鱼和页面骚扰元素。只提供 **AdGuard / Adblock 语法**，分 Normal 和 Helium 两档。
+拦广告、追踪、钓鱼和页面骚扰元素。只提供 **AdGuard / Adblock 语法**，分 Neon 和 Helium 两档。
 
 ## 安装
 
 详情见文档站的[安装](https://fusionblock.gravlens.zh.kg/install.html)页。
 
-### Normal
+### Neon
 
-#### 广告拦截
-
-```
-https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Ads.txt
-```
-
-#### 隐私追踪
+#### 广告 Neon
 
 ```
-https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Privacy.txt
+https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Ads-Neon.txt
 ```
 
-#### 钓鱼站点
+#### 隐私 Neon
 
 ```
-https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Phishing.txt
+https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Privacy-Neon.txt
 ```
 
-#### 页面骚扰元素
+#### 钓鱼 Neon
 
 ```
-https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Annoyance.txt
+https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Phishing-Neon.txt
+```
+
+#### 骚扰 Neon
+
+```
+https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Annoyance-Neon.txt
 ```
 
 ### Helium

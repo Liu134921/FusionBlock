@@ -5,12 +5,12 @@ import { latestSnapshot } from './useLatest'
    规模在构建时从 latest.json 内联，静态值只做兜底。 */
 const RAW = 'https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/'
 
-export const ITEMS = {
+export const NEON = {
   Ads: {
     name: '广告',
-    label: 'FusionBlock Ads',
-    url: RAW + 'FusionBlock-Ads.txt',
-    key: 'Ads',
+    label: 'FusionBlock Ads Neon',
+    url: RAW + 'FusionBlock-Ads-Neon.txt',
+    key: 'Ads-Neon',
     tag: '必装',
     role: '广告拦截主列表',
     best: '全平台',
@@ -18,9 +18,9 @@ export const ITEMS = {
   },
   Privacy: {
     name: '隐私',
-    label: 'FusionBlock Privacy',
-    url: RAW + 'FusionBlock-Privacy.txt',
-    key: 'Privacy',
+    label: 'FusionBlock Privacy Neon',
+    url: RAW + 'FusionBlock-Privacy-Neon.txt',
+    key: 'Privacy-Neon',
     tag: '建议',
     role: '隐私与追踪',
     best: '跨站追踪明显',
@@ -28,9 +28,9 @@ export const ITEMS = {
   },
   Phishing: {
     name: '钓鱼',
-    label: 'FusionBlock Phishing',
-    url: RAW + 'FusionBlock-Phishing.txt',
-    key: 'Phishing',
+    label: 'FusionBlock Phishing Neon',
+    url: RAW + 'FusionBlock-Phishing-Neon.txt',
+    key: 'Phishing-Neon',
     tag: '建议',
     role: '钓鱼与仿冒',
     best: '有仿冒风险',
@@ -38,9 +38,9 @@ export const ITEMS = {
   },
   Annoyance: {
     name: '骚扰',
-    label: 'FusionBlock Annoyance',
-    url: RAW + 'FusionBlock-Annoyance.txt',
-    key: 'Annoyance',
+    label: 'FusionBlock Annoyance Neon',
+    url: RAW + 'FusionBlock-Annoyance-Neon.txt',
+    key: 'Annoyance-Neon',
     tag: '可选',
     role: '页面骚扰元素',
     best: '桌面端为主',
@@ -48,9 +48,9 @@ export const ITEMS = {
   }
 }
 
-/* Helium：每份 Normal 列表各配一份对应的轻量版。同一份的 Normal 与 Helium 二选一、
-   不叠加——Normal 已经包含它的 Helium 的全部内容，混装只是同一个域拦两遍。
-   安装页上 Normal 四张卡和 Helium 四张卡中间隔开一段空白。 */
+/* Helium：每份 Neon 列表各配一份对应的轻量版。同一份的 Neon 与 Helium 二选一、
+   不叠加——Neon 已经包含它的 Helium 的全部内容，混装只是同一个域拦两遍。
+   安装页上 Neon 四张卡和 Helium 四张卡中间隔开一段空白。 */
 export const HELIUM = {
   Ads: {
     name: '广告 Helium',
@@ -58,7 +58,7 @@ export const HELIUM = {
     url: RAW + 'FusionBlock-Ads-Helium.txt',
     key: 'Ads-Helium',
     tag: '轻量',
-    note: '只留域名层，与广告二选一。'
+    note: '只留域名层，与广告 Neon 二选一。'
   },
   Privacy: {
     name: '隐私 Helium',
@@ -66,7 +66,7 @@ export const HELIUM = {
     url: RAW + 'FusionBlock-Privacy-Helium.txt',
     key: 'Privacy-Helium',
     tag: '轻量',
-    note: '只留域名层，与隐私二选一。'
+    note: '只留域名层，与隐私 Neon 二选一。'
   },
   Phishing: {
     name: '钓鱼 Helium',
@@ -74,7 +74,7 @@ export const HELIUM = {
     url: RAW + 'FusionBlock-Phishing-Helium.txt',
     key: 'Phishing-Helium',
     tag: '轻量',
-    note: '只留域名层，与钓鱼二选一。'
+    note: '只留域名层，与钓鱼 Neon 二选一。'
   },
   Annoyance: {
     name: '骚扰 Helium',
@@ -82,7 +82,7 @@ export const HELIUM = {
     url: RAW + 'FusionBlock-Annoyance-Helium.txt',
     key: 'Annoyance-Helium',
     tag: '轻量',
-    note: '留域名层和通用元素隐藏，与骚扰二选一。'
+    note: '留域名层和通用元素隐藏，与骚扰 Neon 二选一。'
   }
 }
 
