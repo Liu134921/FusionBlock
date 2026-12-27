@@ -1,5 +1,5 @@
 <script setup>
-import { ADBLOCK, ITEMS, LITE, SCRIPT, subscribeUrl, useCopy, useLive } from './links'
+import { ADBLOCK, ITEMS, HELIUM, SCRIPT, subscribeUrl, useCopy, useLive } from './links'
 
 const { meta } = useLive()
 const { copied, copy } = useCopy()
@@ -48,40 +48,40 @@ function urlParts(url) {
       </article>
     </section>
 
-    <section class="il il-lite-group" aria-label="Lite 四份">
+    <section class="il il-helium-group" aria-label="Helium 四份">
       <header class="il-group">
-        <span class="il-group-name">Lite</span>
-        <span class="il-group-sub">精简版</span>
+        <span class="il-group-name">Helium</span>
+        <span class="il-group-sub">轻量稳定</span>
       </header>
 
       <article
         v-for="id in ADBLOCK"
         :key="'l-' + id"
-        class="il-item il-lite"
+        class="il-item il-helium"
         :class="'il-' + id.toLowerCase()"
       >
         <header class="il-head">
           <span class="il-dot" aria-hidden="true"></span>
-          <span class="il-name">{{ LITE[id].name }}</span>
-          <span class="il-tag">{{ LITE[id].tag }}</span>
-          <span v-if="meta(LITE[id])" class="il-meta">{{ meta(LITE[id]) }}</span>
+          <span class="il-name">{{ HELIUM[id].name }}</span>
+          <span class="il-tag">{{ HELIUM[id].tag }}</span>
+          <span v-if="meta(HELIUM[id])" class="il-meta">{{ meta(HELIUM[id]) }}</span>
         </header>
 
         <div class="il-url">
-          <code class="il-url-text"><template v-for="(part, i) in urlParts(LITE[id].url)" :key="i">{{ part }}<wbr></template></code>
+          <code class="il-url-text"><template v-for="(part, i) in urlParts(HELIUM[id].url)" :key="i">{{ part }}<wbr></template></code>
           <button
             type="button"
             class="il-copy"
-            :class="{ done: copied === LITE[id].url }"
-            :aria-label="'复制 ' + LITE[id].label + ' 地址'"
-            @click="copy(LITE[id].url)"
-          >{{ copied === LITE[id].url ? '已复制' : '复制' }}</button>
+            :class="{ done: copied === HELIUM[id].url }"
+            :aria-label="'复制 ' + HELIUM[id].label + ' 地址'"
+            @click="copy(HELIUM[id].url)"
+          >{{ copied === HELIUM[id].url ? '已复制' : '复制' }}</button>
         </div>
 
-        <a class="il-add" :href="subscribeUrl(LITE[id])">
+        <a class="il-add" :href="subscribeUrl(HELIUM[id])">
           一键添加至 AdGuard <span aria-hidden="true">↗</span>
         </a>
-        <p class="il-note">{{ LITE[id].note }}</p>
+        <p class="il-note">{{ HELIUM[id].note }}</p>
       </article>
     </section>
 

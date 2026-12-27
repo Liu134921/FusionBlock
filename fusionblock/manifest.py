@@ -18,7 +18,7 @@ MANIFEST_PATH = ROOT / 'tools' / 'manifest.json'
 LISTS = ROOT / 'lists'
 RAW_PREFIX = 'https://raw.githubusercontent.com/'
 
-KNOWN_BUILDERS = {'optimize', 'lite'}
+KNOWN_BUILDERS = {'optimize', 'helium'}
 # manifest 里禁止出现的控制字符：它们会被 TSV 兼容层和 shell 消费方截断
 _BAD_CHARS = ('\t', '\n', '\r')
 
@@ -36,8 +36,8 @@ class Source:
     required: bool = True
     min_bytes: int = 1000
     note: str = ''
-    # 上游自己的精简版（如 OISD Small、HaGeZi Light、AdGuard DNS filter）。
-    # 有就填，Lite 包优先吃它，没有就退回全量版再自己裁。
+    # 上游自己的精简变体（如 OISD Small、HaGeZi Light、AdGuard DNS filter）。
+    # 有就填，Helium 包优先吃它，没有就退回全量版再自己裁。
     lite_url: str = ''
     lite_file: str = ''
 
@@ -94,11 +94,11 @@ class Manifest:
         return self.root / self.out_name(pkg)
 
     def resolve(self, ref: str, for_pkg: str = '') -> Path:
-        """源名 / 输入名 -> 实际文件路径。Lite 包优先用上游的 lite 变体。"""
+        """源名 / 输入名 -> 实际文件路径。Helium 包优先用上游的精简变体。"""
         if ref in self.sources:
             src = self.sources[ref]
-            lite = for_pkg in self.packages and self.packages[for_pkg].builder == 'lite'
-            if lite and src.has_lite:
+            use_lite_variant = for_pkg in self.packages and self.packages[for_pkg].builder == 'helium'
+            if use_lite_variant and src.has_lite:
                 return self.root / 'lists' / src.lite_file
             return self.root / 'lists' / src.file
         if ref in self.inputs:

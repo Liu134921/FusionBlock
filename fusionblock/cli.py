@@ -20,7 +20,7 @@ from pathlib import Path
 from . import check as check_mod
 from . import latest as latest_mod
 from .cosmetic import merge_cosmetic
-from .lite import build_lite
+from .helium import build_helium
 from .fetch import run_fetch
 from .manifest import Manifest, ManifestError
 from .optimize import optimize
@@ -87,10 +87,10 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
     outcomes: dict[str, dict] = {}
     errors: list[str] = []
 
-    # 同名 Lite 紧跟在 Normal 后面构建：解析结果能直接复用，不用把同一批上游再读一遍
+    # 同名 Helium 紧跟在 Normal 后面构建：解析结果能直接复用，不用把同一批上游再读一遍
     def order(n: str) -> tuple[str, bool]:
-        lite = n.endswith('-Lite')
-        return (n[:-5] if lite else n, lite)
+        helium = n.endswith('-Helium')
+        return (n[:-7] if helium else n, helium)
 
     names = sorted(names, key=order)
     cache_key: tuple | None = None
@@ -110,18 +110,18 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
             cache = parse_files(paths, limit=limit)
             cache_key = key
         parsed = cache
-        if pkg.builder == 'lite':
-            base = name[:-len('-Lite')] if name.endswith('-Lite') else name
+        if pkg.builder == 'helium':
+            base = name[:-len('-Helium')] if name.endswith('-Helium') else name
             ad_sources = None
             if base == 'Ads':
-                # 按这个 Lite 包自己的输入算共识；Lite 吃的是上游 lite 变体，
+                # 按这个 Helium 包自己的输入算共识；Helium 吃的是上游精简变体，
                 # 拿 Ads 全量源的文件名去对会一个都对不上
                 hand = {i.file for i in man.inputs.values()}
                 ad_sources = frozenset(p.name for p in paths) - hand
-            parsed, lstats = build_lite(parsed, ad_sources,
+            parsed, lstats = build_helium(parsed, ad_sources,
                                         generic_cosmetic=(base == 'Annoyance'))
             print('=== %s' % name)
-            print('== Lite 抽取')
+            print('== Helium 抽取')
             print('   核心域名 %d（专用源 %d / 跨源共识 %d / 广告词命中 %d / 祖先覆盖 -%d）'
                   % (lstats['域名'], lstats['专用源域名'], lstats['跨源共识'],
                      lstats['广告词域'], lstats['祖先覆盖']))
@@ -138,7 +138,7 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
         if cstats['saved']:
             print('    元素隐藏归并：%d 组，%d -> %d 条（省 %d）'
                   % (cstats['merged_groups'], cstats['in'], cstats['out'], cstats['saved']))
-        # 解析结果可能被相邻的 Lite 复用，别就地改，另拼一份给输出用
+        # 解析结果可能被相邻的 Helium 复用，别就地改，另拼一份给输出用
         out = Parsed(net=parsed.net, exc=parsed.exc, cosmetic=merged,
                      domain_sources=parsed.domain_sources, raw=parsed.raw,
                      stats=parsed.stats)

@@ -7,11 +7,11 @@
 
 ## 简介
 
-四份：广告、隐私、钓鱼、骚扰。每份配一个 Lite。
+四份：广告、隐私、钓鱼、骚扰。每份配一个 Helium（轻量、稳定）。
 
 ## 内容
 
-拦广告、追踪、钓鱼和页面骚扰元素。只提供 **AdGuard / Adblock 语法**，分 Normal 和 Lite 两档。
+拦广告、追踪、钓鱼和页面骚扰元素。只提供 **AdGuard / Adblock 语法**，分 Normal 和 Helium 两档。
 
 ## 安装
 
@@ -43,30 +43,30 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Annoyance.txt
 ```
 
-### Lite
+### Helium
 
-#### 广告 Lite
-
-```
-https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Ads-Lite.txt
-```
-
-#### 隐私 Lite
+#### 广告 Helium
 
 ```
-https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Privacy-Lite.txt
+https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Ads-Helium.txt
 ```
 
-#### 钓鱼 Lite
+#### 隐私 Helium
 
 ```
-https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Phishing-Lite.txt
+https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Privacy-Helium.txt
 ```
 
-#### 骚扰 Lite
+#### 钓鱼 Helium
 
 ```
-https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Annoyance-Lite.txt
+https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Phishing-Helium.txt
+```
+
+#### 骚扰 Helium
+
+```
+https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Annoyance-Helium.txt
 ```
 
 ## 更新
@@ -81,7 +81,7 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 * [EasyList](https://easylist.to/) — 国际主规则
 * [EasyPrivacy](https://easylist.to/) — 隐私与追踪
 * [ShadowWhisperer Tracking List](https://github.com/ShadowWhisperer/BlockLists) — 统计、诊断、位置与公网 IP 探测域
-* [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists) — Multi PRO（Lite 用 Light）
+* [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists) — Multi PRO（Helium 用 Light）
 * [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)
 * [xinggsf/Adblock-Plus-Rule](https://github.com/xinggsf/Adblock-Plus-Rule) — 乘风规则
 * [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) — AWAvenue 秋风广告规则，国内 App 开屏与 SDK 广告

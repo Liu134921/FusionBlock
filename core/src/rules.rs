@@ -41,7 +41,7 @@ pub struct Parsed {
     pub exc: Vec<Rule>,
     pub cosmetic: Vec<String>,
     pub raw: Vec<std::rc::Rc<str>>,
-    /// 域名 -> 声明过它的源编号位图（去重前统计，给 Lite 的跨源共识用）。
+    /// 域名 -> 声明过它的源编号位图（去重前统计，给 Helium 的跨源共识用）。
     /// 用 u64 位图而不是 HashSet：50 万个域名，每个都建一个 HashSet 就是 50 万次分配。
     pub domain_sources: HashMap<String, u64>,
     /// 源编号 -> 源文件名。52 万条规则共用一个编号，不再每条存一份文件名
@@ -669,7 +669,7 @@ impl Parser {
             }
         }
 
-        // 纯域名行：跨源重复也要记来源，Lite 的跨源共识就靠这里
+        // 纯域名行：跨源重复也要记来源，Helium 的跨源共识就靠这里
         if l.starts_with("||") && l.ends_with('^') && l.len() >= 3 {
             *self
                 .parsed

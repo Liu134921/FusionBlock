@@ -1,4 +1,4 @@
-//! Lite：同名 Normal 各配一份精简版。只留纯域名层，Ads 额外按跨源共识筛。
+//! Helium：同名 Normal 各配一份轻量版。只留纯域名层，Ads 额外按跨源共识筛。
 
 use crate::rules::{Kind, Parsed, Rule};
 use std::collections::HashSet;
@@ -17,7 +17,7 @@ fn is_adword(domain: &str) -> bool {
         .any(|l| AD_LABELS.contains(l))
 }
 
-pub struct LiteStats {
+pub struct HeliumStats {
     pub core: usize,
     pub dedicated: usize,
     pub consensus: usize,
@@ -31,12 +31,12 @@ fn plain(mods: &[String]) -> bool {
     mods.iter().all(|m| m == "all")
 }
 
-pub fn build_lite(
+pub fn build_helium(
     parsed: &Parsed,
     ad_sources: Option<&HashSet<String>>,
     generic_cosmetic: bool,
-) -> (Parsed, LiteStats) {
-    let mut st = LiteStats {
+) -> (Parsed, HeliumStats) {
+    let mut st = HeliumStats {
         core: 0,
         dedicated: 0,
         consensus: 0,

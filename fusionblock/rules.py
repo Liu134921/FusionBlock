@@ -279,7 +279,7 @@ class Parsed:
     net: list[Rule] = field(default_factory=list)
     exc: list[Rule] = field(default_factory=list)
     cosmetic: list[str] = field(default_factory=list)
-    # 域名 -> 声明过它的源文件名集合（去重前统计，给 Lite 的跨源共识用）
+    # 域名 -> 声明过它的源文件名集合（去重前统计，给 Helium 的跨源共识用）
     domain_sources: dict[str, set[str]] = field(default_factory=dict)
     raw: list[str] = field(default_factory=list)
     stats: collections.Counter = field(default_factory=collections.Counter)
@@ -441,7 +441,7 @@ class Parser:
                 else:
                     return False
 
-        # 纯域名行：跨源重复也要记来源，Lite 的跨源共识就靠这里
+        # 纯域名行：跨源重复也要记来源，Helium 的跨源共识就靠这里
         if l.startswith('||') and l.endswith('^'):
             self.parsed.domain_sources.setdefault(l[2:-1], set()).add(source)
 

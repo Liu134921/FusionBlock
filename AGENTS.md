@@ -34,7 +34,7 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 | `fusionblock/rules.py` | 规则文本 -> `Rule` 的唯一解析入口；optimize / 体检共用 | 人 |
 | `fusionblock/optimize.py` | 合并 / 去重 / 等价化简（纯函数，不碰文件） | 人 |
 | `fusionblock/compress.py` | 产物压缩：纯域名网络/例外打包成 `*$to=` / `@@*$to=`（Rust 对应 `core/src/compress.rs`） | 人 |
-| `fusionblock/lite.py` | Lite 包（每份 Normal 各一个 `-Lite`）：只域名层；Ads-Lite 按跨源共识过滤，其余只砍非域名层，Annoyance-Lite 留通用元素隐藏，例外全留 | 人 |
+| `fusionblock/helium.py` | Helium 包（每份 Normal 各一个 `-Helium`）：只域名层；Ads-Helium 按跨源共识过滤，其余只砍非域名层，Annoyance-Helium 留通用元素隐藏，例外全留 | 人 |
 | `fusionblock/report.py` | 优化报告渲染 | 人 |
 | `fusionblock/output.py` | 产物与报告格式、原子写 | 人 |
 | `fusionblock/check.py` | 关键服务体检，产出 `*-CHECK.txt`；会先把 `*$to=` 压缩行展开再查；加关键域名改这里的 `KEY` | 人 |
@@ -43,7 +43,7 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 | `fusionblock/build_cache.py` | 无变更快速跳过：比对 `.build-cache.json` 与 fetch 写入的输入摘要，一致且产物齐全就直接退出 | 人 |
 | `tools/data/whitelist.txt` | 手写通用例外（只有 `@@`），作为源并进产物的「例外规则」段 | 人 |
 | `tools/data/cn_protect.txt` | 经 DNS/HTTP 实证的国内服务保护例外 | 人，每条都要有证据 |
-| `tests/` | 回归测试：化简语义、格式归一、manifest 校验、体检判定、Lite 取舍、端到端流水线 | 人 |
+| `tests/` | 回归测试：化简语义、格式归一、manifest 校验、体检判定、Helium 取舍、端到端流水线 | 人 |
 | `.github/workflows/build.yml` | 只剩触发与提交，构建口径在 `fusionblock/` | 人 |
 | `latest.json` | 最新构建摘要（版本/规模/体检），供徽章与文档站报告页读取 | **CI only** |
 | `FusionBlock-*.txt` | 产物，订阅地址已发布 | **CI only** |
@@ -61,8 +61,8 @@ python3 -m fusionblock fetch
                             每条源独立校验（HTTP/体积/非 HTML/规则样行），缺源即中止
    ↓
 python3 -m fusionblock all --no-fetch
-   ├─ build              ── 八个包（四份 Normal + 各自对应的 -Lite）+ reports/*-REPORT.txt，
-   │                        全部由 manifest 的 packages 驱动；`builder: lite` 走 fusionblock/lite.py
+   ├─ build              ── 八个包（四份 Normal + 各自对应的 -Helium）+ reports/*-REPORT.txt，
+   │                        全部由 manifest 的 packages 驱动；`builder: helium` 走 fusionblock/helium.py
    │                        手写例外（whitelist + cn_protect）作为源并进「例外规则」段；
    │                        各上游自带的 @@ 同样归到那一段，不另出独立白名单订阅
    ├─ check              ── *-CHECK.txt 体检（哪些包跑由 manifest 的 check 字段决定）
@@ -176,7 +176,7 @@ python3 -m pytest tests/ -q
      真正决定质量的是规则形态：是精确子域还是父域整域。整域多的源等于替你做了父域合并，直接排除
      （1Hosts、GoodbyeAds 都因此移出）。
    - 停更超过一年的源先查有没有接替者，别急着加：ADgk（2023-03）、ad-wars（2023-11）、GoodbyeAds（2024-11）已因此移出。
-   - 2026-12 复核 HostlistsRegistry：广告类大多已在用。**Dan Pollock's List** 已加入；不接 Peter Lowe（含 `||t.co^`，会拦推文外链）、HaGeZi Normal（净增少却把 Ads-Lite 撑大）、AdRules DNS（多 8.5 万条追踪域，还误拦 `mcdn.bilivideo.com`）、1Hosts Xtra / HaGeZi Pro++ / Ultimate（整域或激进规则）。
+   - 2026-12 复核 HostlistsRegistry：广告类大多已在用。**Dan Pollock's List** 已加入；不接 Peter Lowe（含 `||t.co^`，会拦推文外链）、HaGeZi Normal（净增少却把 Ads-Helium 撑大）、AdRules DNS（多 8.5 万条追踪域，还误拦 `mcdn.bilivideo.com`）、1Hosts Xtra / HaGeZi Pro++ / Ultimate（整域或激进规则）。
 
 1. 先探活，**只按"HTTP 200 且体积 > 20 KB 且首行是规则格式标记"三个条件同时成立才算可用**：
 

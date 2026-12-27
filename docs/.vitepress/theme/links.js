@@ -48,40 +48,40 @@ export const ITEMS = {
   }
 }
 
-/* Lite：每份 Normal 列表各配一份对应的精简版。同一份的 Normal 与 Lite 二选一、
-   不叠加——Normal 已经包含它的 Lite 的全部内容，混装只是同一个域拦两遍。
-   安装页上 Normal 四张卡和 Lite 四张卡中间隔开一段空白。 */
-export const LITE = {
+/* Helium：每份 Normal 列表各配一份对应的轻量版。同一份的 Normal 与 Helium 二选一、
+   不叠加——Normal 已经包含它的 Helium 的全部内容，混装只是同一个域拦两遍。
+   安装页上 Normal 四张卡和 Helium 四张卡中间隔开一段空白。 */
+export const HELIUM = {
   Ads: {
-    name: '广告 Lite',
-    label: 'FusionBlock Ads Lite',
-    url: RAW + 'FusionBlock-Ads-Lite.txt',
-    key: 'Ads-Lite',
-    tag: '低配',
+    name: '广告 Helium',
+    label: 'FusionBlock Ads Helium',
+    url: RAW + 'FusionBlock-Ads-Helium.txt',
+    key: 'Ads-Helium',
+    tag: '轻量',
     note: '只留域名层，与广告二选一。'
   },
   Privacy: {
-    name: '隐私 Lite',
-    label: 'FusionBlock Privacy Lite',
-    url: RAW + 'FusionBlock-Privacy-Lite.txt',
-    key: 'Privacy-Lite',
-    tag: '低配',
+    name: '隐私 Helium',
+    label: 'FusionBlock Privacy Helium',
+    url: RAW + 'FusionBlock-Privacy-Helium.txt',
+    key: 'Privacy-Helium',
+    tag: '轻量',
     note: '只留域名层，与隐私二选一。'
   },
   Phishing: {
-    name: '钓鱼 Lite',
-    label: 'FusionBlock Phishing Lite',
-    url: RAW + 'FusionBlock-Phishing-Lite.txt',
-    key: 'Phishing-Lite',
-    tag: '低配',
+    name: '钓鱼 Helium',
+    label: 'FusionBlock Phishing Helium',
+    url: RAW + 'FusionBlock-Phishing-Helium.txt',
+    key: 'Phishing-Helium',
+    tag: '轻量',
     note: '只留域名层，与钓鱼二选一。'
   },
   Annoyance: {
-    name: '骚扰 Lite',
-    label: 'FusionBlock Annoyance Lite',
-    url: RAW + 'FusionBlock-Annoyance-Lite.txt',
-    key: 'Annoyance-Lite',
-    tag: '低配',
+    name: '骚扰 Helium',
+    label: 'FusionBlock Annoyance Helium',
+    url: RAW + 'FusionBlock-Annoyance-Helium.txt',
+    key: 'Annoyance-Helium',
+    tag: '轻量',
     note: '留域名层和通用元素隐藏，与骚扰二选一。'
   }
 }

@@ -195,7 +195,7 @@ def fetch_all(man: Manifest, jobs: int = 6, timeout: int = 120,
     lists.mkdir(parents=True, exist_ok=True)
     cache = _load_cache(lists)
 
-    # 每个源除了全量版，还要单独拉它的 lite 变体（如果有）
+    # 每个源除了全量版，还要单独拉它的精简变体（如果有）
     targets: list[Source] = []
     for src in man.sources.values():
         targets.append(src)

@@ -12,8 +12,8 @@ const data = ref(latestSnapshot)
 
 const NAMES = {
   Ads: '广告', Privacy: '隐私', Phishing: '钓鱼', Annoyance: '骚扰',
-  'Ads-Lite': '广告 Lite', 'Privacy-Lite': '隐私 Lite',
-  'Phishing-Lite': '钓鱼 Lite', 'Annoyance-Lite': '骚扰 Lite'
+  'Ads-Helium': '广告 Helium', 'Privacy-Helium': '隐私 Helium',
+  'Phishing-Helium': '钓鱼 Helium', 'Annoyance-Helium': '骚扰 Helium'
 }
 const check = computed(() => (data.value && data.value.check) || null)
 </script>

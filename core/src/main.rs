@@ -1,9 +1,9 @@
-//! fbcore：FusionBlock 的构建核心。解析、化简、Lite 抽取、元素隐藏归并、渲染、体检。
+//! fbcore：FusionBlock 的构建核心。解析、化简、Helium 抽取、元素隐藏归并、渲染、体检。
 
 mod check;
 mod compress;
 mod cosmetic;
-mod lite;
+mod helium;
 mod optimize;
 mod render;
 mod rules;
@@ -205,7 +205,7 @@ fn main() {
     };
     let stamp = if stamp.is_empty() { now_stamp() } else { stamp };
 
-    // 上游文件名集合，用来判断 Ads-Lite 的「专用源」
+    // 上游文件名集合，用来判断 Ads-Helium 的「专用源」
     let hand: HashSet<String> = man.inputs.values().cloned().collect();
     let ads_files: HashSet<String> = man
         .packages
@@ -221,7 +221,7 @@ fn main() {
 
     let mut bases: Vec<String> = Vec::new();
     for name in man.packages.keys() {
-        let base = name.strip_suffix("-Lite").unwrap_or(name).to_string();
+        let base = name.strip_suffix("-Helium").unwrap_or(name).to_string();
         if !bases.contains(&base) {
             bases.push(base);
         }
@@ -235,22 +235,22 @@ fn main() {
     for base in bases.iter() {
         let t_base = std::time::Instant::now();
         let normal = man.packages.get(base);
-        let lite_name = format!("{}-Lite", base);
-        let litepkg = man.packages.get(&lite_name);
+        let helium_name = format!("{}-Helium", base);
+        let he_pkg = man.packages.get(&helium_name);
         if let Some(list) = &only {
             let has_n = normal.map(|_| list.iter().any(|x| x == base)).unwrap_or(false);
-            let has_l = litepkg
-                .map(|_| list.iter().any(|x| x == &lite_name))
+            let has_h = he_pkg
+                .map(|_| list.iter().any(|x| x == &helium_name))
                 .unwrap_or(false);
-            if !has_n && !has_l {
+            if !has_n && !has_h {
                 continue;
             }
         }
-        let lite_srcs = litepkg.map(|p| p.sources.clone()).unwrap_or_default();
+        let helium_srcs = he_pkg.map(|p| p.sources.clone()).unwrap_or_default();
         let norm_srcs = normal.map(|p| p.sources.clone()).unwrap_or_default();
         let srcs: Vec<String> = {
             let mut v = normal.map(|p| p.sources.clone()).unwrap_or_default();
-            for s in lite_srcs.iter() {
+            for s in helium_srcs.iter() {
                 if !v.contains(s) {
                     v.push(s.clone());
                 }
@@ -260,23 +260,23 @@ fn main() {
 
         let w_norm = normal.is_some()
             && only.as_ref().map(|l| l.iter().any(|x| x == base)).unwrap_or(true);
-        let w_lite = litepkg.is_some()
+        let w_helium = he_pkg.is_some()
             && only
                 .as_ref()
-                .map(|l| l.iter().any(|x| x == &lite_name))
+                .map(|l| l.iter().any(|x| x == &helium_name))
                 .unwrap_or(true);
-        if !w_norm && !w_lite {
+        if !w_norm && !w_helium {
             continue;
         }
 
-        // 缺输入检查：Normal 要全量文件，Lite 要 lite 变体（没有变体的源仍用全量）
+        // 缺输入检查：Normal 要全量文件，Helium 要上游精简变体（没有变体的源仍用全量）
         let mut absent = false;
         for s in srcs.iter() {
             for lite in [false, true] {
-                if lite && !w_lite {
+                if lite && !w_helium {
                     continue;
                 }
-                if !lite && !w_norm && litepkg.is_some() {
+                if !lite && !w_norm && he_pkg.is_some() {
                     continue;
                 }
                 match man.resolve(s, lite) {
@@ -306,13 +306,13 @@ fn main() {
         } else {
             Vec::new()
         };
-        let lite_paths: Vec<PathBuf> = if w_lite {
-            litepkg.map(|p| p.sources.iter().filter_map(|s| man.resolve(s, true)).collect())
+        let helium_paths: Vec<PathBuf> = if w_helium {
+            he_pkg.map(|p| p.sources.iter().filter_map(|s| man.resolve(s, true)).collect())
                 .unwrap_or_default()
         } else {
             Vec::new()
         };
-        let same_inputs = w_norm && w_lite && norm_paths == lite_paths;
+        let same_inputs = w_norm && w_helium && norm_paths == helium_paths;
 
         let parsed_norm: Option<Parsed> = if w_norm {
             let tp = std::time::Instant::now();
@@ -325,16 +325,16 @@ fn main() {
             None
         };
 
-        // 同名 Lite 先建：Lite 吃了上游 lite 变体时输入不同，得单独解析一遍
-        if w_lite {
-            if let Some(pkg) = litepkg {
+        // 同名 Helium 先建：Helium 吃了上游精简变体时输入不同，得单独解析一遍
+        if w_helium {
+            if let Some(pkg) = he_pkg {
                 let owned: Option<Parsed> = if same_inputs {
                     None
                 } else {
                     let tp = std::time::Instant::now();
-                    let p = parse_inputs(&man, &lite_srcs, true);
+                    let p = parse_inputs(&man, &helium_srcs, true);
                     if timing {
-                        eprintln!("[t] parse {} (lite) {:.2}s", base, tp.elapsed().as_secs_f64());
+                        eprintln!("[t] parse {} (helium) {:.2}s", base, tp.elapsed().as_secs_f64());
                     }
                     Some(p)
                 };
@@ -354,13 +354,13 @@ fn main() {
                 } else {
                     None
                 };
-                let (lp, lstat) = lite::build_lite(src_parsed, ads.as_ref(), base == "Annoyance");
+                let (lp, lstat) = helium::build_helium(src_parsed, ads.as_ref(), base == "Annoyance");
                 eprintln!(
-                    "=== {}\n== Lite 抽取\n   核心域名 {}（专用源 {} / 跨源共识 {} / 广告词命中 {} / 祖先覆盖 -{}）",
-                    lite_name, lstat.core, lstat.dedicated, lstat.consensus, lstat.adword, lstat.ancestor
+                    "=== {}\n== Helium 抽取\n   核心域名 {}（专用源 {} / 跨源共识 {} / 广告词命中 {} / 祖先覆盖 -{}）",
+                    helium_name, lstat.core, lstat.dedicated, lstat.consensus, lstat.adword, lstat.ancestor
                 );
                 eprintln!("   候选规则 {}（含例外 {}）", lp.net.len(), lstat.exc);
-                finish(&man, &lite_name, pkg, lp, &stamp, &mut summary);
+                finish(&man, &helium_name, pkg, lp, &stamp, &mut summary);
             }
         }
 
