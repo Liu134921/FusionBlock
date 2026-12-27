@@ -583,6 +583,7 @@ function urlParts(url) {
   top: 50%;
   left: 50%;
   z-index: 2;
+  transform: scale(1.5);
 }
 
 .atom-symbol {
@@ -590,15 +591,20 @@ function urlParts(url) {
   top: 50%;
   left: 50%;
   z-index: 3;
-  transform: translate(-50%, 5px);
+  transform: translate(-50%, -52%);
   font-family: var(--vp-font-family-mono);
-  font-size: 7px;
+  font-size: 6.5px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.01em;
-  color: currentColor;
-  opacity: 0.92;
-  text-shadow: 0 0 2px var(--vp-c-bg-soft), 0 0 2px var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  text-shadow:
+    0 0 2px var(--vp-c-bg-soft),
+    0 0 2px var(--vp-c-bg-soft),
+    1px 0 0 var(--vp-c-bg-soft),
+    -1px 0 0 var(--vp-c-bg-soft),
+    0 1px 0 var(--vp-c-bg-soft),
+    0 -1px 0 var(--vp-c-bg-soft);
   pointer-events: none;
   user-select: none;
 }
