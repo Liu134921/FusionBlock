@@ -175,6 +175,7 @@ python3 -m pytest tests/ -q
      真正决定质量的是规则形态：是精确子域还是父域整域。整域多的源等于替你做了父域合并，直接排除
      （1Hosts、GoodbyeAds 都因此移出）。
    - 停更超过一年的源先查有没有接替者，别急着加：ADgk（2023-03）、ad-wars（2023-11）、GoodbyeAds（2024-11）已因此移出。
+   - 2026-12 复核 HostlistsRegistry：广告类大多已在用。**Dan Pollock's List** 已加入；不接 Peter Lowe（含 `||t.co^`，会拦推文外链）、HaGeZi Normal（净增少却把 Ads-Lite 撑大）、AdRules DNS（多 8.5 万条追踪域，还误拦 `mcdn.bilivideo.com`）、1Hosts Xtra / HaGeZi Pro++ / Ultimate（整域或激进规则）。
 
 1. 先探活，**只按"HTTP 200 且体积 > 20 KB 且首行是规则格式标记"三个条件同时成立才算可用**：
 
