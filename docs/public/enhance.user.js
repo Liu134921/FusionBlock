@@ -2,8 +2,8 @@
 // @name         FusionBlock 脚本 Lithium
 // @name:zh-CN   FusionBlock 脚本 Lithium
 // @namespace    https://fusionblock.gravlens.zh.kg/
-// @version      2.3.0
-// @description  拆反广告拦截遮罩、拦无手势弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、抹掉跟踪参数。适配 AdGuard 内置脚本扩展、Via 浏览器、Tampermonkey、Violentmonkey 等加载器。
+// @version      2.4.0
+// @description  拆反广告拦截遮罩、拦无手势弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、补清残留广告位、抹掉跟踪参数。适配 AdGuard 内置脚本扩展、Via 浏览器、Tampermonkey、Violentmonkey 等加载器。
 // @author       Gravlens
 // @homepageURL  https://fusionblock.gravlens.zh.kg/
 // @updateURL    https://fusionblock.gravlens.zh.kg/enhance.user.js
@@ -77,6 +77,29 @@
     '.sticky-ad', '.fixed-ad', '.bottom-ad', '.ad-sticky-bottom', '#bottom-ad',
     '.sticky-bottom-ad', '.bottom-fixed-ad'
   ];
+
+  // 上游已经拦了网络请求，这里补清没被规则覆盖的广告容器和空白广告位。
+  // 只认明确的广告类名/属性，不做 [class*="ad"] 这种宽匹配。
+  var AD_SELECTOR = [
+    '.adsbygoogle', 'ins.adsbygoogle',
+    '[id^="google_ads"]', '[id^="div-gpt-ad"]', '[id*="google_ads_iframe"]',
+    '[class*="adsbygoogle"]', '[class*="ad-slot"]', '[class*="ad_slot"]',
+    '[class*="ad-container"]', '[class*="ad_container"]', '[class*="ad-banner"]',
+    '[class*="ad_banner"]', '[class*="ad-wrapper"]', '[class*="ad_wrapper"]',
+    '[class*="advert"]', '[class*="guanggao"]',
+    '[id*="ad-slot"]', '[id*="ad_slot"]', '[id*="ad-container"]',
+    '[id*="ad_container"]', '[id*="ad-banner"]', '[id*="ad_banner"]',
+    '[data-ad-slot]', '[data-ad-client]', '[data-ad-unit]', '[data-ad]', '[data-advertisement]',
+    '[data-sponsored]', '[class*="sponsored"]', '[id*="sponsored"]',
+    '[class*="taboola"]', '[id*="taboola"]', '[class*="outbrain"]', '[id*="outbrain"]',
+    '[class*="trc_rbox"]',
+    '[aria-label="Advertisement"]', '[aria-label="广告"]',
+    'iframe[src*="doubleclick.net"]', 'iframe[src*="googlesyndication.com"]',
+    'iframe[src*="googleadservices.com"]', 'iframe[src*="amazon-adsystem.com"]',
+    'iframe[src*="adnxs.com"]', 'iframe[src*="taboola.com"]', 'iframe[src*="outbrain.com"]',
+    'iframe[src*="criteo."]', 'iframe[src*="pubmatic.com"]', 'iframe[src*="rubiconproject.com"]',
+    'iframe[src*="openx.net"]', 'iframe[src*="adsrvr.org"]', 'iframe[src*="advertising.com"]'
+  ].join(',');
 
   // 只清这类众所周知的投放/联盟参数，别的一概不动
   var TRACK_PARAMS = [
@@ -444,6 +467,50 @@
     } catch (e) { /* 忽略 */ }
   }
 
+  /* ================= 4. 广告位补充清理 ================= */
+
+  // 让 AdSense 的 push 变成空操作，脚本被拦截时页面不会一直重试拉广告
+  function stubAdsByGoogle() {
+    try {
+      var cur = W.adsbygoogle;
+      if (cur && typeof cur.push === 'function') {
+        cur.push = function () { return 0; };
+        return;
+      }
+      if (!cur) {
+        var stub = [];
+        stub.push = function () { return 0; };
+        W.adsbygoogle = stub;
+      }
+    } catch (e) { /* 忽略 */ }
+  }
+
+  var adSeen = typeof WeakSet === 'function' ? new WeakSet() : null;
+
+  function hideAdSlots() {
+    var nodes;
+    try { nodes = D.querySelectorAll(AD_SELECTOR); } catch (e) { return 0; }
+    var n = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el === D.body || el === D.documentElement) continue;
+      if (adSeen) {
+        if (adSeen.has(el)) continue;
+        adSeen.add(el);
+      } else {
+        if (el.__fbAd) continue;
+        el.__fbAd = 1;
+      }
+      try {
+        var r = el.getBoundingClientRect();
+        if (r.width * r.height > W.innerWidth * W.innerHeight * 0.6) continue;
+      } catch (e) { /* 忽略 */ }
+      el.style.setProperty('display', 'none', 'important');
+      n++;
+    }
+    return n;
+  }
+
   /* ================= 4. 页面杂物 ================= */
 
   function hideMatching(selectors) {
@@ -513,6 +580,7 @@
   function boot() {
     if (disabledHere()) return;
 
+    stubAdsByGoogle();
     guardOpen();
     rewriteLinks(D);
     dropPing(D);
@@ -529,6 +597,7 @@
         var a = sweepOverlays();
         hideMatching(COOKIE_SELECTORS);
         hideMatching(STICKY_AD_SELECTORS);
+        hideAdSlots();
         // 只在自己拆掉遮罩时解锁；Cookie 横幅旁边常常还有正常弹窗要锁滚动
         if (a && !hasBlockingLayer()) unlockScroll();
       } catch (e) { /* 忽略 */ }
