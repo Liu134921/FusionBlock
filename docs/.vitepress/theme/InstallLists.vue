@@ -14,7 +14,28 @@ function urlParts(url) {
   <div class="il-wrap">
     <section class="il" aria-label="Neon 四份">
       <header class="il-group">
-        <span class="il-group-name">Neon</span>
+        <span class="il-group-name il-group-neon">
+          <svg class="il-atom" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.6">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="4.6"/>
+          </g>
+          <circle cx="12" cy="12" r="1.7" fill="currentColor"/>
+          <g fill="currentColor">
+            <circle cx="12" cy="7.4" r="1.15"/>
+            <circle cx="12" cy="16.6" r="1.15"/>
+            <circle cx="21" cy="12" r="1.2"/>
+            <circle cx="18.36" cy="18.36" r="1.2"/>
+            <circle cx="12" cy="21" r="1.2"/>
+            <circle cx="5.64" cy="18.36" r="1.2"/>
+            <circle cx="3" cy="12" r="1.2"/>
+            <circle cx="5.64" cy="5.64" r="1.2"/>
+            <circle cx="12" cy="3" r="1.2"/>
+            <circle cx="18.36" cy="5.64" r="1.2"/>
+          </g>
+          </svg>
+          Neon
+        </span>
         <span class="il-group-sub">完整版</span>
       </header>
 
@@ -50,7 +71,19 @@ function urlParts(url) {
 
     <section class="il il-helium-group" aria-label="Helium 四份">
       <header class="il-group">
-        <span class="il-group-name">Helium</span>
+        <span class="il-group-name il-group-helium">
+          <svg class="il-atom" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.25" opacity="0.6">
+            <circle cx="12" cy="12" r="8.5"/>
+          </g>
+          <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+          <g fill="currentColor">
+            <circle cx="3.5" cy="12" r="1.4"/>
+            <circle cx="20.5" cy="12" r="1.4"/>
+          </g>
+          </svg>
+          Helium
+        </span>
         <span class="il-group-sub">轻量稳定</span>
       </header>
 
@@ -154,13 +187,26 @@ function urlParts(url) {
 }
 
 .il-group-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--vp-font-family-mono);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--vp-c-text-1);
 }
+
+.il-atom {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.il-group-neon .il-atom { color: var(--ctp-latte-yellow); }
+.il-group-helium .il-atom { color: var(--ctp-latte-teal); }
+.dark .il-group-neon .il-atom { color: var(--ctp-mocha-yellow); }
+.dark .il-group-helium .il-atom { color: var(--ctp-mocha-teal); }
 
 .il-group-sub {
   font-size: 12px;

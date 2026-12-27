@@ -8,10 +8,10 @@ export default defineConfig({
   appearance: true,
   head: [
     // 图标换过一次（旧版是 F 字）。浏览器对 favicon 缓存极粘，链接带版本号强制刷新
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=3' }],
-    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png?v=3' }],
-    ['link', { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=3' }],
-    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=3' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png?v=2' }],
+    ['link', { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=2' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=2' }],
     ['meta', { name: 'color-scheme', content: 'light dark' }],
     ['meta', { name: 'theme-color', content: '#eff1f5', media: '(prefers-color-scheme: light)' }],
     ['meta', { name: 'theme-color', content: '#1e1e2e', media: '(prefers-color-scheme: dark)' }],
@@ -24,7 +24,7 @@ export default defineConfig({
     theme: { light: 'catppuccin-latte', dark: 'catppuccin-mocha' }
   },
   themeConfig: {
-    logo: '/favicon.svg?v=3',
+    logo: '/favicon.svg?v=2',
     nav: [
       { text: '安装', link: '/install', activeMatch: '/install' },
       { text: '关于', link: '/about', activeMatch: '/about' },
