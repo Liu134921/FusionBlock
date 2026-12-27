@@ -82,7 +82,7 @@ export const ADBLOCK = ['Ads', 'Privacy', 'Phishing', 'Annoyance']
 
 /* 配套用户脚本，装法跟过滤器不同：没有 adguard: 协议，只能复制地址去客户端扩展页添加 */
 export const SCRIPT = {
-  name: '脚本 Fluorine',
+  name: '脚本 Lithium',
   meta: '用户脚本',
   url: 'https://fusionblock.gravlens.zh.kg/enhance.user.js',
   /* 站点在有些网络下打不开，这份走订阅同一条代理 */

@@ -221,7 +221,7 @@ onMounted(() => {
   }
   if (scriptCloud.value) {
     fields.push(createField(scriptCloud.value, {
-      count: 9, minR: 2.4, maxR: 15.4, speedMin: 55, speedMax: 110,
+      count: 3, minR: 2.6, maxR: 15.3, speedMin: 55, speedMax: 110,
     }))
   }
 
@@ -318,9 +318,9 @@ function urlParts(url) {
               <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
             </span>
           </span>
           Neon
@@ -412,9 +412,9 @@ function urlParts(url) {
               <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
             </span>
           </span>
           <span class="il-name">{{ SCRIPT.name }}</span>
