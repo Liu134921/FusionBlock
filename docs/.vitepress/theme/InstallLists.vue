@@ -313,16 +313,7 @@ function urlParts(url) {
         <span class="il-group-name il-group-neon">
           <span class="il-atom il-atom-neon" aria-hidden="true">
             <canvas ref="neonCloud" class="atom-cloud" width="72" height="72"></canvas>
-            <span class="atom-nucleus nucleus-neon">
-              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-            </span>
-            <span class="atom-symbol">Ne</span>
+            <span class="atom-nucleus nucleus-neon"><span class="nucleus-mark">Ne</span></span>
           </span>
           Neon
         </span><span class="il-group-sub">完整版</span>
@@ -362,13 +353,7 @@ function urlParts(url) {
         <span class="il-group-name il-group-helium">
           <span class="il-atom il-atom-helium" aria-hidden="true">
             <canvas ref="heliumCloud" class="atom-cloud" width="72" height="72"></canvas>
-            <span class="atom-nucleus nucleus-helium">
-              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-            </span>
-            <span class="atom-symbol">He</span>
+            <span class="atom-nucleus nucleus-helium"><span class="nucleus-mark">He</span></span>
           </span>
           Helium
         </span><span class="il-group-sub">轻量稳定</span>
@@ -409,16 +394,7 @@ function urlParts(url) {
         <header class="il-head">
           <span class="il-atom il-atom-script" aria-hidden="true">
             <canvas ref="scriptCloud" class="atom-cloud" width="72" height="72"></canvas>
-            <span class="atom-nucleus nucleus-neon">
-              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-            </span>
-            <span class="atom-symbol">Li</span>
+            <span class="atom-nucleus nucleus-neon"><span class="nucleus-mark">Li</span></span>
           </span>
           <span class="il-name">{{ SCRIPT.name }}</span>
           <span class="il-meta">{{ SCRIPT.meta }}</span>
@@ -496,57 +472,45 @@ function urlParts(url) {
 
 .il-group-neon .il-atom {
   color: var(--ctp-latte-yellow);
-  --nuc-a-hi: #ffefc2;
+  --nuc-a-hi: #ffe6a8;
   --nuc-a: #e99a16;
   --nuc-a-lo: #8a4b00;
-  --nuc-b-hi: #fff7d9;
-  --nuc-b: #f3c259;
-  --nuc-b-lo: #a56c10;
+  --nuc-ink: #643200;
 }
 .il-group-helium .il-atom {
   color: var(--ctp-latte-teal);
   --nuc-a-hi: #a6f0ec;
-  --nuc-a: #0f8b8d;
+  --nuc-a: #169c9c;
   --nuc-a-lo: #075e60;
-  --nuc-b-hi: #d0fbf7;
-  --nuc-b: #22b8b0;
-  --nuc-b-lo: #0e7f7c;
+  --nuc-ink: #044547;
 }
 .dark .il-group-neon .il-atom {
   color: var(--ctp-mocha-yellow);
   --nuc-a-hi: #fff2cc;
   --nuc-a: #e6b450;
   --nuc-a-lo: #a06a12;
-  --nuc-b-hi: #fff8e3;
-  --nuc-b: #f9e2af;
-  --nuc-b-lo: #b98a2e;
+  --nuc-ink: #5f3a00;
 }
 .dark .il-group-helium .il-atom {
   color: var(--ctp-mocha-teal);
   --nuc-a-hi: #c7f7ef;
   --nuc-a: #4fc9bc;
   --nuc-a-lo: #1c7f79;
-  --nuc-b-hi: #e2fbf8;
-  --nuc-b: #94e2d5;
-  --nuc-b-lo: #2f9d93;
+  --nuc-ink: #063d3f;
 }
 .il-script .il-atom {
   color: var(--ctp-latte-blue);
-  --nuc-a-hi: #d5e0ff;
+  --nuc-a-hi: #c9dbff;
   --nuc-a: #3b6fe8;
   --nuc-a-lo: #1b3f9e;
-  --nuc-b-hi: #e8efff;
-  --nuc-b: #6c8ef5;
-  --nuc-b-lo: #2d55c4;
+  --nuc-ink: #142a70;
 }
 .dark .il-script .il-atom {
   color: var(--ctp-mocha-blue);
   --nuc-a-hi: #dce7ff;
   --nuc-a: #6c8ef5;
   --nuc-a-lo: #3451bf;
-  --nuc-b-hi: #eef3ff;
-  --nuc-b: #89b4fa;
-  --nuc-b-lo: #4567d6;
+  --nuc-ink: #101f57;
 }
 
 .il-atom {
@@ -583,91 +547,48 @@ function urlParts(url) {
   top: 50%;
   left: 50%;
   z-index: 2;
-  transform: scale(1.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--nuc-a-hi) 0%, var(--nuc-a) 48%, var(--nuc-a-lo) 100%);
+  box-shadow:
+    inset 0.7px 0.85px 1px rgba(255, 255, 255, 0.5),
+    inset -0.7px -0.9px 1.3px rgba(0, 0, 0, 0.4);
 }
 
-.atom-symbol {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 3;
-  transform: translate(-50%, -52%);
+.nucleus-neon {
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+}
+
+.nucleus-helium {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+}
+
+.nucleus-mark {
+  display: block;
   font-family: var(--vp-font-family-mono);
-  font-size: 6.5px;
+  font-size: 4.6px;
   font-weight: 800;
   line-height: 1;
-  letter-spacing: 0.01em;
-  color: var(--vp-c-text-1);
+  letter-spacing: -0.05em;
+  color: var(--nuc-ink);
   text-shadow:
-    0 0 2px var(--vp-c-bg-soft),
-    0 0 2px var(--vp-c-bg-soft),
-    1px 0 0 var(--vp-c-bg-soft),
-    -1px 0 0 var(--vp-c-bg-soft),
-    0 1px 0 var(--vp-c-bg-soft),
-    0 -1px 0 var(--vp-c-bg-soft);
+    0 0.55px 0 rgba(255, 255, 255, 0.5),
+    0 -0.25px 0 rgba(0, 0, 0, 0.18);
+  transform: translateY(-0.05px);
   pointer-events: none;
   user-select: none;
 }
 
-.nucleus-neon {
-  width: 3.4px;
-  height: 3.4px;
-  margin: -1.7px 0 0 -1.7px;
+.nucleus-helium .nucleus-mark {
+  font-size: 4.15px;
+  letter-spacing: -0.06em;
 }
-
-.nucleus-helium {
-  width: 2.4px;
-  height: 2.4px;
-  margin: -1.2px 0 0 -1.2px;
-}
-
-.nucleon {
-  position: absolute;
-  width: 1.28px;
-  height: 1.28px;
-  border-radius: 50%;
-  overflow: hidden;
-  box-shadow: inset -0.25px -0.25px 0.3px rgba(0, 0, 0, 0.3);
-}
-
-.nucleus-helium .nucleon {
-  width: 1.02px;
-  height: 1.02px;
-}
-
-.nucleon.proton {
-  background: radial-gradient(circle at 32% 28%, var(--nuc-a-hi, #ffc2c7) 0 10%, var(--nuc-a, #e64553) 48%, var(--nuc-a-lo, #a32035) 100%);
-}
-
-.nucleon.neutron {
-  background: radial-gradient(circle at 32% 28%, var(--nuc-b-hi, #d6dcff) 0 10%, var(--nuc-b, #7287fd) 48%, var(--nuc-b-lo, #4b5dca) 100%);
-}
-
-.quark {
-  position: absolute;
-  width: 0.34px;
-  height: 0.34px;
-  border-radius: 50%;
-}
-
-.quark:nth-child(1) { top: 5%; left: 50%; transform: translateX(-50%); background: #f38ba8; }
-.quark:nth-child(2) { bottom: 8%; left: 8%; background: #a6e3a1; }
-.quark:nth-child(3) { right: 8%; bottom: 8%; background: #89b4fa; }
-
-/* 氦核（2p + 2n） */
-.nucleus-helium .nucleon:nth-child(1) { top: 0.69px; left: 0.14px; }
-.nucleus-helium .nucleon:nth-child(2) { top: 0.14px; left: 0.69px; }
-.nucleus-helium .nucleon:nth-child(3) { top: 1.24px; left: 0.69px; }
-.nucleus-helium .nucleon:nth-child(4) { top: 0.69px; left: 1.24px; }
-
-/* 氖核（中心 + 六角核子簇，4p + 3n 示意） */
-.nucleus-neon .nucleon:nth-child(1) { top: 1.06px; left: 1.06px; }
-.nucleus-neon .nucleon:nth-child(2) { top: 0.11px; left: 1.06px; }
-.nucleus-neon .nucleon:nth-child(3) { top: 0.585px; left: 1.883px; }
-.nucleus-neon .nucleon:nth-child(4) { top: 1.535px; left: 1.883px; }
-.nucleus-neon .nucleon:nth-child(5) { top: 2.01px; left: 1.06px; }
-.nucleus-neon .nucleon:nth-child(6) { top: 1.535px; left: 0.237px; }
-.nucleus-neon .nucleon:nth-child(7) { top: 0.585px; left: 0.237px; }
 
 .il-group-sub {
   font-size: 12px;
