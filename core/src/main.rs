@@ -1,5 +1,6 @@
 //! fbcore：FusionBlock 的构建核心。解析、化简、Helium 抽取、元素隐藏归并、渲染、体检。
 
+mod audit;
 mod check;
 mod compress;
 mod cosmetic;
@@ -168,6 +169,29 @@ fn main() {
             std::process::exit(2);
         }
         std::process::exit(syntax::run(&files));
+    }
+    // 关注组全量清单：fbcore audit-watch [--root <仓库>]
+    if argv.first().map(|s| s.as_str()) == Some("audit-watch") {
+        let mut root = PathBuf::from(".");
+        let mut i = 1;
+        while i < argv.len() {
+            if argv[i] == "--root" && i + 1 < argv.len() {
+                root = PathBuf::from(&argv[i + 1]);
+                i += 2;
+            } else {
+                i += 1;
+            }
+        }
+        match audit::render(&root) {
+            Ok(text) => {
+                print!("{}", text);
+                std::process::exit(0);
+            }
+            Err(e) => {
+                eprintln!("{}", e);
+                std::process::exit(1);
+            }
+        }
     }
     // 统计实际有效规则数：fbcore count <文件...>
     if argv.first().map(|s| s.as_str()) == Some("count") {

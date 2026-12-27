@@ -52,3 +52,11 @@ def test_products_match(tmp_path):
     counted = subprocess.check_output(
         [str(CORE), 'count', str(tmp_path / 'FusionBlock-Ads.txt')], text=True)
     assert int(counted.split('\t', 1)[0]) == count_rules(tmp_path / 'FusionBlock-Ads.txt') == 4
+
+
+@pytest.mark.skipif(not CORE.is_file(), reason='没编 Rust 核心')
+def test_rust_audit_watch_matches_committed_report():
+    root = CORE.resolve().parents[3]
+    out = subprocess.check_output(
+        [str(CORE), 'audit-watch', '--root', str(root)], text=True)
+    assert out == (root / 'reports' / 'watch-audit.md').read_text(encoding='utf-8')

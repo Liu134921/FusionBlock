@@ -53,7 +53,7 @@ jobs:
         run: ./core/target/release/fbcore syntax FusionBlock-*.txt
 
       - name: Refresh watch audit
-        run: python3 tools/audit_watch.py > reports/watch-audit.md
+        run: ./core/target/release/fbcore audit-watch > reports/watch-audit.md
 
       - name: Commit
         run: |
