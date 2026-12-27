@@ -322,6 +322,7 @@ function urlParts(url) {
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
             </span>
+            <span class="atom-symbol">Ne</span>
           </span>
           Neon
         </span><span class="il-group-sub">完整版</span>
@@ -367,6 +368,7 @@ function urlParts(url) {
               <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
             </span>
+            <span class="atom-symbol">He</span>
           </span>
           Helium
         </span><span class="il-group-sub">轻量稳定</span>
@@ -416,6 +418,7 @@ function urlParts(url) {
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
             </span>
+            <span class="atom-symbol">Li</span>
           </span>
           <span class="il-name">{{ SCRIPT.name }}</span>
           <span class="il-meta">{{ SCRIPT.meta }}</span>
@@ -580,6 +583,24 @@ function urlParts(url) {
   top: 50%;
   left: 50%;
   z-index: 2;
+}
+
+.atom-symbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, 5px);
+  font-family: var(--vp-font-family-mono);
+  font-size: 7px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: currentColor;
+  opacity: 0.92;
+  text-shadow: 0 0 2px var(--vp-c-bg-soft), 0 0 2px var(--vp-c-bg-soft);
+  pointer-events: none;
+  user-select: none;
 }
 
 .nucleus-neon {
