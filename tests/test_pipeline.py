@@ -60,8 +60,7 @@ def test_full_pipeline(tmp_path, capsys):
 
     data = latest.write(man, counts)
     assert data['version'] == '2026.12.13.0000'
-    assert data['files']['Ads']['rules'] > 0
-    assert data['files']['Ads']['rules'] > 0
+    assert data['files']['Ads']['rules'] == 4
     assert 'lines' not in data['files']['Ads']
     assert data['check']['Ads']['watch'] >= 1
     assert 'exports' not in data

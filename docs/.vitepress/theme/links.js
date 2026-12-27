@@ -92,7 +92,7 @@ export function useLive() {
     const d = data.value
     const f = d && it.key && d.files && d.files[it.key] ? d.files[it.key] : null
     if (!f) return ''
-    return f.rules.toLocaleString('en-US') + ' 条 · ' + f.mb + ' MB'
+    return f.rules.toLocaleString('en-US') + ' 条有效规则 · ' + f.mb + ' MB'
   }
   return { meta }
 }

@@ -58,7 +58,7 @@ def run_core(man: Manifest, names: list[str], stamp: str) -> tuple[dict, dict] |
         return None
     outcomes = {d['name']: {'net': d['net'], 'exc': d['exc'],
                             'cosmetic': d['cosmetic'], 'raw': d['raw'],
-                            'mb': d['mb']} for d in data}
+                            'mb': d['mb'], 'rules': d.get('rules', 0)} for d in data}
     counts = {d['name']: {'severe': d.get('severe', 0),
                           'watch': d.get('watch', 0),
                           'known_func': d.get('known_func', 0)}
@@ -295,8 +295,10 @@ def cmd_all(args) -> int:
                   % (n, k), file=sys.stderr)
         return 3
 
+    rule_counts = {n: o['rules'] for n, o in outcomes.items()
+                   if isinstance(o.get('rules'), int) and o.get('rules') > 0}
     try:
-        latest_mod.write(man, counts)
+        latest_mod.write(man, counts, rule_counts or None)
     except RuntimeError as e:
         print('[latest] %s' % e, file=sys.stderr)
         return 1 if set(names) == set(man.packages) else 0

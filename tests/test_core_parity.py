@@ -44,3 +44,8 @@ def test_products_match(tmp_path):
                    check=True, stdout=subprocess.DEVNULL)
     rs_text = (tmp_path / 'FusionBlock-Ads.txt').read_text(encoding='utf-8')
     assert rs_text == py_text
+
+    from fusionblock.latest import count_rules
+    counted = subprocess.check_output(
+        [str(CORE), 'count', str(tmp_path / 'FusionBlock-Ads.txt')], text=True)
+    assert int(counted.split('\t', 1)[0]) == count_rules(tmp_path / 'FusionBlock-Ads.txt') == 4

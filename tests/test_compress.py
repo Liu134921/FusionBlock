@@ -86,3 +86,16 @@ def test_cosmetic_extended_remove_brace_not_combined():
     assert 'a.com##.ext:has(> b) {remove:true;}' in out
     assert 'a.com##.plain' in out
     assert not any('remove:true;},' in x or 'remove:true;},' in x for x in out)
+
+
+def test_effective_rule_count_expands_to(tmp_path):
+    from fusionblock.latest import count_rules
+    f = tmp_path / 'x.txt'
+    f.write_text(
+        '! comment\n'
+        '*$to=a.com|b.com|c.com\n'
+        '@@*$to=x.com|y.com,generichide\n'
+        '||plain.com^\n'
+        '##.ad\n',
+        encoding='utf-8')
+    assert count_rules(f) == 7

@@ -185,3 +185,35 @@ pub fn compress_exception_lines(parsed: &Parsed) -> Vec<String> {
     out.dedup();
     out
 }
+
+/// 产物里的实际有效规则数：把 `*$to=` / `@@*$to=` 批量行展开成域名条数。
+/// 只统计非注释行；普通规则一行算一条。
+pub fn effective_rule_count(text: &str) -> usize {
+    let mut total = 0usize;
+    for raw in text.lines() {
+        let line = raw.trim();
+        if line.is_empty() || line.starts_with('!') {
+            continue;
+        }
+        if let Some(rest) = line.strip_prefix("*$to=") {
+            total += rest.split('|').filter(|x| !x.is_empty()).count();
+        } else if let Some(rest) = line.strip_prefix("@@*$to=") {
+            let domains = rest.split(',').next().unwrap_or("");
+            total += domains.split('|').filter(|x| !x.is_empty()).count();
+        } else {
+            total += 1;
+        }
+    }
+    total
+}
+
+#[cfg(test)]
+mod tests {
+    use super::effective_rule_count;
+
+    #[test]
+    fn counts_expanded_to_rules() {
+        let text = "! comment\n*$to=a.com|b.com|c.com\n@@*$to=x.com|y.com,generichide\n||plain.com^\n##.ad\n";
+        assert_eq!(effective_rule_count(text), 7);
+    }
+}

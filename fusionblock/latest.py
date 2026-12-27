@@ -23,18 +23,29 @@ def stamp_of(path: Path) -> str:
 
 
 def count_rules(path: Path) -> int:
-    """实际规则条数：去掉空行和 `!` 注释，保留 @@、##、#@# 等规则行。"""
+    """实际有效规则数：把 `*$to=` / `@@*$to=` 批量行展开后计数。
+
+    普通规则一行算一条；注释和空行不算。
+    """
     total = 0
     with open(path, encoding='utf-8', errors='ignore') as fh:
         for line in fh:
             text = line.strip()
-            if text and not text.startswith('!'):
+            if not text or text.startswith('!'):
+                continue
+            if text.startswith('*$to='):
+                total += sum(1 for x in text[5:].split('|') if x)
+            elif text.startswith('@@*$to='):
+                domains = text[7:].split(',', 1)[0]
+                total += sum(1 for x in domains.split('|') if x)
+            else:
                 total += 1
     return total
 
 
 def collect(man: Manifest,
-            check_counts: dict[str, dict[str, int]] | None = None) -> dict:
+            check_counts: dict[str, dict[str, int]] | None = None,
+            rule_counts: dict[str, int] | None = None) -> dict:
     root = man.root
     products = {name: man.out_path(name) for name in man.packages}
     missing = [p.name for p in products.values() if not p.is_file()]
@@ -46,7 +57,10 @@ def collect(man: Manifest,
                'Ads' if 'Ads' in products else next(iter(products)))
     data: dict = {'version': stamp_of(products[primary]), 'files': {}, 'check': {}}
     for name, path in products.items():
-        data['files'][name] = {'rules': count_rules(path),
+        rules = rule_counts.get(name) if rule_counts else None
+        if not isinstance(rules, int) or rules <= 0:
+            rules = count_rules(path)
+        data['files'][name] = {'rules': rules,
                                'mb': round(path.stat().st_size / 1048576, 2)}
 
     for name in man.packages:
@@ -61,8 +75,9 @@ def collect(man: Manifest,
 
 
 def write(man: Manifest,
-          check_counts: dict[str, dict[str, int]] | None = None) -> dict:
-    data = collect(man, check_counts)
+          check_counts: dict[str, dict[str, int]] | None = None,
+          rule_counts: dict[str, int] | None = None) -> dict:
+    data = collect(man, check_counts, rule_counts)
     path = man.root / 'latest.json'
     with open(path, 'w', encoding='utf-8') as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1)

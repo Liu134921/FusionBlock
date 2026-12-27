@@ -169,6 +169,27 @@ fn main() {
         }
         std::process::exit(syntax::run(&files));
     }
+    // 统计实际有效规则数：fbcore count <文件...>
+    if argv.first().map(|s| s.as_str()) == Some("count") {
+        let files: Vec<String> = argv.drain(1..).collect();
+        if files.is_empty() {
+            eprintln!("用法: fbcore count <文件...>");
+            std::process::exit(2);
+        }
+        let mut failed = false;
+        for file in files {
+            match std::fs::read_to_string(&file) {
+                Ok(text) => {
+                    println!("{}\t{}", compress::effective_rule_count(&text), file);
+                }
+                Err(e) => {
+                    eprintln!("{}: {}", file, e);
+                    failed = true;
+                }
+            }
+        }
+        std::process::exit(if failed { 1 } else { 0 });
+    }
     let mut args: Vec<String> = argv;
     let args = args.drain(..);
     let mut args = args.fuse();
@@ -460,9 +481,11 @@ fn finish(
 
     let size = fs::metadata(&out_path).map(|m| m.len()).unwrap_or(0);
     let mb = size as f64 / 1048576.0;
+    let rules = compress::effective_rule_count(&product);
 
     let mut entry = serde_json::Map::new();
     entry.insert("name".into(), Value::String(name.to_string()));
+    entry.insert("rules".into(), Value::from(rules));
     entry.insert("net".into(), Value::from(kept.len()));
     entry.insert("exc".into(), Value::from(work.exc.len()));
     entry.insert("cosmetic".into(), Value::from(merged.len()));
