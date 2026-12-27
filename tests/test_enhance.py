@@ -240,21 +240,23 @@ def test_feed_hide_skips_subscription_card():
     assert run_feed_hide(False) is True
 
 
-def test_read_mode_default_hosts():
+def test_clean_mode_default_hosts():
     src = SRC.read_text(encoding='utf-8')
     parts = [
-        _slice(src, '  var READ_DEFAULT_HOSTS = [', '  var READ_CSS =') + '  var READ_CSS = "";',
-        _slice(src, '  function readHostIs', '  function readRemember'),
+        _slice(src, '  var CLEAN_DEFAULT_HOSTS = [', '  var CLEAN_CSS =') + '  var CLEAN_CSS = "";',
+        _slice(src, '  function cleanHostIs', '  function cleanRemember'),
     ]
     js = """
     var HOST = '';
     %s
     var cases = %s;
     process.stdout.write(JSON.stringify(cases.map(function (h) {
-      HOST = h; return readDefaultHost();
+      HOST = h; return cleanDefaultHost();
     })));
     """ % ('\n'.join(parts), json.dumps([
         'www.zhihu.com', 'zhuanlan.zhihu.com', 'blog.csdn.net', 'example.com',
         'notzhihu.com', 'mp.weixin.qq.com',
     ]))
     assert _run(js) == [True, True, True, False, False, True]
+    assert 'background: var(--fb-read-bg)' not in src
+    assert 'body { max-width: 780px' not in src
