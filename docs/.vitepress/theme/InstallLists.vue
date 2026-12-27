@@ -15,25 +15,33 @@ function urlParts(url) {
     <section class="il" aria-label="Neon 四份">
       <header class="il-group">
         <span class="il-group-name il-group-neon">
-          <svg class="il-atom" viewBox="0 0 24 24" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.6">
-            <circle cx="12" cy="12" r="9"/>
-            <circle cx="12" cy="12" r="4.6"/>
-          </g>
-          <circle cx="12" cy="12" r="1.7" fill="currentColor"/>
-          <g fill="currentColor">
-            <circle cx="12" cy="7.4" r="1.15"/>
-            <circle cx="12" cy="16.6" r="1.15"/>
-            <circle cx="21" cy="12" r="1.2"/>
-            <circle cx="18.36" cy="18.36" r="1.2"/>
-            <circle cx="12" cy="21" r="1.2"/>
-            <circle cx="5.64" cy="18.36" r="1.2"/>
-            <circle cx="3" cy="12" r="1.2"/>
-            <circle cx="5.64" cy="5.64" r="1.2"/>
-            <circle cx="12" cy="3" r="1.2"/>
-            <circle cx="18.36" cy="5.64" r="1.2"/>
-          </g>
-          </svg>
+          <span class="il-atom il-atom-neon" aria-hidden="true">
+            <span class="atom-scene">
+              <span class="orbit-plane plane-a">
+                <span class="orbit orbit-a">
+                  <span class="electron e-top"></span>
+                  <span class="electron e-right"></span>
+                  <span class="electron e-bottom"></span>
+                  <span class="electron e-left"></span>
+                </span>
+              </span>
+              <span class="orbit-plane plane-b">
+                <span class="orbit orbit-b">
+                  <span class="electron e-top"></span>
+                  <span class="electron e-right"></span>
+                  <span class="electron e-bottom"></span>
+                  <span class="electron e-left"></span>
+                </span>
+              </span>
+              <span class="orbit-plane plane-inner">
+                <span class="orbit orbit-inner">
+                  <span class="electron e-left"></span>
+                  <span class="electron e-right"></span>
+                </span>
+              </span>
+              <span class="atom-core"></span>
+            </span>
+          </span>
           Neon
         </span>
         <span class="il-group-sub">完整版</span>
@@ -72,16 +80,17 @@ function urlParts(url) {
     <section class="il il-helium-group" aria-label="Helium 四份">
       <header class="il-group">
         <span class="il-group-name il-group-helium">
-          <svg class="il-atom" viewBox="0 0 24 24" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="1.25" opacity="0.6">
-            <circle cx="12" cy="12" r="8.5"/>
-          </g>
-          <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
-          <g fill="currentColor">
-            <circle cx="3.5" cy="12" r="1.4"/>
-            <circle cx="20.5" cy="12" r="1.4"/>
-          </g>
-          </svg>
+          <span class="il-atom il-atom-helium" aria-hidden="true">
+            <span class="atom-scene">
+              <span class="orbit-plane plane-he">
+                <span class="orbit orbit-he">
+                  <span class="electron e-left"></span>
+                  <span class="electron e-right"></span>
+                </span>
+              </span>
+              <span class="atom-core"></span>
+            </span>
+          </span>
           Helium
         </span>
         <span class="il-group-sub">轻量稳定</span>
@@ -180,7 +189,7 @@ function urlParts(url) {
 .il-group {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   padding: 11px 18px;
   border-bottom: 1px solid var(--vp-c-divider);
@@ -189,7 +198,7 @@ function urlParts(url) {
 .il-group-name {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-family: var(--vp-font-family-mono);
   font-size: 13px;
   font-weight: 700;
@@ -197,16 +206,127 @@ function urlParts(url) {
   color: var(--vp-c-text-1);
 }
 
-.il-atom {
-  width: 18px;
-  height: 18px;
-  flex: none;
-}
-
 .il-group-neon .il-atom { color: var(--ctp-latte-yellow); }
 .il-group-helium .il-atom { color: var(--ctp-latte-teal); }
 .dark .il-group-neon .il-atom { color: var(--ctp-mocha-yellow); }
 .dark .il-group-helium .il-atom { color: var(--ctp-mocha-teal); }
+
+.il-atom {
+  position: relative;
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  perspective: 130px;
+}
+
+.il-atom::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.10;
+  filter: blur(7px);
+  animation: atom-glow 3.2s ease-in-out infinite;
+}
+
+.atom-scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: atom-float 6s ease-in-out infinite;
+}
+
+.orbit-plane {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.plane-a { transform: rotateZ(20deg) rotateX(62deg); }
+.plane-b { transform: rotateZ(-30deg) rotateY(62deg); }
+.plane-inner { transform: rotateZ(35deg) rotateX(58deg) rotateY(25deg); }
+.plane-he { transform: rotateZ(-22deg) rotateX(62deg); }
+
+.orbit {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  animation: atom-orbit 4.2s linear infinite;
+}
+
+.orbit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.4px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.62;
+}
+
+.orbit-b { animation-duration: 5.4s; animation-direction: reverse; }
+.orbit-b::before { opacity: 0.42; }
+.orbit-inner { inset: 9px; animation-duration: 2.8s; animation-direction: reverse; }
+.orbit-inner::before { border-width: 1.2px; opacity: 0.78; }
+.orbit-he { animation-duration: 4.8s; }
+.orbit-he::before { opacity: 0.72; }
+
+.electron {
+  --dot: 4.2px;
+  position: absolute;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 14%, currentColor 58%);
+  box-shadow: 0 0 5px currentColor;
+}
+
+.orbit-inner .electron { --dot: 3px; }
+.e-top { top: 0; left: 50%; transform: translate(-50%, -50%); }
+.e-right { top: 50%; left: 100%; transform: translate(-50%, -50%); }
+.e-bottom { top: 100%; left: 50%; transform: translate(-50%, -50%); }
+.e-left { top: 50%; left: 0; transform: translate(-50%, -50%); }
+
+.atom-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 14%, currentColor 58%);
+  box-shadow: 0 0 7px currentColor, 0 0 14px currentColor;
+  animation: atom-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes atom-orbit {
+  to { transform: rotateZ(360deg); }
+}
+
+@keyframes atom-float {
+  0%, 100% { transform: rotateX(-8deg) rotateY(-10deg); }
+  50% { transform: rotateX(8deg) rotateY(10deg); }
+}
+
+@keyframes atom-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.16); opacity: 0.84; }
+}
+
+@keyframes atom-glow {
+  0%, 100% { opacity: 0.12; transform: scale(0.9); }
+  50% { opacity: 0.22; transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .il-atom::before,
+  .atom-scene,
+  .orbit,
+  .atom-core { animation: none; }
+}
 
 .il-group-sub {
   font-size: 12px;
