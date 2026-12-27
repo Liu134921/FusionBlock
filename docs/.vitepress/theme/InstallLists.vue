@@ -18,7 +18,7 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
   canvas.height = Math.round(size * dpr)
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-  const trailLife = 0.11 + Math.random() * 0.04
+  const trailLife = 0.13 + Math.random() * 0.04
   let now = 0
   let frame = 0
   let rgb = [255, 255, 255]
@@ -34,34 +34,56 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
   }
 
   const rgba = (a) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`
+  const randSpeed = () => speedMin + Math.random() * (speedMax - speedMin)
 
-  function randomDirection(p) {
-    const dx = p.x - center
-    const dy = p.y - center
-    const r = Math.hypot(dx, dy)
-    if (r > maxR * 0.8) return Math.atan2(-dy, -dx) + (Math.random() - 0.5) * 2.2
-    if (r < minR * 1.5) return Math.atan2(dy, dx) + (Math.random() - 0.5) * 2.2
-    return Math.random() * TAU
+  function randomPoint() {
+    const angle = Math.random() * TAU
+    const radius = minR + Math.sqrt(Math.random()) * (maxR - minR)
+    return {
+      x: center + Math.cos(angle) * radius,
+      y: center + Math.sin(angle) * radius,
+    }
+  }
+
+  function nextTarget(fromX, fromY) {
+    for (let i = 0; i < 10; i++) {
+      const q = randomPoint()
+      const d = Math.hypot(q.x - fromX, q.y - fromY)
+      if (d >= 3.6 && d <= 22) return q
+    }
+    return randomPoint()
   }
 
   const particles = Array.from({ length: count }, () => {
-    const angle = Math.random() * TAU
-    const radius = minR + Math.sqrt(Math.random()) * (maxR - minR)
+    const start = randomPoint()
     const p = {
-      x: center + Math.cos(angle) * radius,
-      y: center + Math.sin(angle) * radius,
-      ang: 0,
-      speed: speedMin + Math.random() * (speedMax - speedMin),
-      turn: 0.02 + Math.random() * 0.06,
+      x: start.x,
+      y: start.y,
+      tx: 0,
+      ty: 0,
+      nx: 0,
+      ny: 0,
+      speed: randSpeed(),
       trail: [],
     }
-    p.ang = randomDirection(p)
-    const samples = 8
+    const t1 = nextTarget(p.x, p.y)
+    p.tx = t1.x
+    p.ty = t1.y
+    const t2 = nextTarget(p.tx, p.ty)
+    p.nx = t2.x
+    p.ny = t2.y
+
+    const dx = p.tx - p.x
+    const dy = p.ty - p.y
+    const d = Math.hypot(dx, dy) || 1
+    const ux = dx / d
+    const uy = dy / d
+    const samples = 10
     for (let k = samples; k >= 1; k--) {
       const t = -(k / samples) * trailLife
       p.trail.push({
-        x: p.x + Math.cos(p.ang) * p.speed * t,
-        y: p.y + Math.sin(p.ang) * p.speed * t,
+        x: p.x + ux * p.speed * t,
+        y: p.y + uy * p.speed * t,
         t,
       })
     }
@@ -73,6 +95,26 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
 
+    // 预测轨道：当前位置 → 当前目标 → 下一个目标，虚线且向外变淡
+    ctx.strokeStyle = solid
+    ctx.lineWidth = 0.9
+    ctx.setLineDash([1.25, 1.95])
+    for (const p of particles) {
+      ctx.globalAlpha = 0.5
+      ctx.beginPath()
+      ctx.moveTo(p.x, p.y)
+      ctx.lineTo(p.tx, p.ty)
+      ctx.stroke()
+      ctx.globalAlpha = 0.2
+      ctx.beginPath()
+      ctx.moveTo(p.tx, p.ty)
+      ctx.lineTo(p.nx, p.ny)
+      ctx.stroke()
+    }
+    ctx.setLineDash([])
+    ctx.globalAlpha = 1
+
+    // 已经走过的拖尾
     for (const p of particles) {
       const pts = p.trail
       for (let i = 1; i < pts.length; i++) {
@@ -86,31 +128,31 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
         ctx.moveTo(a.x, a.y)
         ctx.lineTo(b.x, b.y)
         ctx.strokeStyle = solid
-        ctx.globalAlpha = 0.7 * ease
-        ctx.lineWidth = 0.5 + 1.5 * fade
+        ctx.globalAlpha = 0.66 * ease
+        ctx.lineWidth = 0.45 + 1.35 * fade
         ctx.stroke()
-        ctx.globalAlpha = 0.16 * ease
-        ctx.lineWidth = 0.8 + 3.2 * fade
+        ctx.globalAlpha = 0.14 * ease
+        ctx.lineWidth = 0.7 + 2.8 * fade
         ctx.stroke()
       }
 
       ctx.globalAlpha = 1
-      const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 4.8)
-      glow.addColorStop(0, rgba(0.55))
-      glow.addColorStop(0.4, rgba(0.2))
+      const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 4.6)
+      glow.addColorStop(0, rgba(0.52))
+      glow.addColorStop(0.4, rgba(0.18))
       glow.addColorStop(1, rgba(0))
       ctx.fillStyle = glow
       ctx.beginPath()
-      ctx.arc(p.x, p.y, 4.8, 0, TAU)
+      ctx.arc(p.x, p.y, 4.6, 0, TAU)
       ctx.fill()
 
-      const core = ctx.createRadialGradient(p.x - 0.45, p.y - 0.45, 0, p.x, p.y, 1.55)
+      const core = ctx.createRadialGradient(p.x - 0.45, p.y - 0.45, 0, p.x, p.y, 1.5)
       core.addColorStop(0, 'rgba(255,255,255,1)')
       core.addColorStop(0.42, rgba(1))
       core.addColorStop(1, rgba(0.35))
       ctx.fillStyle = core
       ctx.beginPath()
-      ctx.arc(p.x, p.y, 1.55, 0, TAU)
+      ctx.arc(p.x, p.y, 1.5, 0, TAU)
       ctx.fill()
     }
     ctx.globalAlpha = 1
@@ -122,32 +164,29 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
     if (frame % 30 === 0) refreshColor()
 
     for (const p of particles) {
-      p.turn -= dt
-      if (p.turn <= 0) {
-        p.turn = 0.03 + Math.random() * 0.06
-        p.ang = randomDirection(p)
-        p.speed = speedMin + Math.random() * (speedMax - speedMin)
-      }
-
-      p.x += Math.cos(p.ang) * p.speed * dt
-      p.y += Math.sin(p.ang) * p.speed * dt
-
-      let dx = p.x - center
-      let dy = p.y - center
-      let r = Math.hypot(dx, dy)
-      if (r > maxR) {
-        p.x = center + (dx / r) * maxR
-        p.y = center + (dy / r) * maxR
-        p.ang = Math.atan2(-dy, -dx) + (Math.random() - 0.5) * 1.6
-        p.speed = speedMin + Math.random() * (speedMax - speedMin)
-      } else if (r < minR) {
-        if (r < 0.001) {
-          p.ang = Math.random() * TAU
+      let remaining = p.speed * dt
+      let guard = 0
+      while (remaining > 0 && guard++ < 4) {
+        const dx = p.tx - p.x
+        const dy = p.ty - p.y
+        const dist = Math.hypot(dx, dy)
+        if (dist <= remaining + 0.0001) {
+          p.x = p.tx
+          p.y = p.ty
+          remaining -= dist
+          p.tx = p.nx
+          p.ty = p.ny
+          const nt = nextTarget(p.x, p.y)
+          p.nx = nt.x
+          p.ny = nt.y
+          p.speed = randSpeed()
+        } else if (dist > 0.0001) {
+          p.x += (dx / dist) * remaining
+          p.y += (dy / dist) * remaining
+          remaining = 0
         } else {
-          p.ang = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.6
+          remaining = 0
         }
-        p.x = center + Math.cos(p.ang) * minR
-        p.y = center + Math.sin(p.ang) * minR
       }
 
       p.trail.push({ x: p.x, y: p.y, t: now })
@@ -167,12 +206,12 @@ onMounted(() => {
   const fields = []
   if (neonCloud.value) {
     fields.push(createField(neonCloud.value, {
-      count: 10, minR: 2.4, maxR: 15.4, speedMin: 140, speedMax: 280,
+      count: 10, minR: 2.4, maxR: 15.4, speedMin: 95, speedMax: 185,
     }))
   }
   if (heliumCloud.value) {
     fields.push(createField(heliumCloud.value, {
-      count: 2, minR: 2.2, maxR: 15.2, speedMin: 160, speedMax: 300,
+      count: 2, minR: 2.2, maxR: 15.2, speedMin: 105, speedMax: 195,
     }))
   }
 
