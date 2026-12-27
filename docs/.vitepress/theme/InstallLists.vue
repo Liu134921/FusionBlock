@@ -16,43 +16,33 @@ function urlParts(url) {
       <header class="il-group">
         <span class="il-group-name il-group-neon">
           <span class="il-atom il-atom-neon" aria-hidden="true">
-            <span class="atom-scene">
-              <span class="orbit-plane plane-a">
-                <span class="orbit orbit-a">
-                  <span class="electron e-top"></span>
-                  <span class="electron e-right"></span>
-                  <span class="electron e-bottom"></span>
-                  <span class="electron e-left"></span>
-                </span>
-              </span>
-              <span class="orbit-plane plane-b">
-                <span class="orbit orbit-b">
-                  <span class="electron e-top"></span>
-                  <span class="electron e-right"></span>
-                  <span class="electron e-bottom"></span>
-                  <span class="electron e-left"></span>
-                </span>
-              </span>
-              <span class="orbit-plane plane-inner">
-                <span class="orbit orbit-inner">
-                  <span class="electron e-left"></span>
-                  <span class="electron e-right"></span>
-                </span>
-              </span>
-                            <span class="atom-nucleus nucleus-neon">
-                <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-                <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-                <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-                <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-                <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-                <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-                <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              </span>
+            <span class="orbit-ring ring-a"></span>
+            <span class="orbit-ring ring-b"></span>
+            <span class="orbit-ring ring-inner"></span>
+            <span class="atom-electrons">
+              <span class="electron electron-a"></span>
+              <span class="electron electron-a lag-1"></span>
+              <span class="electron electron-a lag-2"></span>
+              <span class="electron electron-a lag-3"></span>
+              <span class="electron electron-b"></span>
+              <span class="electron electron-b lag-1"></span>
+              <span class="electron electron-b lag-2"></span>
+              <span class="electron electron-b lag-3"></span>
+              <span class="electron electron-inner"></span>
+              <span class="electron electron-inner lag-1"></span>
+            </span>
+            <span class="atom-nucleus nucleus-neon">
+              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
             </span>
           </span>
           Neon
-        </span>
-        <span class="il-group-sub">完整版</span>
+        </span><span class="il-group-sub">完整版</span>
       </header>
 
       <article
@@ -89,24 +79,20 @@ function urlParts(url) {
       <header class="il-group">
         <span class="il-group-name il-group-helium">
           <span class="il-atom il-atom-helium" aria-hidden="true">
-            <span class="atom-scene">
-              <span class="orbit-plane plane-he">
-                <span class="orbit orbit-he">
-                  <span class="electron e-left"></span>
-                  <span class="electron e-right"></span>
-                </span>
-              </span>
-                            <span class="atom-nucleus nucleus-helium">
-                <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-                <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-                <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-                <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
-              </span>
+            <span class="orbit-ring ring-he"></span>
+            <span class="atom-electrons">
+              <span class="electron electron-he"></span>
+              <span class="electron electron-he lag-1"></span>
+            </span>
+            <span class="atom-nucleus nucleus-helium">
+              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
             </span>
           </span>
           Helium
-        </span>
-        <span class="il-group-sub">轻量稳定</span>
+        </span><span class="il-group-sub">轻量稳定</span>
       </header>
 
       <article
@@ -230,77 +216,96 @@ function urlParts(url) {
   width: 36px;
   height: 36px;
   flex: none;
-  perspective: 150px;
+  animation: atom-float 5s ease-in-out infinite;
 }
 
 .il-atom::before {
   content: '';
   position: absolute;
-  inset: 5px;
+  inset: 8px;
   border-radius: 50%;
   background: currentColor;
   opacity: 0.10;
-  filter: blur(7px);
+  filter: blur(6px);
   animation: atom-glow 3.2s ease-in-out infinite;
 }
 
-.atom-scene {
+.orbit-ring {
   position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  animation: atom-float 6s ease-in-out infinite;
-}
-
-.orbit-plane {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-}
-
-.plane-a { transform: rotateZ(20deg) rotateX(62deg); }
-.plane-b { transform: rotateZ(-30deg) rotateY(62deg); }
-.plane-inner { transform: rotateZ(35deg) rotateX(58deg) rotateY(25deg); }
-.plane-he { transform: rotateZ(-22deg) rotateX(62deg); }
-
-.orbit {
-  position: absolute;
-  inset: 2.5px;
+  top: 50%;
+  left: 50%;
+  border: 1.3px solid currentColor;
   border-radius: 50%;
-  transform-style: preserve-3d;
-  animation: atom-orbit 2.2s linear infinite;
+  opacity: 0.58;
 }
 
-.orbit::before {
-  content: '';
+.ring-a {
+  width: 31px;
+  height: 14.5px;
+  margin: -7.25px 0 0 -15.5px;
+  transform: rotate(20deg);
+}
+
+.ring-b {
+  width: 31px;
+  height: 14.5px;
+  margin: -7.25px 0 0 -15.5px;
+  transform: rotate(-65deg);
+  opacity: 0.42;
+}
+
+.ring-inner {
+  width: 18px;
+  height: 9.5px;
+  margin: -4.75px 0 0 -9px;
+  transform: rotate(55deg);
+  border-width: 1.2px;
+  opacity: 0.72;
+}
+
+.ring-he {
+  width: 31px;
+  height: 14.5px;
+  margin: -7.25px 0 0 -15.5px;
+  transform: rotate(-22deg);
+  opacity: 0.74;
+}
+
+.atom-electrons {
   position: absolute;
   inset: 0;
-  border: 1.4px solid currentColor;
-  border-radius: 50%;
-  opacity: 0.62;
 }
-
-.orbit-b { animation-duration: 2.8s; animation-direction: reverse; }
-.orbit-b::before { opacity: 0.42; }
-.orbit-inner { inset: 9px; animation-duration: 1.5s; animation-direction: reverse; }
-.orbit-inner::before { border-width: 1.2px; opacity: 0.78; }
-.orbit-he { animation-duration: 2s; }
-.orbit-he::before { opacity: 0.72; }
 
 .electron {
-  --dot: 4.4px;
+  --dot: 4px;
   position: absolute;
+  top: 50%;
+  left: 50%;
   width: var(--dot);
   height: var(--dot);
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff 0 14%, currentColor 58%);
-  box-shadow: 0 0 5px currentColor;
+  box-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+  will-change: transform;
 }
 
-.orbit-inner .electron { --dot: 3.2px; }
-.e-top { top: 0; left: 50%; transform: translate(-50%, -50%); }
-.e-right { top: 50%; left: 100%; transform: translate(-50%, -50%); }
-.e-bottom { top: 100%; left: 50%; transform: translate(-50%, -50%); }
-.e-left { top: 50%; left: 0; transform: translate(-50%, -50%); }
+.electron-inner { --dot: 2.8px; }
+
+.electron-a { animation: electron-a 0.9s linear infinite; }
+.electron-a.lag-1 { animation-delay: -0.225s; }
+.electron-a.lag-2 { animation-delay: -0.45s; }
+.electron-a.lag-3 { animation-delay: -0.675s; }
+
+.electron-b { animation: electron-b 1.05s linear infinite; }
+.electron-b.lag-1 { animation-delay: -0.2625s; }
+.electron-b.lag-2 { animation-delay: -0.525s; }
+.electron-b.lag-3 { animation-delay: -0.7875s; }
+
+.electron-inner { animation: electron-inner 0.6s linear infinite; }
+.electron-inner.lag-1 { animation-delay: -0.3s; }
+
+.electron-he { animation: electron-he 0.85s linear infinite; }
+.electron-he.lag-1 { animation-delay: -0.425s; }
 
 .atom-nucleus {
   position: absolute;
@@ -311,24 +316,29 @@ function urlParts(url) {
 }
 
 .nucleus-neon {
-  width: 14px;
-  height: 14px;
-  margin: -7px 0 0 -7px;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
 }
 
 .nucleus-helium {
-  width: 11px;
-  height: 11px;
-  margin: -5.5px 0 0 -5.5px;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
 }
 
 .nucleon {
   position: absolute;
-  width: 5px;
-  height: 5px;
+  width: 3.6px;
+  height: 3.6px;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: inset -1px -1px 1.5px rgba(0, 0, 0, 0.35), 0 0 2px rgba(0, 0, 0, 0.18);
+  box-shadow: inset -0.8px -0.8px 1px rgba(0, 0, 0, 0.35);
+}
+
+.nucleus-helium .nucleon {
+  width: 3.3px;
+  height: 3.3px;
 }
 
 .nucleon.proton {
@@ -341,54 +351,164 @@ function urlParts(url) {
 
 .quark {
   position: absolute;
-  width: 1.25px;
-  height: 1.25px;
+  width: 1.05px;
+  height: 1.05px;
   border-radius: 50%;
-  box-shadow: 0 0 1px rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 1px rgba(255, 255, 255, 0.8);
 }
 
-.quark:nth-child(1) { top: 9%; left: 50%; transform: translateX(-50%); background: #f38ba8; }
-.quark:nth-child(2) { bottom: 12%; left: 11%; background: #a6e3a1; }
-.quark:nth-child(3) { right: 11%; bottom: 12%; background: #89b4fa; }
+.quark:nth-child(1) { top: 5%; left: 50%; transform: translateX(-50%); background: #f38ba8; }
+.quark:nth-child(2) { bottom: 8%; left: 8%; background: #a6e3a1; }
+.quark:nth-child(3) { right: 8%; bottom: 8%; background: #89b4fa; }
 
-/* 氦核（示为 2p + 2n） */
-.nucleus-helium .nucleon:nth-child(1) { top: 3px; left: 0.5px; }
-.nucleus-helium .nucleon:nth-child(2) { top: 0.5px; left: 3px; }
-.nucleus-helium .nucleon:nth-child(3) { top: 5.5px; left: 3px; }
-.nucleus-helium .nucleon:nth-child(4) { top: 3px; left: 5.5px; }
+/* 氦核（2p + 2n） */
+.nucleus-helium .nucleon:nth-child(1) { top: 2.35px; left: 0.65px; }
+.nucleus-helium .nucleon:nth-child(2) { top: 0.35px; left: 2.35px; }
+.nucleus-helium .nucleon:nth-child(3) { top: 4.35px; left: 2.35px; }
+.nucleus-helium .nucleon:nth-child(4) { top: 2.35px; left: 4.05px; }
 
-/* 氖核（中心 + 六角核子簇；4p + 3n 示意） */
-.nucleus-neon .nucleon:nth-child(1) { top: 4.5px; left: 4.5px; }
-.nucleus-neon .nucleon:nth-child(2) { top: 0; left: 4.5px; }
-.nucleus-neon .nucleon:nth-child(3) { top: 2.2px; left: 8.5px; }
-.nucleus-neon .nucleon:nth-child(4) { top: 6.8px; left: 8.5px; }
-.nucleus-neon .nucleon:nth-child(5) { top: 9px; left: 4.5px; }
-.nucleus-neon .nucleon:nth-child(6) { top: 6.8px; left: 0.5px; }
-.nucleus-neon .nucleon:nth-child(7) { top: 2.2px; left: 0.5px; }
-
-@keyframes atom-orbit {
-  to { transform: rotateZ(360deg); }
-}
+/* 氖核（中心 + 六角核子簇，4p + 3n 示意） */
+.nucleus-neon .nucleon:nth-child(1) { top: 3.2px; left: 3.2px; }
+.nucleus-neon .nucleon:nth-child(2) { top: 0.2px; left: 3.2px; }
+.nucleus-neon .nucleon:nth-child(3) { top: 1.7px; left: 5.8px; }
+.nucleus-neon .nucleon:nth-child(4) { top: 4.7px; left: 5.8px; }
+.nucleus-neon .nucleon:nth-child(5) { top: 6.2px; left: 3.2px; }
+.nucleus-neon .nucleon:nth-child(6) { top: 4.7px; left: 0.6px; }
+.nucleus-neon .nucleon:nth-child(7) { top: 1.7px; left: 0.6px; }
 
 @keyframes atom-float {
-  0%, 100% { transform: rotateX(-8deg) rotateY(-10deg); }
-  50% { transform: rotateX(8deg) rotateY(10deg); }
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(1px); }
 }
 
 @keyframes atom-pulse {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
+  50% { transform: scale(1.04); }
 }
 
 @keyframes atom-glow {
-  0%, 100% { opacity: 0.12; transform: scale(0.9); }
-  50% { opacity: 0.22; transform: scale(1.12); }
+  0%, 100% { opacity: 0.08; transform: scale(0.94); }
+  50% { opacity: 0.16; transform: scale(1.06); }
+}
+
+@keyframes electron-a {
+  0% { transform: translate(-50%, -50%) translate(14.57px, 5.30px) scale(1.000); opacity: 0.91; }
+  4.1667% { transform: translate(-50%, -50%) translate(13.43px, 6.88px) scale(1.036); opacity: 0.93; }
+  8.3333% { transform: translate(-50%, -50%) translate(11.37px, 8.00px) scale(1.070); opacity: 0.95; }
+  12.5000% { transform: translate(-50%, -50%) translate(8.55px, 8.57px) scale(1.099); opacity: 0.97; }
+  16.6667% { transform: translate(-50%, -50%) translate(5.14px, 8.55px) scale(1.121); opacity: 0.99; }
+  20.8333% { transform: translate(-50%, -50%) translate(1.37px, 7.95px) scale(1.135); opacity: 1.00; }
+  25.0000% { transform: translate(-50%, -50%) translate(-2.48px, 6.81px) scale(1.140); opacity: 1.00; }
+  29.1667% { transform: translate(-50%, -50%) translate(-6.16px, 5.21px) scale(1.135); opacity: 1.00; }
+  33.3333% { transform: translate(-50%, -50%) translate(-9.43px, 3.25px) scale(1.121); opacity: 0.99; }
+  37.5000% { transform: translate(-50%, -50%) translate(-12.05px, 1.07px) scale(1.099); opacity: 0.97; }
+  41.6667% { transform: translate(-50%, -50%) translate(-13.85px, -1.18px) scale(1.070); opacity: 0.95; }
+  45.8333% { transform: translate(-50%, -50%) translate(-14.71px, -3.36px) scale(1.036); opacity: 0.93; }
+  50.0000% { transform: translate(-50%, -50%) translate(-14.57px, -5.30px) scale(1.000); opacity: 0.91; }
+  54.1667% { transform: translate(-50%, -50%) translate(-13.43px, -6.88px) scale(0.964); opacity: 0.89; }
+  58.3333% { transform: translate(-50%, -50%) translate(-11.37px, -8.00px) scale(0.930); opacity: 0.86; }
+  62.5000% { transform: translate(-50%, -50%) translate(-8.55px, -8.57px) scale(0.901); opacity: 0.85; }
+  66.6667% { transform: translate(-50%, -50%) translate(-5.14px, -8.55px) scale(0.879); opacity: 0.83; }
+  70.8333% { transform: translate(-50%, -50%) translate(-1.37px, -7.95px) scale(0.865); opacity: 0.82; }
+  75.0000% { transform: translate(-50%, -50%) translate(2.48px, -6.81px) scale(0.860); opacity: 0.82; }
+  79.1667% { transform: translate(-50%, -50%) translate(6.16px, -5.21px) scale(0.865); opacity: 0.82; }
+  83.3333% { transform: translate(-50%, -50%) translate(9.43px, -3.25px) scale(0.879); opacity: 0.83; }
+  87.5000% { transform: translate(-50%, -50%) translate(12.05px, -1.07px) scale(0.901); opacity: 0.85; }
+  91.6667% { transform: translate(-50%, -50%) translate(13.85px, 1.18px) scale(0.930); opacity: 0.86; }
+  95.8333% { transform: translate(-50%, -50%) translate(14.71px, 3.36px) scale(0.964); opacity: 0.89; }
+  100% { transform: translate(-50%, -50%) translate(14.57px, 5.30px) scale(1.000); opacity: 0.91; }
+}
+
+@keyframes electron-b {
+  0% { transform: translate(-50%, -50%) translate(6.55px, -14.05px) scale(1.000); opacity: 0.91; }
+  4.1667% { transform: translate(-50%, -50%) translate(8.03px, -12.78px) scale(1.036); opacity: 0.93; }
+  8.3333% { transform: translate(-50%, -50%) translate(8.96px, -10.63px) scale(1.070); opacity: 0.95; }
+  12.5000% { transform: translate(-50%, -50%) translate(9.28px, -7.77px) scale(1.099); opacity: 0.97; }
+  16.6667% { transform: translate(-50%, -50%) translate(8.97px, -4.37px) scale(1.121); opacity: 0.99; }
+  20.8333% { transform: translate(-50%, -50%) translate(8.04px, -0.68px) scale(1.135); opacity: 1.00; }
+  25.0000% { transform: translate(-50%, -50%) translate(6.57px, 3.06px) scale(1.140); opacity: 1.00; }
+  29.1667% { transform: translate(-50%, -50%) translate(4.65px, 6.60px) scale(1.135); opacity: 1.00; }
+  33.3333% { transform: translate(-50%, -50%) translate(2.42px, 9.68px) scale(1.121); opacity: 0.99; }
+  37.5000% { transform: translate(-50%, -50%) translate(0.01px, 12.10px) scale(1.099); opacity: 0.97; }
+  41.6667% { transform: translate(-50%, -50%) translate(-2.39px, 13.70px) scale(1.070); opacity: 0.95; }
+  45.8333% { transform: translate(-50%, -50%) translate(-4.63px, 14.36px) scale(1.036); opacity: 0.93; }
+  50.0000% { transform: translate(-50%, -50%) translate(-6.55px, 14.05px) scale(1.000); opacity: 0.91; }
+  54.1667% { transform: translate(-50%, -50%) translate(-8.03px, 12.78px) scale(0.964); opacity: 0.89; }
+  58.3333% { transform: translate(-50%, -50%) translate(-8.96px, 10.63px) scale(0.930); opacity: 0.86; }
+  62.5000% { transform: translate(-50%, -50%) translate(-9.28px, 7.77px) scale(0.901); opacity: 0.85; }
+  66.6667% { transform: translate(-50%, -50%) translate(-8.97px, 4.37px) scale(0.879); opacity: 0.83; }
+  70.8333% { transform: translate(-50%, -50%) translate(-8.04px, 0.68px) scale(0.865); opacity: 0.82; }
+  75.0000% { transform: translate(-50%, -50%) translate(-6.57px, -3.06px) scale(0.860); opacity: 0.82; }
+  79.1667% { transform: translate(-50%, -50%) translate(-4.65px, -6.60px) scale(0.865); opacity: 0.82; }
+  83.3333% { transform: translate(-50%, -50%) translate(-2.42px, -9.68px) scale(0.879); opacity: 0.83; }
+  87.5000% { transform: translate(-50%, -50%) translate(-0.01px, -12.10px) scale(0.901); opacity: 0.85; }
+  91.6667% { transform: translate(-50%, -50%) translate(2.39px, -13.70px) scale(0.930); opacity: 0.86; }
+  95.8333% { transform: translate(-50%, -50%) translate(4.63px, -14.36px) scale(0.964); opacity: 0.89; }
+  100% { transform: translate(-50%, -50%) translate(6.55px, -14.05px) scale(1.000); opacity: 0.91; }
+}
+
+@keyframes electron-inner {
+  0% { transform: translate(-50%, -50%) translate(5.16px, 7.37px) scale(1.000); opacity: 0.91; }
+  4.1667% { transform: translate(-50%, -50%) translate(3.98px, 7.83px) scale(1.036); opacity: 0.93; }
+  8.3333% { transform: translate(-50%, -50%) translate(2.53px, 7.75px) scale(1.070); opacity: 0.95; }
+  12.5000% { transform: translate(-50%, -50%) translate(0.90px, 7.14px) scale(1.099); opacity: 0.97; }
+  16.6667% { transform: translate(-50%, -50%) translate(-0.79px, 6.05px) scale(1.121); opacity: 0.99; }
+  20.8333% { transform: translate(-50%, -50%) translate(-2.42px, 4.54px) scale(1.135); opacity: 1.00; }
+  25.0000% { transform: translate(-50%, -50%) translate(-3.89px, 2.72px) scale(1.140); opacity: 1.00; }
+  29.1667% { transform: translate(-50%, -50%) translate(-5.09px, 0.72px) scale(1.135); opacity: 1.00; }
+  33.3333% { transform: translate(-50%, -50%) translate(-5.95px, -1.33px) scale(1.121); opacity: 0.99; }
+  37.5000% { transform: translate(-50%, -50%) translate(-6.40px, -3.29px) scale(1.099); opacity: 0.97; }
+  41.6667% { transform: translate(-50%, -50%) translate(-6.42px, -5.02px) scale(1.070); opacity: 0.95; }
+  45.8333% { transform: translate(-50%, -50%) translate(-5.99px, -6.42px) scale(1.036); opacity: 0.93; }
+  50.0000% { transform: translate(-50%, -50%) translate(-5.16px, -7.37px) scale(1.000); opacity: 0.91; }
+  54.1667% { transform: translate(-50%, -50%) translate(-3.98px, -7.83px) scale(0.964); opacity: 0.89; }
+  58.3333% { transform: translate(-50%, -50%) translate(-2.53px, -7.75px) scale(0.930); opacity: 0.86; }
+  62.5000% { transform: translate(-50%, -50%) translate(-0.90px, -7.14px) scale(0.901); opacity: 0.85; }
+  66.6667% { transform: translate(-50%, -50%) translate(0.79px, -6.05px) scale(0.879); opacity: 0.83; }
+  70.8333% { transform: translate(-50%, -50%) translate(2.42px, -4.54px) scale(0.865); opacity: 0.82; }
+  75.0000% { transform: translate(-50%, -50%) translate(3.89px, -2.72px) scale(0.860); opacity: 0.82; }
+  79.1667% { transform: translate(-50%, -50%) translate(5.09px, -0.72px) scale(0.865); opacity: 0.82; }
+  83.3333% { transform: translate(-50%, -50%) translate(5.95px, 1.33px) scale(0.879); opacity: 0.83; }
+  87.5000% { transform: translate(-50%, -50%) translate(6.40px, 3.29px) scale(0.901); opacity: 0.85; }
+  91.6667% { transform: translate(-50%, -50%) translate(6.42px, 5.02px) scale(0.930); opacity: 0.86; }
+  95.8333% { transform: translate(-50%, -50%) translate(5.99px, 6.42px) scale(0.964); opacity: 0.89; }
+  100% { transform: translate(-50%, -50%) translate(5.16px, 7.37px) scale(1.000); opacity: 0.91; }
+}
+
+@keyframes electron-he {
+  0% { transform: translate(-50%, -50%) translate(14.37px, -5.81px) scale(1.000); opacity: 0.91; }
+  4.1667% { transform: translate(-50%, -50%) translate(14.58px, -3.87px) scale(1.036); opacity: 0.93; }
+  8.3333% { transform: translate(-50%, -50%) translate(13.80px, -1.67px) scale(1.070); opacity: 0.95; }
+  12.5000% { transform: translate(-50%, -50%) translate(12.08px, 0.65px) scale(1.099); opacity: 0.97; }
+  16.6667% { transform: translate(-50%, -50%) translate(9.54px, 2.92px) scale(1.121); opacity: 0.99; }
+  20.8333% { transform: translate(-50%, -50%) translate(6.34px, 4.99px) scale(1.135); opacity: 1.00; }
+  25.0000% { transform: translate(-50%, -50%) translate(2.72px, 6.72px) scale(1.140); opacity: 1.00; }
+  29.1667% { transform: translate(-50%, -50%) translate(-1.10px, 8.00px) scale(1.135); opacity: 1.00; }
+  33.3333% { transform: translate(-50%, -50%) translate(-4.83px, 8.72px) scale(1.121); opacity: 0.99; }
+  37.5000% { transform: translate(-50%, -50%) translate(-8.24px, 8.86px) scale(1.099); opacity: 0.97; }
+  41.6667% { transform: translate(-50%, -50%) translate(-11.09px, 8.39px) scale(1.070); opacity: 0.95; }
+  45.8333% { transform: translate(-50%, -50%) translate(-13.18px, 7.35px) scale(1.036); opacity: 0.93; }
+  50.0000% { transform: translate(-50%, -50%) translate(-14.37px, 5.81px) scale(1.000); opacity: 0.91; }
+  54.1667% { transform: translate(-50%, -50%) translate(-14.58px, 3.87px) scale(0.964); opacity: 0.89; }
+  58.3333% { transform: translate(-50%, -50%) translate(-13.80px, 1.67px) scale(0.930); opacity: 0.86; }
+  62.5000% { transform: translate(-50%, -50%) translate(-12.08px, -0.65px) scale(0.901); opacity: 0.85; }
+  66.6667% { transform: translate(-50%, -50%) translate(-9.54px, -2.92px) scale(0.879); opacity: 0.83; }
+  70.8333% { transform: translate(-50%, -50%) translate(-6.34px, -4.99px) scale(0.865); opacity: 0.82; }
+  75.0000% { transform: translate(-50%, -50%) translate(-2.72px, -6.72px) scale(0.860); opacity: 0.82; }
+  79.1667% { transform: translate(-50%, -50%) translate(1.10px, -8.00px) scale(0.865); opacity: 0.82; }
+  83.3333% { transform: translate(-50%, -50%) translate(4.83px, -8.72px) scale(0.879); opacity: 0.83; }
+  87.5000% { transform: translate(-50%, -50%) translate(8.24px, -8.86px) scale(0.901); opacity: 0.85; }
+  91.6667% { transform: translate(-50%, -50%) translate(11.09px, -8.39px) scale(0.930); opacity: 0.86; }
+  95.8333% { transform: translate(-50%, -50%) translate(13.18px, -7.35px) scale(0.964); opacity: 0.89; }
+  100% { transform: translate(-50%, -50%) translate(14.37px, -5.81px) scale(1.000); opacity: 0.91; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .il-atom::before,
-  .atom-scene,
-  .orbit,
+  .electron,
+  .atom-nucleus { animation-play-state: paused; }
+  .il-atom { animation: none; }
+  .il-atom::before { animation: none; }
   .atom-nucleus { animation: none; }
 }
 
