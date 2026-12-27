@@ -1,6 +1,6 @@
 ! Title: FusionBlock Privacy
 ! Description: 跨站追踪与统计上报。装了 Ads 再加它，提升有限
-! Version: 2026.12.27.0357
+! Version: 2026.12.27.1151
 ! Expires: 7 days
 ! Homepage: https://fusionblock.gravlens.zh.kg/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -873,7 +873,7 @@
 @@||zoominfo.com/c/amplitude-js$script,~third-party
 @@||zs.com/scripts/analytics/pageview.js$~third-party
 
-! ===== 网络规则 (52712) =====
+! ===== 网络规则 (52716) =====
 
 |http://a.pr-cy.ru^$third-party
 |http://r.i.ua^
@@ -24157,6 +24157,7 @@
 ||lepoint.fr/img-l/$image
 ||leroymerlin.co.za/fokt/
 ||leserservice-tracking.de^$third-party
+||lessongoods.com^
 ||lessonsnetwork.com^
 ||let1.devialet.com^
 ||letreach.com^$third-party
@@ -37214,6 +37215,7 @@
 ||seniorliving.wyndemerelcs.com^
 ||seniors.fairportbaptisthomes.org^
 ||senlvg.secretsdujeu.com^
+||senscal.com^
 ||sense.cliexa.com^
 ||sensic.net^$third-party
 ||sensor.grubhub.com/O97ybH4J/init.js
@@ -41735,6 +41737,7 @@
 ||spt.ahram.org.eg^
 ||sptag.com^$third-party
 ||sptag1.com^$third-party
+||spudgap.com^
 ||spuriousair.com^
 ||spurioussquirrel.com^
 ||spuriousstranger.com^
@@ -43983,6 +43986,7 @@
 ||studentadvantage.actonservice.com^
 ||studio.joinsalut.com^
 ||studioalkaline.com^
+||studioportray.com^
 ||studiostack.com^$third-party
 ||studocu.com/27m703Hm/init.js
 ||study.jcu.edu.au^
@@ -53611,7 +53615,7 @@ tweaktown.com#%#//scriptlet('abort-current-inline-script', 'decodeURI', 'QS02')
 usaa.com#%#//scriptlet('set-cookie', 'GPC', '1', '', 'reload', '1')
 usatoday.com#%#//scriptlet('set-constant', 'gnt.x.adm', '')
 
-! ===== 原样保留 (3580) =====
+! ===== 原样保留 (3588) =====
 
 $third-party,xmlhttprequest,domain=opensubtitles.org
 %2Fevent.gif%3F
@@ -53669,6 +53673,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 .backblaze.com/e2t/$image
 .backcountry.com/o/$image
 .bahn.de/op/$image
+.baitoru.com/c/*.gif
 .beacon.min.js
 .benchurl.com/c/o?$image
 .bhphotovideo.com/mo/
@@ -53788,6 +53793,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 .nordvpn.com/q/$image
 .oculus.com/collect/
 .online.costco.com/t?$image
+.openbank.com//r/?id=$image
 .outbound-links.file-downloads.js
 .outbound-links.tagged-events.js
 .pageview-props.js
@@ -53856,6 +53862,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 .vzbv.de/-open2/$image
 .vzbv.de/-open3/$image
 .warehousefashion.com/warehouse/e/$image
+.webcas.net/mail/u/l?
 .webex.com/q/
 .wix.com/_api/ping/
 .zalando.com/images/probe.png
@@ -54858,6 +54865,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /elqscr.js
 /elt.gif?
 /eluminate?
+/em.lycbiz.com/trk?$image
 /email-link.adtidy.org/open/*$image
 /email-pixel?
 /email.t.*/o/*$image
@@ -55129,6 +55137,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /getlog.gif
 /getstats.js.php
 /ghost-stats.min.js
+/gif.mb.softbank.jp/img.gif?cid=$image
 /gigyaGAIntegration.js
 /gingeranalytics.min.js
 /github.com/notifications/beacon=$image
@@ -56038,6 +56047,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /quant.js
 /quantcast.js
 /r.gif?
+/r.rakuten.co.jp/*.gif$image
 /r.rnc?
 /r/collect?
 /radar/trace?
@@ -56739,6 +56749,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /umami/script.js
 /umg-analytics.min.js
 /umg-analytics/umgaal.min.js
+/ums.jejuair.net/tms-msg-api/tracking?$image
 /umt.gif?
 /unagi.amazon.
 /unbxdAnalytics.js
@@ -56971,6 +56982,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /wutime-adblocktracker/*
 /wwwcount.cgi?
 /wysistat.js
+/x.com/scribe/ibis?
 /x.gif?
 /x0k461/e6c1b/xc9
 /x_track.php?
