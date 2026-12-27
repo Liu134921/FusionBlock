@@ -221,7 +221,7 @@ onMounted(() => {
   }
   if (scriptCloud.value) {
     fields.push(createField(scriptCloud.value, {
-      count: 18, minR: 2.4, maxR: 15.4, speedMin: 55, speedMax: 110,
+      count: 9, minR: 2.4, maxR: 15.4, speedMin: 55, speedMax: 110,
     }))
   }
 
@@ -402,12 +402,12 @@ function urlParts(url) {
       </article>
     </section>
 
-    <section class="il" aria-label="增强脚本">
+    <section class="il" aria-label="脚本">
       <article class="il-item il-script">
         <header class="il-head">
           <span class="il-atom il-atom-script" aria-hidden="true">
             <canvas ref="scriptCloud" class="atom-cloud" width="72" height="72"></canvas>
-            <span class="atom-nucleus nucleus-neon nucleus-script">
+            <span class="atom-nucleus nucleus-neon">
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
@@ -427,7 +427,7 @@ function urlParts(url) {
             type="button"
             class="il-copy"
             :class="{ done: copied === SCRIPT.url }"
-            :aria-label="'复制增强脚本地址'"
+            :aria-label="'复制脚本地址'"
             @click="copy(SCRIPT.url)"
           >{{ copied === SCRIPT.url ? '已复制' : '复制' }}</button>
         </div>
@@ -438,7 +438,7 @@ function urlParts(url) {
             type="button"
             class="il-copy"
             :class="{ done: copied === SCRIPT.proxy }"
-            :aria-label="'复制增强脚本代理地址'"
+            :aria-label="'复制脚本代理地址'"
             @click="copy(SCRIPT.proxy)"
           >{{ copied === SCRIPT.proxy ? '已复制' : '复制' }}</button>
         </div>

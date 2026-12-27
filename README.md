@@ -98,7 +98,7 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 * [StevenBlack hosts](https://github.com/StevenBlack/hosts) — 通用 hosts 汇总
 * [Dan Pollock's List](https://someonewhocares.org/hosts/zero/hosts) — 经典 hosts 广告与追踪域名（AdGuard HostlistsRegistry 收录）
 
-## 增强脚本
+## 脚本 Fluorine
 
 ```
 https://fusionblock.gravlens.zh.kg/enhance.user.js
