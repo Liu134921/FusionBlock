@@ -1,11 +1,11 @@
 == 输入
-   域名规则 128362 / 路径规则 0 / 例外 125 / 元素隐藏 0 / 原样保留 0
+   域名规则 122069 / 路径规则 0 / 例外 125 / 元素隐藏 0 / 原样保留 0
 
 == 优化
-   例外覆盖   -24
+   例外覆盖   -19
    修饰符冗余  -9
    微信保护   -5
-   合计删除 38，保留 128324（100.0%）
+   合计删除 33，保留 122036（100.0%）
 
 == 样例
    [例外覆盖]
@@ -16,11 +16,11 @@
       ||a8cv.cpi.ad.jp^   <-被 @@||ad.jp^ 豁免
       ||a8cv.secure.sakura.ad.jp^   <-被 @@||ad.jp^ 豁免
    [微信保护]
+      ||badjs.weixinbridge.com^
       ||wxa.wxs.qq.com^
       ||wximg.wxs.qq.com^
       ||wxsmw.wxs.qq.com^
       ||wxsnsdythumb.wxs.qq.com^
-      ||badjs.weixinbridge.com^
    [修饰符冗余]
       ||adfractal.com^$all   <-已由 ||adfractal.com^ 覆盖
       ||betus.com.pa^$all   <-已由 ||betus.com.pa^ 覆盖
@@ -30,18 +30,18 @@
       ||ipfounder.net^$all   <-已由 ||ipfounder.net^ 覆盖
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
-   baidu.com                                  98 条
+   baidu.com                                  80 条
    xx.fbcdn.net.iberostar.com                 77 条
    openapp.link                               69 条
-   co.uk                                      54 条
    carte-gr.total.fr                          54 条
-   qq.com                                     52 条
    eccocar.com                                51 条
+   co.uk                                      46 条
+   qq.com                                     45 条
    pandasuite.io                              45 条
-   s3.amazonaws.com                           43 条
    experian.com                               39 条
    m-shop.me                                  35 条
+   s3.amazonaws.com                           34 条
    americanexpress.com                        33 条
-   b-cdn.net                                  32 条
-   zijieapi.com                               32 条
    net.anwalt.de                              32 条
+   zijieapi.com                               29 条
+   b-cdn.net                                  28 条

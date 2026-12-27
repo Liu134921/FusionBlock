@@ -1,6 +1,6 @@
 ! Title: FusionBlock Annoyance Lite
 ! Description: Annoyance 的域名层精简版，与 Annoyance 二选一
-! Version: 2026.12.27.1308
+! Version: 2026.12.27.1327
 ! Expires: 7 days
 ! Homepage: https://fusionblock.gravlens.zh.kg/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -8,14 +8,18 @@
 
 ! ===== 例外规则 (1) =====
 
-@@*$to=aedns.weixin.qq.com|amap-aos-info-nogw.amap.com|android.push.126.net|api.jr.mi.com|api.open.oppomobile.com|apsrgeo.amap.com|as.weixin.qq.com|coral.coralproject.net|dns.jd.com|dns.weixin.qq.com.cn|gvideo.qpic.cn|httpdns.bilivideo.com|httpdns.music.163.com|httpdns.ocloud.oppomobile.com|httpdns.push.oppomobile.com|img1.126.net|img2.126.net|img2.360buyimg.com|img3.126.net|img6.126.net|imgsize.ph.126.net|inflight.pacwisp.net|ipv4.music.163.com|ipv6.music.163.com|login.alibaba.com|login.alipay.com|login.bytedance.com|login.taobao.com|login.tmall.com|mimg.126.net|mivideo.g.mi.com|mmgame.qpic.cn|omes-sec.heytapmobi.com|passport.alibaba.com|passport.bytedance.com|smartcard.apps.coloros.com|sns.qzone.qq.com|sso.bytedance.com|static-alias-1.360buyimg.com|virusinfo-cloudscan-cn.heytapmobi.com|vpic.video.qq.com
+@@*$to=aedns.weixin.qq.com|amap-aos-info-nogw.amap.com|android.push.126.net|api.jr.mi.com|api.open.oppomobile.com|apsrgeo.amap.com|as.weixin.qq.com|cookieconsent.insites.com|coral.coralproject.net|dns.jd.com|dns.weixin.qq.com.cn|gvideo.qpic.cn|httpdns.bilivideo.com|httpdns.music.163.com|httpdns.ocloud.oppomobile.com|httpdns.push.oppomobile.com|img1.126.net|img2.126.net|img2.360buyimg.com|img3.126.net|img6.126.net|imgsize.ph.126.net|inflight.pacwisp.net|ipv4.music.163.com|ipv6.music.163.com|login.alibaba.com|login.alipay.com|login.bytedance.com|login.taobao.com|login.tmall.com|mimg.126.net|mivideo.g.mi.com|mmgame.qpic.cn|omes-sec.heytapmobi.com|passport.alibaba.com|passport.bytedance.com|smartcard.apps.coloros.com|sns.qzone.qq.com|sso.bytedance.com|static-alias-1.360buyimg.com|virusinfo-cloudscan-cn.heytapmobi.com|vpic.video.qq.com
 
-! ===== 网络规则 (2) =====
+! ===== 网络规则 (6) =====
 
-*$to=9jdq2a.poco.de|ads.digital.disneyadvertising.com|alerts.ndtv.com|alerts.thedailystar.net|analytics-consent-manager.azureedge.net|api.consentjs.datagrail.io|appconsent.io|banner.cookiescan.com|bbc7dcd54670499dbd3ba50c33600830.pages.ubembed.com|browser-updater.yandex.net|cb-mms.carbuyer.co.uk|cc.anytrack.de|cc.diewebsitemacherei.de|cc.labu24.de|cc.mpa-web.de|ccm1.dlr.de|ccm19.mindpark.at|ccpa-script.psg.nexstardigital.net|ccpa.sp-prod.net|cdntranscend.eventbrite.com|cm.usatoday.com|cmp-static.nature.com|cmp.cdn.thesun.co.uk|cmp.cdn.thesun.ie|cmp.courrierinternational.com|cmp.datasign.co|cmp.deondernemer.nl|cmp.eick.it|cmp.finn.no|cmp.gearupbooster.com|cmp.gemius.com|cmp.graziadaily.co.uk|cmp.histoire-et-civilisations.com|cmp.huffingtonpost.fr|cmp.impress.co.jp|cmp.infopro-digital.com|cmp.lavie.fr|cmp.lemonde.fr|cmp.lepoint.fr|cmp.meteored.com|cmp.nature.com|cmp.netzwelt.de|cmp.nouvelobs.com|cmp.onepeloton.com|cmp.osano.com|cmp.parkers.co.uk|cmp.pcwelt.de|cmp.playpilot.com|cmp.railmagazine.com|cmp.setupcmp.com|cmp.soundis.gr|cmp.springer.com|cmp.springernature.com|cmp.telerama.fr|cmp.tori.fi|cmp.uniconsent.com|cmp.vizus.cz|cmp.wetteronline.de|cmpv2.pcworld.com|config.config-factory.com|config.content-settings.com|consens.conlabz.de|consensu.infor.pl|consent-manager.thenextweb.com|consent-wrapper.jameda.de|consent.23g.io|consent.berliner-kurier.de|consent.canalboat.co.uk|consent.cmp.oath.com|consent.dadoslegais.com|consent.dermogrup.com|consent.digiapi.com|consent.gardena.net|consent.lifetouch.com|consent.nationalworld.com|consent.nitrocnct.com|consent.pdf24.org|consent.preference-center.com|consent.prismamedia.com|consent.prointernet.com|consent.shutterfly.com|consent.standardadmin.org|consent.stuff.tv|consent.t-mobile.cz|consent.thecountrysmallholder.com|consent.thegreatoutdoorsmag.com|consent.themeteocompany.com|consent.triad.sk|consent.wegotthiscovered.com|consent.werner-mertz.de|consent2.rheinische-anzeigenblaetter.de|consentement.ouest-france.fr|consenttool.haendlerbund.de|conso.gransnet.com|cookie-bar.conversionbear.com|cookie-consent.etisalat.ae|cookie-consent.festo.com|cookie.aerostatonet.it|cookie.consents.app|cookie.gazeta.pl|cookie.marsus.digital|cookie.pearshealthcyber.com|cookie.vrt.be|cookie.wieni.be|cookieapi.incomit.dk|cookieapi2.incomit.dk|cookiebanner.gepruefter-webshop.de|cookiebot.inkarnate.com|cookiemanager.onm.de|cookies.ae-webdesign.com|cookies.bakehouse.at|cookies.doutoresdaweb.com.br|cookies.fakt.pl|cookies.forbes.pl|cookies.gardena.net|cookies.giant.cz|cookies.giphy.com|cookies.innershed.co.uk|cookies.jeugdjournaal.nl|cookies.leadplace.fr|cookies.leavening.com|cookies.lenus.io|cookies.lmt.lv|cookies.nos.nl|cookies.ptj.de|cookies.ster.nl|cookies.tanke-guenstig.de|cookies.teraz.sk|cookies.unidadeditorial.es|cookiescript.cloud.provincia.tn.it|cookiesregister.deltacommerce.com|cp.insideevs.com|cp.staedte-info.net|cp.thetab.com|crta.and.co.uk|cscript-cdn-irl.abb.com|css.xcss.me|d15r06k2ko210l.cloudfront.net|d2eucw4fxv7nil.cloudfront.net|d2yyd1h5u9mauk.cloudfront.net|d9etzk30b05yg.cloudfront.net|data.reachplc.com|dhpikd1t89arn.cloudfront.net|f.convertkit.com|fc.vodafone.de|fundingchoicesmessages.google.com|fuse.forbes.com|gdpr.api.bcdn.jp|gdpr.internetbrands.com|gdpr.laxd.com|gdpr.studybreakmedia.com|gn-flagpoles.api.bbci.co.uk|google-analyticals.com|hc.bonprix.hu|hc.bonprix.ro|hc.bonprix.sk|https-filtering-check.adtidy.org|instagram.astv.ru|integrate.thrive.today|jobs.mobilemarketingreads.com|kbyqzt.xxxlutz.cz|macaron-cookie-data.decms.eu|me9ddf.moebelix.cz|messaging.sourcepoint.com|mfegestaocookies.cloud.itau.com.br|mms.cmpsky.com|monetization.prod.invmed.co|my-pu.sh|newsletter.beautydea.it|notificaciones-web.com|notification.tubecup.net|notifications.viafoura.co|optanon.blob.core.windows.net|ping.contactpigeon.com|platform.loyaltylion.com|plugin.management|poosh.wizzo.media|privacy-api-eu1.clym.io|privacy-cdn.sixfifty.com|privacy.claytonhomes.com|privacy.diepresse.com|privacy.fcbcookies.cat|privacy.footmercato.net|privacy.francoisesaget.com|privacy.heidi.news|privacy.letemps.ch|privacy.luxair.lu|privacy.maison-travaux.fr|privacypolicy.trgr.be|privacyportal.fatergroup.com|push.asahiinteractive.com|push.brownbrothers.io|push.bytesignal.com|push.cnnindonesia.com|push.delivery.ethinking.de|push.ictsd.org|push.idowa.de|push.intreface.com|push.knd.ro|push.neko-san.fr|push.newscraft.io|push.reamaze.com|pushdeploy.estrema.it|pushme.magellanotech.it|puuush.me|ressource.gdpr-banner.awsmpsa.com|rodo.agora.pl|sm-sp.followfollow.com|smarteucookiebanner.upsell-apps.com|sourcepoint-mms.aetv.com|sourcepoint-mms.history.com|sourcepoint-mms.mylifetime.com|sourcepoint.avclub.com|sourcepoint.deadspin.com|sourcepoint.jalopnik.com|sourcepoint.theonion.com|sourcepoint.theroot.com|subscription-forms.smsbump.com|sync-transcend-cdn.com|tp.triple.co.il|traffic.styria.hr|transcendcdn.eventbrite.com|truyoproductionuscdn.truyo.com|up-cookiemon.wavecdn.net|vg247-uk.vg247.com|vlan.qualifioapp.com|voorkeuren.tvgids.nl|webtracking.fe.union-investment.de|wgplayer.com|wheelioapp.azureedge.net|widget-social-proof-api.one.store|widget.beop.io|widget.brand-fresh.it|widget.justwatch.com|widget.push.forja.ma|widget.smsinfo.io|widgets.openli.com|widgets.recruitology.com|widgets.sprinkletxt.com|zgody.infor.pl
+*$to=8cnd.com|9jdq2a.poco.de|a-m-s.adnonstop.com|ad.qn.img-space.com|ads.digital.disneyadvertising.com|aibot.gov.gr|aizhantj.com|alerts.ndtv.com|alerts.thedailystar.net|analy.tuniu.cn|analyse.weather.com.cn|analysis.chinaiiss.com|analytics-consent-manager.azureedge.net|analytics-union.sandai.net|analytics-union.xunlei.com|analytics.21cn.com|analytics.techweb.com.cn|analytics.tv189.cn|api.consentjs.datagrail.io|apistat.gao7.com|apistat.wasu.cn|app.notirabbit.com|appconsent.io|backgrounds.wetransfer.net|banner.consultant.ru|banner.cookiescan.com|barry3.controld.com|bbc7dcd54670499dbd3ba50c33600830.pages.ubembed.com|bdstatic.eastmoney.com|bestpush.pconline.com.cn|bjmantis.net|blogroll.livedoor.net|bro1.biz|browser-updater.yandex.net|bws0wvqt3k.ru|campaign.denikn.cz|carstat.bitauto.com|cb-mms.carbuyer.co.uk|cbjg.cqnews.net|cc.anytrack.de|cc.diewebsitemacherei.de|cc.labu24.de|cc.mpa-web.de|ccdn.mobildev.in|ccm.netzfokus.de|ccm1.dlr.de|ccm19.mindpark.at|ccpa-script.psg.nexstardigital.net|ccpa.sp-prod.net|cdn.snigelweb.com|cdnlog.zhenai.com|cdntranscend.eventbrite.com|chat.quickcep.com|chatbot.akbank.com|chatbot.lifecell.ua|chatntr.com|check-now.online|cir-smart.baidu.com|click.tianyaui.com|clicktimes.bid|cm.usatoday.com|cmp-sp.madsack.de|cmp-static.nature.com|cmp.bonniernews.se|cmp.cdn.thesun.co.uk|cmp.cdn.thesun.ie|cmp.courrierinternational.com|cmp.datasign.co|cmp.deondernemer.nl|cmp.dynamic.deka.de|cmp.eick.it|cmp.finn.no|cmp.gearupbooster.com|cmp.gemius.com|cmp.graziadaily.co.uk|cmp.histoire-et-civilisations.com|cmp.huffingtonpost.fr|cmp.impress.co.jp|cmp.infopro-digital.com|cmp.lavie.fr|cmp.lemonde.fr|cmp.lepoint.fr|cmp.meteored.com|cmp.nature.com|cmp.netatopi.jp|cmp.netzwelt.de|cmp.nouvelobs.com|cmp.onepeloton.com|cmp.osano.com|cmp.parkers.co.uk|cmp.pcwelt.de|cmp.playpilot.com|cmp.railmagazine.com|cmp.setupcmp.com|cmp.sklep.motogo.pl|cmp.soundis.gr|cmp.springer.com|cmp.springernature.com|cmp.telerama.fr|cmp.tori.fi|cmp.uniconsent.com|cmp.vizus.cz|cmp.wetteronline.de|cmps.o2.cz|cmpv2.pcworld.com|cmpv2.tori.fi|cmpworker.operationsports.com|cnpc.infzm.com|com.day|compliance.datacamp.com|config.config-factory.com|config.content-settings.com|connect.cdnsb.net|consens.conlabz.de|consensu.infor.pl|consent-manager.thenextweb.com|consent-wrapper.jameda.de|consent.23g.io|consent.a24films.com|consent.bbcgoodfood.com|consent.berliner-kurier.de|consent.canalboat.co.uk|consent.cmp.oath.com|consent.dadoslegais.com|consent.dermogrup.com|consent.digiapi.com|consent.dropbox.com|consent.economist.com|consent.finanzen.net|consent.gardena.net|consent.lifetouch.com|consent.nationalworld.com|consent.nitrocnct.com|consent.pdf24.org|consent.preference-center.com|consent.prismamedia.com|consent.prointernet.com|consent.radiotimes.com|consent.shutterfly.com|consent.standardadmin.org|consent.stuff.tv|consent.t-mobile.cz|consent.thecountrysmallholder.com|consent.thegreatoutdoorsmag.com|consent.themeteocompany.com|consent.triad.sk|consent.wegotthiscovered.com|consent.werner-mertz.de|consent.wko.at|consent2.rheinische-anzeigenblaetter.de|consentement.ouest-france.fr|consenttool.haendlerbund.de|conso.gransnet.com|contributions.guardianapis.com|cookie-bar.conversionbear.com|cookie-consent-tracking-app.codeblocks.sk|cookie-consent.etisalat.ae|cookie-consent.festo.com|cookie.aerostatonet.it|cookie.boatadmin.com|cookie.consents.app|cookie.gazeta.pl|cookie.marsus.digital|cookie.pearshealthcyber.com|cookie.vrt.be|cookie.wieni.be|cookieapi.incomit.dk|cookieapi2.incomit.dk|cookiebanner.gepruefter-webshop.de|cookiebot.inkarnate.com|cookiemanager.dk|cookiemanager.onm.de|cookies.ae-webdesign.com|cookies.bakehouse.at|cookies.doutoresdaweb.com.br|cookies.fakt.pl|cookies.forbes.pl|cookies.gardena.net|cookies.giant.cz|cookies.giphy.com|cookies.innershed.co.uk|cookies.jeugdjournaal.nl|cookies.joneslanglasalle.co.jp|cookies.leadplace.fr|cookies.leavening.com|cookies.lenus.io|cookies.lmt.lv|cookies.nos.nl|cookies.praguebest.cz|cookies.pro-idea.cz|cookies.prod.tekla.com|cookies.ptj.de|cookies.ster.nl|cookies.tanke-guenstig.de|cookies.teraz.sk|cookies.truecaller.com|cookies.unidadeditorial.es|cookiescript.cloud.provincia.tn.it|cookiesregister.deltacommerce.com|cookiewarden-content.teb.com.tr|count.candou.com|count.enet.com.cn|count.iyaxin.com|count.nuanyuehanxing.com|count.pcauto.com.cn|count.pcgames.com.cn|counter.pcauto.com.cn|counter.tianjimedia.com|countpage.sznews.com|cp.gutefrage.net|cp.insideevs.com|cp.staedte-info.net|cp.thetab.com|cpms.now.com|creatives-promo.telegraaf.nl|crs.baidu.com|crta.and.co.uk|cscript-cdn-irl.abb.com|css.xcss.me|d15r06k2ko210l.cloudfront.net|d2eucw4fxv7nil.cloudfront.net|d2yyd1h5u9mauk.cloudfront.net|d9etzk30b05yg.cloudfront.net|data.reachplc.com|data.xici.net|dhpikd1t89arn.cloudfront.net|dig.qbao.com|distributiontomatoes.com|dpns-notifications.com|dse-cookiebanner.ford.com|easyinformer.com|ejieban.com|engine.findaphd.com|eurogamer-uk.eurogamer.net|f.convertkit.com|fc.3dmgame.com|fc.vodafone.de|fcm.baidu.com|fontmenice.com|forms.sonos.com|fundingchoicesmessages.google.com|fuse.forbes.com|gdpr-legal-cookie.com|gdpr.api.bcdn.jp|gdpr.internetbrands.com|gdpr.laxd.com|gdpr.studybreakmedia.com|gn-flagpoles.api.bbci.co.uk|goodvibesmatterforus.com|google-analyticals.com|goutong.baidu.com|gu7socdn.txxx.com|hawk.laptopmag.com|hc.bonprix.hu|hc.bonprix.ro|hc.bonprix.sk|hrabos-gdpr.aira.cz|https-filtering-check.adtidy.org|illicium.web.money|illicium.wmtransfer.com|imall.cctv.com|imall.cntv.cn|imp.zol.com.cn|instagram.astv.ru|integrate.thrive.today|ip.tianqiapi.com|isdspeed.qq.com|ittorchicer.com|jobs.mobilemarketingreads.com|jobs.t3n.de|k-pilot.kariyer.net|kbyqzt.xxxlutz.cz|kf.qingwk.com|kkpgv2.xunlei.com|kuaishang.com.cn|kuolkoola.com|l.ykimg.com|livechat.oyunfor.com|ll.hudong.com|lmy.de|log.daqi.com|log.mtime.cn|log.music.baidu.com|log.vdisk.cn|log2.mtime.cn|lzp.plus|macaron-cookie-data.decms.eu|mailer.i.bizml.ru|martabackrock.com|me9ddf.moebelix.cz|messaging.sourcepoint.com|mfegestaocookies.cloud.itau.com.br|mlog.aipai.com|mms.cmpsky.com|mobile-data.onetrust.io|monetization.prod.invmed.co|msg.ettoday.net|msg.iqiyi.com|msg.video.qiyi.com|my-pu.sh|my1elitclub.com|mydatascript.bubbleup.com|nadajotum.com|netmera-web.com|newscaffe.net|newsletter.beautydea.it|newsstat.dallasnews.com|nf.cybar.xyz|notificaciones-web.com|notification.tubecup.net|notifications.viafoura.co|notifpush.com|notify.rocks|nsclick.baidu.com|ofhappinyer.com|olpv.onlylady.com|omapi.fangraphs.com|omniqa.ru|optanon.blob.core.windows.net|other.v.duowan.com|p0y.cn|partner-widget.vse-sdal.com|paywall.forbes.ua|ping.contactpigeon.com|platform.loyaltylion.com|playstats.v.duowan.com|plugin.management|podname.com|poosh.wizzo.media|praght.tech|privacy-api-eu1.clym.io|privacy-cdn.sixfifty.com|privacy-center.org|privacy-sdk.talent-soft.com|privacy.advancelocal.com|privacy.claytonhomes.com|privacy.diepresse.com|privacy.edreams.com.tr|privacy.ene.si|privacy.fcbcookies.cat|privacy.footmercato.net|privacy.francoisesaget.com|privacy.heidi.news|privacy.letemps.ch|privacy.luxair.lu|privacy.maison-travaux.fr|privacy.selbst.de|privacypolicy.trgr.be|privacyportal.fatergroup.com|pro-news.net|pro-web.net|pt.appirits.com|pt.wisernotify.com|puhyjyf.com|push.asahiinteractive.com|push.brownbrothers.io|push.bytesignal.com|push.cnnindonesia.com|push.delivery.ethinking.de|push.ictsd.org|push.idowa.de|push.intreface.com|push.knd.ro|push.neko-san.fr|push.newscraft.io|push.reamaze.com|push.ueep.com|pushadvert.bid|pushdealer.com|pushdeploy.estrema.it|pushme.magellanotech.it|pushwelcome.com|puuush.me|pv.cheshi.com|pv.zhiding.cn|pvtest.zol.com.cn|qdp.qidian.com|qepolax.com|rcm.shinobi.jp|re.trigs-sockets.com|record.kuai.xunlei.com|reportlog.dftoutiao.com|ressource.gdpr-banner.awsmpsa.com|rodo.agora.pl|rss.solty.biz|s.btime.com|s.so.360.cn|s.union.360.cn|script.marquiz.ru|shinpa.me|shop.kicker.de|sm-sp.followfollow.com|smarteucookiebanner.upsell-apps.com|smetrics.telegraph.co.uk|soglkuki.prolexgroup.ru|sourcepoint-mms.aetv.com
+*$to=sourcepoint-mms.history.com|sourcepoint-mms.mylifetime.com|sourcepoint.avclub.com|sourcepoint.deadspin.com|sourcepoint.jalopnik.com|sourcepoint.theonion.com|sourcepoint.theroot.com|sp.api.no|sp.azcentral.com|sp.desmoinesregister.com|sp.qf.56.com|special-offers.online|speraspace.com|stat.baike.com|stat.cnmo.com|stat.cqwb.com.cn|stat.cutv.com|stat.download.xunlei.com|stat.ea3w.com|stat.game.yy.com|stat.hebnews.cn|stat.hkwb.net|stat.house365.com|stat.ijinshan.com|stat.img-space.com|stat.jc001.cn|stat.mql5.com|stat.pchome.net|stat.timedg.com|stat.ts.cn|stat.v.17173.com|stat.xgo.com.cn|stat.yunfan.com|static-cmp22.ciaopeople.it|static.gridsumdissector.com|statis1.mama.cn|stats.766.com|stats.v.duowan.com|subscription-forms.smsbump.com|support-widget.userlocal.jp|sync-transcend-cdn.com|syzjxz2018.cn|tajs.qq.com|tcss.qq.com|team.epccm19.com|tiq.espritshop.pl|tj.21ic.com|tjj.com|toolbar.complex.com|townrdwarfer.com|tp.triple.co.il|tracker.wigzopush.com|tracking.kdnet.net|traffic.styria.hr|transcendcdn.eventbrite.com|truyoproductionuscdn.truyo.com|ttauri.livescience.com|u939.colgate.com|ucookie.com.tr|up-cookiemon.wavecdn.net|us-pub.dengage.com|utiq.t-online.de|vg247-uk.vg247.com|vlan.qualifioapp.com|vm.aty.sohu.com|vokayatus.com|voorkeuren.tvgids.nl|vote.sibnet.ru|webchat-ui.citibot.net|webpush.ria.com|webservice.360doc.com|webtracking.fe.union-investment.de|wgplayer.com|wheelioapp.azureedge.net|widget-social-proof-api.one.store|widget.beop.io|widget.brambles.ai|widget.brand-fresh.it|widget.justwatch.com|widget.oncustomer.asia|widget.push.forja.ma|widget.smsinfo.io|widget.solvemate.com|widget.yourgood.app|widgets.jobbio.com|widgets.openli.com|widgets.recruitology.com|widgets.sprinkletxt.com|wmrmm.com|wujiupic.com|wukongtongji.com|xls.go.sohu.com|xyznews2.today|ysont.cn|zgody.infor.pl|zndsssp.dangbei.net|zovihutum.com
+||113.105.248.169^
 ||2.87.160.7^
+||ccm*.hamburg-magazin.de^
+||widgets.*.webengage.com^
 
-! ===== 元素隐藏 (27857) =====
+! ===== 元素隐藏 (28313) =====
 
 ###-CookieConsentContainer
 ###ACCETTA_COOKIES
@@ -60,6 +64,7 @@
 ###BlkCookies
 ###Bloque_EX_Newsletter
 ###Bloque_EX_NewsletterTematico
+###BorlabsCookieBox
 ###BortosCookie
 ###BottomSocialLinks
 ###BoxCookie
@@ -131,6 +136,7 @@
 ###CookieConsentBanner
 ###CookieConsentCheck2
 ###CookieConsentContainer
+###CookieConsentDiv
 ###CookieConsentGdpr
 ###CookieConsentMessage
 ###CookieConsentWrapper
@@ -202,6 +208,7 @@
 ###CookiePanel
 ###CookiePanelNegative
 ###CookiePlus
+###CookiePolicy
 ###CookiePolicyDiv
 ###CookiePolicyHeader
 ###CookiePolicyMessage
@@ -213,6 +220,7 @@
 ###CookiePrivacy
 ###CookiePrivacyNotice
 ###CookiePubSet
+###CookieQBanner
 ###CookieReportsBanner
 ###CookieReportsButton
 ###CookieReportsMiniPanel
@@ -472,6 +480,7 @@
 ###SCK_MaximizedBanner
 ###SH135-COOKIES
 ###SHARE_LINKS
+###SOHU_MAIN > .module-cmt-float-bar
 ###SRP_Cookie_Barre
 ###SVDv3_cookie
 ###SWCC3_CookieLawBanner
@@ -497,6 +506,7 @@
 ###Side_Block_Facebook
 ###SiteInfoBanner[data-cookie-checker]
 ###SiteMasterPage_updCookieDisclaimer
+###SmBnLink
 ###SmarterBannerContainer
 ###SnsBtn
 ###SnsFollow
@@ -662,6 +672,7 @@
 ###ac_cookie_bar
 ###ac_cookiebanner
 ###ac_cookiesvalidation
+###accept-cookie
 ###accept-cookie-bar
 ###accept-cookie-box
 ###accept-cookie-compliance-section
@@ -689,6 +700,7 @@
 ###acceptCookiePG
 ###acceptCookiePolicy
 ###acceptCookiePolicyPopup
+###acceptCookies
 ###acceptCookiesBar
 ###acceptCookiesBox
 ###acceptCookiesContainer
@@ -710,6 +722,7 @@
 ###accept_cookie_widget
 ###accept_cookie_window
 ###accept_cookie_wrapper
+###accept_cookies
 ###accept_cookies_banner
 ###accept_cookies_cont_outer
 ###accept_cookies_div
@@ -930,6 +943,8 @@
 ###app-page-site-cookies
 ###app-promo-overlay
 ###app-root.c > .z
+###appBottomIn
+###appIn
 ###appInstallNotification
 ###appOpenNotification
 ###app_gdpr
@@ -937,6 +952,8 @@
 ###appify-cookie-bar
 ###appinstall_bnr
 ###applyCookieBox
+###appqrcode
+###appss
 ###appx_cookie_banner_eu
 ###archie-widget-privacy
 ###area-cookie
@@ -1235,6 +1252,7 @@
 ###barra_dei_cookie
 ###barra_legal_cookie
 ###barraaceptacio
+###barraaceptacion
 ###barraaviso
 ###barracoki
 ###barracookie
@@ -1300,6 +1318,7 @@
 ###bg_cookie
 ###bg_cookies
 ###bgee_privacy_banner
+###bgframe[style^="position: fixed;"]
 ###bgon-cookie-bar
 ###bib_CookieBox
 ###bigcookies
@@ -1455,6 +1474,7 @@
 ###bottom-share-buttons
 ###bottom-share-tools
 ###bottom-social
+###bottomApp
 ###bottomCookie
 ###bottomCookieUsage
 ###bottomStickyCookiesBox
@@ -1462,6 +1482,7 @@
 ###bottom_dialog > #bottom_dialog_inner
 ###bottom_info_cookies
 ###bottom_newsletter
+###bottom_qr_code
 ###bottom_share_widget
 ###bottom_social_share
 ###bottomsns
@@ -1594,6 +1615,7 @@
 ###ca_banner
 ###ca_info_plus
 ###cabcookies
+###cadre_alert_cookies
 ###cadre_cookie
 ###cadvise_bar
 ###caja_cookies
@@ -1710,6 +1732,7 @@
 ###celenus-cookies-container
 ###center_bandeau_cookie
 ###cerekKullanimUyari
+###cerez-politikasi
 ###cerezayarlari
 ###ceva_toolbar_cookie
 ###cewe-accept-cookies
@@ -1793,6 +1816,7 @@
 ###clb-cookie-notice-lgpd
 ###clearfy-cookie
 ###clever-cookielaw
+###cliSettingsPopup
 ###close-btn-wrapper > #close-back-btn
 ###closeGdprContent
 ###close_cnil
@@ -1813,6 +1837,7 @@
 ###cmg_facebook
 ###cmg_instagram
 ###cmg_twitter
+###cmp-app-container
 ###cmp-container-id
 ###cmp-cookie-notification
 ###cmp-overlay.cmpoverlay
@@ -1933,12 +1958,15 @@
 ###consenso_cookie
 ###consent-agreement
 ###consent-banner-fw
+###consent-banner-main
 ###consent-bar
 ###consent-block
+###consent-box-lgpd
 ###consent-bump
 ###consent-cookie
 ###consent-footer
 ###consent-management-alert
+###consent-manager
 ###consent-manager-backdrop
 ###consent-manager-overlay
 ###consent-mgmt-banner
@@ -2025,6 +2053,7 @@
 ###coockie-modal
 ###coockie-notification
 ###coockie-warning
+###coockieAPContainer
 ###coockieAlert
 ###coockieAlertBox
 ###coockieBar
@@ -2065,6 +2094,7 @@
 ###cookie--info-wrapper
 ###cookie-1
 ###cookie-2
+###cookie-accept
 ###cookie-accept-alert
 ###cookie-accept-banner
 ###cookie-accept-bar
@@ -2117,6 +2147,7 @@
 ###cookie-banner-backdrop
 ###cookie-banner-block
 ###cookie-banner-center
+###cookie-banner-container
 ###cookie-banner-first-page
 ###cookie-banner-host
 ###cookie-banner-lgpd
@@ -2128,6 +2159,7 @@
 ###cookie-banner-wrap
 ###cookie-banner2
 ###cookie-banner_flag
+###cookie-bar
 ###cookie-bar-2019
 ###cookie-bar-bottom
 ###cookie-bar-fixed
@@ -2140,6 +2172,7 @@
 ###cookie-bg
 ###cookie-bg-cover
 ###cookie-binding
+###cookie-block
 ###cookie-bnr
 ###cookie-body
 ###cookie-bottom
@@ -2179,16 +2212,19 @@
 ###cookie-con-head
 ###cookie-conditions
 ###cookie-cons-banner
+###cookie-consent
 ###cookie-consent--js
 ###cookie-consent--notice
 ###cookie-consent--overlay
 ###cookie-consent-actions
+###cookie-consent-banner
 ###cookie-consent-bar
 ###cookie-consent-bar-outer
 ###cookie-consent-block
 ###cookie-consent-box
 ###cookie-consent-boxes
 ###cookie-consent-check
+###cookie-consent-container
 ###cookie-consent-fab
 ###cookie-consent-holder
 ###cookie-consent-info
@@ -2200,6 +2236,7 @@
 ###cookie-consent-outer
 ###cookie-consent-overlay
 ###cookie-consent-popin
+###cookie-consent-popup
 ###cookie-consent-root
 ###cookie-consent-side-out
 ###cookie-consent-tab
@@ -2209,14 +2246,18 @@
 ###cookie-consent-warning
 ###cookie-consent-window
 ###cookie-consent-wrap
+###cookie-consent-wrapper
 ###cookie-consent__banner
 ###cookie-consentt
 ###cookie-conset-bar
 ###cookie-cont
+###cookie-container
 ###cookie-container2
+###cookie-content
 ###cookie-content_placeholder
 ###cookie-contest
 ###cookie-contract
+###cookie-control
 ###cookie-control-master
 ###cookie-control-prompt
 ###cookie-controll
@@ -2229,6 +2270,7 @@
 ###cookie-deal-bottom-cookie
 ###cookie-declaration
 ###cookie-dett
+###cookie-dialog
 ###cookie-dialog-bar
 ###cookie-dialogue
 ###cookie-dialogue-div
@@ -2239,6 +2281,7 @@
 ###cookie-directive-container
 ###cookie-directive-note
 ###cookie-discalimer
+###cookie-disclaimer
 ###cookie-disclaimer-bar
 ###cookie-disclaimer-box
 ###cookie-disclaimer-footer
@@ -2283,6 +2326,7 @@
 ###cookie-handler
 ###cookie-head
 ###cookie-headband
+###cookie-header
 ###cookie-header-container
 ###cookie-hint
 ###cookie-hint-box
@@ -2292,6 +2336,7 @@
 ###cookie-hint-wrapper
 ###cookie-hinweis
 ###cookie-hinweis-container
+###cookie-icon
 ###cookie-idna
 ###cookie-ify
 ###cookie-info
@@ -2299,6 +2344,7 @@
 ###cookie-info-bar
 ###cookie-info-block
 ###cookie-info-box
+###cookie-info-container
 ###cookie-info-div
 ###cookie-info-hermer
 ###cookie-info-layer
@@ -2322,6 +2368,8 @@
 ###cookie-invite
 ###cookie-jar-policy-banner
 ###cookie-kontrol
+###cookie-law
+###cookie-law-banner
 ###cookie-law-bar
 ###cookie-law-box
 ###cookie-law-compliance
@@ -2333,6 +2381,7 @@
 ###cookie-law-enforcer
 ###cookie-law-fix
 ###cookie-law-info-again
+###cookie-law-info-bar
 ###cookie-law-info-bar ~ .cli-modal-backdrop
 ###cookie-law-info-bar[style*="border-box; display:"]
 ###cookie-law-info-bar[style*="border-box; padding:"]
@@ -2349,6 +2398,7 @@
 ###cookie-law-uw
 ###cookie-law-wrap
 ###cookie-law-wrapper
+###cookie-layer
 ###cookie-layer-container
 ###cookie-layer-overlay
 ###cookie-layer-protector
@@ -2366,6 +2416,7 @@
 ###cookie-melding-top
 ###cookie-meldung
 ###cookie-mess
+###cookie-message
 ###cookie-message-area
 ###cookie-message-box
 ###cookie-message-container
@@ -2390,6 +2441,7 @@
 ###cookie-monster-container
 ###cookie-monster-root
 ###cookie-monster-san
+###cookie-msg
 ###cookie-msg-bar
 ###cookie-msg-box
 ###cookie-msg-wrapper
@@ -2401,6 +2453,7 @@
 ###cookie-note
 ###cookie-notf
 ###cookie-noti
+###cookie-notice
 ###cookie-notice-background
 ###cookie-notice-banner
 ###cookie-notice-bar
@@ -2426,6 +2479,7 @@
 ###cookie-notif
 ###cookie-notifcation-banner
 ###cookie-notifica
+###cookie-notification
 ###cookie-notification-banner
 ###cookie-notification-banner-wrapper
 ###cookie-notification-bar
@@ -2450,11 +2504,13 @@
 ###cookie-opt-out
 ###cookie-optin
 ###cookie-optout
+###cookie-overlay
 ###cookie-overlay-container
 ###cookie-overlay-footer
 ###cookie-overlay-message
 ###cookie-overlay-modal-box
 ###cookie-overlay-wrapper
+###cookie-panel
 ###cookie-panel-banner
 ###cookie-panel-dialog
 ###cookie-perm-bar
@@ -2503,6 +2559,7 @@
 ###cookie-popin
 ###cookie-popin-wrapper
 ###cookie-popover
+###cookie-popup
 ###cookie-popup-bar
 ###cookie-popup-cont
 ###cookie-popup-container
@@ -2566,6 +2623,7 @@
 ###cookie-sticky-bar
 ###cookie-strapline
 ###cookie-strip
+###cookie-terms
 ###cookie-text-banner
 ###cookie-timtul-bot
 ###cookie-tips
@@ -2609,6 +2667,8 @@
 ###cookie-wet
 ###cookie-widget-confirm
 ###cookie-window
+###cookie-window:not(body):not(html)
+###cookie-wrapper
 ###cookie-wrapper-container
 ###cookie-ym
 ###cookie-zone
@@ -2633,6 +2693,7 @@
 ###cookie3arhMsg
 ###cookie6876
 ###cookieAcc
+###cookieAccept
 ###cookieAcceptBanner
 ###cookieAcceptBar
 ###cookieAcceptBox
@@ -2662,6 +2723,7 @@
 ###cookieAdviseContainer
 ###cookieAdvisor
 ###cookieAgeCheck
+###cookieAgree
 ###cookieAgreeBar
 ###cookieAgreeForm
 ###cookieAgreement
@@ -2670,6 +2732,7 @@
 ###cookieAgreementContent
 ###cookieAlarm
 ###cookieAlarmBar
+###cookieAlert
 ###cookieAlertBanner
 ###cookieAlertBar
 ###cookieAlertBig
@@ -2720,6 +2783,7 @@
 ###cookieBlock2
 ###cookieBlocker
 ###cookieBnr
+###cookieBox
 ###cookieBoxOverlay
 ###cookieBoxWrapper
 ###cookieBrownie
@@ -2747,6 +2811,7 @@
 ###cookieChooser
 ###cookieClicker
 ###cookieCnil
+###cookieCompliance
 ###cookieComplianceBanner
 ###cookieComplianceBox
 ###cookieComplianceMessage
@@ -2762,18 +2827,21 @@
 ###cookieConfirmationBar
 ###cookieConfirmationContainer
 ###cookieConsens
+###cookieConsent
 ###cookieConsentAlert
 ###cookieConsentApp
 ###cookieConsentBackdrop
 ###cookieConsentBackground
 ###cookieConsentBanner
 ###cookieConsentBannerContainer
+###cookieConsentBar
 ###cookieConsentBlock
 ###cookieConsentBlok
 ###cookieConsentBox
 ###cookieConsentContainer
 ###cookieConsentDiv
 ###cookieConsentElId
+###cookieConsentForm
 ###cookieConsentHolder
 ###cookieConsentInitialBackdrop
 ###cookieConsentMessage
@@ -2789,7 +2857,9 @@
 ###cookieConsentWrapperConHolder
 ###cookieConsent_Div
 ###cookieCont
+###cookieContainer
 ###cookieContener
+###cookieContent
 ###cookieContraption
 ###cookieControl
 ###cookieControlWrapper
@@ -2803,6 +2873,7 @@
 ###cookieDingsbums
 ###cookieDirective
 ###cookieDisc
+###cookieDisclaimer
 ###cookieDisclaimerBanner
 ###cookieDisclaimerBox
 ###cookieDisclaimerContainer
@@ -2854,6 +2925,7 @@
 ###cookieIdioticPolicyInfo
 ###cookieIframe
 ###cookieInfCont
+###cookieInfo
 ###cookieInfoAcceptContainer
 ###cookieInfoAry
 ###cookieInfoBanner
@@ -2928,9 +3000,11 @@
 ###cookieMelding
 ###cookieMeldung
 ###cookieMens
+###cookieMessage
 ###cookieMessageArea
 ###cookieMessageBanner
 ###cookieMessageBar
+###cookieMessageBox
 ###cookieMessageContainer
 ###cookieMessageDisplayDIV
 ###cookieMessageDiv
@@ -2942,6 +3016,7 @@
 ###cookieMessagelightbox
 ###cookieMessagesContainer
 ###cookieMgn
+###cookieModal
 ###cookieModalBottom
 ###cookieModalLive
 ###cookieModalOverlay
@@ -2963,6 +3038,7 @@
 ###cookieNoteWrap
 ###cookieNotes
 ###cookieNotf
+###cookieNotice
 ###cookieNoticeAlert
 ###cookieNoticeBanner
 ###cookieNoticeContainer
@@ -2970,6 +3046,7 @@
 ###cookieNoticeElement
 ###cookieNoticeMessage
 ###cookieNoticePopup
+###cookieNoticePro
 ###cookieNoticeUser
 ###cookieNotice_container
 ###cookieNotice_other
@@ -2998,9 +3075,11 @@
 ###cookieOut
 ###cookieOuter
 ###cookieOuterContainer
+###cookieOverlay
 ###cookieOverlayNotify
 ###cookiePK
 ###cookiePane
+###cookiePanel
 ###cookieParag
 ###cookieParisien
 ###cookiePermission
@@ -3009,6 +3088,7 @@
 ###cookiePlugin
 ###cookiePol
 ###cookiePoliciesMessage
+###cookiePolicy
 ###cookiePolicy-layer
 ###cookiePolicyAgreement
 ###cookiePolicyAlert
@@ -3050,6 +3130,7 @@
 ###cookiePopUpId
 ###cookiePopUp_termo
 ###cookiePopin
+###cookiePopup
 ###cookiePopupBG
 ###cookiePopupBar
 ###cookiePopupContainer
@@ -3073,6 +3154,8 @@
 ###cookieRequestBox
 ###cookieRequestLayer
 ###cookieRichtlinie
+###cookieSection
+###cookieSettingsDialog
 ###cookieSignpost
 ###cookieSimpleHint
 ###cookieSliderDiv
@@ -3164,6 +3247,7 @@
 ###cookie__popup1
 ###cookie__wrapper
 ###cookie_acc_wrap
+###cookie_accept
 ###cookie_accept_alert
 ###cookie_accept_bar
 ###cookie_accept_box
@@ -3178,6 +3262,7 @@
 ###cookie_advice
 ###cookie_advise
 ###cookie_agree
+###cookie_agreement
 ###cookie_alert
 ###cookie_alert2
 ###cookie_alert_bar
@@ -3206,6 +3291,7 @@
 ###cookie_balk_top
 ###cookie_bandeau
 ###cookie_baner
+###cookie_banner
 ###cookie_banner-wrapper
 ###cookie_banner_container
 ###cookie_banner_cookie_info_bar
@@ -3223,6 +3309,7 @@
 ###cookie_bnr
 ###cookie_bottom
 ###cookie_bottom_bar
+###cookie_box
 ###cookie_box_bar
 ###cookie_box_header
 ###cookie_box_header_message
@@ -3240,6 +3327,7 @@
 ###cookie_compliance
 ###cookie_confirmation
 ###cookie_confirmation_box
+###cookie_consent
 ###cookie_consent_banner
 ###cookie_consent_blocker
 ###cookie_consent_box
@@ -3255,6 +3343,7 @@
 ###cookie_consent_playzo
 ###cookie_consent_wall
 ###cookie_cont
+###cookie_content
 ###cookie_control_popup
 ###cookie_controller
 ###cookie_cookie
@@ -3290,6 +3379,7 @@
 ###cookie_ilmoitus
 ###cookie_ilmoitus_2020
 ###cookie_ilmoitus_2020_overlay
+###cookie_info
 ###cookie_info-bar
 ###cookie_info_agree
 ###cookie_info_area
@@ -3340,6 +3430,7 @@
 ###cookie_message
 ###cookie_message_container
 ###cookie_message_holder
+###cookie_modal
 ###cookie_modal_container
 ###cookie_modal_div
 ###cookie_modal_wrapper
@@ -3362,6 +3453,7 @@
 ###cookie_notice_wrapper
 ###cookie_notices
 ###cookie_notif
+###cookie_notification
 ###cookie_notification_bar
 ###cookie_notification_container
 ###cookie_notification_wrap
@@ -3485,6 +3577,7 @@
 ###cookie_wrapper2
 ###cookie_yes_info
 ###cookieabfrage
+###cookieaccept
 ###cookieaccepter
 ###cookieacceptlayer
 ###cookieadd
@@ -3570,6 +3663,7 @@
 ###cookiecomplience
 ###cookieconfirm
 ###cookiecons
+###cookieconsent
 ###cookieconsent-backlayer
 ###cookieconsent-banner
 ###cookieconsent-bg
@@ -3589,6 +3683,7 @@
 ###cookieconsent_toast
 ###cookieconsentbar
 ###cookieconsentbox
+###cookieconsentdiv
 ###cookieconsentformbox
 ###cookieconsentgreyspace
 ###cookieconsentpopup
@@ -3644,6 +3739,7 @@
 ###cookieinfo
 ###cookieinfo--container
 ###cookieinfo-container
+###cookieinfo-container:not(#style_important)
 ###cookieinfo1
 ###cookieinfo2
 ###cookieinfoBlack
@@ -3756,6 +3852,7 @@
 ###cookiepolicynotification
 ###cookiepolicypopup
 ###cookiepolicywrappershow
+###cookiepop
 ###cookiepop-lulu_cookiepop
 ###cookiepopcontainer
 ###cookiepopup
@@ -3808,6 +3905,7 @@
 ###cookies-auth
 ###cookies-aviso
 ###cookies-backdrop
+###cookies-baner-wrapper
 ###cookies-banner
 ###cookies-banner-block
 ###cookies-banner-overlay
@@ -3902,6 +4000,7 @@
 ###cookies-message-src
 ###cookies-messages
 ###cookies-messages-wrapper
+###cookies-modal
 ###cookies-modal-target
 ###cookies-modal-wrapper
 ###cookies-module
@@ -3920,9 +4019,11 @@
 ###cookies-notify
 ###cookies-ok-spacer
 ###cookies-overlay
+###cookies-panel
 ###cookies-permission
 ###cookies-personalize
 ###cookies-pol
+###cookies-policy
 ###cookies-policy-banner
 ###cookies-policy-bar
 ###cookies-policy-container
@@ -3991,6 +4092,7 @@
 ###cookies-window
 ###cookies-with-stacked-buttons
 ###cookies-wrap
+###cookies-wrapper
 ###cookies.activo
 ###cookies.alert
 ###cookies.alert-box
@@ -4062,6 +4164,7 @@
 ###cookiesDirective
 ###cookiesDiscCont
 ###cookiesDisclaimer
+###cookiesDiv
 ###cookiesFooter
 ###cookiesHint
 ###cookiesHint_1
@@ -4069,6 +4172,7 @@
 ###cookiesHomeHeader
 ###cookiesI
 ###cookiesID
+###cookiesInfo
 ###cookiesInfo2
 ###cookiesInfoBar
 ###cookiesInfoBlock
@@ -4344,11 +4448,13 @@
 ###cookiescreen
 ###cookiescript_badge
 ###cookiescript_container
+###cookiescript_injected
 ###cookiescript_injected_background
 ###cookiescript_injected_wrapper
 ###cookiescript_injectedone
 ###cookiescript_main
 ###cookiesdialog
+###cookiesdirective
 ###cookiesdirective-container
 ###cookiesdisclaimer
 ###cookiesdisplay
@@ -4366,6 +4472,7 @@
 ###cookiesinfo-navbar
 ###cookiesinfo-wrapper
 ###cookiesinfopnl_c
+###cookiesjsr
 ###cookieslaw
 ###cookieslawcheck
 ###cookieslegal
@@ -4431,6 +4538,7 @@
 ###cookiewarn-panel
 ###cookiewarnbar
 ###cookiewarner
+###cookiewarning
 ###cookiewarning-block
 ###cookiewarning_header
 ###cookiewarningcontainer
@@ -4652,6 +4760,7 @@
 ###ddm_cookiepolicybanner
 ###declare-cookies
 ###delta-gdpr
+###delulu-overlay
 ###deluxecookies
 ###deset-cookie-bar
 ###desktop-banner-stripe
@@ -4722,6 +4831,7 @@
 ###divCPModal
 ###divCheckCookie
 ###divCookInfo
+###divCookie
 ###divCookieAcceptance
 ###divCookieAgreement
 ###divCookieAlert
@@ -4861,6 +4971,7 @@
 ###do-cookiepopup-container
 ###doCookieAlert
 ###doc-banner-cookie
+###docbody > div.eu-cookie-panel
 ###docookiecookie
 ###documentCookieInfo
 ###dog-sp-privacy-button
@@ -4870,6 +4981,8 @@
 ###donut-law
 ###dotbandeaucookie
 ###download_app_banner_btn
+###doyoo_mon_mask
+###doyoo_monitor
 ###dp-cc-cookieconsent
 ###dpWarningWrapper
 ###dpcc-wrapper
@@ -5190,6 +5303,7 @@
 ###exponea-cookie-compliance
 ###expresso-cookies
 ###external-cookie-bar
+###ez-cookie-dialog-wrapper
 ###ez-cookies-wrap
 ###f-cookie-policy
 ###f-social
@@ -5443,6 +5557,7 @@
 ###flash-cookie
 ###flash-cookie-policy
 ###flashCookies
+###flexiblecookies_container
 ###flexibook_cookie_layer
 ###float-btn-backtotop
 ###floatSocial
@@ -5547,6 +5662,7 @@
 ###footer-back-to-top
 ###footer-cnil-space
 ###footer-cookie
+###footer-cookie-banner
 ###footer-cookie-consent
 ###footer-cookie-info-bar
 ###footer-cookie-itlaw
@@ -5671,6 +5787,7 @@
 ###frameaviso
 ###framework_cookiewarning
 ###frizbit-prompter
+###front-no-cookies-warn
 ###fs-cookiewarning
 ###fs_cookie_container
 ###fsb-social-bar
@@ -5727,12 +5844,14 @@
 ###gdpr-cookie-block
 ###gdpr-cookie-blocked-layer
 ###gdpr-cookie-consent
+###gdpr-cookie-consent-bar
 ###gdpr-cookie-consent-popup
 ###gdpr-cookie-disclaimer
 ###gdpr-cookie-footer
 ###gdpr-cookie-hint
 ###gdpr-cookie-info
 ###gdpr-cookie-law
+###gdpr-cookie-message
 ###gdpr-cookie-message-container
 ###gdpr-cookie-message-overlay
 ###gdpr-cookie-notice
@@ -5836,6 +5955,7 @@
 ###gdpr_bar
 ###gdpr_barretta
 ###gdpr_basic
+###gdpr_box
 ###gdpr_cnt
 ###gdpr_compliance_wrapper
 ###gdpr_consent_banner
@@ -5957,6 +6077,7 @@
 ###gpf-cookiebar
 ###gpl-flashes
 ###gplusone
+###gpp-container
 ###gpsecCookieInformationContainer
 ###gr-cookie-notice-banner
 ###graze-cookie-message
@@ -6231,6 +6352,7 @@
 ###idium-cookies-notification-bar
 ###idwcookie
 ###idxcookies
+###idxrcookies
 ###ietCookiePanel
 ###ifab-cookie-banner
 ###ifood_cookie
@@ -6465,6 +6587,7 @@
 ###js-cookie-layer
 ###js-cookie-msg
 ###js-cookie-notes
+###js-cookie-notice
 ###js-cookie-policy-banner
 ###js-cookie-policy-default
 ###js-cookie-popup
@@ -6638,6 +6761,7 @@
 ###kopageBar
 ###kosilka_cookies_hlaska
 ###kotak-facebook
+###kp-subscribe-window
 ###kqs-cookie
 ###krn-privacy-center
 ###ksf-gdpr-notice
@@ -6788,6 +6912,7 @@
 ###lo-privacy-banner
 ###loadCookiePolicy
 ###logShare
+###login_wp.foot_flwp
 ###logo-socials-follow
 ###logon-snippet-icookie
 ###loi-cookies
@@ -6875,6 +7000,7 @@
 ###mashsocial
 ###mask_cookies
 ###mast-share
+###masterDivCookie
 ###masterpage_divCookieBanner
 ###masthead-follow
 ###masthead-social
@@ -6894,6 +7020,7 @@
 ###mc-signup-in-post
 ###mcCookie
 ###mcCookiesLawMessage
+###mc_embed_signup
 ###mc_embed_signup_nojs
 ###mcc-cookie-overlay
 ###mcd_cookie_popup
@@ -6911,6 +7038,7 @@
 ###mediacontentsharebuttons
 ###mediasocialfollow
 ###meebo-iframe
+###megacookieeu
 ###mekormaConsent
 ###mensaje-cookies
 ###mensajeCookie
@@ -7198,6 +7326,7 @@
 ###mybyte_media_cookiehinweis
 ###mycmpAlertBig
 ###mycmpRoot
+###mycookie
 ###mycookie_loader_window
 ###mycookiebar
 ###mycookietip
@@ -7419,6 +7548,7 @@
 ###notice--cookie
 ###notice-cook
 ###notice-cookie
+###notice-cookie-block
 ###notice-cookie-block-info
 ###notice-cookie-content
 ###notice-cookie-policy
@@ -7513,6 +7643,7 @@
 ###objCookieConsent
 ###obt_ga_banner
 ###oc_cb_wrapper
+###oct-policy
 ###oct-policy.fixed-bottom
 ###ocw_conteneur
 ###odav-cookie-consent
@@ -7556,6 +7687,7 @@
 ###openglobal_privacy_widget
 ###optanon
 ###optanon-overlay
+###optanon-popup-bg
 ###optin-bannerDiv
 ###optin-bar
 ###optin-optin-header
@@ -7689,6 +7821,7 @@
 ###phew_cookie_popup
 ###phrase_notification_cookies
 ###phxtags-belowcontent
+###pi_tracking_opt_in_div
 ###piano-article-newsletter
 ###piano-infobar-container
 ###piano-newsletter-inline
@@ -7761,6 +7894,8 @@
 ###pnlPrivacy
 ###pnn-cookie
 ###pnscookie
+###po-inline-article-above
+###po-overlay-banner-bottom-fullwidth
 ###poityka-ciastek
 ###pojo-scroll-up
 ###pol-cookies
@@ -7839,6 +7974,7 @@
 ###popUpInfosLegal
 ###popUpNotification
 ###pop_cookies
+###pop_hongbao
 ###pop_rgpd
 ###pop_site_cookie
 ###popcc12
@@ -7911,6 +8047,7 @@
 ###popuprgpd
 ###portal-cookie-info
 ###portal-cookieoptout
+###poscookielaw
 ###positiv_cookies_field
 ###post-footer-share
 ###post-share-bottom
@@ -7975,6 +8112,7 @@
 ###privacy-banner
 ###privacy-bar
 ###privacy-bottombar
+###privacy-consent
 ###privacy-consent-banner
 ###privacy-consent-overlay
 ###privacy-cookie
@@ -8076,6 +8214,7 @@
 ###privacymanager
 ###privacymessage
 ###privacynotice
+###privacypolicy
 ###privacypolicycontainer
 ###privacypopup
 ###privatBanner
@@ -8146,6 +8285,8 @@
 ###ql-cookie-consent-box
 ###qodef-back-to-top
 ###qookies_habitat
+###qrcodeDownloadBar
+###qrcodeWrap
 ###qrzpush-prompt-widget
 ###qthemeCookieBanner
 ###qubit-eu-cookie
@@ -8159,6 +8300,7 @@
 ###ras-cookie-container
 ###razer-pro-cookie-ify
 ###rb-cookie-container
+###rb-privacy
 ###rb_cookieBox
 ###rbiCookiePolicy_pushDownBoxWrapper
 ###rbiCookiePolicy_spacer
@@ -8175,10 +8317,12 @@
 ###react_element__cookiebar
 ###readNextWidget
 ###recent_sales_ticker
+###recommend-float + .footer + .popup
 ###red_cookie_restriction
 ###redim-cookiehint
 ###redim-cookiehint-bottom
 ###redim-cookiehint-modal
+###redim-cookiehint:not(body):not(html)
 ###regens-cookie-setting
 ###region_cookies_infos
 ###rek_blocker
@@ -8271,6 +8415,7 @@
 ###rk-accept-cookies
 ###rm-cookieconsent
 ###rm-cookies-wrapper
+###rm-float + .popup
 ###rnCookieConsent_popup
 ###rndcookie_banner
 ###rnw_cookies_banner
@@ -8360,6 +8505,8 @@
 ###sanoma-consent-bar
 ###sanoma-consent-bar-mobile
 ###sap-disclaimer
+###savetherecipe
+###saycookie
 ###sb-cookie-compliance-overlay
 ###sb-privacy-policy
 ###sb-social
@@ -8778,6 +8925,7 @@
 ###sharingfooter
 ###shark-cookie
 ###shop-cookie
+###shopify-pc__banner#shopify-pc__banner
 ###shopify-section-age-gate
 ###shopify-section-age-verification
 ###shopify-section-cookies
@@ -8849,6 +8997,7 @@
 ###siee-cookie-bar
 ###siga-facebook
 ###siga-twitter
+###sign-ad
 ###signup-inline-newsletter
 ###signup_interstitial
 ###signup_interstitial_overlay
@@ -8878,6 +9027,7 @@
 ###single-social-media
 ###singlePostShareTop
 ###singlesubscribe
+###siradaki-haberler
 ###site-alert-cookienotice
 ###site-banner-gdpr
 ###site-cookie
@@ -8955,6 +9105,7 @@
 ###smartbanner-desktop
 ###smartbanner.android
 ###smartbanner.ios
+###smartbanner.windows
 ###smartcookies_frame
 ###smartweb-eucookie-werra
 ###smcc_header_cookieaccept
@@ -9575,6 +9726,7 @@
 ###stnc-cookiecontract
 ###sto-cookieMessage
 ###stopcookinfo
+###stoppage
 ###storefront_cookie_widget
 ###storm-cookie
 ###stormCookieMelding
@@ -9628,6 +9780,7 @@
 ###sun-cookieMessage
 ###sun-cookieMessageInner
 ###supermag-cookie-ify
+###surecookie-public-root
 ###survey_bar
 ###surveyshare-buttons
 ###suti.suti
@@ -9680,6 +9833,8 @@
 ###tapcart-web-banner
 ###tarteaucitron-overlay
 ###tarteaucitron-root
+###tarteaucitronAlertBig
+###tarteaucitronRoot
 ###tavisocookies
 ###taxiCookieConsent
 ###tbCookieConsent
@@ -9709,6 +9864,7 @@
 ###template-cookie-policy
 ###tenantAcceptText
 ###terminosCookies
+###termly-code-snippet-support
 ###termly-code-snippet-support-banner
 ###termo-de-cookie
 ###termo-de-cookie_invi
@@ -9855,9 +10011,12 @@
 ###transcend-cookie-banner
 ###tranzystorcookies
 ###travelta-cookie-bar
+###trd-exitintentbox
 ###triad_gdpr_consent
 ###trigCookie
 ###tripix-cookie-consent-notice
+###tripla-app
+###tripla-cookie-consent
 ###trjs-cookies-element
 ###tronReddiShare
 ###tronic-gdpr
@@ -10044,6 +10203,7 @@
 ###up-gdpr-banner
 ###up-to-top
 ###up_scroll_arrow
+###upprev_box
 ###us-cookies
 ###us_cookies_msg
 ###uscookies
@@ -10193,6 +10353,7 @@
 ###watch_page_social
 ###wbCookiePolicy
 ###wbo-cookie-layer-wrapper
+###wbounce-modal
 ###wc-gdpr-widget
 ###wck-cookie-popup-infobox
 ###wcpConsentBannerCtrl
@@ -10266,6 +10427,7 @@
 ###wimPrivacyBanner
 ###winCookieWarning
 ###wincookie
+###windlocation
 ###wizjo-cookies
 ###wk_cookiebar
 ###wk_socialbar
@@ -10330,6 +10492,7 @@
 ###wsMsgWnd
 ###ws_cookie_layer
 ###ws_cookie_privacy
+###ws_eu-cookie-container
 ###wsbcook_alert
 ###wsjconsent
 ###wsjpecrga
@@ -10473,6 +10636,7 @@
 ##.CampaignType--popup.exit-intent
 ##.CerezPp
 ##.ClickFacebookLike
+##.Cms_CookieConsent
 ##.CnilCookiesWarning
 ##.CoChOutBox
 ##.ConCookieInfo
@@ -10501,10 +10665,12 @@
 ##.CookieApprove
 ##.CookieBanner
 ##.CookieBanner2
+##.CookieBanner:not(body):not(html)
 ##.CookieBannerDiv
 ##.CookieBannerOfMw
 ##.CookieBannerOfPc
 ##.CookieBar
+##.CookieBar:not(body)
 ##.CookieBarWrapper
 ##.CookieBar__Wrapper
 ##.CookieBaxGr
@@ -10518,6 +10684,7 @@
 ##.CookieConsent-Container
 ##.CookieConsent-firstinfo
 ##.CookieConsent-wrapper
+##.CookieConsent:not(body):not(html)
 ##.CookieConsentArea
 ##.CookieConsentBanner
 ##.CookieConsentContainer
@@ -10547,6 +10714,7 @@
 ##.CookieNote
 ##.CookieNotice
 ##.CookieNotice-Drawer
+##.CookieNotice:not(body):not(html)
 ##.CookieNoticeBanner
 ##.CookieNoticeContainer
 ##.CookieNotification
@@ -10590,6 +10758,7 @@
 ##.Cookiepopupbox
 ##.Cookies-Container
 ##.Cookies-notification
+##.Cookies:not(body):not(html)
 ##.CookiesAccept-Body
 ##.CookiesAlert
 ##.CookiesBanner
@@ -11141,6 +11310,7 @@
 ##.accept-cookie-window
 ##.accept-cookie-wrap
 ##.accept-cookie-wrapper
+##.accept-cookies
 ##.accept-cookies-banner
 ##.accept-cookies-blockuk
 ##.accept-cookies-cont
@@ -11163,6 +11333,7 @@
 ##.acceptCookieDiv
 ##.acceptCookieMessage
 ##.acceptCookieNotice
+##.acceptCookies
 ##.acceptCookiesBox
 ##.acceptCookiesContainer
 ##.acceptCookiesMobile
@@ -11171,6 +11342,8 @@
 ##.acceptCookiesWrapper
 ##.accept_adatvedelem
 ##.accept_cookie_slot
+##.accept_cookies
+##.acceptcookies
 ##.accepterCookie
 ##.acceptmycookie-bar
 ##.acceptsitecookies
@@ -11208,6 +11381,7 @@
 ##.activity-cookie
 ##.actnbr-has-follow
 ##.acx-social-icons-desc
+##.ad-blocking-advisor-wrapper
 ##.ad-sharing
 ##.ad-sharing__link
 ##.ad-social
@@ -11385,6 +11559,7 @@
 ##.alert-compliance.fixed-bottom
 ##.alert-coocies
 ##.alert-coockie
+##.alert-cookie
 ##.alert-cookie-banner
 ##.alert-cookie-button
 ##.alert-cookie-consent
@@ -11393,6 +11568,7 @@
 ##.alert-cookie-notice-container
 ##.alert-cookie-policy
 ##.alert-cookie-usage
+##.alert-cookies
 ##.alert-cookies-backdrop
 ##.alert-cookies-banner
 ##.alert-cookies-bar
@@ -11409,6 +11585,7 @@
 ##.alert-wrapper-cookie
 ##.alert.ccpa-message
 ##.alert.rgpd
+##.alertCookie
 ##.alertCookiesCnil
 ##.alertLDGPBackground
 ##.alertPolicyCookies
@@ -11562,6 +11739,7 @@
 ##.app-root > .cookies
 ##.app-share-trigger
 ##.app-wrapper-cookies
+##.appBanner:not(body)
 ##.appInstlBnr
 ##.app__cookies
 ##.app__misc-cookie__consent
@@ -11590,6 +11768,8 @@
 ##.apss-social-share-sidebar
 ##.ar1web-social
 ##.ar__cookie_info
+##.arcontactus-message-button
+##.arcontactus-prompt
 ##.area-newsletter
 ##.argent_cookies
 ##.aricle-share
@@ -11646,6 +11826,7 @@
 ##.article-chimp-subscribe
 ##.article-content-sharing
 ##.article-content__share-group
+##.article-content__widget-group--newsletter-slot
 ##.article-core__sticky-share
 ##.article-fbs-sharing
 ##.article-followNav
@@ -11783,6 +11964,7 @@
 ##.article__footer__likes
 ##.article__footer__sharing
 ##.article__header__share
+##.article__info-goog
 ##.article__info__share
 ##.article__item_share
 ##.article__likes
@@ -11846,6 +12028,7 @@
 ##.articleshares
 ##.artlsocl
 ##.arv-cookies__wrapper
+##.as-oil
 ##.as-oil-content-overlay
 ##.as-oil[data-qa="oil-Layer"]
 ##.as__cookie-banner
@@ -12487,6 +12670,7 @@
 ##.block-cookie-usage
 ##.block-cookiedisclaimer
 ##.block-cookiepopup
+##.block-cookies
 ##.block-cookies-alerte
 ##.block-cookies-dialog-block
 ##.block-cookies-information
@@ -12517,6 +12701,7 @@
 ##.block-notification--cookies
 ##.block-por-cookies
 ##.block-rgpd
+##.block-save-recipe
 ##.block-sbase-bene-newsletter
 ##.block-share-bis
 ##.block-share-large
@@ -12603,6 +12788,23 @@
 ##.blog_share_social_box
 ##.blog_signup_box
 ##.blog_subscription
+##.blogroll-wrapper
+##.blogroll-wrapper1
+##.blogroll-wrapper2
+##.blogroll-wrapper3
+##.blogroll-wrapper4
+##.blogroll-wrapper5
+##.blogroll-wrapper6
+##.blogroll-wrapper8
+##.blogroll-wrapper9
+##.blogroll_wrapper
+##.blogroll_wrapper2
+##.blogroll_wrapper3
+##.blogroll_wrapper4
+##.blogroll_wrapper_2
+##.blogroll_wrapper_3
+##.blogroll_wrapper_4
+##.blogroll_wrapper_honbun
 ##.blogs-social-wrp
 ##.bloque-cookies
 ##.bloque-social
@@ -12730,6 +12932,7 @@
 ##.box-followus
 ##.box-info-cookie
 ##.box-iscrizione-newsletter
+##.box-lgpd
 ##.box-newsletter-article
 ##.box-newsletter-category
 ##.box-politica-privacidade-footer
@@ -12789,6 +12992,7 @@
 ##.brand-social
 ##.brand-social-icons
 ##.branded-app-shortcode-inarticle
+##.breadcrumb__google-news
 ##.brewster-cookie-bar-notification
 ##.brid-share-button
 ##.brid-share-button-holder
@@ -12988,7 +13192,10 @@
 ##.c-consent__bar
 ##.c-consentcookie
 ##.c-consentcookie--active
+##.c-cookie
 ##.c-cookie--disclaimer
+##.c-cookie-banner
+##.c-cookie-bar
 ##.c-cookie-block
 ##.c-cookie-box
 ##.c-cookie-configurator
@@ -13232,6 +13439,7 @@
 ##.callout-sharenews
 ##.can_gdpr_fixed_banner
 ##.canvas-share-buttons
+##.canvas__header > .banner[data-google-analytics-payload]
 ##.capa-cookie
 ##.capa-cookies
 ##.capaAvisoCookies
@@ -13290,6 +13498,7 @@
 ##.cc-cookie-banner
 ##.cc-cookie-consent-banner-modal
 ##.cc-cookiecontainer
+##.cc-cookies
 ##.cc-cookies-container
 ##.cc-cookies-overlay
 ##.cc-cookies-page
@@ -13299,6 +13508,7 @@
 ##.cc-dialog-wrapper
 ##.cc-dialog[aria-label="cookie-consent"]
 ##.cc-fixed-bottom
+##.cc-floating
 ##.cc-fullscreen-bg
 ##.cc-message-bottom
 ##.cc-notification
@@ -13306,13 +13516,16 @@
 ##.cc-onconsent-social
 ##.cc-privacy-bottom-container
 ##.cc-window-banner
+##.cc-window[aria-label="cookieconsent"]
 ##.cc_baner-wrapper
 ##.cc_banner
 ##.cc_banner-wrapper
 ##.cc_consent
+##.cc_container
 ##.cc_cookieAlert
 ##.cc_cookie_message
 ##.cc_disclaimer_box
+##.ccbnr
 ##.ccc-widget
 ##.cccookie-area
 ##.ccg-cookie-consent-banner
@@ -13422,6 +13635,9 @@
 ##.cky-box-bottom-left.cky-consent-container
 ##.cky-box-bottom-right.cky-consent-container
 ##.cky-classic-bottom.cky-consent-container
+##.cky-consent-bar
+##.cky-consent-container
+##.cky-overlay
 ##.cl-consent
 ##.cl-social
 ##.cl-tertiary.cookie
@@ -13438,7 +13654,9 @@
 ##.clearfy-cookie--bottom
 ##.clever-cookielaw
 ##.cleverpush-backdrop
+##.cleverpush-bell
 ##.cleverpush-confirm
+##.cli-popupbar-overlay
 ##.client-cookies-notice
 ##.clip-sharing-social-wrapper
 ##.clk-pinit
@@ -13538,6 +13756,7 @@
 ##.cockie-popup
 ##.cockie-popup-wrap
 ##.coi-consent-banner
+##.cokkie_footer_sticky
 ##.col-fb
 ##.col-flipboard
 ##.col-reddit
@@ -13642,7 +13861,9 @@
 ##.consent-bar
 ##.consent-bg-dark
 ##.consent-confirmation-banner
+##.consent-container
 ##.consent-container--banner
+##.consent-cookie
 ##.consent-cookie-banner
 ##.consent-cookie-box--lightbox
 ##.consent-cookie-wrapper
@@ -13678,6 +13899,7 @@
 ##.consent__banner
 ##.consent__cookies
 ##.consent_breadcrumbs
+##.consent_container:not(body,html,:empty)
 ##.consent_cookies
 ##.consent_manager-background
 ##.consent_required_overlay
@@ -13739,6 +13961,7 @@
 ##.container_social_header
 ##.container_social_home
 ##.contains-newsletter
+##.contao-cookiebar
 ##.contcookies
 ##.contenedor-cookies
 ##.contenedor-ley-cookies
@@ -13850,6 +14073,7 @@
 ##.cookie-accept-bar
 ##.cookie-accept-block
 ##.cookie-accept-box
+##.cookie-accept-container
 ##.cookie-accept-default
 ##.cookie-accept-notice
 ##.cookie-accept-overlay
@@ -13879,6 +14103,7 @@
 ##.cookie-agree-with-use
 ##.cookie-agreed
 ##.cookie-agreement-wrapper
+##.cookie-alert ~ #exposeMaskOverlay
 ##.cookie-alert-1
 ##.cookie-alert-2
 ##.cookie-alert-2018-c
@@ -13945,6 +14170,7 @@
 ##.cookie-banner-window
 ##.cookie-banner.navbar-fixed-bottom
 ##.cookie-banner.toast
+##.cookie-banner:not(body):not(html)
 ##.cookie-banner__bottom
 ##.cookie-banner__bottom-panel
 ##.cookie-banner__cnt
@@ -13972,6 +14198,7 @@
 ##.cookie-bar-wrap
 ##.cookie-bar-wrapper
 ##.cookie-bar2
+##.cookie-bar:not(body)
 ##.cookie-bar__wrapper
 ##.cookie-bar_component
 ##.cookie-bar_container
@@ -13981,6 +14208,7 @@
 ##.cookie-bg
 ##.cookie-bg-wrap
 ##.cookie-bg-wrapper
+##.cookie-block
 ##.cookie-body-overlay
 ##.cookie-book
 ##.cookie-bot
@@ -13991,6 +14219,7 @@
 ##.cookie-bottom-place
 ##.cookie-box-en
 ##.cookie-box-wrapper
+##.cookie-box:not(body):not(html)
 ##.cookie-box__overlay
 ##.cookie-box__wrap
 ##.cookie-bubble
@@ -13998,6 +14227,7 @@
 ##.cookie-callout
 ##.cookie-card_popup_fixed
 ##.cookie-cell
+##.cookie-check
 ##.cookie-choice
 ##.cookie-choices--info
 ##.cookie-choices-info
@@ -14008,12 +14238,14 @@
 ##.cookie-cnil
 ##.cookie-cnt
 ##.cookie-collapsible
+##.cookie-compliance
 ##.cookie-compliance-banner
 ##.cookie-compliance-banner-wrapper
 ##.cookie-compliance-desk
 ##.cookie-compliance-message
 ##.cookie-compliance-popup
 ##.cookie-complience-banner
+##.cookie-confirm
 ##.cookie-confirmation
 ##.cookie-confirmation-notice
 ##.cookie-confirmation__box
@@ -14026,17 +14258,20 @@
 ##.cookie-consent-area
 ##.cookie-consent-backdrop
 ##.cookie-consent-badge
+##.cookie-consent-banner
 ##.cookie-consent-banner-container
 ##.cookie-consent-banner-opt-out
 ##.cookie-consent-banner-overlay
 ##.cookie-consent-banner__wrapper
 ##.cookie-consent-bar-overlay
 ##.cookie-consent-bar-wrap
+##.cookie-consent-block
 ##.cookie-consent-bottom
 ##.cookie-consent-bottom-corner
 ##.cookie-consent-comp
 ##.cookie-consent-component
 ##.cookie-consent-container-v2
+##.cookie-consent-content
 ##.cookie-consent-ctr
 ##.cookie-consent-darkener
 ##.cookie-consent-embed-overlay
@@ -14065,6 +14300,7 @@
 ##.cookie-consent-wall-overlay
 ##.cookie-consent-widget
 ##.cookie-consent.bottom
+##.cookie-consent.is-show
 ##.cookie-consent[data-closable]
 ##.cookie-consent[data-controller]
 ##.cookie-consent__bar
@@ -14073,8 +14309,10 @@
 ##.cookie-conset-bar
 ##.cookie-cont
 ##.cookie-contain
+##.cookie-container
 ##.cookie-container-main
 ##.cookie-container-overlay
+##.cookie-content
 ##.cookie-content-overlay
 ##.cookie-control-banner
 ##.cookie-control-bar
@@ -14107,6 +14345,7 @@
 ##.cookie-disclaimer-notice
 ##.cookie-disclaimer-overlay-container
 ##.cookie-disclaimer-wrapper
+##.cookie-disclaimer:not(body)
 ##.cookie-disclosure-message
 ##.cookie-drop-down
 ##.cookie-dropdown
@@ -14137,8 +14376,10 @@
 ##.cookie-guard-msg
 ##.cookie-guideline
 ##.cookie-handling-new
+##.cookie-header
 ##.cookie-hint-container
 ##.cookie-hint-wrapper
+##.cookie-hint:not(body):not(html)
 ##.cookie-holder
 ##.cookie-hopper
 ##.cookie-hu-container
@@ -14159,6 +14400,7 @@
 ##.cookie-info-overlay
 ##.cookie-info-strip
 ##.cookie-info-wrapper
+##.cookie-info:not(body):not(html)
 ##.cookie-info__panel
 ##.cookie-info__panel--show
 ##.cookie-infobar
@@ -14177,6 +14419,7 @@
 ##.cookie-kutu
 ##.cookie-label-wrapprer
 ##.cookie-landing
+##.cookie-law
 ##.cookie-law-alert
 ##.cookie-law-banner
 ##.cookie-law-bar
@@ -14195,6 +14438,7 @@
 ##.cookie-law-text
 ##.cookie-law-wrapper
 ##.cookie-law__container
+##.cookie-layer
 ##.cookie-layer-advanced
 ##.cookie-layer-background
 ##.cookie-layer-bottom
@@ -14227,9 +14471,11 @@
 ##.cookie-message-bar
 ##.cookie-message-blocking-background
 ##.cookie-message-box
+##.cookie-message-container
 ##.cookie-message-overlay
 ##.cookie-message-overlay-1
 ##.cookie-message-wrapper
+##.cookie-message:not(html):not(body)
 ##.cookie-message__wrap
 ##.cookie-message__wrapper
 ##.cookie-messaging
@@ -14241,11 +14487,13 @@
 ##.cookie-modal__overlay
 ##.cookie-module
 ##.cookie-module-wrapper
+##.cookie-monster
 ##.cookie-msg-bar
 ##.cookie-msg-box
 ##.cookie-msg-info
 ##.cookie-msg-info-container
 ##.cookie-msg-wrap
+##.cookie-msg:not(body):not(html)
 ##.cookie-msg__content
 ##.cookie-nag
 ##.cookie-nagbar
@@ -14257,6 +14505,7 @@
 ##.cookie-note-container
 ##.cookie-note-popup
 ##.cookie-note-wrapper
+##.cookie-note:not(body):not(html)
 ##.cookie-note__wrapper
 ##.cookie-notf
 ##.cookie-notice--isVisible
@@ -14266,6 +14515,7 @@
 ##.cookie-notice-banner
 ##.cookie-notice-bar
 ##.cookie-notice-bottom
+##.cookie-notice-container
 ##.cookie-notice-content
 ##.cookie-notice-dialog
 ##.cookie-notice-dsvgo
@@ -14279,10 +14529,12 @@
 ##.cookie-notice-root
 ##.cookie-notice-top
 ##.cookie-notice-wrap
+##.cookie-notice-wrapper
 ##.cookie-notice.alert
 ##.cookie-notice.alert-secondary
 ##.cookie-notice.bottom
 ##.cookie-notice.top
+##.cookie-notice:not(body):not(html)
 ##.cookie-notice__background
 ##.cookie-notice__overlay
 ##.cookie-noticebar
@@ -14305,6 +14557,7 @@
 ##.cookie-notification-modal
 ##.cookie-notification-msg
 ##.cookie-notification-wrap
+##.cookie-notification:not(body)
 ##.cookie-notification__bar
 ##.cookie-notification__wrap
 ##.cookie-notification__wrapper
@@ -14317,6 +14570,7 @@
 ##.cookie-notify-block
 ##.cookie-notify-container
 ##.cookie-notify-popup
+##.cookie-notify:not(body):not(html)
 ##.cookie-notify__wrapper
 ##.cookie-operation-message
 ##.cookie-opt-in
@@ -14337,19 +14591,24 @@
 ##.cookie-overlay-box
 ##.cookie-overlay-modal-box
 ##.cookie-overlay-wrapper
+##.cookie-overlay:not(html):not(body)
 ##.cookie-pane
 ##.cookie-pane--shown
 ##.cookie-panel-content
 ##.cookie-panel-overlay
+##.cookie-panel:not(body):not(html)
+##.cookie-permission
 ##.cookie-permission--backdrop
 ##.cookie-permission--dim
 ##.cookie-permission-banner
+##.cookie-permission-container
 ##.cookie-permission-container-big
 ##.cookie-permission-container-overlay
 ##.cookie-permission-footer
 ##.cookie-permission-prompt
 ##.cookie-plugin
 ##.cookie-police
+##.cookie-police-bar
 ##.cookie-policies
 ##.cookie-policy--block
 ##.cookie-policy--container
@@ -14358,6 +14617,7 @@
 ##.cookie-policy-agreement
 ##.cookie-policy-alert
 ##.cookie-policy-area
+##.cookie-policy-banner
 ##.cookie-policy-banner-bar
 ##.cookie-policy-bar-base
 ##.cookie-policy-bar-bottom
@@ -14403,6 +14663,7 @@
 ##.cookie-policy-warning-container
 ##.cookie-policy-window
 ##.cookie-policy-wrap
+##.cookie-policy:not(body):not(html)
 ##.cookie-policy__card
 ##.cookie-policy__container
 ##.cookie-policymsg
@@ -14424,6 +14685,7 @@
 ##.cookie-popup-overlay
 ##.cookie-popup-win
 ##.cookie-popup-wrapper
+##.cookie-popup:not(body):not(html)
 ##.cookie-popup__heading
 ##.cookie-popup__wrapper
 ##.cookie-privacy-banner
@@ -14432,6 +14694,7 @@
 ##.cookie-privacy-notice
 ##.cookie-privacy-policy-popup
 ##.cookie-privacy-popup
+##.cookie-prompt
 ##.cookie-prompt-container
 ##.cookie-prompt-wrap
 ##.cookie-prompt-wrapper
@@ -14498,6 +14761,7 @@
 ##.cookie-use
 ##.cookie-use-popup
 ##.cookie-uzenet
+##.cookie-warn
 ##.cookie-warn-modal
 ##.cookie-warn-msg
 ##.cookie-warning-banner-view
@@ -14508,6 +14772,7 @@
 ##.cookie-warning-modal--ribbon
 ##.cookie-warning-panel
 ##.cookie-warning-popup
+##.cookie-warning:not(body)
 ##.cookie-warning__overlay
 ##.cookie-warning__wrapper
 ##.cookie-warning_show
@@ -14524,6 +14789,7 @@
 ##.cookie-wrap-content
 ##.cookie-wrap-tip
 ##.cookie-wrapp
+##.cookie-wrapper
 ##.cookie-wrapper-popup
 ##.cookie.alert
 ##.cookie.alerte
@@ -14533,6 +14799,8 @@
 ##.cookie.fixed-bottom
 ##.cookie.js-banner
 ##.cookie.widget
+##.cookie123-popup
+##.cookieAccept
 ##.cookieAcceptBox
 ##.cookieAcceptPanel
 ##.cookieAcceptPopup
@@ -14542,6 +14810,7 @@
 ##.cookieAcceptanceBox
 ##.cookieAcceptanceOverlay
 ##.cookieAccepterPopup
+##.cookieAdvice
 ##.cookieAdvise
 ##.cookieAgreement
 ##.cookieAlert
@@ -14554,10 +14823,12 @@
 ##.cookieAlertWrapper
 ##.cookieBandeau
 ##.cookieBanner-fZ6hup
+##.cookieBanner:not(body)
 ##.cookieBannerContainer
 ##.cookieBannerOverlay
 ##.cookieBannerText
 ##.cookieBannerWrapper
+##.cookieBar:not(body):not(html)
 ##.cookieBarContainer
 ##.cookieBarOverlay
 ##.cookieBarTop
@@ -14568,19 +14839,23 @@
 ##.cookieBnr
 ##.cookieBnrWrp
 ##.cookieBottom
+##.cookieBox
 ##.cookieBoxBackground
 ##.cookieBubble
 ##.cookieCallout
 ##.cookieChoiceInfo
 ##.cookieClass
+##.cookieCompliance
 ##.cookieConfirmOverlay
 ##.cookieConfirmation
 ##.cookieConfirmationMessage
+##.cookieConsent:not(body):not(html)
 ##.cookieConsentAlert
 ##.cookieConsentBanner
 ##.cookieConsentBar
 ##.cookieConsentBarContainer
 ##.cookieConsentBarWp
+##.cookieConsentContainer
 ##.cookieConsentCustomize-dialog
 ##.cookieConsentHinweis
 ##.cookieConsentHinweisOverlay
@@ -14591,7 +14866,9 @@
 ##.cookieConsentShort
 ##.cookieConsentWrapper
 ##.cookieConsentWrapperCon
+##.cookieContainer
 ##.cookieContainerV2
+##.cookieControl
 ##.cookieCorrector
 ##.cookieCover
 ##.cookieDetailsWrap
@@ -14601,6 +14878,7 @@
 ##.cookieDirWrap
 ##.cookieDirective
 ##.cookieDiscl
+##.cookieDisclaimer
 ##.cookieDisclaimerBox
 ##.cookieDisclaimerContainer
 ##.cookieDisclaimerContainerWrapper
@@ -14631,6 +14909,7 @@
 ##.cookieHintContainer
 ##.cookieHintExtended
 ##.cookieHinweis
+##.cookieInfo:not(body):not(html)
 ##.cookieInfoBar
 ##.cookieInfoBox
 ##.cookieInfoWindow
@@ -14664,6 +14943,7 @@
 ##.cookieMelding
 ##.cookieMeldung
 ##.cookieMess
+##.cookieMessage:not(body):not(html)
 ##.cookieMessageBar
 ##.cookieMessageBox
 ##.cookieMessageContainer
@@ -14684,6 +14964,7 @@
 ##.cookieNotice
 ##.cookieNotice--isVisible
 ##.cookieNotice2
+##.cookieNotice:not(body):not(html)
 ##.cookieNoticeA
 ##.cookieNoticeBalloon
 ##.cookieNoticeBar
@@ -14716,8 +14997,10 @@
 ##.cookiePanel
 ##.cookiePermitWrapper
 ##.cookiePoliceBlock
+##.cookiePolicy-Modal
 ##.cookiePolicy-banner
 ##.cookiePolicy-popup
+##.cookiePolicy:not(body):not(html)
 ##.cookiePolicyA
 ##.cookiePolicyAgreement
 ##.cookiePolicyB
@@ -14744,12 +15027,14 @@
 ##.cookiePopUpWrap
 ##.cookiePopin
 ##.cookiePopin__overlay
+##.cookiePopup
 ##.cookiePopup:not(body)
 ##.cookiePopupContainer
 ##.cookiePopupPart
 ##.cookiePopupSmall
 ##.cookiePrivacy
 ##.cookiePrivacyInfoDiv
+##.cookiePrompt
 ##.cookiePrompt_outerWrapper
 ##.cookiePush
 ##.cookieQuery
@@ -14771,6 +15056,7 @@
 ##.cookieToast
 ##.cookieTool
 ##.cookieToolbar
+##.cookieTooltip:not(body):not(html)
 ##.cookieTooltip:not(html)
 ##.cookieTooltipKontener
 ##.cookieTop
@@ -14837,6 +15123,7 @@
 ##.cookie__warning-messaging
 ##.cookie__window
 ##.cookie__wrapper_noneuuk
+##.cookie_accept
 ##.cookie_accept_notebox
 ##.cookie_acceptance
 ##.cookie_accepter
@@ -14879,6 +15166,7 @@
 ##.cookie_choice
 ##.cookie_cntnr_st
 ##.cookie_confirm
+##.cookie_consent:not(body):not(html)
 ##.cookie_consent__alert
 ##.cookie_consent_banner
 ##.cookie_consent_banner_container
@@ -14889,6 +15177,7 @@
 ##.cookie_consent_title
 ##.cookie_cont
 ##.cookie_container_wrapper
+##.cookie_content
 ##.cookie_cookie-bar__2c3Jq
 ##.cookie_cst
 ##.cookie_discalimer_english
@@ -14911,6 +15200,7 @@
 ##.cookie_hint
 ##.cookie_hinweis
 ##.cookie_inf
+##.cookie_info
 ##.cookie_info_box1
 ##.cookie_info_container
 ##.cookie_info_content
@@ -14986,6 +15276,7 @@
 ##.cookie_policy_outer
 ##.cookie_policy_pop
 ##.cookie_politics
+##.cookie_popup:not(body):not(html)
 ##.cookie_popup_alignment
 ##.cookie_popup_wrapper
 ##.cookie_position_bottom
@@ -15048,6 +15339,8 @@
 ##.cookieaccept
 ##.cookieaccept_wrapper
 ##.cookieacceptance
+##.cookieadmin_cookie_modal
+##.cookieadmin_law_container
 ##.cookieadv
 ##.cookieadvise
 ##.cookiealarm
@@ -15061,6 +15354,7 @@
 ##.cookiebanner-legacy
 ##.cookiebanner-overlay
 ##.cookiebanner-warning
+##.cookiebanner:not(body)
 ##.cookiebanner__container
 ##.cookiebanner__top
 ##.cookiebanner_background
@@ -15074,6 +15368,7 @@
 ##.cookiebar-panel
 ##.cookiebar-tpl
 ##.cookiebar-wrapper
+##.cookiebar:not(body)
 ##.cookiebar[aria-live="polite"]
 ##.cookiebar__overlay
 ##.cookiebar_container
@@ -15085,6 +15380,7 @@
 ##.cookieblock
 ##.cookieboks
 ##.cookiebottom
+##.cookiebox
 ##.cookiebox-wrapper
 ##.cookieboxM
 ##.cookieboxStart
@@ -15106,6 +15402,7 @@
 ##.cookieconsent-simple
 ##.cookieconsent-wrap
 ##.cookieconsent-wrapper
+##.cookieconsent:not(body):not(html)
 ##.cookieconsent__wrap
 ##.cookieconsentbanner
 ##.cookieconsentbar
@@ -15117,6 +15414,7 @@
 ##.cookiecrap
 ##.cookiecutter
 ##.cookied-content
+##.cookied:not(body):not(html)
 ##.cookiedOuter
 ##.cookiedetails
 ##.cookiedialog
@@ -15303,6 +15601,7 @@
 ##.cookies-band
 ##.cookies-band-overlay
 ##.cookies-bandeau
+##.cookies-banner
 ##.cookies-banner-backdrop
 ##.cookies-banner-backdrop-wrapper
 ##.cookies-banner-component
@@ -15345,6 +15644,7 @@
 ##.cookies-consent-panel
 ##.cookies-consent-popup
 ##.cookies-consent-wrapper
+##.cookies-container
 ##.cookies-container-uk
 ##.cookies-container_inverse
 ##.cookies-conteudo
@@ -15352,6 +15652,7 @@
 ##.cookies-control-container
 ##.cookies-ctn
 ##.cookies-dark-filter
+##.cookies-dialog
 ##.cookies-dialog-box
 ##.cookies-dialog__wrapper
 ##.cookies-directive
@@ -15362,6 +15663,7 @@
 ##.cookies-div-footer
 ##.cookies-elixregtech
 ##.cookies-eu
+##.cookies-eu-banner
 ##.cookies-eu-bg
 ##.cookies-field
 ##.cookies-floating
@@ -15385,6 +15687,7 @@
 ##.cookies-info-box
 ##.cookies-info-container
 ##.cookies-info-static
+##.cookies-info:not(html):not(body)
 ##.cookies-info_banner
 ##.cookies-infobar
 ##.cookies-information
@@ -15410,6 +15713,7 @@
 ##.cookies-management-button
 ##.cookies-manager-banner
 ##.cookies-mass
+##.cookies-message
 ##.cookies-message-container
 ##.cookies-message-panel
 ##.cookies-message-popup
@@ -15417,6 +15721,7 @@
 ##.cookies-message-wrapp
 ##.cookies-mod
 ##.cookies-mod-bar
+##.cookies-modal
 ##.cookies-modal-backdrop
 ##.cookies-modal__background
 ##.cookies-modal__overlay
@@ -15432,17 +15737,20 @@
 ##.cookies-note
 ##.cookies-notice-alert
 ##.cookies-notice-msg
+##.cookies-notice:not(body):not(html)
 ##.cookies-notices-container
 ##.cookies-notification--wrap
 ##.cookies-notification-bar
 ##.cookies-notification-portlet
 ##.cookies-notification-wrapper
+##.cookies-notification:not(html):not(body)
 ##.cookies-notifications
 ##.cookies-notificator
 ##.cookies-notify
 ##.cookies-notify-modal
 ##.cookies-notis
 ##.cookies-obligation-clause
+##.cookies-open
 ##.cookies-open:not(body)
 ##.cookies-overlay
 ##.cookies-overlay-container
@@ -15451,6 +15759,7 @@
 ##.cookies-page-filter
 ##.cookies-panel-gdpr
 ##.cookies-pdpa
+##.cookies-policy
 ##.cookies-policy--active
 ##.cookies-policy-alert
 ##.cookies-policy-banner
@@ -15472,6 +15781,7 @@
 ##.cookies-popin
 ##.cookies-popup-container
 ##.cookies-popup-wrapper
+##.cookies-popup:not(#style_important)
 ##.cookies-popupbox
 ##.cookies-portlet
 ##.cookies-privacy
@@ -15517,6 +15827,7 @@
 ##.cookies-v2
 ##.cookies-view
 ##.cookies-warn
+##.cookies-warning
 ##.cookies-warning-container
 ##.cookies-warning-footer
 ##.cookies-warning-wrap
@@ -15550,12 +15861,15 @@
 ##.cookiesAlertBox
 ##.cookiesAlertWrapper
 ##.cookiesAviso
+##.cookiesBackground
 ##.cookiesBannerBlock
 ##.cookiesBannerOverlay
 ##.cookiesBannerShown
+##.cookiesBar
 ##.cookiesBar-holder
 ##.cookiesBgCls
 ##.cookiesBloc
+##.cookiesBlock
 ##.cookiesBottom
 ##.cookiesBottomBar
 ##.cookiesBox
@@ -15566,12 +15880,14 @@
 ##.cookiesConsentPopUp
 ##.cookiesConsent_outer
 ##.cookiesContainer
+##.cookiesContent
 ##.cookiesCorreios
 ##.cookiesDisabledBanner
 ##.cookiesDisclaimer
 ##.cookiesFooter
 ##.cookiesHeader
 ##.cookiesHide
+##.cookiesInfo
 ##.cookiesInfoBox
 ##.cookiesInfoHolder
 ##.cookiesInfo_modal
@@ -15621,6 +15937,7 @@
 ##.cookiesWrp
 ##.cookies__background
 ##.cookies__banner
+##.cookies__banner:not(body):not(html)
 ##.cookies__bar
 ##.cookies__div--div-overlay
 ##.cookies__info_block
@@ -15742,14 +16059,17 @@
 ##.cookiesusage
 ##.cookiesvis
 ##.cookieswrapper
+##.cookietext
 ##.cookietoaster
 ##.cookietop
 ##.cookietopbanner
+##.cookiewall:not(body):not(html)
 ##.cookiewarn
 ##.cookiewarning-bar
 ##.cookiewarning-container
 ##.cookiewarning-inner
 ##.cookiewarning-wrapper
+##.cookiewarning:not(body)
 ##.cookiewarning_bg
 ##.cookiewarning_fg
 ##.cookiewarning_wrapper
@@ -15849,8 +16169,12 @@
 ##.ct-top-sharing
 ##.ct-totop
 ##.ct-ultimate-gdpr-cookie-fullPanel-overlay
+##.cta-component-full-width
+##.cta-component-half-width
 ##.cta-cookie
 ##.cta-subscribe
+##.cta-vip-promo
+##.cta-welcome-bundle
 ##.cta__item--newsletter
 ##.cta_magazine_subscription_wrap
 ##.ctl_CookieWarning
@@ -15917,6 +16241,7 @@
 ##.dSocialBtn
 ##.dSocialButton
 ##.daac-desktop-notice
+##.daftplugPublic
 ##.dagCookieDisclaimer
 ##.daily-news-letter
 ##.daily-newsletter
@@ -15942,6 +16267,7 @@
 ##.dbe-content_cookie
 ##.dbk-cookiebar
 ##.dbtfy-cookie_box
+##.dc-cookie-consent
 ##.dc-cookie-control
 ##.dc-go-top
 ##.dc-social-float
@@ -16109,6 +16435,7 @@
 ##.dpArticleShare
 ##.dpdpa--popup
 ##.dpl-cookie-banner
+##.dpsp-email-save-this-tool
 ##.dpsp-network-btn
 ##.dpsp-networks-btns-share
 ##.dpsp-networks-btns-sidebar
@@ -16171,6 +16498,7 @@
 ##.duet--article--share-buttons
 ##.duet--cta--cookie-banner
 ##.duet--cta--newsletter
+##.duyuru_kutusu
 ##.dv-cookie-banner
 ##.dv-cookies
 ##.dv-social-media
@@ -16330,6 +16658,7 @@
 ##.elfsight-widget-cookie-consent
 ##.elfsight-widget-social-icons
 ##.elisa-navi-cookie-and-consent-disclaimer
+##.elogch_blogparts_iframe
 ##.email-cta
 ##.email-share
 ##.email-share-link
@@ -16511,6 +16840,7 @@
 ##.eu-cookie-banner
 ##.eu-cookie-bar-notification
 ##.eu-cookie-compliance-banner
+##.eu-cookie-compliance-banner:not(body):not(html)
 ##.eu-cookie-div-initial
 ##.eu-cookie-info
 ##.eu-cookie-law
@@ -16588,6 +16918,7 @@
 ##.eula-cookie-banner
 ##.eulawbox
 ##.eupopup-background
+##.eupopup-container
 ##.eupopup-container-bottomright
 ##.eupopup-containereu
 ##.eurocookie
@@ -17010,6 +17341,7 @@
 ##.fiu-cookie-banner
 ##.fix-cookie-msg-bar
 ##.fix-share
+##.fix_swell_banner
 ##.fixcookie
 ##.fixed-bar-social-icons
 ##.fixed-bottom-facebook-widget
@@ -17307,6 +17639,7 @@
 ##.footer-cookies-bar
 ##.footer-cookies-policy
 ##.footer-cookies-wrapper
+##.footer-cta
 ##.footer-eletter-social
 ##.footer-email-signup-container
 ##.footer-facebook
@@ -17328,6 +17661,7 @@
 ##.footer-instagram
 ##.footer-instagram-icon
 ##.footer-kvkk
+##.footer-lgpd
 ##.footer-link-to-top
 ##.footer-links--social
 ##.footer-links-followus
@@ -17744,6 +18078,7 @@
 ##.gdpr-block-wrap
 ##.gdpr-bottom-banner
 ##.gdpr-box
+##.gdpr-box:not(body):not(html)
 ##.gdpr-card-wrapper
 ##.gdpr-compliance-wrapper
 ##.gdpr-component-holder
@@ -17757,6 +18092,7 @@
 ##.gdpr-consent-element-wrapper
 ##.gdpr-consent-guard-cookie-notice
 ##.gdpr-consent-panel
+##.gdpr-container:not(#style_important)
 ##.gdpr-content_blk-indepth
 ##.gdpr-cookie-alert-wrap
 ##.gdpr-cookie-banner
@@ -17778,6 +18114,7 @@
 ##.gdpr-cookie-popup
 ##.gdpr-cookie-wrap
 ##.gdpr-cookie-wrapper
+##.gdpr-cookie:not(html):not(body)
 ##.gdpr-cookieNotice
 ##.gdpr-cookie_message
 ##.gdpr-cookiebanner
@@ -17866,6 +18203,7 @@
 ##.gdprForm
 ##.gdprManagerMessage
 ##.gdprMessage
+##.gdprModal__placeholder
 ##.gdprNotice
 ##.gdprPopup
 ##.gdpr[data-gdpr-popup]
@@ -17893,6 +18231,7 @@
 ##.gdpr_cookie_bar
 ##.gdpr_cookie_bar_cont
 ##.gdpr_cookie_notice
+##.gdpr_cookie_popup
 ##.gdpr_cookiebar
 ##.gdpr_cookies_banner_wrapper
 ##.gdpr_discplaimer
@@ -17998,6 +18337,7 @@
 ##.glCookieMessage
 ##.glatCookieBar
 ##.glcn_accept_cookie
+##.gliaplayer-container
 ##.glide-slide-sharebar
 ##.global-alert--cookie-notice
 ##.global-article-newsletter
@@ -18066,8 +18406,12 @@
 ##.go_top_scroll
 ##.goodshare
 ##.google-disclaimer-wrapper
+##.google-news-block
+##.google-news-button
+##.google-news-cta
 ##.google-plus-follow
 ##.google-plus1
+##.google-preferred-source
 ##.google-share
 ##.google_line_tracking
 ##.google_plus1_badge
@@ -18134,8 +18478,10 @@
 ##.gs-sharebar
 ##.gs-social-incontent
 ##.gs-social-popup-trigger
+##.gs-subscribe
 ##.gs18-GoTop
 ##.gsCookieDisclaimer
+##.gsInformer
 ##.gs_social_signals
 ##.gshare
 ##.gsk-cookieconsent-outer
@@ -18420,6 +18766,7 @@
 ##.home-privacy-coookies
 ##.home-social-callout
 ##.home-social-links
+##.home-subscribe
 ##.home-subscribe-col
 ##.home-subscribe__signup-form
 ##.homeDonateCta
@@ -18470,6 +18817,7 @@
 ##.hs-blog-social-share
 ##.hs-push
 ##.hs-social-block
+##.hs-sosyal
 ##.hs-subscribe-form-wrap
 ##.hse-scrolltotop
 ##.hsh-cookie-banner
@@ -18699,6 +19047,7 @@
 ##.iframe_cookies
 ##.ig-share-button
 ##.ig_social
+##.igas-widget
 ##.igrowl-cookie
 ##.ikonz-social
 ##.il-social-links
@@ -18800,6 +19149,7 @@
 ##.inner_cnil
 ##.innoPrivacy
 ##.inpage-social-links
+##.inpage_cookieOptOutForm
 ##.inpage_social_box
 ##.inpost-byline-social
 ##.inpost-social
@@ -19070,10 +19420,12 @@
 ##.js-cookie-banner-blur
 ##.js-cookie-banner-container
 ##.js-cookie-banner-terminal
+##.js-cookie-bar
 ##.js-cookie-compliance:not(html):not(body)
 ##.js-cookie-configurator
 ##.js-cookie-confirm
 ##.js-cookie-confirmation
+##.js-cookie-consent
 ##.js-cookie-consent-banner
 ##.js-cookie-consent-bar
 ##.js-cookie-consent-block
@@ -19082,6 +19434,7 @@
 ##.js-cookie-consent-message
 ##.js-cookie-consent-module
 ##.js-cookie-consent-wrap
+##.js-cookie-container
 ##.js-cookie-copy
 ##.js-cookie-data-warning
 ##.js-cookie-dialog
@@ -19102,6 +19455,7 @@
 ##.js-cookie-mask
 ##.js-cookie-message
 ##.js-cookie-message-placeholder
+##.js-cookie-message:not(html):not(body)
 ##.js-cookie-modal
 ##.js-cookie-modal-container
 ##.js-cookie-monster-overlay
@@ -19147,6 +19501,7 @@
 ##.js-cookieinfolayer
 ##.js-cookielayer
 ##.js-cookieloop
+##.js-cookies
 ##.js-cookies-agree-container
 ##.js-cookies-agreement
 ##.js-cookies-agreement-notification
@@ -19264,6 +19619,7 @@
 ##.js-privacy-policy-bar
 ##.js-privacy-policy-message-box
 ##.js-push-allow
+##.js-push-notifications-modal-dialog
 ##.js-react-component-CookieNotification
 ##.js-react-mailchimp-newsletter
 ##.js-rst-gdpr
@@ -19442,6 +19798,7 @@
 ##.kia-cookie
 ##.kigo-cookies
 ##.kik-cookiebanner
+##.kill-adblock-container
 ##.kitt-cookie-warning
 ##.kitt-cookie-warning_show
 ##.kiwi-nw-facebook
@@ -19577,6 +19934,7 @@
 ##.lbx--cookies
 ##.lc-gdpr
 ##.ld-cookie-notice
+##.ldapp-article
 ##.lds-cookie-consent
 ##.lds__privacy-policy
 ##.leaf-social-inner
@@ -19617,7 +19975,9 @@
 ##.lf-share-item-link
 ##.lg-cookie
 ##.lgcookieslaw-banner
+##.lgcookieslaw-banner-floating
 ##.lgcookieslaw-overlay
+##.lgcookieslaw_banner
 ##.lgcookieslaw_overlay
 ##.lgi-bgcontainer-privacybanner
 ##.lgi_privacybanner
@@ -19640,6 +20000,7 @@
 ##.lgpd-policy-compliance-main
 ##.lgpd-section
 ##.lgpd-wrapper
+##.lgpd:not(body):not(html)
 ##.lgpd_bar
 ##.lgpd_cookie-overlay
 ##.lgpd_wd_box
@@ -19958,6 +20319,7 @@
 ##.mailmunch-popover
 ##.mailmunch-popover-content
 ##.mailmunch-scrollbox
+##.mailpoet_form
 ##.mailpoet_form_popup_overlay
 ##.main-article-share-count
 ##.main-article-share-counts
@@ -20144,6 +20506,7 @@
 ##.message--cookie-warning
 ##.message--cookies
 ##.message-cockies
+##.message-cookie
 ##.message-cookie-banner
 ##.message-cookies
 ##.message-demande-cookies
@@ -20273,6 +20636,7 @@
 ##.mnd-cookies
 ##.mng-follow
 ##.mnmd-go-top
+##.mntl-follow-google-profile
 ##.mo-com-cookies
 ##.mo-has-email.moOptinForm
 ##.mo-openid-share-link
@@ -20775,6 +21139,7 @@
 ##.newsletter-frame
 ##.newsletter-grab
 ##.newsletter-headline
+##.newsletter-inbodyContent-slice
 ##.newsletter-inline-flex
 ##.newsletter-inline-newsletter-signup-wrapper
 ##.newsletter-inline-unit
@@ -20844,6 +21209,7 @@
 ##.newsletter-signup-wrapper
 ##.newsletter-signup2
 ##.newsletter-simple
+##.newsletter-slice
 ##.newsletter-slideout
 ##.newsletter-small
 ##.newsletter-social
@@ -20998,6 +21364,7 @@
 ##.no--cookie
 ##.no-cookie-consent-warning
 ##.no-cookie-wrapper
+##.no-cookies:not(html):not(body)
 ##.node-content-body-share
 ##.node-newsletter-subscribe
 ##.node-share
@@ -21013,6 +21380,7 @@
 ##.notBar
 ##.notf-overlay
 ##.noti-container-main
+##.notice--cookie:not(body):not(html)
 ##.notice--cookieAdvanced
 ##.notice-cookie
 ##.notice-cookies-horizontal
@@ -21068,6 +21436,7 @@
 ##.notification_box.cookie
 ##.notification_cookie
 ##.notification_wrap[data-cookie-notification]
+##.notificationpopup
 ##.notifications-bar__info-message--cookie
 ##.notify--cookie
 ##.notify-banner[ir-notify]
@@ -21165,6 +21534,7 @@
 ##.o-cookie-message
 ##.o-cookie-overlay
 ##.o-cookieOk
+##.o-cookielaw
 ##.o-cookielayer
 ##.o-cookies
 ##.o-cookies-message
@@ -21249,6 +21619,7 @@
 ##.onesignal-customlink-container
 ##.onesignal-slidedown-container
 ##.onetrust-pc-dark-filter
+##.online-chat-root-Verbox
 ##.online-cookie-consent
 ##.onp-cookie-consent-container
 ##.ons-cookie
@@ -21269,6 +21640,9 @@
 ##.open.rgpd
 ##.open_share_box
 ##.openshare
+##.opinary-widget-wrapper
+##.opinary-wrapper
+##.opinarywidget
 ##.opl-cookie-control
 ##.opt-action-bar
 ##.optanon-alert-box-wrapper
@@ -21396,6 +21770,7 @@
 ##.page-socialshare
 ##.page-to-top-visible
 ##.page-warning_cookies
+##.page-wrap--cookie-permission
 ##.pageActionButtonToTop
 ##.pageCookies
 ##.pageFbLike
@@ -21439,6 +21814,7 @@
 ##.panel--social
 ##.panel--social-wrap
 ##.panel-cookie
+##.panel-cookies
 ##.panel-follow-social
 ##.panel-follow-us
 ##.panel-list--social
@@ -21493,6 +21869,7 @@
 ##.pcookie
 ##.pcookies
 ##.pcy_cookie_notice
+##.pd-cookie-banner-window
 ##.pdb-share
 ##.pdb-share-block
 ##.pdb-social
@@ -21500,6 +21877,7 @@
 ##.pds-share
 ##.pea_cook_bottomright
 ##.pea_cook_more_info_popover
+##.pea_cook_wrapper
 ##.pen_social_networks
 ##.penci-facebook_page
 ##.penci-go-to-top-floating
@@ -21670,7 +22048,9 @@
 ##.plg_system_eprivacy_module
 ##.plista-suggestions
 ##.plr_cookie_warning
+##.plugin-blogroll
 ##.plugin-cookieconsent
+##.plugin-rss
 ##.plugin-socialshare
 ##.plugin_cookie
 ##.pluso
@@ -21764,6 +22144,7 @@
 ##.popover-md.cookie
 ##.popover-share
 ##.popover-sharing
+##.popup + .shortcuts-mobile-overlay
 ##.popup--cookie
 ##.popup--cookie-handling
 ##.popup--cookies__wrapper
@@ -21772,6 +22153,8 @@
 ##.popup-allow-cookies
 ##.popup-aviso-cookie
 ##.popup-aviso-cookies
+##.popup-choose-cookies
+##.popup-cookie
 ##.popup-cookie--on
 ##.popup-cookie-2018
 ##.popup-cookie-background
@@ -21820,6 +22203,7 @@
 ##.post-actions-share
 ##.post-actions-shares
 ##.post-content-share
+##.post-end-cta-full
 ##.post-fb
 ##.post-fb-like
 ##.post-flikebox
@@ -22286,6 +22670,7 @@
 ##.recommended-flyout-wrap
 ##.rectangleCookies
 ##.recurly-gdpr
+##.recurrent-newsletter-block
 ##.reddit-share
 ##.reddit-share-button
 ##.reddit-sharetool
@@ -22540,6 +22925,7 @@
 ##.s-t-share-icon-c
 ##.s-twitter
 ##.s-youtube
+##.s.u.m.o.me.scrollbox-popup
 ##.s1-cookie-banner
 ##.s1-module-share
 ##.s1-social
@@ -22571,6 +22957,7 @@
 ##.sana-cookiebar
 ##.sanoma-optin-bar
 ##.save-cookies-rte
+##.save-recipe
 ##.save-share
 ##.saxon-subscribe-block
 ##.sb-banners--cookie
@@ -22756,6 +23143,7 @@
 ##.setrappelcookies
 ##.setrow-push-popup-container
 ##.sets-cookie
+##.seva-form
 ##.seva-overlay
 ##.sexy-bookmarks
 ##.sf-back-to-top
@@ -22806,6 +23194,7 @@
 ##.sh-cookie-confirmation
 ##.sh-cookie-dialog
 ##.sh-cookies-track
+##.sh-page-notice
 ##.sh-show-cookies-track
 ##.sh_facebook
 ##.shadow-cookie
@@ -23481,6 +23870,7 @@
 ##.sharebar-share
 ##.sharebar-shareicon
 ##.sharebar-top-desktop
+##.sharebarBeta-googlePreferredSource-container
 ##.sharebarWrapper
 ##.sharebar__sharecount
 ##.sharebar_expanded
@@ -23749,6 +24139,7 @@
 ##.shars__visible
 ##.shb-accept-cookies-box
 ##.shiftr-cookie-notice
+##.shop_index > div#cookie
 ##.shopui-eu-cookie-bar
 ##.shortcode-inline-newsletter
 ##.shortcode-newsletter
@@ -24038,9 +24429,11 @@
 ##.site-use-cookie-container
 ##.site-uses-cookies-block
 ##.site-wide-notice--gdpr
+##.siteAnn1
 ##.siteAside_toTop
 ##.siteCookie
 ##.siteCookies--bottom
+##.siteCookies[data-testid="cookiesPopup"]
 ##.siteFooterSocialList
 ##.siteFooter__goTop
 ##.siteFooter_social
@@ -24083,6 +24476,7 @@
 ##.sl-cookie-consent
 ##.slice-container-newsletterForm
 ##.slice_Cookies
+##.slick-on-page
 ##.slickshare
 ##.slide-desc-share
 ##.slide-in--newsletter
@@ -25242,6 +25636,7 @@
 ##.sosial_links
 ##.sosiallar
 ##.sosmedshare
+##.sosyal:not(body):not(html)
 ##.sosyalAglar
 ##.sosyal_buton
 ##.sotic-cookies
@@ -25272,6 +25667,8 @@
 ##.sprd-consent
 ##.sprd-cookie-banner
 ##.sqrcookie
+##.sqs-cookie-banner-v2
+##.sqs-popup-overlay
 ##.square-social
 ##.squareShareButtons
 ##.srax-accept-cookies
@@ -25596,6 +25993,7 @@
 ##.tao-cookie-hint
 ##.tar_cookiesBar
 ##.tasti-social-top
+##.taunton-user-consent-visible
 ##.taxcodeandprivacy-cookienotice-bar
 ##.tb-scroll-to-top
 ##.tb-social-buttons
@@ -25759,6 +26157,7 @@
 ##.tmb-cookie-choice
 ##.tmblr-iframe--app-cta-button
 ##.tmblr-iframe--follow-teaser
+##.tmblr-iframe--gdpr-banner
 ##.tmcookienotice
 ##.tmg-amp-social-share
 ##.tmg-amp-social-share-fb
@@ -26161,6 +26560,7 @@
 ##.tx-dm-cookies
 ##.tx-ggcookiebanner
 ##.tx-modalcookiebanner-overlay
+##.tx-om-cookie-consent
 ##.tx-panda-cookie
 ##.tx-pascoe-consent-manager
 ##.tx-pnfcnil
@@ -26350,6 +26750,7 @@
 ##.vcrSocial
 ##.ve2_sharebox
 ##.ventana-cookies
+##.verbum-simple-subscribe-modal
 ##.verso-go-top
 ##.vert-social-sharing-bar
 ##.vertical-share-widget
@@ -26482,6 +26883,7 @@
 ##.w-cookie-notification
 ##.w-gotop
 ##.w-info-cookie
+##.w-newsletter-in_article
 ##.w-share
 ##.w-shareontwitter
 ##.w-sharing
@@ -26883,6 +27285,7 @@
 ##.wpdiscuz-subscribe-bar
 ##.wpex-social-share
 ##.wpex-social-share-wrap
+##.wpforms-location-save_recipe_wprm
 ##.wpfresh4-cookie-pop
 ##.wpfresh5-cookie-pop
 ##.wpgdpr-modal-dialogg
@@ -26972,6 +27375,7 @@
 ##.wundery-cookie-banner
 ##.wundery-cookie-banner-bottom
 ##.ww-cookiewall
+##.wwads_abp
 ##.wwp-gdpr_bar
 ##.wwwschutz_cmp_showing
 ##.wx-cookie-ppp
@@ -27173,6 +27577,7 @@
 ##[id^="gigya_inline_share_"]
 ##[id^="social-button-"]
 ##[name="bridged-flipcard-div"]
+##[onclick="goAppHtml();"]
 ##[onclick^="window.open('https://t.me/share/url?"]
 ##[onclick^="window.open('https://twitter.com/intent/tweet"]
 ##[onclick^="window.open('https://x.com/intent/tweet"]
@@ -27250,6 +27655,7 @@
 ##a[href^="https://google.com/preferences/source?q="]
 ##a[href^="https://line.me/R/msg/text/"]
 ##a[href^="https://mastodonshare.com/?text="]
+##a[href^="https://news.google.com/publications/"]
 ##a[href^="https://news.ycombinator.com/submitlink?"]
 ##a[href^="https://nitter.poast.org/share?"]
 ##a[href^="https://note.mu/intent/post"]
@@ -27258,6 +27664,7 @@
 ##a[href^="https://partners.viadeo.com/share?"]
 ##a[href^="https://pinterest.com/pin/create/"]
 ##a[href^="https://plus.google.com/share?"]
+##a[href^="https://profile.google.com/cp/"]
 ##a[href^="https://reddit.com/submit?"]
 ##a[href^="https://share.flipboard.com/bookmarklet/popout?"]
 ##a[href^="https://simpleshare.io/go?"]
@@ -27270,6 +27677,7 @@
 ##a[href^="https://threads.net/intent/post?text="]
 ##a[href^="https://tumblr.com/widgets/share/"]
 ##a[href^="https://twitter.com.com/share"]
+##a[href^="https://twitter.com/intent/follow?"]
 ##a[href^="https://twitter.com/intent/retweet?tweet_id"]
 ##a[href^="https://twitter.com/intent/tweet/?"]
 ##a[href^="https://twitter.com/intent/tweet?"]
@@ -27286,6 +27694,7 @@
 ##a[href^="https://www.facebook.com/sharer/sharer.php"]
 ##a[href^="https://www.facebook.com/sharer?"]
 ##a[href^="https://www.facebook.com/v2.8/dialog/share?"]
+##a[href^="https://www.google.com/preferences/favorites?"]
 ##a[href^="https://www.google.com/preferences/source?q="]
 ##a[href^="https://www.kooapp.com/create?title="]
 ##a[href^="https://www.linkedin.com/cws/share?"]
@@ -27307,12 +27716,14 @@
 ##a[href^="https://www.xing.com/social/share/spi?"]
 ##a[href^="https://www.xing.com/social_plugins/share"]
 ##a[href^="https://www.xing.com/spi/shares/new?url="]
+##a[href^="https://x.com/intent/follow?"]
 ##a[href^="https://x.com/intent/follow?screen_name="]
 ##a[href^="https://x.com/intent/post?"]
 ##a[href^="https://x.com/intent/retweet?tweet_id"]
 ##a[href^="https://x.com/intent/tweet/?"]
 ##a[href^="https://x.com/intent/tweet?"]
 ##a[href^="https://x.com/share?"]
+##a[href^="https://yandex.ru/news/?favid="]
 ##a[href^="javascript:window.open('http://www.facebook.com/sharer.php"]
 ##a[href^="line://msg/"]
 ##a[href^="viber://forward?text="]
@@ -27371,13 +27782,17 @@
 ##a[title="Suivez-nous sur Facebook"]
 ##a[title="Suivez-nous sur Pinterest"]
 ##a[title="Suivez-nous sur Twitter"]
+##a[title="WhatsApp Newsletter Marketing"]
 ##a[title="share on Facebook"]
 ##a[title="share on Twitter"]
 ##amedia-privacybox
 ##amp-addthis
+##amp-apester-media
 ##amp-app-banner
 ##amp-consent
+##amp-embed[type="opinary"]
 ##amp-facebook-like
+##amp-iframe[src^="https://widget.civey.com"]
 ##amp-social-share
 ##amp-user-notification
 ##amp-web-push-widget
@@ -27424,12 +27839,29 @@
 ##aside.bottom-cookies
 ##aside.cookie-banner
 ##aside.cookie-bar
+##aside[data-mrf-recirculation="Trending Bar"]
+##aside[data-role="gdpr-cookie-container"]
 ##atlas-logon-cookie-policy
 ##avis-cookies
 ##b2c-cookies-notification
+##body #cookie-policy
+##body #notificationPopup
+##body .cookiealert.show
 ##body .shareThis
 ##body .the_champ_sharing_container
 ##body .twitter-share-button
+##body div#lgpd-banner
+##body.page > .popup
+##body.sliding-popup-processed > #sliding-popup
+##body.wp-embed-responsive > div#actionbar
+##body:not(.cookie-modal-open) > div#dm-cookie-popup-container
+##body:not(.orejimeBody-WithModalOpen) div.orejime-Notice
+##body:not(.scroll-lock) .cookie-alert
+##body[class*="adthrive-device-"] .block-ebook
+##body[class*="adthrive-device-"] .block-subscribe
+##body[class*="adthrive-device-"] .enews-widget
+##body[class*="adthrive-device-"] .sidebar-newsletter
+##body[class*="adthrive-device-"] > .site-container .block-email
 ##body[class*="adthrive-device-"] > .site-container .block-social-share
 ##button[aria-label="Share on Facebook"]
 ##button[aria-label="Share on Twitter"]
@@ -27484,6 +27916,8 @@
 ##cookies-popup
 ##cookies-requirement
 ##cookies-warning
+##custom-tooltip[tooltip-id="preferred-source-google"]
+##dialog[data-controller="common--cookies--alert"]
 ##div > #cnsh[style="display: block;"]
 ##div > div + [aria-label="promo"][role="region"][data-ved]
 ##div#ACClayerBackground
@@ -27765,10 +28199,14 @@
 ##div.wcc-box-bottom-left
 ##div.wcc-box-bottom-right
 ##div.wcc-classic-bottom
+##div[aria-labelledby="cookie-banner-title"]
+##div[class*="cookiesAnnounce-"]
 ##div[class^="SocialIcons_"]
+##div[class^="app_gdpr"]
 ##div[class^="container_NotificationsBanner_"]
 ##div[class^="juiz_sps_"]
 ##div[class^="share42init"]
+##div[class^="smartbanner"][class*="-android"]
 ##div[class^="sp-"] > div.ss-ic
 ##div[class^="style__social"]
 ##div[data-banner="cookies"]
@@ -27779,6 +28217,9 @@
 ##div[data-cookie-path]
 ##div[data-cookiebanner]
 ##div[data-cookiebar]
+##div[data-cy="cookie-banner"]
+##div[data-cypress="soft-push-notification-modal"]
+##div[data-hook="ccsu-banner-wrapper"]
 ##div[data-id="cookieBar"]
 ##div[data-id="cookie_dialog"]
 ##div[data-is-cookieinfo]
@@ -27787,12 +28228,18 @@
 ##div[data-newsletter-2]
 ##div[data-react-class="CookieNotice"]
 ##div[data-role="cookie-policy-banner"]
+##div[data-storage-item^="t886cookiename_"]
+##div[data-testid="cookiePopup"]
+##div[data-testid="cookies-dialog"]
+##div[data-testid="google-news-widget"]
 ##div[data-testid="prism-share"]
 ##div[data-testid="share-menu"]
 ##div[data-widget-definition="share_page"]
+##div[google-add-preferred-source-btn]
 ##div[id$="-top-message-bar"][style="top: 0px; display: block;"]
 ##div[id^="___plus_"]
 ##div[id^="___plusone_"]
+##div[id^="blz_rss_"]
 ##div[id^="gigya_share_button"]
 ##div[id^="ok_group_widget"]
 ##div[id^="post-social-actions_"]
@@ -27813,10 +28260,19 @@
 ##footer div.c-footer__share
 ##form.cookie-bar--fluid
 ##form.cookieBanner
+##form[aria-label="Sign up for newsletter: Daily Briefing"]
 ##gannett-atoms-component-newsletter-cta
 ##gdpr-cookies
+##gg-toolbar--specials
+##head[prefix~="medium-com:"] ~ body .js-openInAppButton
+##head[prefix~="medium-com:"] ~ body .js-postActionsBarContent > .js-readNextInteractions
 ##header > #notify-bar
+##html:not(.fupi_blur):not(.fupi_scroll_lock) aside#fupi_cookie_notice
+##html[data-lt-installed="true"] > body[style=""] > main + script ~ div[class^="_"]
+##html[data-lt-installed="true"] > body[style=""] a[href="/user/profile/premium-membership"] > img
+##iframe[id="google-one-tap-iframe"][allow="identity-credentials-get"]
 ##iframe[name="googlefcPresent"]
+##iframe[src*="compass.pressekompass.net/compasses"]
 ##iframe[src^="https://plugins.mixi.jp/favorite.pl?"]
 ##img[alt="Connect to us with facebook"]
 ##img[alt="Connect to us with houzz"]
@@ -27828,6 +28284,7 @@
 ##kuma-cookie-bar
 ##lgpd-cookie
 ##loop-cookie
+##main + div[class][style^="--headlineFontFamily:"]
 ##nav.l-share
 ##nl-cookie-notice
 ##o-cookie-law
@@ -27851,6 +28308,7 @@
 ##section.cookie-popup
 ##section.cookie__privacy
 ##section.cookies_banner
+##section[data-testid="inline-google-preferred-source-ncu"]
 ##share-action
 ##share-widget
 ##sj-cookie-banner
@@ -27864,9 +28322,11 @@
 ##thor-cookies
 ##tui-cookie-consent
 ##veiss-cookies
+##wecoma-lite
 ##ytd-consent-bump-renderer
 ##ytd-mealbar-promo-renderer
 ##ytg-notification-footer
+#$#body > div.ad.banner-ad.ad-siderail.stickyads[data-freestar-ad][style]:not(#style_important) { display: block !important; }
 #@#.wps-player-wrap
 #@#[id^="adv-"]:not(#adv-settings):not(.adv-player-container)
 #@#[id^="etarget"]
