@@ -1,0 +1,44 @@
+== 输入
+   域名规则 170000 / 路径规则 5368 / 例外 875 / 元素隐藏 189 / 原样保留 4328
+   载入阶段：{'重复行': 12893, '注释杂项': 76, 'scriptlet转换': 165, 'scriptlet未映射': 174, 'uBO过程转换': 6, 'scriptlet丢弃': 12, 'uBO过程丢弃': 9, '域名归一': 121976}
+
+== 优化
+   祖先覆盖   -3110
+   修饰符冗余  -1228
+   例外覆盖   -1
+   合计删除 4339，保留 171029（97.5%）
+
+== 样例
+   [修饰符冗余]
+      ||trx-hub.com^$image   <-已由 ||trx-hub.com^ 覆盖
+      ||123count.com^$third-party   <-已由 ||123count.com^ 覆盖
+      ||123stat.com^$third-party   <-已由 ||123stat.com^ 覆盖
+      ||15gifts.com^$third-party   <-已由 ||15gifts.com^ 覆盖
+      ||24counter.com^$third-party   <-已由 ||24counter.com^ 覆盖
+      ||24log.com^$third-party   <-已由 ||24log.com^ 覆盖
+   [祖先覆盖]
+      ||visit-server.inmobi-choice.io^   <-已由 ||inmobi-choice.io^ 覆盖
+      ||amp.analytics-debugger.com^$third-party   <-已由 ||analytics-debugger.com^ 覆盖
+      ||c.hit.ua^$third-party   <-已由 ||hit.ua^ 覆盖
+      ||config.parsely.com^$third-party   <-已由 ||parsely.com^ 覆盖
+      ||gc.zgo.at^$third-party   <-已由 ||zgo.at^ 覆盖
+      ||js.clickrank.ai^$third-party   <-已由 ||clickrank.ai^ 覆盖
+   [例外覆盖]
+      ||amap.com^   <-被 @@||amap.com^ 豁免
+
+== 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
+   actonservice.com                           2967 条
+   cloudfront.net                             345 条
+   co.uk                                      101 条
+   xx.fbcdn.net.iberostar.com                 77 条
+   branch.rocks                               74 条
+   openapp.link                               69 条
+   carte-gr.total.fr                          54 条
+   eccocar.com                                51 条
+   rottne.com                                 51 条
+   b-cdn.net                                  49 条
+   onofficeom.com                             46 条
+   pandasuite.io                              45 条
+   s3.amazonaws.com                           43 条
+   akamaihd.net                               41 条
+   experian.com                               40 条

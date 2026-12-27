@@ -1,0 +1,27 @@
+== 输入
+   域名规则 2061 / 路径规则 3142 / 例外 3003 / 元素隐藏 89190 / 原样保留 2462
+   载入阶段：{'重复行': 2890, 'scriptlet未映射': 722, 'scriptlet转换': 2432, '超长丢弃': 8, 'scriptlet丢弃': 1121, '注释杂项': 260, 'uBO过程丢弃': 24, 'uBO过程转换': 3}
+
+== 优化
+   修饰符冗余  -23
+   祖先覆盖   -13
+   合计删除 36，保留 5167（99.3%）
+
+== 样例
+   [修饰符冗余]
+      ||gdpr-legal-cookie.com^$third-party   <-已由 ||gdpr-legal-cookie.com^ 覆盖
+      ||privacy-center.org^$third-party   <-已由 ||privacy-center.org^ 覆盖
+      ||ucookie.com.tr^$third-party   <-已由 ||ucookie.com.tr^ 覆盖
+      ||dpns-notifications.com^$third-party   <-已由 ||dpns-notifications.com^ 覆盖
+      ||pt.appirits.com^$third-party   <-已由 ||pt.appirits.com^ 覆盖
+      ||pushdealer.com^$third-party   <-已由 ||pushdealer.com^ 覆盖
+   [祖先覆盖]
+      ||sdk.privacy-center.org/*/loader.js^$domain=nothing.tech   <-已由 ||privacy-center.org^ 覆盖
+      ||sdk.privacy-center.org/*/loader.js$script,redirect=didomi-loader,domain=krone.at,important   <-已由 ||privacy-center.org^ 覆盖
+      ||b.delivery.consentmanager.net/delivery/cmp.php$domain=drwindows.de   <-已由 ||delivery.consentmanager.net^ 覆盖
+      ||sdk.privacy-center.org/*/loader.js$script,redirect=didomi-loader,domain=orange.pl,important   <-已由 ||privacy-center.org^ 覆盖
+      ||sdk.privacy-center.org/*/loader.js$script,redirect=didomi-loader,domain=giphy.com   <-已由 ||privacy-center.org^ 覆盖
+      ||sdk.privacy-center.org/*/loader.js$script,redirect=didomi-loader,domain=huffingtonpost.es,important   <-已由 ||privacy-center.org^ 覆盖
+
+== 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
+   无
