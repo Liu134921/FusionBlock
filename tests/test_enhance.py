@@ -238,3 +238,23 @@ def run_feed_hide(has_subscribe):
 def test_feed_hide_skips_subscription_card():
     assert run_feed_hide(True) is False
     assert run_feed_hide(False) is True
+
+
+def test_read_mode_default_hosts():
+    src = SRC.read_text(encoding='utf-8')
+    parts = [
+        _slice(src, '  var READ_DEFAULT_HOSTS = [', '  var READ_CSS =') + '  var READ_CSS = "";',
+        _slice(src, '  function readHostIs', '  function readRemember'),
+    ]
+    js = """
+    var HOST = '';
+    %s
+    var cases = %s;
+    process.stdout.write(JSON.stringify(cases.map(function (h) {
+      HOST = h; return readDefaultHost();
+    })));
+    """ % ('\n'.join(parts), json.dumps([
+        'www.zhihu.com', 'zhuanlan.zhihu.com', 'blog.csdn.net', 'example.com',
+        'notzhihu.com', 'mp.weixin.qq.com',
+    ]))
+    assert _run(js) == [True, True, True, False, False, True]

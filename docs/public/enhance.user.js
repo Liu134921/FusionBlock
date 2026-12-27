@@ -2,8 +2,8 @@
 // @name         FusionBlock 脚本 Lithium
 // @name:zh-CN   FusionBlock 脚本 Lithium
 // @namespace    https://fusionblock.gravlens.zh.kg/
-// @version      2.5.1
-// @description  拆反广告拦截遮罩、拦无手势弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、补清残留广告位、隐藏信息流广告卡片并收拢空白广告位、抹掉跟踪参数。适配 AdGuard 内置脚本扩展、Via 浏览器、Tampermonkey、Violentmonkey 等加载器。
+// @version      2.6.0
+// @description  拆反广告拦截遮罩、拦无手势弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、补清残留广告位、隐藏信息流广告卡片并收拢空白广告位、提供简洁的网页阅读模式、抹掉跟踪参数。适配 AdGuard 内置脚本扩展、Via 浏览器、Tampermonkey、Violentmonkey 等加载器。
 // @author       Gravlens
 // @homepageURL  https://fusionblock.gravlens.zh.kg/
 // @updateURL    https://fusionblock.gravlens.zh.kg/enhance.user.js
@@ -690,6 +690,206 @@
     return as.length;
   }
 
+
+  /* ================= 6. 阅读模式 ================= */
+
+  // 这些站的文章页默认进阅读模式；手动退出后会记住
+  var READ_DEFAULT_HOSTS = [
+    'zhihu.com', 'csdn.net', 'jianshu.com', 'juejin.cn', 'cnblogs.com',
+    '51cto.com', 'segmentfault.com', 'oschina.net', 'infoq.cn', 'ithome.com',
+    'mp.weixin.qq.com'
+  ];
+
+  var READ_CSS = [
+    'html.fb-read-mode { --fb-read-bg: #fbfaf7; --fb-read-text: #24292f; --fb-read-link: #0969da; --fb-read-soft: #f0eee8; background: var(--fb-read-bg) !important; }',
+    '@media (prefers-color-scheme: dark) { html.fb-read-mode { --fb-read-bg: #1e1e2e; --fb-read-text: #cdd6f4; --fb-read-link: #89b4fa; --fb-read-soft: #313244; } }',
+    'html.fb-read-mode body { max-width: 780px !important; margin: 0 auto !important; padding: 18px 18px 78px !important; box-sizing: border-box !important; background: var(--fb-read-bg) !important; color: var(--fb-read-text) !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif !important; font-size: 17px !important; line-height: 1.85 !important; }',
+    'html.fb-read-mode body * { color: var(--fb-read-text) !important; }',
+    'html.fb-read-mode a, html.fb-read-mode a * { color: var(--fb-read-link) !important; }',
+    'html.fb-read-mode pre, html.fb-read-mode code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; }',
+    'html.fb-read-mode pre { max-width: 100% !important; overflow-x: auto !important; padding: 12px !important; border-radius: 8px !important; background: var(--fb-read-soft) !important; }',
+    'html.fb-read-mode code { background: var(--fb-read-soft) !important; border-radius: 4px !important; padding: 1px 4px !important; }',
+    'html.fb-read-mode pre code { background: transparent !important; padding: 0 !important; }',
+    'html.fb-read-mode img, html.fb-read-mode video, html.fb-read-mode iframe { max-width: 100% !important; height: auto !important; }',
+    'html.fb-read-mode table { max-width: 100% !important; display: block !important; overflow-x: auto !important; }',
+    'html.fb-read-mode #mainBox, html.fb-read-mode .blog-content-box, html.fb-read-mode .Question-mainColumn, html.fb-read-mode .QuestionAnswer-content, html.fb-read-mode .Post-Main, html.fb-read-mode .Post-RichTextContainer, html.fb-read-mode article, html.fb-read-mode main { width: auto !important; max-width: 100% !important; margin-left: auto !important; margin-right: auto !important; background: transparent !important; box-shadow: none !important; border: 0 !important; }',
+    'html.fb-read-mode #article_content, html.fb-read-mode .blog-content-box { height: auto !important; max-height: none !important; overflow: visible !important; }',
+    // 通用垃圾区
+    'html.fb-read-mode body > header, html.fb-read-mode body > footer, html.fb-read-mode body > nav, html.fb-read-mode body > aside, html.fb-read-mode [role="banner"], html.fb-read-mode [role="navigation"], html.fb-read-mode [role="complementary"] { display: none !important; }',
+    // 知乎
+    'html.fb-read-mode .AppHeader, html.fb-read-mode .GlobalSideBar, html.fb-read-mode .Question-sideColumn, html.fb-read-mode .Post-Side, html.fb-read-mode .RecommendationList, html.fb-read-mode .TopstoryItem--advertCard, html.fb-read-mode .Pc-word, html.fb-read-mode .MobileAppPromotion, html.fb-read-mode .OpenAppButton, html.fb-read-mode .ContentItem-actions, html.fb-read-mode .RichContent-actions, html.fb-read-mode .Post-actions { display: none !important; }',
+    // CSDN
+    'html.fb-read-mode #csdn-toolbar, html.fb-read-mode .toolbar-inside, html.fb-read-mode .blog_container_aside, html.fb-read-mode .recommend-box, html.fb-read-mode .comment-box, html.fb-read-mode .csdn-side-toolbar, html.fb-read-mode .pulllog-box, html.fb-read-mode .hide-article-box, html.fb-read-mode .more-toolbox, html.fb-read-mode .template-box, html.fb-read-mode .blog-footer-bottom, html.fb-read-mode .blog-footer, html.fb-read-mode .passport-login-container, html.fb-read-mode .article-info-box { display: none !important; }',
+    // 微信公众号文章
+    'html.fb-read-mode .rich_media_area_extra, html.fb-read-mode .rich_media_tool, html.fb-read-mode #js_pc_qr_code, html.fb-read-mode .qr_code_pc, html.fb-read-mode .rich_media_meta_list { display: none !important; }',
+    // 其他站点的常见侧栏 / 分享 / 推荐
+    'html.fb-read-mode .sidebar, html.fb-read-mode .side-bar, html.fb-read-mode .share-toolbar, html.fb-read-mode .social-share, html.fb-read-mode .related-posts, html.fb-read-mode .recommend-list { display: none !important; }',
+    '#fb-read-toggle { position: fixed !important; right: 14px !important; bottom: 18px !important; z-index: 2147483647 !important; width: 42px !important; height: 42px !important; padding: 0 !important; display: none; align-items: center; justify-content: center; border-radius: 50% !important; border: 1px solid rgba(128,128,128,.35) !important; background: rgba(30,30,46,.78) !important; color: #fff !important; font: 600 14px/1 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif !important; box-shadow: 0 2px 10px rgba(0,0,0,.22) !important; opacity: .78; cursor: pointer; -webkit-tap-highlight-color: transparent; }',
+    '#fb-read-toggle.on { background: #0969da !important; opacity: .92; }',
+    '#fb-read-toggle:active { transform: scale(.94); }',
+    'html.fb-read-mode #fb-read-toggle, html.fb-read-mode #fb-read-toggle * { color: #fff !important; }'
+  ].join('\n');
+
+  var readState = false;
+  var readReady = false;
+  var readButton = null;
+  var lastReadSync = 0;
+
+  function readPrefs() {
+    var raw = store('read-mode');
+    if (!raw) return { on: [], off: [] };
+    try {
+      if (typeof raw === 'string') raw = JSON.parse(raw);
+      return {
+        on: Array.isArray(raw.on) ? raw.on : [],
+        off: Array.isArray(raw.off) ? raw.off : []
+      };
+    } catch (e) { return { on: [], off: [] }; }
+  }
+
+  function readHostIs(h, domain) {
+    return h === domain || h.slice(-(domain.length + 1)) === '.' + domain;
+  }
+
+  function readDefaultHost() {
+    var h = HOST.toLowerCase();
+    for (var i = 0; i < READ_DEFAULT_HOSTS.length; i++) {
+      if (readHostIs(h, READ_DEFAULT_HOSTS[i])) return true;
+    }
+    return false;
+  }
+
+  function readRemember(on) {
+    var prefs = readPrefs();
+    prefs.on = prefs.on.filter(function (x) { return x !== HOST; });
+    prefs.off = prefs.off.filter(function (x) { return x !== HOST; });
+    (on ? prefs.on : prefs.off).push(HOST);
+    store('read-mode', JSON.stringify(prefs));
+  }
+
+  function injectReadCss() {
+    if (D.getElementById('fb-read-css')) return true;
+    var parent = D.head || D.documentElement;
+    if (!parent) return false;
+    var st = D.createElement('style');
+    st.id = 'fb-read-css';
+    st.textContent = READ_CSS;
+    parent.appendChild(st);
+    return true;
+  }
+
+  function readCandidate() {
+    var h = HOST.toLowerCase();
+    var selectors;
+    if (readHostIs(h, 'zhihu.com')) {
+      selectors = ['.Post-RichTextContainer', '.QuestionAnswer-content', '.Post-Main'];
+    } else if (readHostIs(h, 'csdn.net')) {
+      selectors = ['#content_views', '.blog-content-box'];
+    } else if (h === 'mp.weixin.qq.com') {
+      selectors = ['#js_content'];
+    } else {
+      selectors = [
+        'article', '.post-content', '.article-content', '.entry-content',
+        '.rich_media_content', '[role="main"]'
+      ];
+    }
+    for (var i = 0; i < selectors.length; i++) {
+      var nodes;
+      try { nodes = D.querySelectorAll(selectors[i]); } catch (e) { continue; }
+      for (var j = 0; j < nodes.length; j++) {
+        try {
+          var text = (nodes[j].textContent || '').trim();
+          if (text.length >= 200) return nodes[j];
+        } catch (e) { /* 忽略 */ }
+      }
+    }
+    return null;
+  }
+
+  function updateReadButton(show) {
+    if (!readButton) return;
+    readButton.style.display = show ? 'flex' : 'none';
+    readButton.textContent = readState ? '退' : '读';
+    readButton.classList.toggle('on', readState);
+    readButton.setAttribute('aria-label', readState ? '退出阅读模式' : '进入阅读模式');
+    readButton.setAttribute('title', readState ? '退出阅读模式' : '进入阅读模式');
+  }
+
+  function ensureReadButton() {
+    if (readButton || !D.body) return;
+    var btn = D.createElement('button');
+    btn.id = 'fb-read-toggle';
+    btn.type = 'button';
+    btn.textContent = '读';
+    btn.setAttribute('aria-label', '进入阅读模式');
+    btn.setAttribute('title', '进入阅读模式');
+    btn.addEventListener('click', function (e) {
+      try { e.preventDefault(); e.stopPropagation(); } catch (err) { /* 忽略 */ }
+      setReadMode(!readState, true);
+    }, true);
+    D.body.appendChild(btn);
+    readButton = btn;
+  }
+
+  function setReadMode(on, remember) {
+    readState = !!on;
+    try {
+      D.documentElement.classList.toggle('fb-read-mode', readState);
+    } catch (e) { /* 忽略 */ }
+    updateReadButton(!!readCandidate());
+    if (remember) readRemember(readState);
+  }
+
+  function syncReadMode() {
+    if (!D.body) return;
+    injectReadCss();
+    ensureReadButton();
+    var has = !!readCandidate();
+    if (!has) {
+      if (readState) setReadMode(false, false);
+      updateReadButton(false);
+      return;
+    }
+    if (!readReady) {
+      readReady = true;
+      var prefs = readPrefs();
+      var want = prefs.on.indexOf(HOST) !== -1 ||
+        (readDefaultHost() && prefs.off.indexOf(HOST) === -1);
+      setReadMode(want, false);
+      return;
+    }
+    updateReadButton(true);
+  }
+
+  function maybeSyncReadMode() {
+    var now = Date.now();
+    if (now - lastReadSync < 700) return;
+    lastReadSync = now;
+    syncReadMode();
+  }
+
+  function toggleReadMode() {
+    if (!readState && !readCandidate()) return;
+    setReadMode(!readState, true);
+  }
+
+  function initReadMode() {
+    injectReadCss();
+    if (D.body) {
+      ensureReadButton();
+      syncReadMode();
+    } else {
+      on(D, 'DOMContentLoaded', function () {
+        ensureReadButton();
+        syncReadMode();
+      });
+    }
+    setTimeout(syncReadMode, 800);
+    setTimeout(syncReadMode, 2200);
+    setTimeout(syncReadMode, 4500);
+    registerMenu('切换阅读模式', toggleReadMode);
+  }
+
   /* ================= 启动 ================= */
 
   function boot() {
@@ -755,6 +955,7 @@
         rewriteLinks(D);
         dropPing(D);
         pass();
+        maybeSyncReadMode();
       });
       function startObs() {
         try {
@@ -768,6 +969,7 @@
     }
 
 
+    initReadMode();
     registerMenu('在这儿出问题了？停用本扩展', disableHere);
   }
 
