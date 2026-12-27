@@ -407,10 +407,42 @@ function urlParts(url) {
   color: var(--vp-c-text-1);
 }
 
-.il-group-neon .il-atom { color: var(--ctp-latte-yellow); }
-.il-group-helium .il-atom { color: var(--ctp-latte-teal); }
-.dark .il-group-neon .il-atom { color: var(--ctp-mocha-yellow); }
-.dark .il-group-helium .il-atom { color: var(--ctp-mocha-teal); }
+.il-group-neon .il-atom {
+  color: var(--ctp-latte-yellow);
+  --nuc-a-hi: #ffefc2;
+  --nuc-a: #e99a16;
+  --nuc-a-lo: #8a4b00;
+  --nuc-b-hi: #fff7d9;
+  --nuc-b: #f3c259;
+  --nuc-b-lo: #a56c10;
+}
+.il-group-helium .il-atom {
+  color: var(--ctp-latte-teal);
+  --nuc-a-hi: #a6f0ec;
+  --nuc-a: #0f8b8d;
+  --nuc-a-lo: #075e60;
+  --nuc-b-hi: #d0fbf7;
+  --nuc-b: #22b8b0;
+  --nuc-b-lo: #0e7f7c;
+}
+.dark .il-group-neon .il-atom {
+  color: var(--ctp-mocha-yellow);
+  --nuc-a-hi: #fff2cc;
+  --nuc-a: #e6b450;
+  --nuc-a-lo: #a06a12;
+  --nuc-b-hi: #fff8e3;
+  --nuc-b: #f9e2af;
+  --nuc-b-lo: #b98a2e;
+}
+.dark .il-group-helium .il-atom {
+  color: var(--ctp-mocha-teal);
+  --nuc-a-hi: #c7f7ef;
+  --nuc-a: #4fc9bc;
+  --nuc-a-lo: #1c7f79;
+  --nuc-b-hi: #e2fbf8;
+  --nuc-b: #94e2d5;
+  --nuc-b-lo: #2f9d93;
+}
 
 .il-atom {
   position: relative;
@@ -475,11 +507,11 @@ function urlParts(url) {
 }
 
 .nucleon.proton {
-  background: radial-gradient(circle at 32% 28%, #ffc2c7 0 10%, #e64553 48%, #a32035 100%);
+  background: radial-gradient(circle at 32% 28%, var(--nuc-a-hi, #ffc2c7) 0 10%, var(--nuc-a, #e64553) 48%, var(--nuc-a-lo, #a32035) 100%);
 }
 
 .nucleon.neutron {
-  background: radial-gradient(circle at 32% 28%, #d6dcff 0 10%, #7287fd 48%, #4b5dca 100%);
+  background: radial-gradient(circle at 32% 28%, var(--nuc-b-hi, #d6dcff) 0 10%, var(--nuc-b, #7287fd) 48%, var(--nuc-b-lo, #4b5dca) 100%);
 }
 
 .quark {
