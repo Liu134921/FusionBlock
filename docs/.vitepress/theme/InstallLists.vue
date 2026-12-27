@@ -20,16 +20,16 @@ function urlParts(url) {
             <span class="orbit-ring ring-b"></span>
             <span class="orbit-ring ring-inner"></span>
             <span class="atom-electrons">
-              <span class="electron electron-a"></span>
-              <span class="electron electron-a lag-1"></span>
-              <span class="electron electron-a lag-2"></span>
-              <span class="electron electron-a lag-3"></span>
-              <span class="electron electron-b"></span>
-              <span class="electron electron-b lag-1"></span>
-              <span class="electron electron-b lag-2"></span>
-              <span class="electron electron-b lag-3"></span>
-              <span class="electron electron-inner"></span>
-              <span class="electron electron-inner lag-1"></span>
+              <span class="electron electron-a v1"></span>
+              <span class="electron electron-a v2"></span>
+              <span class="electron electron-a v3"></span>
+              <span class="electron electron-a v4"></span>
+              <span class="electron electron-b v1"></span>
+              <span class="electron electron-b v2"></span>
+              <span class="electron electron-b v3"></span>
+              <span class="electron electron-b v4"></span>
+              <span class="electron electron-inner v1"></span>
+              <span class="electron electron-inner v2"></span>
             </span>
             <span class="atom-nucleus nucleus-neon">
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
@@ -81,8 +81,8 @@ function urlParts(url) {
           <span class="il-atom il-atom-helium" aria-hidden="true">
             <span class="orbit-ring ring-he"></span>
             <span class="atom-electrons">
-              <span class="electron electron-he"></span>
-              <span class="electron electron-he lag-1"></span>
+              <span class="electron electron-he v1"></span>
+              <span class="electron electron-he v2"></span>
             </span>
             <span class="atom-nucleus nucleus-helium">
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
@@ -216,17 +216,17 @@ function urlParts(url) {
   width: 36px;
   height: 36px;
   flex: none;
-  animation: atom-float 5s ease-in-out infinite;
+  animation: atom-float 7s ease-in-out infinite;
 }
 
 .il-atom::before {
   content: '';
   position: absolute;
-  inset: 8px;
+  inset: 14px;
   border-radius: 50%;
   background: currentColor;
-  opacity: 0.10;
-  filter: blur(6px);
+  opacity: 0.07;
+  filter: blur(4px);
   animation: atom-glow 3.2s ease-in-out infinite;
 }
 
@@ -291,21 +291,21 @@ function urlParts(url) {
 
 .electron-inner { --dot: 2.8px; }
 
-.electron-a { animation: electron-a 0.9s linear infinite; }
-.electron-a.lag-1 { animation-delay: -0.225s; }
-.electron-a.lag-2 { animation-delay: -0.45s; }
-.electron-a.lag-3 { animation-delay: -0.675s; }
+.electron-a.v1 { animation: electron-a 0.78s linear -0.08s infinite; }
+.electron-a.v2 { animation: electron-a 0.94s linear -0.47s infinite; }
+.electron-a.v3 { animation: electron-a 0.85s linear -0.71s infinite; }
+.electron-a.v4 { animation: electron-a 1.05s linear -0.26s infinite; }
 
-.electron-b { animation: electron-b 1.05s linear infinite; }
-.electron-b.lag-1 { animation-delay: -0.2625s; }
-.electron-b.lag-2 { animation-delay: -0.525s; }
-.electron-b.lag-3 { animation-delay: -0.7875s; }
+.electron-b.v1 { animation: electron-b 0.96s linear -0.33s infinite; }
+.electron-b.v2 { animation: electron-b 0.82s linear -0.62s infinite; }
+.electron-b.v3 { animation: electron-b 1.08s linear -0.15s infinite; }
+.electron-b.v4 { animation: electron-b 0.88s linear -0.81s infinite; }
 
-.electron-inner { animation: electron-inner 0.6s linear infinite; }
-.electron-inner.lag-1 { animation-delay: -0.3s; }
+.electron-inner.v1 { animation: electron-inner 0.58s linear -0.12s infinite; }
+.electron-inner.v2 { animation: electron-inner 0.66s linear -0.44s infinite; }
 
-.electron-he { animation: electron-he 0.85s linear infinite; }
-.electron-he.lag-1 { animation-delay: -0.425s; }
+.electron-he.v1 { animation: electron-he 0.82s linear -0.17s infinite; }
+.electron-he.v2 { animation: electron-he 0.94s linear -0.56s infinite; }
 
 .atom-nucleus {
   position: absolute;
@@ -316,29 +316,29 @@ function urlParts(url) {
 }
 
 .nucleus-neon {
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
+  width: 3.4px;
+  height: 3.4px;
+  margin: -1.7px 0 0 -1.7px;
 }
 
 .nucleus-helium {
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
+  width: 2.4px;
+  height: 2.4px;
+  margin: -1.2px 0 0 -1.2px;
 }
 
 .nucleon {
   position: absolute;
-  width: 3.6px;
-  height: 3.6px;
+  width: 1.28px;
+  height: 1.28px;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: inset -0.8px -0.8px 1px rgba(0, 0, 0, 0.35);
+  box-shadow: inset -0.25px -0.25px 0.3px rgba(0, 0, 0, 0.3);
 }
 
 .nucleus-helium .nucleon {
-  width: 3.3px;
-  height: 3.3px;
+  width: 1.02px;
+  height: 1.02px;
 }
 
 .nucleon.proton {
@@ -351,10 +351,9 @@ function urlParts(url) {
 
 .quark {
   position: absolute;
-  width: 1.05px;
-  height: 1.05px;
+  width: 0.34px;
+  height: 0.34px;
   border-radius: 50%;
-  box-shadow: 0 0 1px rgba(255, 255, 255, 0.8);
 }
 
 .quark:nth-child(1) { top: 5%; left: 50%; transform: translateX(-50%); background: #f38ba8; }
@@ -362,23 +361,23 @@ function urlParts(url) {
 .quark:nth-child(3) { right: 8%; bottom: 8%; background: #89b4fa; }
 
 /* 氦核（2p + 2n） */
-.nucleus-helium .nucleon:nth-child(1) { top: 2.35px; left: 0.65px; }
-.nucleus-helium .nucleon:nth-child(2) { top: 0.35px; left: 2.35px; }
-.nucleus-helium .nucleon:nth-child(3) { top: 4.35px; left: 2.35px; }
-.nucleus-helium .nucleon:nth-child(4) { top: 2.35px; left: 4.05px; }
+.nucleus-helium .nucleon:nth-child(1) { top: 0.69px; left: 0.14px; }
+.nucleus-helium .nucleon:nth-child(2) { top: 0.14px; left: 0.69px; }
+.nucleus-helium .nucleon:nth-child(3) { top: 1.24px; left: 0.69px; }
+.nucleus-helium .nucleon:nth-child(4) { top: 0.69px; left: 1.24px; }
 
 /* 氖核（中心 + 六角核子簇，4p + 3n 示意） */
-.nucleus-neon .nucleon:nth-child(1) { top: 3.2px; left: 3.2px; }
-.nucleus-neon .nucleon:nth-child(2) { top: 0.2px; left: 3.2px; }
-.nucleus-neon .nucleon:nth-child(3) { top: 1.7px; left: 5.8px; }
-.nucleus-neon .nucleon:nth-child(4) { top: 4.7px; left: 5.8px; }
-.nucleus-neon .nucleon:nth-child(5) { top: 6.2px; left: 3.2px; }
-.nucleus-neon .nucleon:nth-child(6) { top: 4.7px; left: 0.6px; }
-.nucleus-neon .nucleon:nth-child(7) { top: 1.7px; left: 0.6px; }
+.nucleus-neon .nucleon:nth-child(1) { top: 1.06px; left: 1.06px; }
+.nucleus-neon .nucleon:nth-child(2) { top: 0.11px; left: 1.06px; }
+.nucleus-neon .nucleon:nth-child(3) { top: 0.585px; left: 1.883px; }
+.nucleus-neon .nucleon:nth-child(4) { top: 1.535px; left: 1.883px; }
+.nucleus-neon .nucleon:nth-child(5) { top: 2.01px; left: 1.06px; }
+.nucleus-neon .nucleon:nth-child(6) { top: 1.535px; left: 0.237px; }
+.nucleus-neon .nucleon:nth-child(7) { top: 0.585px; left: 0.237px; }
 
 @keyframes atom-float {
-  0%, 100% { transform: translateY(-1px); }
-  50% { transform: translateY(1px); }
+  0%, 100% { transform: translateY(-1px) rotate(-2deg); }
+  50% { transform: translateY(1px) rotate(2deg); }
 }
 
 @keyframes atom-pulse {
@@ -387,8 +386,8 @@ function urlParts(url) {
 }
 
 @keyframes atom-glow {
-  0%, 100% { opacity: 0.08; transform: scale(0.94); }
-  50% { opacity: 0.16; transform: scale(1.06); }
+  0%, 100% { opacity: 0.05; transform: scale(0.94); }
+  50% { opacity: 0.10; transform: scale(1.06); }
 }
 
 @keyframes electron-a {
