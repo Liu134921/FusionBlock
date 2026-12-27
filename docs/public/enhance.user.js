@@ -1,14 +1,16 @@
 // ==UserScript==
-// @name         FusionBlock 增强
-// @name:zh-CN   FusionBlock 增强
+// @name         FusionBlock 脚本 Lithium
+// @name:zh-CN   FusionBlock 脚本 Lithium
 // @namespace    https://fusionblock.gravlens.zh.kg/
-// @version      2.2.7
-// @description  拆反广告拦截遮罩、拦弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、抹掉跟踪参数。配合 FusionBlock 过滤器使用。
+// @version      2.3.0
+// @description  拆反广告拦截遮罩、拦无手势弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、抹掉跟踪参数。适配 AdGuard 内置脚本扩展、Via 浏览器、Tampermonkey、Violentmonkey 等加载器。
 // @author       Gravlens
 // @homepageURL  https://fusionblock.gravlens.zh.kg/
 // @updateURL    https://fusionblock.gravlens.zh.kg/enhance.user.js
 // @downloadURL  https://fusionblock.gravlens.zh.kg/enhance.user.js
 // @match        *://*/*
+// @include      http://*/*
+// @include      https://*/*
 // @run-at       document-start
 // @grant        unsafeWindow
 // @grant        GM_getValue
@@ -29,7 +31,17 @@
 (function () {
   'use strict';
 
-  var W = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
+  var W = window;
+  try {
+    if (typeof unsafeWindow !== 'undefined' && unsafeWindow) W = unsafeWindow;
+    else if (W.wrappedJSObject) W = W.wrappedJSObject;
+  } catch (e) { /* 保持 window */ }
+
+  // @noframes 不是所有加载器都认，自己再挡一次顶层以外的 frame
+  try {
+    if (W.top && W.top !== W.self) return;
+  } catch (e) { /* 跨域读不到 top 就按顶层处理 */ }
+
   var D = W.document;
   var HOST = W.location.hostname;
 
@@ -90,20 +102,68 @@
     return false;
   }
 
-  function store(key, val) {
+  // AdGuard / 油猴优先用 GM 存储；Via 和没有 GM API 的加载器退回 localStorage
+  var STORE_PREFIX = 'fusionblock:';
+  var hasGmStore = false;
+  try {
+    hasGmStore = typeof GM_getValue === 'function' && typeof GM_setValue === 'function';
+  } catch (e) { /* 忽略 */ }
+
+  function readValue(key) {
+    if (hasGmStore) {
+      try { return GM_getValue(key, null); } catch (e) { hasGmStore = false; }
+    }
     try {
-      if (typeof GM_getValue !== 'function') return null;
-      if (arguments.length === 1) return GM_getValue(key, null);
-      GM_setValue(key, val);
-    } catch (e) { /* 忽略 */ }
+      var raw = W.localStorage.getItem(STORE_PREFIX + key);
+      return raw === null ? null : raw;
+    } catch (e) { return null; }
+  }
+
+  function writeValue(key, val) {
+    if (hasGmStore) {
+      try { GM_setValue(key, val); return; } catch (e) { hasGmStore = false; }
+    }
+    try { W.localStorage.setItem(STORE_PREFIX + key, String(val)); } catch (e) { /* 忽略 */ }
+  }
+
+  function store(key, val) {
+    if (arguments.length === 1) return readValue(key);
+    writeValue(key, val);
     return null;
+  }
+
+  function parseOffList(raw) {
+    var list = raw || [];
+    if (typeof list === 'string') {
+      try { list = JSON.parse(list); } catch (e) { list = []; }
+    }
+    return Array.isArray(list) ? list : [];
   }
 
   function disabledHere() {
     if (/[?&]fboff=1/.test(W.location.search)) return true;
-    var list = store('fb-off') || [];
-    if (typeof list === 'string') { try { list = JSON.parse(list); } catch (e) { list = []; } }
-    return list.indexOf(HOST) !== -1;
+    return parseOffList(store('fb-off')).indexOf(HOST) !== -1;
+  }
+
+  function registerMenu(label, fn) {
+    try {
+      if (typeof GM_registerMenuCommand === 'function') {
+        GM_registerMenuCommand(label, fn);
+        return;
+      }
+    } catch (e) { /* 忽略 */ }
+    try {
+      if (typeof GM !== 'undefined' && GM && typeof GM.registerMenuCommand === 'function') {
+        GM.registerMenuCommand(label, fn);
+      }
+    } catch (e) { /* 忽略 */ }
+  }
+
+  function disableHere() {
+    var list = parseOffList(store('fb-off'));
+    if (list.indexOf(HOST) === -1) list.push(HOST);
+    store('fb-off', JSON.stringify(list));
+    try { W.location.reload(); } catch (e) { /* 忽略 */ }
   }
 
   var seen = typeof WeakSet === 'function' ? new WeakSet() : null;
@@ -523,17 +583,7 @@
     }
 
 
-    if (typeof GM_registerMenuCommand === 'function') {
-      try {
-        GM_registerMenuCommand('在这儿出问题了？停用本扩展', function () {
-          var list = store('fb-off') || [];
-          if (typeof list === 'string') { try { list = JSON.parse(list); } catch (e) { list = []; } }
-          if (list.indexOf(HOST) === -1) list.push(HOST);
-          store('fb-off', JSON.stringify(list));
-          W.location.reload();
-        });
-      } catch (e) { /* 忽略 */ }
-    }
+    registerMenu('在这儿出问题了？停用本扩展', disableHere);
   }
 
   try {

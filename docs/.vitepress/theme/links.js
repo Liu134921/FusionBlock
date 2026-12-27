@@ -13,7 +13,6 @@ export const NEON = {
     key: 'Ads-Neon',
     role: '广告拦截主列表',
     best: '全平台',
-    note: '横幅、开屏、贴片、追踪域。'
   },
   Privacy: {
     name: '隐私',
@@ -22,7 +21,6 @@ export const NEON = {
     key: 'Privacy-Neon',
     role: '隐私与追踪',
     best: '跨站追踪明显',
-    note: '跨站追踪和统计上报。'
   },
   Phishing: {
     name: '钓鱼',
@@ -31,7 +29,6 @@ export const NEON = {
     key: 'Phishing-Neon',
     role: '钓鱼与仿冒',
     best: '有仿冒风险',
-    note: '钓鱼、仿冒和诈骗站点。'
   },
   Annoyance: {
     name: '骚扰',
@@ -40,7 +37,6 @@ export const NEON = {
     key: 'Annoyance-Neon',
     role: '页面骚扰元素',
     best: '桌面端为主',
-    note: 'Cookie 横幅、弹窗、社交按钮。'
   }
 }
 
@@ -53,34 +49,30 @@ export const HELIUM = {
     label: 'FusionBlock Ads Helium',
     url: RAW + 'FusionBlock-Ads-Helium.txt',
     key: 'Ads-Helium',
-    note: '只留域名层，与广告 Neon 二选一。'
   },
   Privacy: {
     name: '隐私 Helium',
     label: 'FusionBlock Privacy Helium',
     url: RAW + 'FusionBlock-Privacy-Helium.txt',
     key: 'Privacy-Helium',
-    note: '只留域名层，与隐私 Neon 二选一。'
   },
   Phishing: {
     name: '钓鱼 Helium',
     label: 'FusionBlock Phishing Helium',
     url: RAW + 'FusionBlock-Phishing-Helium.txt',
     key: 'Phishing-Helium',
-    note: '只留域名层，与钓鱼 Neon 二选一。'
   },
   Annoyance: {
     name: '骚扰 Helium',
     label: 'FusionBlock Annoyance Helium',
     url: RAW + 'FusionBlock-Annoyance-Helium.txt',
-    key: 'Annoyance-Helium',
-    note: '留域名层和通用元素隐藏，与骚扰 Neon 二选一。'
+    key: 'Annoyance-Helium'
   }
 }
 
 export const ADBLOCK = ['Ads', 'Privacy', 'Phishing', 'Annoyance']
 
-/* 配套用户脚本，装法跟过滤器不同：没有 adguard: 协议，只能复制地址去客户端扩展页添加 */
+/* 配套用户脚本，兼容 AdGuard 内置脚本扩展、Via 浏览器和 Tampermonkey 等加载器 */
 export const SCRIPT = {
   name: '脚本 Lithium',
   meta: '用户脚本',

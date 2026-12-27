@@ -385,7 +385,6 @@ function urlParts(url) {
         <a class="il-add" :href="subscribeUrl(HELIUM[id])">
           一键添加至 AdGuard <span aria-hidden="true">↗</span>
         </a>
-        <p class="il-note">{{ HELIUM[id].note }}</p>
       </article>
     </section>
 
@@ -425,7 +424,6 @@ function urlParts(url) {
         <div class="il-acts">
           <a class="il-add" :href="SCRIPT.url">安装 <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="il-note">站点打不开时用上面那条代理地址，走的是订阅同一条线路。装 Tampermonkey 后点「安装」会直接弹安装页；AdGuard 客户端没有脚本协议，只能复制地址去「设置 → 扩展 → 添加」。</p>
       </article>
     </section>
   </div>
@@ -727,7 +725,6 @@ function urlParts(url) {
 }
 
 .il-acts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; }
-.il-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--vp-c-text-3); }
 .il-add-plain {
   color: var(--vp-c-text-3);
 }
