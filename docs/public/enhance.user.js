@@ -2,7 +2,7 @@
 // @name         FusionBlock 脚本 Lithium
 // @name:zh-CN   FusionBlock 脚本 Lithium
 // @namespace    https://fusionblock.gravlens.zh.kg/
-// @version      2.5.0
+// @version      2.5.1
 // @description  拆反广告拦截遮罩、拦无手势弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、补清残留广告位、隐藏信息流广告卡片并收拢空白广告位、抹掉跟踪参数。适配 AdGuard 内置脚本扩展、Via 浏览器、Tampermonkey、Violentmonkey 等加载器。
 // @author       Gravlens
 // @homepageURL  https://fusionblock.gravlens.zh.kg/
@@ -612,6 +612,8 @@
       }
       try {
         if ((card.textContent || '').trim().length > 4000) continue;
+        // 带 abp:subscribe 的列表订阅卡不是信息流广告，别误伤
+        if (card.querySelector && card.querySelector('a[href^="abp:"]')) continue;
       } catch (e) { /* 忽略 */ }
       card.style.setProperty('display', 'none', 'important');
       n++;

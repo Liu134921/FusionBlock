@@ -188,3 +188,53 @@ def test_blocking_layer_keeps_scroll_for_centered_modal():
     bottom_bar = {'pos': 'fixed', 'w': 1.0, 'h': 60 / 800, 'x': 0,
                   'y': (800 - 60) / 800, 'z': 999}
     assert run_blocking_cases([bottom_bar]) is False
+
+
+def run_feed_hide(has_subscribe):
+    src = SRC.read_text(encoding='utf-8')
+    parts = [
+        _slice(src, '  var FEED_CARD_SELECTOR = [', '  var FEED_LABEL_RE ='),
+        _slice(src, '  var FEED_LABEL_RE =', '  // 只清'),
+        _slice(src, '  function findFeedCard', '  function maybeHideFeedAds'),
+    ]
+    js = """
+    var W = {innerWidth: 1280, innerHeight: 800};
+    var D = {};
+    var feedSeen = typeof WeakSet === 'function' ? new WeakSet() : null;
+    var hasSubscribe = %s;
+    var hidden = false;
+    var subscribe = hasSubscribe ? {} : null;
+    var body = {tagName: 'BODY'};
+    var card = {
+      tagName: 'ARTICLE',
+      parentElement: body,
+      textContent: '广告 494857 条目 一键添加至 AdGuard',
+      style: {setProperty: function (k, v) { if (k === 'display' && v === 'none') hidden = true; }},
+      matches: function () { return true; },
+      querySelector: function (sel) {
+        if (sel === 'h1') return null;
+        if (sel === 'a[href^="abp:"]') return subscribe;
+        return null;
+      },
+      getBoundingClientRect: function () { return {width: 600, height: 140, top: 10}; }
+    };
+    var header = {
+      tagName: 'HEADER', parentElement: card, matches: function () { return false; },
+      getBoundingClientRect: function () { return {width: 600, height: 30, top: 10}; }
+    };
+    var label = {
+      tagName: 'SPAN', parentElement: header, children: [], textContent: '广告',
+      closest: function () { return null; },
+      getBoundingClientRect: function () { return {top: 14, width: 20, height: 16}; }
+    };
+    D.querySelectorAll = function () { return [label]; };
+    %s
+    hideFeedAds();
+    process.stdout.write(JSON.stringify(hidden));
+    """ % ('true' if has_subscribe else 'false', '\n'.join(parts))
+    return _run(js)
+
+
+def test_feed_hide_skips_subscription_card():
+    assert run_feed_hide(True) is False
+    assert run_feed_hide(False) is True
