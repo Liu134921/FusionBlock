@@ -260,3 +260,67 @@ def test_clean_mode_default_hosts():
     assert _run(js) == [True, True, True, False, False, True]
     assert 'background: var(--fb-read-bg)' not in src
     assert 'body { max-width: 780px' not in src
+
+
+def run_ad_slot_cases(cases):
+    src = SRC.read_text(encoding='utf-8')
+    parts = [_slice(src, '  var AD_WORD_RE =', '  // 信息流卡片')]
+    js = """
+    %s
+    var cases = %s;
+    var nodes = cases.map(function (c) {
+      var attrs = c.attrs || {};
+      return {
+        tagName: c.tag || 'DIV',
+        className: c.cls || '',
+        id: c.id || '',
+        hasAttribute: function (k) { return Object.prototype.hasOwnProperty.call(attrs, k); },
+        getAttribute: function (k) {
+          if (k === 'class') return this.className;
+          if (k === 'id') return this.id;
+          return Object.prototype.hasOwnProperty.call(attrs, k) ? attrs[k] : null;
+        }
+      };
+    });
+    process.stdout.write(JSON.stringify(nodes.map(isAdSlot)));
+    """ % ('\n'.join(parts), json.dumps(cases))
+    return _run(js)
+
+
+def test_ad_slot_does_not_match_substrings_in_normal_classes():
+    cases = [
+        {'tag': 'DIV', 'cls': 'head-banner'},
+        {'tag': 'DIV', 'cls': 'head-container'},
+        {'tag': 'DIV', 'cls': 'download-slot'},
+        {'tag': 'DIV', 'cls': 'thread-banner'},
+        {'tag': 'DIV', 'cls': 'thread-card'},
+        {'tag': 'DIV', 'cls': 'ad-banner'},
+        {'tag': 'DIV', 'cls': 'top-ad-wrapper'},
+        {'tag': 'DIV', 'cls': 'sponsored-card'},
+        {'tag': 'DIV', 'cls': 'adsbygoogle'},
+        {'tag': 'INS', 'cls': 'adsbygoogle'},
+        {'tag': 'DIV', 'id': 'div-gpt-ad-123'},
+        {'tag': 'DIV', 'cls': 'card', 'attrs': {'aria-label': '广告'}},
+        {'tag': 'DIV', 'attrs': {'data-ad': 'false'}},
+        {'tag': 'DIV', 'attrs': {'data-ad': 'true'}},
+        {'tag': 'DIV', 'attrs': {'data-sponsored': '0'}},
+        {'tag': 'IFRAME', 'attrs': {'src': 'https://googleads.g.doubleclick.net/x'}},
+        {'tag': 'IFRAME', 'attrs': {'src': 'https://example.com/embed'}},
+    ]
+    assert run_ad_slot_cases(cases) == [
+        False, False, False, False, False,
+        True, True, True, True, True, True, True,
+        False, True, False, True, False,
+    ]
+
+
+def test_clean_mode_keeps_functional_areas_and_scopes_host_rules():
+    src = SRC.read_text(encoding='utf-8')
+    css = _slice(src, '  var CLEAN_CSS = [', '  ].join')
+    for s in ('.ContentItem-actions', '.RichContent-actions', '.Post-actions',
+              '.rich_media_tool', '.comment-box', '.more-toolbox', '.toolbar-inside',
+              'html.fb-clean-mode .sidebar'):
+        assert s not in css, s
+    for s in ('html.fb-clean-mode.fb-clean-zhihu', 'html.fb-clean-mode.fb-clean-csdn',
+              'html.fb-clean-mode.fb-clean-weixin', 'data-fb-clean-noise'):
+        assert s in css, s

@@ -2,7 +2,7 @@
 // @name         FusionBlock 脚本 Lithium
 // @name:zh-CN   FusionBlock 脚本 Lithium
 // @namespace    https://fusionblock.gravlens.zh.kg/
-// @version      2.6.1
+// @version      2.6.2
 // @description  拆反广告拦截遮罩、拦无手势弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、补清残留广告位、隐藏信息流广告卡片并收拢空白广告位、提供精简网页干扰元素的界面优化、抹掉跟踪参数。适配 AdGuard 内置脚本扩展、Via 浏览器、Tampermonkey、Violentmonkey 等加载器。
 // @author       Gravlens
 // @homepageURL  https://fusionblock.gravlens.zh.kg/
@@ -79,27 +79,71 @@
   ];
 
   // 上游已经拦了网络请求，这里补清没被规则覆盖的广告容器和空白广告位。
-  // 只认明确的广告类名/属性，不做 [class*="ad"] 这种宽匹配。
-  var AD_SELECTOR = [
+  // 这里只负责缩小候选范围，真正隐藏前还会按类名/ID 的完整词检查一遍，
+  // 避免 head-banner 命中 ad-banner、download-slot 命中 ad-slot 这类误杀。
+  var AD_CANDIDATE_SELECTOR = [
     '.adsbygoogle', 'ins.adsbygoogle',
     '[id^="google_ads"]', '[id^="div-gpt-ad"]', '[id*="google_ads_iframe"]',
-    '[class*="adsbygoogle"]', '[class*="ad-slot"]', '[class*="ad_slot"]',
-    '[class*="ad-container"]', '[class*="ad_container"]', '[class*="ad-banner"]',
-    '[class*="ad_banner"]', '[class*="ad-wrapper"]', '[class*="ad_wrapper"]',
+    '[class*="adsbygoogle"]',
+    '[class~="ad"]', '[class~="ads"]', '[class~="sponsored"]', '[class~="promoted"]',
+    '[class*="sponsored"]', '[class*="promoted"]', '[id*="sponsored"]', '[id*="promoted"]',
+    '[class*="ad-"]', '[class*="ad_"]', '[class*="-ad"]', '[class*="_ad"]',
     '[class*="advert"]', '[class*="guanggao"]',
-    '[id*="ad-slot"]', '[id*="ad_slot"]', '[id*="ad-container"]',
-    '[id*="ad_container"]', '[id*="ad-banner"]', '[id*="ad_banner"]',
-    '[data-ad-slot]', '[data-ad-client]', '[data-ad-unit]', '[data-ad]', '[data-advertisement]',
-    '[data-sponsored]', '[class*="sponsored"]', '[id*="sponsored"]',
+    '[class*="adslot"]', '[class*="adbox"]', '[class*="adbanner"]',
+    '[class*="adcontainer"]', '[class*="adwrapper"]', '[class*="adunit"]',
+    '[id*="ad-"]', '[id*="ad_"]', '[id*="-ad"]', '[id*="_ad"]',
+    '[id*="advert"]', '[id*="guanggao"]',
     '[class*="taboola"]', '[id*="taboola"]', '[class*="outbrain"]', '[id*="outbrain"]',
     '[class*="trc_rbox"]',
     '[aria-label="Advertisement"]', '[aria-label="广告"]',
+    '[data-ad-slot]', '[data-ad-client]', '[data-ad-unit]', '[data-ad]', '[data-advertisement]',
+    '[data-sponsored]',
     'iframe[src*="doubleclick.net"]', 'iframe[src*="googlesyndication.com"]',
     'iframe[src*="googleadservices.com"]', 'iframe[src*="amazon-adsystem.com"]',
     'iframe[src*="adnxs.com"]', 'iframe[src*="taboola.com"]', 'iframe[src*="outbrain.com"]',
     'iframe[src*="criteo."]', 'iframe[src*="pubmatic.com"]', 'iframe[src*="rubiconproject.com"]',
     'iframe[src*="openx.net"]', 'iframe[src*="adsrvr.org"]', 'iframe[src*="advertising.com"]'
   ].join(',');
+
+  var AD_WORD_RE = /^(ad|ads|advert|adverts|advertisement|advertising|adslot|adbox|adbanner|adcontainer|adwrapper|adunit|adsbygoogle|sponsor|sponsored|promoted|guanggao)$/;
+  var AD_IFRAME_RE = /doubleclick\.net|googlesyndication\.com|googleadservices\.com|amazon-adsystem\.com|adnxs\.com|taboola\.com|outbrain\.com|criteo\.|pubmatic\.com|rubiconproject\.com|openx\.net|adsrvr\.org|advertising\.com/i;
+
+  function hasAdWord(value) {
+    var v = String(value || '').toLowerCase();
+    if (!v) return false;
+    if (/(taboola|outbrain|trc_rbox)/.test(v)) return true;
+    var tokens = v.split(/\s+/);
+    for (var i = 0; i < tokens.length; i++) {
+      var parts = tokens[i].split(/[-_]+/);
+      for (var j = 0; j < parts.length; j++) {
+        if (AD_WORD_RE.test(parts[j])) return true;
+      }
+    }
+    return false;
+  }
+
+  function attrIsOn(el, name) {
+    if (!el.hasAttribute || !el.hasAttribute(name)) return false;
+    var v = String(el.getAttribute(name) || '').trim().toLowerCase();
+    return v !== 'false' && v !== '0' && v !== 'no' && v !== 'off' && v !== 'none';
+  }
+
+  function isAdSlot(el) {
+    var cls = el.className;
+    if (typeof cls !== 'string') cls = el.getAttribute ? el.getAttribute('class') : '';
+    if (hasAdWord(cls) || hasAdWord(el.id)) return true;
+    var aria = el.getAttribute ? el.getAttribute('aria-label') : '';
+    if (aria && /^(advertisement|advertising|广告|赞助|sponsored)$/i.test(String(aria).trim())) return true;
+    if (el.tagName === 'IFRAME') {
+      var src = el.getAttribute ? (el.getAttribute('src') || '') : '';
+      if (AD_IFRAME_RE.test(src)) return true;
+    }
+    var flags = ['data-ad-slot', 'data-ad-client', 'data-ad-unit', 'data-advertisement', 'data-ad', 'data-sponsored'];
+    for (var i = 0; i < flags.length; i++) {
+      if (attrIsOn(el, flags[i])) return true;
+    }
+    return false;
+  }
 
   // 信息流卡片：先认“广告/赞助”这类小标签，再向上找卡片本身
   var FEED_CARD_SELECTOR = [
@@ -538,22 +582,21 @@
 
   function hideAdSlots() {
     var nodes;
-    try { nodes = D.querySelectorAll(AD_SELECTOR); } catch (e) { return 0; }
+    try { nodes = D.querySelectorAll(AD_CANDIDATE_SELECTOR); } catch (e) { return 0; }
     var n = 0;
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (el === D.body || el === D.documentElement) continue;
-      if (adSeen) {
-        if (adSeen.has(el)) continue;
-        adSeen.add(el);
-      } else {
-        if (el.__fbAd) continue;
-        el.__fbAd = 1;
-      }
-      try {
-        var r = el.getBoundingClientRect();
-        if (r.width * r.height > W.innerWidth * W.innerHeight * 0.6) continue;
-      } catch (e) { /* 忽略 */ }
+      var tag = el.tagName;
+      if (tag === 'MAIN' || tag === 'ARTICLE') continue;
+      if (adSeen && adSeen.has(el)) continue;
+      if (!adSeen && el.__fbAd) continue;
+      if (!isAdSlot(el)) continue;
+      if (el.querySelector && el.querySelector('main, article, [role="main"]')) continue;
+      var r;
+      try { r = el.getBoundingClientRect(); } catch (e) { r = null; }
+      if (r && r.width * r.height > W.innerWidth * W.innerHeight * 0.6) continue;
+      if (adSeen) adSeen.add(el); else el.__fbAd = 1;
       el.style.setProperty('display', 'none', 'important');
       collapseShell(el);
       n++;
@@ -700,23 +743,24 @@
     'mp.weixin.qq.com'
   ];
 
-  // 只删干扰元素、保留原站配色和字体，排版只做轻微收放
+  // 只删干扰元素、保留原站配色和字体，排版只做轻微收放。
+  // 站点专有选择器挂到对应 host 类上，避免在别的站碰巧撞类名。
   var CLEAN_CSS = [
     'html.fb-clean-mode #mainBox, html.fb-clean-mode .blog-content-box, html.fb-clean-mode .Question-mainColumn, html.fb-clean-mode .QuestionAnswer-content, html.fb-clean-mode .Post-Main, html.fb-clean-mode .Post-RichTextContainer, html.fb-clean-mode article, html.fb-clean-mode main { width: auto !important; max-width: 100% !important; margin-left: auto !important; margin-right: auto !important; }',
     'html.fb-clean-mode #article_content, html.fb-clean-mode .blog-content-box { height: auto !important; max-height: none !important; overflow: visible !important; }',
-    'html.fb-clean-mode img, html.fb-clean-mode video, html.fb-clean-mode iframe { max-width: 100% !important; height: auto !important; }',
+    'html.fb-clean-mode img { max-width: 100% !important; height: auto !important; }',
+    'html.fb-clean-mode video, html.fb-clean-mode iframe { max-width: 100% !important; }',
     'html.fb-clean-mode pre { max-width: 100% !important; overflow-x: auto !important; }',
     'html.fb-clean-mode table { max-width: 100% !important; display: block !important; overflow-x: auto !important; }',
-    // 通用干扰区
+    // 通用干扰区；.sidebar / .side-bar 交给脚本判定，文档站导航栏不硬删
     'html.fb-clean-mode body > footer, html.fb-clean-mode body > aside, html.fb-clean-mode [role="complementary"] { display: none !important; }',
-    // 知乎
-    'html.fb-clean-mode .GlobalSideBar, html.fb-clean-mode .Question-sideColumn, html.fb-clean-mode .Post-Side, html.fb-clean-mode .RecommendationList, html.fb-clean-mode .TopstoryItem--advertCard, html.fb-clean-mode .Pc-word, html.fb-clean-mode .MobileAppPromotion, html.fb-clean-mode .OpenAppButton, html.fb-clean-mode .ContentItem-actions, html.fb-clean-mode .RichContent-actions, html.fb-clean-mode .Post-actions { display: none !important; }',
-    // CSDN
-    'html.fb-clean-mode .toolbar-inside, html.fb-clean-mode .blog_container_aside, html.fb-clean-mode .recommend-box, html.fb-clean-mode .comment-box, html.fb-clean-mode .csdn-side-toolbar, html.fb-clean-mode .pulllog-box, html.fb-clean-mode .hide-article-box, html.fb-clean-mode .more-toolbox, html.fb-clean-mode .template-box, html.fb-clean-mode .blog-footer-bottom, html.fb-clean-mode .blog-footer, html.fb-clean-mode .passport-login-container { display: none !important; }',
-    // 微信公众号文章
-    'html.fb-clean-mode .rich_media_area_extra, html.fb-clean-mode .rich_media_tool, html.fb-clean-mode #js_pc_qr_code, html.fb-clean-mode .qr_code_pc { display: none !important; }',
-    // 其他站点的常见侧栏 / 分享 / 推荐
-    'html.fb-clean-mode .sidebar, html.fb-clean-mode .side-bar, html.fb-clean-mode .share-toolbar, html.fb-clean-mode .social-share, html.fb-clean-mode .related-posts, html.fb-clean-mode .recommend-list { display: none !important; }',
+    'html.fb-clean-mode [data-fb-clean-noise], html.fb-clean-mode .share-toolbar, html.fb-clean-mode .social-share, html.fb-clean-mode .related-posts, html.fb-clean-mode .recommend-list { display: none !important; }',
+    // 知乎：只清侧栏、推荐流和 App 引导，赞同/评论/收藏操作栏保留
+    'html.fb-clean-mode.fb-clean-zhihu .GlobalSideBar, html.fb-clean-mode.fb-clean-zhihu .Question-sideColumn, html.fb-clean-mode.fb-clean-zhihu .Post-Side, html.fb-clean-mode.fb-clean-zhihu .RecommendationList, html.fb-clean-mode.fb-clean-zhihu .TopstoryItem--advertCard, html.fb-clean-mode.fb-clean-zhihu .Pc-word, html.fb-clean-mode.fb-clean-zhihu .MobileAppPromotion, html.fb-clean-mode.fb-clean-zhihu .OpenAppButton { display: none !important; }',
+    // CSDN：保留顶栏、评论和正文底部工具，只清侧栏/推荐/登录遮挡/页脚
+    'html.fb-clean-mode.fb-clean-csdn .blog_container_aside, html.fb-clean-mode.fb-clean-csdn .recommend-box, html.fb-clean-mode.fb-clean-csdn .csdn-side-toolbar, html.fb-clean-mode.fb-clean-csdn .pulllog-box, html.fb-clean-mode.fb-clean-csdn .hide-article-box, html.fb-clean-mode.fb-clean-csdn .template-box, html.fb-clean-mode.fb-clean-csdn .blog-footer-bottom, html.fb-clean-mode.fb-clean-csdn .blog-footer, html.fb-clean-mode.fb-clean-csdn .passport-login-container { display: none !important; }',
+    // 微信公众号文章：保留底部点赞/分享工具条
+    'html.fb-clean-mode.fb-clean-weixin .rich_media_area_extra, html.fb-clean-mode.fb-clean-weixin #js_pc_qr_code, html.fb-clean-mode.fb-clean-weixin .qr_code_pc { display: none !important; }',
     '#fb-clean-toggle { position: fixed !important; right: 14px !important; bottom: 18px !important; z-index: 2147483647 !important; width: 42px !important; height: 42px !important; padding: 0 !important; display: none; align-items: center; justify-content: center; border-radius: 50% !important; border: 1px solid rgba(128,128,128,.35) !important; background: rgba(30,30,46,.78) !important; color: #fff !important; font: 600 14px/1 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif !important; box-shadow: 0 2px 10px rgba(0,0,0,.22) !important; opacity: .78; cursor: pointer; -webkit-tap-highlight-color: transparent; }',
     '#fb-clean-toggle.on { background: #0969da !important; opacity: .92; }',
     '#fb-clean-toggle:active { transform: scale(.94); }'
@@ -751,6 +795,20 @@
     return false;
   }
 
+  function cleanSiteKey() {
+    var h = HOST.toLowerCase();
+    if (cleanHostIs(h, 'zhihu.com')) return 'zhihu';
+    if (cleanHostIs(h, 'csdn.net')) return 'csdn';
+    if (h === 'mp.weixin.qq.com') return 'weixin';
+    return '';
+  }
+
+  function markCleanSite() {
+    var site = cleanSiteKey();
+    if (!site || !D.documentElement) return;
+    try { D.documentElement.classList.add('fb-clean-' + site); } catch (e) { /* 忽略 */ }
+  }
+
   function cleanRemember(on) {
     var prefs = cleanPrefs();
     prefs.on = prefs.on.filter(function (x) { return x !== HOST; });
@@ -760,6 +818,7 @@
   }
 
   function injectCleanCss() {
+    markCleanSite();
     if (D.getElementById('fb-clean-css')) return true;
     var parent = D.head || D.documentElement;
     if (!parent) return false;
@@ -768,6 +827,34 @@
     st.textContent = CLEAN_CSS;
     parent.appendChild(st);
     return true;
+  }
+
+  // 通用 .sidebar/.side-bar 里可能是文档站的正经导航，只有明显是页面外围侧栏才删
+  function markCleanSidebars() {
+    if (!cleanState || !D.body) return;
+    var candidate = cleanCandidate();
+    var nodes;
+    try { nodes = D.querySelectorAll('.sidebar, .side-bar'); } catch (e) { return; }
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!el || el === D.body || el === D.documentElement || el === candidate) continue;
+      if (candidate) {
+        if ((el.contains && el.contains(candidate)) ||
+            (candidate.contains && candidate.contains(el))) continue;
+      }
+      if (el.tagName === 'NAV' || (el.getAttribute && el.getAttribute('role') === 'navigation')) continue;
+      if (el.closest && el.closest('article, main, [role="main"]')) continue;
+      if (el.querySelector && el.querySelector('nav, [role="navigation"], main, article')) continue;
+      try { el.setAttribute('data-fb-clean-noise', ''); } catch (e) { /* 忽略 */ }
+    }
+  }
+
+  function clearCleanSidebars() {
+    var nodes;
+    try { nodes = D.querySelectorAll('[data-fb-clean-noise]'); } catch (e) { return; }
+    for (var i = 0; i < nodes.length; i++) {
+      try { nodes[i].removeAttribute('data-fb-clean-noise'); } catch (e) { /* 忽略 */ }
+    }
   }
 
   function cleanCandidate() {
@@ -828,6 +915,8 @@
     try {
       D.documentElement.classList.toggle('fb-clean-mode', cleanState);
     } catch (e) { /* 忽略 */ }
+    if (cleanState) markCleanSidebars();
+    else clearCleanSidebars();
     updateCleanButton(!!cleanCandidate());
     if (remember) cleanRemember(cleanState);
   }
@@ -850,6 +939,7 @@
       setCleanMode(want, false);
       return;
     }
+    if (cleanState) markCleanSidebars();
     updateCleanButton(true);
   }
 
