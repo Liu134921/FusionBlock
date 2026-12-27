@@ -24,7 +24,7 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
   sprite.height = Math.round(spriteSize * dpr)
   const sctx = sprite.getContext('2d')
 
-  const trailLife = 0.2 + Math.random() * 0.06
+  const trailLife = 0.22 + Math.random() * 0.06
   const spinDir = Math.random() < 0.5 ? 1 : -1
   let now = 0
   let frame = 0
@@ -39,22 +39,22 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
     sctx.setTransform(scale, 0, 0, scale, 0, 0)
     const half = spriteSize / 2
 
-    const glow = sctx.createRadialGradient(half, half, 0, half, half, 4.6)
-    glow.addColorStop(0, rgba(0.52))
-    glow.addColorStop(0.4, rgba(0.18))
+    const glow = sctx.createRadialGradient(half, half, 0, half, half, 4)
+    glow.addColorStop(0, rgba(0.42))
+    glow.addColorStop(0.45, rgba(0.14))
     glow.addColorStop(1, rgba(0))
     sctx.fillStyle = glow
     sctx.beginPath()
-    sctx.arc(half, half, 4.6, 0, TAU)
+    sctx.arc(half, half, 4, 0, TAU)
     sctx.fill()
 
-    const core = sctx.createRadialGradient(half - 0.45, half - 0.45, 0, half, half, 1.5)
+    const core = sctx.createRadialGradient(half - 0.4, half - 0.4, 0, half, half, 1.35)
     core.addColorStop(0, 'rgba(255,255,255,1)')
     core.addColorStop(0.42, rgba(1))
-    core.addColorStop(1, rgba(0.35))
+    core.addColorStop(1, rgba(0.32))
     sctx.fillStyle = core
     sctx.beginPath()
-    sctx.arc(half, half, 1.5, 0, TAU)
+    sctx.arc(half, half, 1.35, 0, TAU)
     sctx.fill()
   }
 
@@ -72,16 +72,17 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
   const rgba = (a) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`
   const randSpeed = () => speedMin + Math.random() * (speedMax - speedMin)
 
-  function makeSeg(a0, r0) {
-    const sweep = 0.55 + Math.random() * 1.65
-    const r1 = minR + Math.random() * (maxR - minR)
+  function makeSeg(a0, r0, speed) {
+    const sweep = 0.5 + Math.random() * 0.95
+    const drift = (Math.random() - 0.5) * 11
+    const r1 = Math.max(minR, Math.min(maxR, r0 + drift))
     const avgR = Math.max(1.6, (r0 + r1) / 2)
     return {
       a0,
       r0,
       a1: a0 + spinDir * sweep,
       r1,
-      dur: (sweep * avgR) / randSpeed(),
+      dur: (sweep * avgR) / speed,
     }
   }
 
@@ -98,8 +99,9 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
   const particles = Array.from({ length: count }, () => {
     const theta = Math.random() * TAU
     const r = minR + Math.random() * (maxR - minR)
-    const cur = makeSeg(theta, r)
-    const next = makeSeg(cur.a1, cur.r1)
+    const speed = randSpeed()
+    const cur = makeSeg(theta, r, speed)
+    const next = makeSeg(cur.a1, cur.r1, speed)
     const u = Math.random()
     const pt = sample(cur, u)
     return {
@@ -108,16 +110,17 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
       u,
       x: pt.x,
       y: pt.y,
+      speed,
       trail: [],
     }
   })
 
-  function strokeArc(seg, u0, alpha) {
+  function strokeArc(seg, u0, u1, alpha) {
     const steps = 10
     ctx.globalAlpha = alpha
     ctx.beginPath()
     for (let i = 0; i <= steps; i++) {
-      const pt = sample(seg, u0 + (1 - u0) * (i / steps))
+      const pt = sample(seg, u0 + (u1 - u0) * (i / steps))
       if (i === 0) ctx.moveTo(pt.x, pt.y)
       else ctx.lineTo(pt.x, pt.y)
     }
@@ -129,17 +132,19 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
 
-    // 预测轨道：沿当前弧的剩余段 + 下一段随机弧，平滑虚线
+    // 预测轨道：只保留当前剩余弧和一小段下一弧，虚线更细更淡
     ctx.strokeStyle = solid
-    ctx.lineWidth = 0.9
-    ctx.setLineDash([1.25, 1.95])
+    ctx.lineWidth = 0.8
+    ctx.setLineDash([1.05, 1.85])
     for (const p of particles) {
-      strokeArc(p.cur, p.u, 0.5)
-      strokeArc(p.next, 0, 0.2)
+      strokeArc(p.cur, p.u, 1, 0.42)
+      const sweep = Math.abs(p.next.a1 - p.next.a0)
+      const preview = Math.min(1, 0.8 / Math.max(sweep, 0.001))
+      strokeArc(p.next, 0, preview, 0.16)
     }
     ctx.setLineDash([])
 
-    // 弧形拖尾：每段只画一笔，电子本体用缓存贴图
+    // 弧形拖尾：细一些、渐细渐隐，电子本体用缓存贴图
     ctx.strokeStyle = solid
     for (const p of particles) {
       const pts = p.trail
@@ -153,8 +158,8 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
         ctx.beginPath()
         ctx.moveTo(a.x, a.y)
         ctx.lineTo(b.x, b.y)
-        ctx.globalAlpha = 0.72 * ease
-        ctx.lineWidth = 0.55 + 1.65 * fade
+        ctx.globalAlpha = 0.7 * ease
+        ctx.lineWidth = 0.4 + 1.25 * fade
         ctx.stroke()
       }
       ctx.globalAlpha = 1
@@ -180,7 +185,7 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
           left -= rest
           p.cur = p.next
           p.u = 0
-          p.next = makeSeg(p.cur.a1, p.cur.r1)
+          p.next = makeSeg(p.cur.a1, p.cur.r1, p.speed)
         }
       }
       if (p.u > 1) p.u = 1
@@ -190,7 +195,7 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
       p.y = pt.y
       p.trail.push({ x: p.x, y: p.y, t: now })
       while (p.trail.length > 2 && now - p.trail[0].t > trailLife) p.trail.shift()
-      if (p.trail.length > 28) p.trail.shift()
+      if (p.trail.length > 30) p.trail.shift()
     }
 
     draw()
@@ -325,7 +330,6 @@ function urlParts(url) {
         <header class="il-head">
           <span class="il-dot" aria-hidden="true"></span>
           <span class="il-name">{{ NEON[id].name }}</span>
-          <span class="il-tag">{{ NEON[id].tag }}</span>
           <span v-if="meta(NEON[id])" class="il-meta">{{ meta(NEON[id]) }}</span>
         </header>
 
@@ -371,7 +375,6 @@ function urlParts(url) {
         <header class="il-head">
           <span class="il-dot" aria-hidden="true"></span>
           <span class="il-name">{{ HELIUM[id].name }}</span>
-          <span class="il-tag">{{ HELIUM[id].tag }}</span>
           <span v-if="meta(HELIUM[id])" class="il-meta">{{ meta(HELIUM[id]) }}</span>
         </header>
 
@@ -398,7 +401,6 @@ function urlParts(url) {
         <header class="il-head">
           <span class="il-dot" aria-hidden="true"></span>
           <span class="il-name">{{ SCRIPT.name }}</span>
-          <span class="il-tag">{{ SCRIPT.tag }}</span>
           <span class="il-meta">{{ SCRIPT.meta }}</span>
         </header>
 
@@ -670,15 +672,6 @@ function urlParts(url) {
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--vp-c-text-1);
-}
-
-.il-tag {
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--il-soft);
-  color: var(--il-accent);
-  font-size: 10px;
-  font-weight: 700;
 }
 
 .il-meta {

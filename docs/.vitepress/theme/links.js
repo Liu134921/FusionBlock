@@ -11,7 +11,6 @@ export const NEON = {
     label: 'FusionBlock Ads Neon',
     url: RAW + 'FusionBlock-Ads-Neon.txt',
     key: 'Ads-Neon',
-    tag: '必装',
     role: '广告拦截主列表',
     best: '全平台',
     note: '横幅、开屏、贴片、追踪域。'
@@ -21,7 +20,6 @@ export const NEON = {
     label: 'FusionBlock Privacy Neon',
     url: RAW + 'FusionBlock-Privacy-Neon.txt',
     key: 'Privacy-Neon',
-    tag: '建议',
     role: '隐私与追踪',
     best: '跨站追踪明显',
     note: '跨站追踪和统计上报。'
@@ -31,7 +29,6 @@ export const NEON = {
     label: 'FusionBlock Phishing Neon',
     url: RAW + 'FusionBlock-Phishing-Neon.txt',
     key: 'Phishing-Neon',
-    tag: '建议',
     role: '钓鱼与仿冒',
     best: '有仿冒风险',
     note: '钓鱼、仿冒和诈骗站点。'
@@ -41,7 +38,6 @@ export const NEON = {
     label: 'FusionBlock Annoyance Neon',
     url: RAW + 'FusionBlock-Annoyance-Neon.txt',
     key: 'Annoyance-Neon',
-    tag: '可选',
     role: '页面骚扰元素',
     best: '桌面端为主',
     note: 'Cookie 横幅、弹窗、社交按钮。'
@@ -57,7 +53,6 @@ export const HELIUM = {
     label: 'FusionBlock Ads Helium',
     url: RAW + 'FusionBlock-Ads-Helium.txt',
     key: 'Ads-Helium',
-    tag: '轻量',
     note: '只留域名层，与广告 Neon 二选一。'
   },
   Privacy: {
@@ -65,7 +60,6 @@ export const HELIUM = {
     label: 'FusionBlock Privacy Helium',
     url: RAW + 'FusionBlock-Privacy-Helium.txt',
     key: 'Privacy-Helium',
-    tag: '轻量',
     note: '只留域名层，与隐私 Neon 二选一。'
   },
   Phishing: {
@@ -73,7 +67,6 @@ export const HELIUM = {
     label: 'FusionBlock Phishing Helium',
     url: RAW + 'FusionBlock-Phishing-Helium.txt',
     key: 'Phishing-Helium',
-    tag: '轻量',
     note: '只留域名层，与钓鱼 Neon 二选一。'
   },
   Annoyance: {
@@ -81,7 +74,6 @@ export const HELIUM = {
     label: 'FusionBlock Annoyance Helium',
     url: RAW + 'FusionBlock-Annoyance-Helium.txt',
     key: 'Annoyance-Helium',
-    tag: '轻量',
     note: '留域名层和通用元素隐藏，与骚扰 Neon 二选一。'
   }
 }
@@ -91,7 +83,6 @@ export const ADBLOCK = ['Ads', 'Privacy', 'Phishing', 'Annoyance']
 /* 配套用户脚本，装法跟过滤器不同：没有 adguard: 协议，只能复制地址去客户端扩展页添加 */
 export const SCRIPT = {
   name: '增强',
-  tag: '可选',
   meta: '用户脚本',
   url: 'https://fusionblock.gravlens.zh.kg/enhance.user.js',
   /* 站点在有些网络下打不开，这份走订阅同一条代理 */
