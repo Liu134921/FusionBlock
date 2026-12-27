@@ -6,6 +6,7 @@ const { meta } = useLive()
 const { copied, copy } = useCopy()
 const neonCloud = ref(null)
 const heliumCloud = ref(null)
+const scriptCloud = ref(null)
 let stopClouds = null
 
 function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
@@ -218,6 +219,11 @@ onMounted(() => {
       count: 2, minR: 2.2, maxR: 15.2, speedMin: 60, speedMax: 115,
     }))
   }
+  if (scriptCloud.value) {
+    fields.push(createField(scriptCloud.value, {
+      count: 18, minR: 2.4, maxR: 15.4, speedMin: 55, speedMax: 110,
+    }))
+  }
 
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (reduce) {
@@ -399,7 +405,18 @@ function urlParts(url) {
     <section class="il" aria-label="增强脚本">
       <article class="il-item il-script">
         <header class="il-head">
-          <span class="il-dot" aria-hidden="true"></span>
+          <span class="il-atom il-atom-script" aria-hidden="true">
+            <canvas ref="scriptCloud" class="atom-cloud" width="72" height="72"></canvas>
+            <span class="atom-nucleus nucleus-neon nucleus-script">
+              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+              <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
+            </span>
+          </span>
           <span class="il-name">{{ SCRIPT.name }}</span>
           <span class="il-meta">{{ SCRIPT.meta }}</span>
         </header>
@@ -509,6 +526,24 @@ function urlParts(url) {
   --nuc-b-hi: #e2fbf8;
   --nuc-b: #94e2d5;
   --nuc-b-lo: #2f9d93;
+}
+.il-script .il-atom {
+  color: var(--ctp-latte-blue);
+  --nuc-a-hi: #d5e0ff;
+  --nuc-a: #3b6fe8;
+  --nuc-a-lo: #1b3f9e;
+  --nuc-b-hi: #e8efff;
+  --nuc-b: #6c8ef5;
+  --nuc-b-lo: #2d55c4;
+}
+.dark .il-script .il-atom {
+  color: var(--ctp-mocha-blue);
+  --nuc-a-hi: #dce7ff;
+  --nuc-a: #6c8ef5;
+  --nuc-a-lo: #3451bf;
+  --nuc-b-hi: #eef3ff;
+  --nuc-b: #89b4fa;
+  --nuc-b-lo: #4567d6;
 }
 
 .il-atom {
