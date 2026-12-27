@@ -1,8 +1,204 @@
 <script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { ADBLOCK, NEON, HELIUM, SCRIPT, subscribeUrl, useCopy, useLive } from './links'
 
 const { meta } = useLive()
 const { copied, copy } = useCopy()
+const neonCloud = ref(null)
+const heliumCloud = ref(null)
+let stopClouds = null
+
+function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
+  const size = 36
+  const center = size / 2
+  const TAU = Math.PI * 2
+  const ctx = canvas.getContext('2d')
+  const dpr = Math.min(window.devicePixelRatio || 1, 3)
+  canvas.width = Math.round(size * dpr)
+  canvas.height = Math.round(size * dpr)
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+  const trailLife = 0.11 + Math.random() * 0.04
+  let now = 0
+  let frame = 0
+  let rgb = [255, 255, 255]
+  let solid = 'rgb(255,255,255)'
+
+  function refreshColor() {
+    const raw = getComputedStyle(canvas).color || ''
+    const m = raw.match(/[\d.]+/g)
+    if (m && m.length >= 3) {
+      rgb = [+m[0], +m[1], +m[2]]
+      solid = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`
+    }
+  }
+
+  const rgba = (a) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`
+
+  function randomDirection(p) {
+    const dx = p.x - center
+    const dy = p.y - center
+    const r = Math.hypot(dx, dy)
+    if (r > maxR * 0.8) return Math.atan2(-dy, -dx) + (Math.random() - 0.5) * 2.2
+    if (r < minR * 1.5) return Math.atan2(dy, dx) + (Math.random() - 0.5) * 2.2
+    return Math.random() * TAU
+  }
+
+  const particles = Array.from({ length: count }, () => {
+    const angle = Math.random() * TAU
+    const radius = minR + Math.sqrt(Math.random()) * (maxR - minR)
+    const p = {
+      x: center + Math.cos(angle) * radius,
+      y: center + Math.sin(angle) * radius,
+      ang: 0,
+      speed: speedMin + Math.random() * (speedMax - speedMin),
+      turn: 0.02 + Math.random() * 0.06,
+      trail: [],
+    }
+    p.ang = randomDirection(p)
+    const samples = 8
+    for (let k = samples; k >= 1; k--) {
+      const t = -(k / samples) * trailLife
+      p.trail.push({
+        x: p.x + Math.cos(p.ang) * p.speed * t,
+        y: p.y + Math.sin(p.ang) * p.speed * t,
+        t,
+      })
+    }
+    return p
+  })
+
+  function draw() {
+    ctx.clearRect(0, 0, size, size)
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+
+    for (const p of particles) {
+      const pts = p.trail
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1]
+        const b = pts[i]
+        const age = now - (a.t + b.t) / 2
+        const fade = Math.max(0, Math.min(1, 1 - age / trailLife))
+        if (fade <= 0) continue
+        const ease = fade * fade
+        ctx.beginPath()
+        ctx.moveTo(a.x, a.y)
+        ctx.lineTo(b.x, b.y)
+        ctx.strokeStyle = solid
+        ctx.globalAlpha = 0.7 * ease
+        ctx.lineWidth = 0.5 + 1.5 * fade
+        ctx.stroke()
+        ctx.globalAlpha = 0.16 * ease
+        ctx.lineWidth = 0.8 + 3.2 * fade
+        ctx.stroke()
+      }
+
+      ctx.globalAlpha = 1
+      const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 4.8)
+      glow.addColorStop(0, rgba(0.55))
+      glow.addColorStop(0.4, rgba(0.2))
+      glow.addColorStop(1, rgba(0))
+      ctx.fillStyle = glow
+      ctx.beginPath()
+      ctx.arc(p.x, p.y, 4.8, 0, TAU)
+      ctx.fill()
+
+      const core = ctx.createRadialGradient(p.x - 0.45, p.y - 0.45, 0, p.x, p.y, 1.55)
+      core.addColorStop(0, 'rgba(255,255,255,1)')
+      core.addColorStop(0.42, rgba(1))
+      core.addColorStop(1, rgba(0.35))
+      ctx.fillStyle = core
+      ctx.beginPath()
+      ctx.arc(p.x, p.y, 1.55, 0, TAU)
+      ctx.fill()
+    }
+    ctx.globalAlpha = 1
+  }
+
+  function step(dt) {
+    now += dt
+    frame++
+    if (frame % 30 === 0) refreshColor()
+
+    for (const p of particles) {
+      p.turn -= dt
+      if (p.turn <= 0) {
+        p.turn = 0.03 + Math.random() * 0.06
+        p.ang = randomDirection(p)
+        p.speed = speedMin + Math.random() * (speedMax - speedMin)
+      }
+
+      p.x += Math.cos(p.ang) * p.speed * dt
+      p.y += Math.sin(p.ang) * p.speed * dt
+
+      let dx = p.x - center
+      let dy = p.y - center
+      let r = Math.hypot(dx, dy)
+      if (r > maxR) {
+        p.x = center + (dx / r) * maxR
+        p.y = center + (dy / r) * maxR
+        p.ang = Math.atan2(-dy, -dx) + (Math.random() - 0.5) * 1.6
+        p.speed = speedMin + Math.random() * (speedMax - speedMin)
+      } else if (r < minR) {
+        if (r < 0.001) {
+          p.ang = Math.random() * TAU
+        } else {
+          p.ang = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.6
+        }
+        p.x = center + Math.cos(p.ang) * minR
+        p.y = center + Math.sin(p.ang) * minR
+      }
+
+      p.trail.push({ x: p.x, y: p.y, t: now })
+      while (p.trail.length > 2 && now - p.trail[0].t > trailLife) p.trail.shift()
+      if (p.trail.length > 24) p.trail.shift()
+    }
+
+    draw()
+  }
+
+  refreshColor()
+  draw()
+  return { step, draw }
+}
+
+onMounted(() => {
+  const fields = []
+  if (neonCloud.value) {
+    fields.push(createField(neonCloud.value, {
+      count: 10, minR: 2.4, maxR: 15.4, speedMin: 140, speedMax: 280,
+    }))
+  }
+  if (heliumCloud.value) {
+    fields.push(createField(heliumCloud.value, {
+      count: 2, minR: 2.2, maxR: 15.2, speedMin: 160, speedMax: 300,
+    }))
+  }
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduce) {
+    fields.forEach((f) => f.draw())
+    stopClouds = () => {}
+    return
+  }
+
+  let raf = 0
+  let last = performance.now()
+  const tick = (time) => {
+    const dt = Math.min(0.04, Math.max(0.001, (time - last) / 1000))
+    last = time
+    for (const f of fields) f.step(dt)
+    raf = requestAnimationFrame(tick)
+  }
+  raf = requestAnimationFrame(tick)
+  stopClouds = () => cancelAnimationFrame(raf)
+})
+
+onBeforeUnmount(() => {
+  if (stopClouds) stopClouds()
+  stopClouds = null
+})
 
 function urlParts(url) {
   const parts = url.split('/')
@@ -16,21 +212,7 @@ function urlParts(url) {
       <header class="il-group">
         <span class="il-group-name il-group-neon">
           <span class="il-atom il-atom-neon" aria-hidden="true">
-            <span class="orbit-ring ring-a"></span>
-            <span class="orbit-ring ring-b"></span>
-            <span class="orbit-ring ring-inner"></span>
-            <span class="atom-electrons">
-              <span class="electron electron-a v1"></span>
-              <span class="electron electron-a v2"></span>
-              <span class="electron electron-a v3"></span>
-              <span class="electron electron-a v4"></span>
-              <span class="electron electron-b v1"></span>
-              <span class="electron electron-b v2"></span>
-              <span class="electron electron-b v3"></span>
-              <span class="electron electron-b v4"></span>
-              <span class="electron electron-inner v1"></span>
-              <span class="electron electron-inner v2"></span>
-            </span>
+            <canvas ref="neonCloud" class="atom-cloud" width="72" height="72"></canvas>
             <span class="atom-nucleus nucleus-neon">
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
@@ -79,11 +261,7 @@ function urlParts(url) {
       <header class="il-group">
         <span class="il-group-name il-group-helium">
           <span class="il-atom il-atom-helium" aria-hidden="true">
-            <span class="orbit-ring ring-he"></span>
-            <span class="atom-electrons">
-              <span class="electron electron-he v1"></span>
-              <span class="electron electron-he v2"></span>
-            </span>
+            <canvas ref="heliumCloud" class="atom-cloud" width="72" height="72"></canvas>
             <span class="atom-nucleus nucleus-helium">
               <span class="nucleon proton"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
               <span class="nucleon neutron"><i class="quark"></i><i class="quark"></i><i class="quark"></i></span>
@@ -216,103 +394,34 @@ function urlParts(url) {
   width: 36px;
   height: 36px;
   flex: none;
-  animation: atom-float 7s ease-in-out infinite;
 }
 
 .il-atom::before {
   content: '';
   position: absolute;
   inset: 14px;
+  z-index: 0;
   border-radius: 50%;
   background: currentColor;
   opacity: 0.07;
   filter: blur(4px);
-  animation: atom-glow 3.2s ease-in-out infinite;
 }
 
-.orbit-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border: 1.3px solid currentColor;
-  border-radius: 50%;
-  opacity: 0.58;
-}
-
-.ring-a {
-  width: 31px;
-  height: 14.5px;
-  margin: -7.25px 0 0 -15.5px;
-  transform: rotate(20deg);
-}
-
-.ring-b {
-  width: 31px;
-  height: 14.5px;
-  margin: -7.25px 0 0 -15.5px;
-  transform: rotate(-65deg);
-  opacity: 0.42;
-}
-
-.ring-inner {
-  width: 18px;
-  height: 9.5px;
-  margin: -4.75px 0 0 -9px;
-  transform: rotate(55deg);
-  border-width: 1.2px;
-  opacity: 0.72;
-}
-
-.ring-he {
-  width: 31px;
-  height: 14.5px;
-  margin: -7.25px 0 0 -15.5px;
-  transform: rotate(-22deg);
-  opacity: 0.74;
-}
-
-.atom-electrons {
+.atom-cloud {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  display: block;
+  width: 36px;
+  height: 36px;
+  pointer-events: none;
 }
-
-.electron {
-  --dot: 4px;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--dot);
-  height: var(--dot);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0 14%, currentColor 58%);
-  box-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
-  will-change: transform;
-}
-
-.electron-inner { --dot: 2.8px; }
-
-.electron-a.v1 { animation: electron-a 0.78s linear -0.08s infinite; }
-.electron-a.v2 { animation: electron-a 0.94s linear -0.47s infinite; }
-.electron-a.v3 { animation: electron-a 0.85s linear -0.71s infinite; }
-.electron-a.v4 { animation: electron-a 1.05s linear -0.26s infinite; }
-
-.electron-b.v1 { animation: electron-b 0.96s linear -0.33s infinite; }
-.electron-b.v2 { animation: electron-b 0.82s linear -0.62s infinite; }
-.electron-b.v3 { animation: electron-b 1.08s linear -0.15s infinite; }
-.electron-b.v4 { animation: electron-b 0.88s linear -0.81s infinite; }
-
-.electron-inner.v1 { animation: electron-inner 0.58s linear -0.12s infinite; }
-.electron-inner.v2 { animation: electron-inner 0.66s linear -0.44s infinite; }
-
-.electron-he.v1 { animation: electron-he 0.82s linear -0.17s infinite; }
-.electron-he.v2 { animation: electron-he 0.94s linear -0.56s infinite; }
 
 .atom-nucleus {
   position: absolute;
   top: 50%;
   left: 50%;
   z-index: 2;
-  animation: atom-pulse 2.4s ease-in-out infinite;
 }
 
 .nucleus-neon {
@@ -374,142 +483,6 @@ function urlParts(url) {
 .nucleus-neon .nucleon:nth-child(5) { top: 2.01px; left: 1.06px; }
 .nucleus-neon .nucleon:nth-child(6) { top: 1.535px; left: 0.237px; }
 .nucleus-neon .nucleon:nth-child(7) { top: 0.585px; left: 0.237px; }
-
-@keyframes atom-float {
-  0%, 100% { transform: translateY(-1px) rotate(-2deg); }
-  50% { transform: translateY(1px) rotate(2deg); }
-}
-
-@keyframes atom-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04); }
-}
-
-@keyframes atom-glow {
-  0%, 100% { opacity: 0.05; transform: scale(0.94); }
-  50% { opacity: 0.10; transform: scale(1.06); }
-}
-
-@keyframes electron-a {
-  0% { transform: translate(-50%, -50%) translate(14.57px, 5.30px) scale(1.000); opacity: 0.91; }
-  4.1667% { transform: translate(-50%, -50%) translate(13.43px, 6.88px) scale(1.036); opacity: 0.93; }
-  8.3333% { transform: translate(-50%, -50%) translate(11.37px, 8.00px) scale(1.070); opacity: 0.95; }
-  12.5000% { transform: translate(-50%, -50%) translate(8.55px, 8.57px) scale(1.099); opacity: 0.97; }
-  16.6667% { transform: translate(-50%, -50%) translate(5.14px, 8.55px) scale(1.121); opacity: 0.99; }
-  20.8333% { transform: translate(-50%, -50%) translate(1.37px, 7.95px) scale(1.135); opacity: 1.00; }
-  25.0000% { transform: translate(-50%, -50%) translate(-2.48px, 6.81px) scale(1.140); opacity: 1.00; }
-  29.1667% { transform: translate(-50%, -50%) translate(-6.16px, 5.21px) scale(1.135); opacity: 1.00; }
-  33.3333% { transform: translate(-50%, -50%) translate(-9.43px, 3.25px) scale(1.121); opacity: 0.99; }
-  37.5000% { transform: translate(-50%, -50%) translate(-12.05px, 1.07px) scale(1.099); opacity: 0.97; }
-  41.6667% { transform: translate(-50%, -50%) translate(-13.85px, -1.18px) scale(1.070); opacity: 0.95; }
-  45.8333% { transform: translate(-50%, -50%) translate(-14.71px, -3.36px) scale(1.036); opacity: 0.93; }
-  50.0000% { transform: translate(-50%, -50%) translate(-14.57px, -5.30px) scale(1.000); opacity: 0.91; }
-  54.1667% { transform: translate(-50%, -50%) translate(-13.43px, -6.88px) scale(0.964); opacity: 0.89; }
-  58.3333% { transform: translate(-50%, -50%) translate(-11.37px, -8.00px) scale(0.930); opacity: 0.86; }
-  62.5000% { transform: translate(-50%, -50%) translate(-8.55px, -8.57px) scale(0.901); opacity: 0.85; }
-  66.6667% { transform: translate(-50%, -50%) translate(-5.14px, -8.55px) scale(0.879); opacity: 0.83; }
-  70.8333% { transform: translate(-50%, -50%) translate(-1.37px, -7.95px) scale(0.865); opacity: 0.82; }
-  75.0000% { transform: translate(-50%, -50%) translate(2.48px, -6.81px) scale(0.860); opacity: 0.82; }
-  79.1667% { transform: translate(-50%, -50%) translate(6.16px, -5.21px) scale(0.865); opacity: 0.82; }
-  83.3333% { transform: translate(-50%, -50%) translate(9.43px, -3.25px) scale(0.879); opacity: 0.83; }
-  87.5000% { transform: translate(-50%, -50%) translate(12.05px, -1.07px) scale(0.901); opacity: 0.85; }
-  91.6667% { transform: translate(-50%, -50%) translate(13.85px, 1.18px) scale(0.930); opacity: 0.86; }
-  95.8333% { transform: translate(-50%, -50%) translate(14.71px, 3.36px) scale(0.964); opacity: 0.89; }
-  100% { transform: translate(-50%, -50%) translate(14.57px, 5.30px) scale(1.000); opacity: 0.91; }
-}
-
-@keyframes electron-b {
-  0% { transform: translate(-50%, -50%) translate(6.55px, -14.05px) scale(1.000); opacity: 0.91; }
-  4.1667% { transform: translate(-50%, -50%) translate(8.03px, -12.78px) scale(1.036); opacity: 0.93; }
-  8.3333% { transform: translate(-50%, -50%) translate(8.96px, -10.63px) scale(1.070); opacity: 0.95; }
-  12.5000% { transform: translate(-50%, -50%) translate(9.28px, -7.77px) scale(1.099); opacity: 0.97; }
-  16.6667% { transform: translate(-50%, -50%) translate(8.97px, -4.37px) scale(1.121); opacity: 0.99; }
-  20.8333% { transform: translate(-50%, -50%) translate(8.04px, -0.68px) scale(1.135); opacity: 1.00; }
-  25.0000% { transform: translate(-50%, -50%) translate(6.57px, 3.06px) scale(1.140); opacity: 1.00; }
-  29.1667% { transform: translate(-50%, -50%) translate(4.65px, 6.60px) scale(1.135); opacity: 1.00; }
-  33.3333% { transform: translate(-50%, -50%) translate(2.42px, 9.68px) scale(1.121); opacity: 0.99; }
-  37.5000% { transform: translate(-50%, -50%) translate(0.01px, 12.10px) scale(1.099); opacity: 0.97; }
-  41.6667% { transform: translate(-50%, -50%) translate(-2.39px, 13.70px) scale(1.070); opacity: 0.95; }
-  45.8333% { transform: translate(-50%, -50%) translate(-4.63px, 14.36px) scale(1.036); opacity: 0.93; }
-  50.0000% { transform: translate(-50%, -50%) translate(-6.55px, 14.05px) scale(1.000); opacity: 0.91; }
-  54.1667% { transform: translate(-50%, -50%) translate(-8.03px, 12.78px) scale(0.964); opacity: 0.89; }
-  58.3333% { transform: translate(-50%, -50%) translate(-8.96px, 10.63px) scale(0.930); opacity: 0.86; }
-  62.5000% { transform: translate(-50%, -50%) translate(-9.28px, 7.77px) scale(0.901); opacity: 0.85; }
-  66.6667% { transform: translate(-50%, -50%) translate(-8.97px, 4.37px) scale(0.879); opacity: 0.83; }
-  70.8333% { transform: translate(-50%, -50%) translate(-8.04px, 0.68px) scale(0.865); opacity: 0.82; }
-  75.0000% { transform: translate(-50%, -50%) translate(-6.57px, -3.06px) scale(0.860); opacity: 0.82; }
-  79.1667% { transform: translate(-50%, -50%) translate(-4.65px, -6.60px) scale(0.865); opacity: 0.82; }
-  83.3333% { transform: translate(-50%, -50%) translate(-2.42px, -9.68px) scale(0.879); opacity: 0.83; }
-  87.5000% { transform: translate(-50%, -50%) translate(-0.01px, -12.10px) scale(0.901); opacity: 0.85; }
-  91.6667% { transform: translate(-50%, -50%) translate(2.39px, -13.70px) scale(0.930); opacity: 0.86; }
-  95.8333% { transform: translate(-50%, -50%) translate(4.63px, -14.36px) scale(0.964); opacity: 0.89; }
-  100% { transform: translate(-50%, -50%) translate(6.55px, -14.05px) scale(1.000); opacity: 0.91; }
-}
-
-@keyframes electron-inner {
-  0% { transform: translate(-50%, -50%) translate(5.16px, 7.37px) scale(1.000); opacity: 0.91; }
-  4.1667% { transform: translate(-50%, -50%) translate(3.98px, 7.83px) scale(1.036); opacity: 0.93; }
-  8.3333% { transform: translate(-50%, -50%) translate(2.53px, 7.75px) scale(1.070); opacity: 0.95; }
-  12.5000% { transform: translate(-50%, -50%) translate(0.90px, 7.14px) scale(1.099); opacity: 0.97; }
-  16.6667% { transform: translate(-50%, -50%) translate(-0.79px, 6.05px) scale(1.121); opacity: 0.99; }
-  20.8333% { transform: translate(-50%, -50%) translate(-2.42px, 4.54px) scale(1.135); opacity: 1.00; }
-  25.0000% { transform: translate(-50%, -50%) translate(-3.89px, 2.72px) scale(1.140); opacity: 1.00; }
-  29.1667% { transform: translate(-50%, -50%) translate(-5.09px, 0.72px) scale(1.135); opacity: 1.00; }
-  33.3333% { transform: translate(-50%, -50%) translate(-5.95px, -1.33px) scale(1.121); opacity: 0.99; }
-  37.5000% { transform: translate(-50%, -50%) translate(-6.40px, -3.29px) scale(1.099); opacity: 0.97; }
-  41.6667% { transform: translate(-50%, -50%) translate(-6.42px, -5.02px) scale(1.070); opacity: 0.95; }
-  45.8333% { transform: translate(-50%, -50%) translate(-5.99px, -6.42px) scale(1.036); opacity: 0.93; }
-  50.0000% { transform: translate(-50%, -50%) translate(-5.16px, -7.37px) scale(1.000); opacity: 0.91; }
-  54.1667% { transform: translate(-50%, -50%) translate(-3.98px, -7.83px) scale(0.964); opacity: 0.89; }
-  58.3333% { transform: translate(-50%, -50%) translate(-2.53px, -7.75px) scale(0.930); opacity: 0.86; }
-  62.5000% { transform: translate(-50%, -50%) translate(-0.90px, -7.14px) scale(0.901); opacity: 0.85; }
-  66.6667% { transform: translate(-50%, -50%) translate(0.79px, -6.05px) scale(0.879); opacity: 0.83; }
-  70.8333% { transform: translate(-50%, -50%) translate(2.42px, -4.54px) scale(0.865); opacity: 0.82; }
-  75.0000% { transform: translate(-50%, -50%) translate(3.89px, -2.72px) scale(0.860); opacity: 0.82; }
-  79.1667% { transform: translate(-50%, -50%) translate(5.09px, -0.72px) scale(0.865); opacity: 0.82; }
-  83.3333% { transform: translate(-50%, -50%) translate(5.95px, 1.33px) scale(0.879); opacity: 0.83; }
-  87.5000% { transform: translate(-50%, -50%) translate(6.40px, 3.29px) scale(0.901); opacity: 0.85; }
-  91.6667% { transform: translate(-50%, -50%) translate(6.42px, 5.02px) scale(0.930); opacity: 0.86; }
-  95.8333% { transform: translate(-50%, -50%) translate(5.99px, 6.42px) scale(0.964); opacity: 0.89; }
-  100% { transform: translate(-50%, -50%) translate(5.16px, 7.37px) scale(1.000); opacity: 0.91; }
-}
-
-@keyframes electron-he {
-  0% { transform: translate(-50%, -50%) translate(14.37px, -5.81px) scale(1.000); opacity: 0.91; }
-  4.1667% { transform: translate(-50%, -50%) translate(14.58px, -3.87px) scale(1.036); opacity: 0.93; }
-  8.3333% { transform: translate(-50%, -50%) translate(13.80px, -1.67px) scale(1.070); opacity: 0.95; }
-  12.5000% { transform: translate(-50%, -50%) translate(12.08px, 0.65px) scale(1.099); opacity: 0.97; }
-  16.6667% { transform: translate(-50%, -50%) translate(9.54px, 2.92px) scale(1.121); opacity: 0.99; }
-  20.8333% { transform: translate(-50%, -50%) translate(6.34px, 4.99px) scale(1.135); opacity: 1.00; }
-  25.0000% { transform: translate(-50%, -50%) translate(2.72px, 6.72px) scale(1.140); opacity: 1.00; }
-  29.1667% { transform: translate(-50%, -50%) translate(-1.10px, 8.00px) scale(1.135); opacity: 1.00; }
-  33.3333% { transform: translate(-50%, -50%) translate(-4.83px, 8.72px) scale(1.121); opacity: 0.99; }
-  37.5000% { transform: translate(-50%, -50%) translate(-8.24px, 8.86px) scale(1.099); opacity: 0.97; }
-  41.6667% { transform: translate(-50%, -50%) translate(-11.09px, 8.39px) scale(1.070); opacity: 0.95; }
-  45.8333% { transform: translate(-50%, -50%) translate(-13.18px, 7.35px) scale(1.036); opacity: 0.93; }
-  50.0000% { transform: translate(-50%, -50%) translate(-14.37px, 5.81px) scale(1.000); opacity: 0.91; }
-  54.1667% { transform: translate(-50%, -50%) translate(-14.58px, 3.87px) scale(0.964); opacity: 0.89; }
-  58.3333% { transform: translate(-50%, -50%) translate(-13.80px, 1.67px) scale(0.930); opacity: 0.86; }
-  62.5000% { transform: translate(-50%, -50%) translate(-12.08px, -0.65px) scale(0.901); opacity: 0.85; }
-  66.6667% { transform: translate(-50%, -50%) translate(-9.54px, -2.92px) scale(0.879); opacity: 0.83; }
-  70.8333% { transform: translate(-50%, -50%) translate(-6.34px, -4.99px) scale(0.865); opacity: 0.82; }
-  75.0000% { transform: translate(-50%, -50%) translate(-2.72px, -6.72px) scale(0.860); opacity: 0.82; }
-  79.1667% { transform: translate(-50%, -50%) translate(1.10px, -8.00px) scale(0.865); opacity: 0.82; }
-  83.3333% { transform: translate(-50%, -50%) translate(4.83px, -8.72px) scale(0.879); opacity: 0.83; }
-  87.5000% { transform: translate(-50%, -50%) translate(8.24px, -8.86px) scale(0.901); opacity: 0.85; }
-  91.6667% { transform: translate(-50%, -50%) translate(11.09px, -8.39px) scale(0.930); opacity: 0.86; }
-  95.8333% { transform: translate(-50%, -50%) translate(13.18px, -7.35px) scale(0.964); opacity: 0.89; }
-  100% { transform: translate(-50%, -50%) translate(14.37px, -5.81px) scale(1.000); opacity: 0.91; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .il-atom::before,
-  .electron,
-  .atom-nucleus { animation-play-state: paused; }
-  .il-atom { animation: none; }
-  .il-atom::before { animation: none; }
-  .atom-nucleus { animation: none; }
-}
 
 .il-group-sub {
   font-size: 12px;
