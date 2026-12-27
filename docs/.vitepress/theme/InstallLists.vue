@@ -18,7 +18,8 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
   canvas.height = Math.round(size * dpr)
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-  const trailLife = 0.13 + Math.random() * 0.04
+  const trailLife = 0.18 + Math.random() * 0.05
+  const spinDir = Math.random() < 0.5 ? 1 : -1
   let now = 0
   let frame = 0
   let rgb = [255, 255, 255]
@@ -36,85 +37,75 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
   const rgba = (a) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`
   const randSpeed = () => speedMin + Math.random() * (speedMax - speedMin)
 
-  function randomPoint() {
-    const angle = Math.random() * TAU
-    const radius = minR + Math.sqrt(Math.random()) * (maxR - minR)
+  function makeSeg(a0, r0) {
+    const sweep = 0.55 + Math.random() * 1.65
+    const r1 = minR + Math.random() * (maxR - minR)
+    const avgR = Math.max(1.6, (r0 + r1) / 2)
     return {
-      x: center + Math.cos(angle) * radius,
-      y: center + Math.sin(angle) * radius,
+      a0,
+      r0,
+      a1: a0 + spinDir * sweep,
+      r1,
+      dur: (sweep * avgR) / randSpeed(),
     }
   }
 
-  function nextTarget(fromX, fromY) {
-    for (let i = 0; i < 10; i++) {
-      const q = randomPoint()
-      const d = Math.hypot(q.x - fromX, q.y - fromY)
-      if (d >= 3.6 && d <= 22) return q
+  function sample(seg, u) {
+    const ang = seg.a0 + (seg.a1 - seg.a0) * u
+    const ease = u * u * (3 - 2 * u)
+    const rad = seg.r0 + (seg.r1 - seg.r0) * ease
+    return {
+      x: center + Math.cos(ang) * rad,
+      y: center + Math.sin(ang) * rad,
     }
-    return randomPoint()
   }
 
   const particles = Array.from({ length: count }, () => {
-    const start = randomPoint()
-    const p = {
-      x: start.x,
-      y: start.y,
-      tx: 0,
-      ty: 0,
-      nx: 0,
-      ny: 0,
-      speed: randSpeed(),
+    const theta = Math.random() * TAU
+    const r = minR + Math.random() * (maxR - minR)
+    const cur = makeSeg(theta, r)
+    const next = makeSeg(cur.a1, cur.r1)
+    const u = Math.random()
+    const pt = sample(cur, u)
+    return {
+      cur,
+      next,
+      u,
+      x: pt.x,
+      y: pt.y,
       trail: [],
     }
-    const t1 = nextTarget(p.x, p.y)
-    p.tx = t1.x
-    p.ty = t1.y
-    const t2 = nextTarget(p.tx, p.ty)
-    p.nx = t2.x
-    p.ny = t2.y
-
-    const dx = p.tx - p.x
-    const dy = p.ty - p.y
-    const d = Math.hypot(dx, dy) || 1
-    const ux = dx / d
-    const uy = dy / d
-    const samples = 10
-    for (let k = samples; k >= 1; k--) {
-      const t = -(k / samples) * trailLife
-      p.trail.push({
-        x: p.x + ux * p.speed * t,
-        y: p.y + uy * p.speed * t,
-        t,
-      })
-    }
-    return p
   })
+
+  function strokeArc(seg, u0, alpha) {
+    const steps = 14
+    ctx.globalAlpha = alpha
+    ctx.beginPath()
+    for (let i = 0; i <= steps; i++) {
+      const pt = sample(seg, u0 + (1 - u0) * (i / steps))
+      if (i === 0) ctx.moveTo(pt.x, pt.y)
+      else ctx.lineTo(pt.x, pt.y)
+    }
+    ctx.stroke()
+  }
 
   function draw() {
     ctx.clearRect(0, 0, size, size)
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
 
-    // 预测轨道：当前位置 → 当前目标 → 下一个目标，虚线且向外变淡
+    // 预测轨道：沿当前弧的剩余段 + 下一段随机弧，平滑虚线
     ctx.strokeStyle = solid
     ctx.lineWidth = 0.9
     ctx.setLineDash([1.25, 1.95])
     for (const p of particles) {
-      ctx.globalAlpha = 0.5
-      ctx.beginPath()
-      ctx.moveTo(p.x, p.y)
-      ctx.lineTo(p.tx, p.ty)
-      ctx.stroke()
-      ctx.globalAlpha = 0.2
-      ctx.beginPath()
-      ctx.moveTo(p.tx, p.ty)
-      ctx.lineTo(p.nx, p.ny)
-      ctx.stroke()
+      strokeArc(p.cur, p.u, 0.5)
+      strokeArc(p.next, 0, 0.2)
     }
     ctx.setLineDash([])
     ctx.globalAlpha = 1
 
-    // 已经走过的拖尾
+    // 已经走过的弧形拖尾
     for (const p of particles) {
       const pts = p.trail
       for (let i = 1; i < pts.length; i++) {
@@ -164,34 +155,28 @@ function createField(canvas, { count, minR, maxR, speedMin, speedMax }) {
     if (frame % 30 === 0) refreshColor()
 
     for (const p of particles) {
-      let remaining = p.speed * dt
+      let left = dt
       let guard = 0
-      while (remaining > 0 && guard++ < 4) {
-        const dx = p.tx - p.x
-        const dy = p.ty - p.y
-        const dist = Math.hypot(dx, dy)
-        if (dist <= remaining + 0.0001) {
-          p.x = p.tx
-          p.y = p.ty
-          remaining -= dist
-          p.tx = p.nx
-          p.ty = p.ny
-          const nt = nextTarget(p.x, p.y)
-          p.nx = nt.x
-          p.ny = nt.y
-          p.speed = randSpeed()
-        } else if (dist > 0.0001) {
-          p.x += (dx / dist) * remaining
-          p.y += (dy / dist) * remaining
-          remaining = 0
+      while (left > 0 && guard++ < 8) {
+        const rest = (1 - p.u) * p.cur.dur
+        if (left < rest) {
+          p.u += left / p.cur.dur
+          left = 0
         } else {
-          remaining = 0
+          left -= rest
+          p.cur = p.next
+          p.u = 0
+          p.next = makeSeg(p.cur.a1, p.cur.r1)
         }
       }
+      if (p.u > 1) p.u = 1
 
+      const pt = sample(p.cur, p.u)
+      p.x = pt.x
+      p.y = pt.y
       p.trail.push({ x: p.x, y: p.y, t: now })
       while (p.trail.length > 2 && now - p.trail[0].t > trailLife) p.trail.shift()
-      if (p.trail.length > 24) p.trail.shift()
+      if (p.trail.length > 28) p.trail.shift()
     }
 
     draw()
