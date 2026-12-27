@@ -313,7 +313,34 @@ function urlParts(url) {
         <span class="il-group-name il-group-neon">
           <span class="il-atom il-atom-neon" aria-hidden="true">
             <canvas ref="neonCloud" class="atom-cloud" width="72" height="72"></canvas>
-            <span class="atom-nucleus nucleus-neon"><span class="nucleus-mark">Ne</span></span>
+            <svg class="atom-nucleus nucleus-neon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="fb-ne-a" cx="34%" cy="28%" r="72%">
+                  <stop offset="0" stop-color="var(--nuc-a-hi)"/>
+                  <stop offset=".48" stop-color="var(--nuc-a)"/>
+                  <stop offset="1" stop-color="var(--nuc-a-lo)"/>
+                </radialGradient>
+                <radialGradient id="fb-ne-b" cx="34%" cy="28%" r="72%">
+                  <stop offset="0" stop-color="var(--nuc-b-hi)"/>
+                  <stop offset=".48" stop-color="var(--nuc-b)"/>
+                  <stop offset="1" stop-color="var(--nuc-b-lo)"/>
+                </radialGradient>
+                <clipPath id="fb-ne-clip">
+                  <circle cx="5.2" cy="6.1" r="4.5"/>
+                  <circle cx="10.6" cy="6.0" r="4.4"/>
+                  <circle cx="7.8" cy="10.4" r="4.6"/>
+                </clipPath>
+              </defs>
+              <g clip-path="url(#fb-ne-clip)">
+                <circle cx="5.2" cy="6.1" r="4.5" fill="url(#fb-ne-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
+                <circle cx="10.6" cy="6.0" r="4.4" fill="url(#fb-ne-b)" stroke="var(--nuc-b-lo)" stroke-opacity=".22" stroke-width=".28"/>
+                <circle cx="7.8" cy="10.4" r="4.6" fill="url(#fb-ne-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
+                <g class="nucleus-mark" style="font-size: 6.6px">
+                  <text x="8.22" y="10.55" text-anchor="middle" class="mark-lip">Ne</text>
+                  <text x="8" y="10.25" text-anchor="middle" class="mark-ink">Ne</text>
+                </g>
+              </g>
+            </svg>
           </span>
           Neon
         </span><span class="il-group-sub">完整版</span>
@@ -353,7 +380,34 @@ function urlParts(url) {
         <span class="il-group-name il-group-helium">
           <span class="il-atom il-atom-helium" aria-hidden="true">
             <canvas ref="heliumCloud" class="atom-cloud" width="72" height="72"></canvas>
-            <span class="atom-nucleus nucleus-helium"><span class="nucleus-mark">He</span></span>
+            <svg class="atom-nucleus nucleus-helium" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="fb-he-a" cx="34%" cy="28%" r="72%">
+                  <stop offset="0" stop-color="var(--nuc-a-hi)"/>
+                  <stop offset=".48" stop-color="var(--nuc-a)"/>
+                  <stop offset="1" stop-color="var(--nuc-a-lo)"/>
+                </radialGradient>
+                <radialGradient id="fb-he-b" cx="34%" cy="28%" r="72%">
+                  <stop offset="0" stop-color="var(--nuc-b-hi)"/>
+                  <stop offset=".48" stop-color="var(--nuc-b)"/>
+                  <stop offset="1" stop-color="var(--nuc-b-lo)"/>
+                </radialGradient>
+                <clipPath id="fb-he-clip">
+                  <circle cx="5.2" cy="6.1" r="4.5"/>
+                  <circle cx="10.6" cy="6.0" r="4.4"/>
+                  <circle cx="7.8" cy="10.4" r="4.6"/>
+                </clipPath>
+              </defs>
+              <g clip-path="url(#fb-he-clip)">
+                <circle cx="5.2" cy="6.1" r="4.5" fill="url(#fb-he-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
+                <circle cx="10.6" cy="6.0" r="4.4" fill="url(#fb-he-b)" stroke="var(--nuc-b-lo)" stroke-opacity=".22" stroke-width=".28"/>
+                <circle cx="7.8" cy="10.4" r="4.6" fill="url(#fb-he-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
+                <g class="nucleus-mark" style="font-size: 6.1px">
+                  <text x="8.22" y="10.42" text-anchor="middle" class="mark-lip">He</text>
+                  <text x="8" y="10.1" text-anchor="middle" class="mark-ink">He</text>
+                </g>
+              </g>
+            </svg>
           </span>
           Helium
         </span><span class="il-group-sub">轻量稳定</span>
@@ -393,7 +447,34 @@ function urlParts(url) {
         <header class="il-head">
           <span class="il-atom il-atom-script" aria-hidden="true">
             <canvas ref="scriptCloud" class="atom-cloud" width="72" height="72"></canvas>
-            <span class="atom-nucleus nucleus-neon"><span class="nucleus-mark">Li</span></span>
+            <svg class="atom-nucleus nucleus-lithium" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="fb-li-a" cx="34%" cy="28%" r="72%">
+                  <stop offset="0" stop-color="var(--nuc-a-hi)"/>
+                  <stop offset=".48" stop-color="var(--nuc-a)"/>
+                  <stop offset="1" stop-color="var(--nuc-a-lo)"/>
+                </radialGradient>
+                <radialGradient id="fb-li-b" cx="34%" cy="28%" r="72%">
+                  <stop offset="0" stop-color="var(--nuc-b-hi)"/>
+                  <stop offset=".48" stop-color="var(--nuc-b)"/>
+                  <stop offset="1" stop-color="var(--nuc-b-lo)"/>
+                </radialGradient>
+                <clipPath id="fb-li-clip">
+                  <circle cx="5.2" cy="6.1" r="4.5"/>
+                  <circle cx="10.6" cy="6.0" r="4.4"/>
+                  <circle cx="7.8" cy="10.4" r="4.6"/>
+                </clipPath>
+              </defs>
+              <g clip-path="url(#fb-li-clip)">
+                <circle cx="5.2" cy="6.1" r="4.5" fill="url(#fb-li-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
+                <circle cx="10.6" cy="6.0" r="4.4" fill="url(#fb-li-b)" stroke="var(--nuc-b-lo)" stroke-opacity=".22" stroke-width=".28"/>
+                <circle cx="7.8" cy="10.4" r="4.6" fill="url(#fb-li-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
+                <g class="nucleus-mark" style="font-size: 6.6px">
+                  <text x="8.22" y="10.55" text-anchor="middle" class="mark-lip">Li</text>
+                  <text x="8" y="10.25" text-anchor="middle" class="mark-ink">Li</text>
+                </g>
+              </g>
+            </svg>
           </span>
           <span class="il-name">{{ SCRIPT.name }}</span>
           <span class="il-meta">{{ SCRIPT.meta }}</span>
@@ -470,45 +551,63 @@ function urlParts(url) {
 
 .il-group-neon .il-atom {
   color: var(--ctp-latte-yellow);
-  --nuc-a-hi: #ffe6a8;
+  --nuc-a-hi: #fff0bd;
   --nuc-a: #e99a16;
   --nuc-a-lo: #8a4b00;
-  --nuc-ink: #643200;
+  --nuc-b-hi: #fff8de;
+  --nuc-b: #f1c052;
+  --nuc-b-lo: #a46b11;
+  --nuc-ink: #4d2700;
 }
 .il-group-helium .il-atom {
   color: var(--ctp-latte-teal);
-  --nuc-a-hi: #a6f0ec;
-  --nuc-a: #169c9c;
-  --nuc-a-lo: #075e60;
-  --nuc-ink: #044547;
+  --nuc-a-hi: #c2faf5;
+  --nuc-a: #0f9496;
+  --nuc-a-lo: #07595c;
+  --nuc-b-hi: #e2fffc;
+  --nuc-b: #2abdb4;
+  --nuc-b-lo: #0b7574;
+  --nuc-ink: #033c3f;
 }
 .dark .il-group-neon .il-atom {
   color: var(--ctp-mocha-yellow);
-  --nuc-a-hi: #fff2cc;
+  --nuc-a-hi: #fff2c8;
   --nuc-a: #e6b450;
-  --nuc-a-lo: #a06a12;
-  --nuc-ink: #5f3a00;
+  --nuc-a-lo: #96600f;
+  --nuc-b-hi: #fffae8;
+  --nuc-b: #f2cd70;
+  --nuc-b-lo: #b2791c;
+  --nuc-ink: #3c2000;
 }
 .dark .il-group-helium .il-atom {
   color: var(--ctp-mocha-teal);
-  --nuc-a-hi: #c7f7ef;
+  --nuc-a-hi: #d5fffa;
   --nuc-a: #4fc9bc;
-  --nuc-a-lo: #1c7f79;
-  --nuc-ink: #063d3f;
+  --nuc-a-lo: #1a7a75;
+  --nuc-b-hi: #edfffc;
+  --nuc-b: #74ddd2;
+  --nuc-b-lo: #2c978e;
+  --nuc-ink: #063a3c;
 }
 .il-script .il-atom {
   color: var(--ctp-latte-blue);
-  --nuc-a-hi: #c9dbff;
+  --nuc-a-hi: #dbe7ff;
   --nuc-a: #3b6fe8;
-  --nuc-a-lo: #1b3f9e;
-  --nuc-ink: #142a70;
+  --nuc-a-lo: #1d43ad;
+  --nuc-b-hi: #eef4ff;
+  --nuc-b: #7098f8;
+  --nuc-b-lo: #3059ca;
+  --nuc-ink: #0d2365;
 }
 .dark .il-script .il-atom {
   color: var(--ctp-mocha-blue);
-  --nuc-a-hi: #dce7ff;
+  --nuc-a-hi: #e2ecff;
   --nuc-a: #6c8ef5;
-  --nuc-a-lo: #3451bf;
-  --nuc-ink: #101f57;
+  --nuc-a-lo: #3654c4;
+  --nuc-b-hi: #f4f8ff;
+  --nuc-b: #93adff;
+  --nuc-b-lo: #4c6ddc;
+  --nuc-ink: #0a1c55;
 }
 
 .il-atom {
@@ -545,47 +644,42 @@ function urlParts(url) {
   top: 50%;
   left: 50%;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, var(--nuc-a-hi) 0%, var(--nuc-a) 48%, var(--nuc-a-lo) 100%);
-  box-shadow:
-    inset 0.7px 0.85px 1px rgba(255, 255, 255, 0.5),
-    inset -0.7px -0.9px 1.3px rgba(0, 0, 0, 0.4);
+  display: block;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .nucleus-neon {
-  width: 9px;
-  height: 9px;
-  margin: -4.5px 0 0 -4.5px;
+  width: 12px;
+  height: 12px;
+}
+
+.nucleus-lithium {
+  width: 10.5px;
+  height: 10.5px;
 }
 
 .nucleus-helium {
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
+  width: 9.5px;
+  height: 9.5px;
 }
 
 .nucleus-mark {
-  display: block;
-  font-family: var(--vp-font-family-mono);
-  font-size: 4.6px;
+  font-family: var(--vp-font-family-base);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  color: var(--nuc-ink);
-  text-shadow:
-    0 0.55px 0 rgba(255, 255, 255, 0.5),
-    0 -0.25px 0 rgba(0, 0, 0, 0.18);
-  transform: translateY(-0.05px);
+  letter-spacing: -0.04em;
   pointer-events: none;
   user-select: none;
 }
 
-.nucleus-helium .nucleus-mark {
-  font-size: 4.15px;
-  letter-spacing: -0.06em;
+.nucleus-mark .mark-lip {
+  fill: rgba(255, 255, 255, 0.42);
+}
+
+.nucleus-mark .mark-ink {
+  fill: var(--nuc-ink);
+  opacity: 0.9;
 }
 
 .il-group-sub {
