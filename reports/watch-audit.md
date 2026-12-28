@@ -13,17 +13,17 @@
 |---|---|---|---|---|---|
 | 微信 | `weixin.qq.com` | 2 | 5 | 2 | 1 |
 | QQ | `qzone.qq.com` | 2 | 2 | 1 | 1 |
-| 支付宝 | `alipay.com` | 2 | 7 | 1 | 7 |
-| 淘宝天猫 | `taobao.com` | 76 | 118 | 1 | 5 |
+| 支付宝 | `alipay.com` | 7 | 12 | 1 | 12 |
+| 淘宝天猫 | `taobao.com` | 77 | 119 | 1 | 5 |
 | 淘宝天猫 | `tmall.com` | 1 | 36 | 1 | 0 |
 | 淘宝天猫 | `alicdn.com` | 23 | 33 | 0 | 33 |
 | 京东 | `jd.com` | 41 | 47 | 1 | 5 |
-| B站 | `bilibili.com` | 6 | 32 | 0 | 0 |
+| B站 | `bilibili.com` | 7 | 33 | 0 | 0 |
 | 抖音 | `byteimg.com` | 6 | 6 | 0 | 6 |
 | 抖音 | `amemv.com` | 17 | 18 | 0 | 0 |
-| 网易云 | `music.163.com` | 3 | 8 | 3 | 0 |
+| 网易云 | `music.163.com` | 3 | 9 | 3 | 0 |
 | 网易云 | `126.net` | 12 | 19 | 7 | 4 |
-| 高德地图 | `amap.com` | 10 | 11 | 2 | 11 |
+| 高德地图 | `amap.com` | 11 | 12 | 2 | 12 |
 | 系统服务 | `coloros.com` | 22 | 22 | 1 | 2 |
 | 系统服务 | `heytapmobi.com` | 51 | 54 | 2 | 10 |
 | 系统服务 | `oppomobile.com` | 11 | 12 | 3 | 0 |
@@ -35,7 +35,7 @@
 | 荣耀 | `honor.com` | 1 | 2 | 0 | 0 |
 | 荣耀 | `hihonor.com` | 7 | 7 | 0 | 0 |
 
-合计：被拦子域 741，已在保护里的 27，启发式嫌疑 152
+合计：被拦子域 750，已在保护里的 27，启发式嫌疑 158
 
 ## 需要人工确认的子域（已处理 = 已在 cn_protect 里）
 
@@ -46,11 +46,16 @@
 - `||mapp.qzone.qq.com^`  [未判定]
 
 ### 支付宝 / `alipay.com`
+- `||adgw.alipay.com^`  [未判定]
+- `||amdc-thirdparty.alipay.com^`  [未判定]
 - `||amdc.alipay.com^`  [未判定]
 - `||collect.alipay.com^`  [未判定]
+- `||hpmweb.alipay.com^`  [未判定]
+- `||imdap-sea.alipay.com^`  [未判定]
 - `||loggw-ex.alipay.com^`  [未判定]
 - `||loggw-exsdk.alipay.com^`  [未判定]
 - `||loggw.alipay.com^`  [未判定]
+- `||opendc.alipay.com^`  [未判定]
 - `||openmonitor.alipay.com^`  [未判定]
 - `||ynuf.alipay.com^`  [未判定]
 
@@ -125,6 +130,7 @@
 - `||dualstack-cgicol.amap.com^`  [未判定]
 - `||dualstack-logs.amap.com^`  [未判定]
 - `||h-adashx.ut.amap.com^`  [未判定]
+- `||httpdns.apilocate.amap.com^`  [未判定]
 - `||logs.amap.com^`  [未判定]
 - `||optimus-ads-ykx.amap.com^`  [未判定]
 - `||optimus-ads.amap.com^`  [未判定]

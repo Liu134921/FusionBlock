@@ -1,5 +1,5 @@
 体检对象: FusionBlock-Ads-Neon.txt
-纯域名拦截 401234 个 / 路径类规则 18424 条（路径类不参与判定）
+纯域名拦截 401650 个 / 路径类规则 18418 条（路径类不参与判定）
 
 == 严重：整个域名被拦 (0)
    无
@@ -11,10 +11,11 @@
    [QQ] qzone.qq.com  <- 2
         ||mapp.qzone.qq.com^
         ||statistic.qzone.qq.com^
-   [支付宝] alipay.com  <- 2
+   [支付宝] alipay.com  <- 7
+        ||adgw.alipay.com^
+        ||amdc-thirdparty.alipay.com^
         ||amdc.alipay.com^
-        ||ynuf.alipay.com^
-   [淘宝天猫] taobao.com  <- 76
+   [淘宝天猫] taobao.com  <- 77
         ||accscdn.m.taobao.com^
         ||acookie.taobao.com^
         ||acs.wapa.taobao.com^
@@ -28,10 +29,10 @@
         ||addata.jd.com^
         ||ads-union.jd.com^
         ||blackhole-m.m.jd.com^
-   [B站] bilibili.com  <- 6
+   [B站] bilibili.com  <- 7
+        ||cm.bilibili.com^
         ||data.bilibili.com^
         ||interface.bilibili.com^
-        ||live.bilibili.com^$removeparam=broadcast_type
    [抖音] byteimg.com  <- 6
         ||*-ad-sign.byteimg.com^
         ||p*-ad-sign.byteimg.com^
@@ -48,7 +49,7 @@
         ||admusicpic.music.126.net^
         ||api-sentry.ws.126.net^
         ||iadmusicmat.music.126.net^
-   [高德地图] amap.com  <- 10
+   [高德地图] amap.com  <- 11
         ||abroad.apilocate.amap.com^
         ||adashx.ut.amap.com^
         ||apiinit.amap.com^
