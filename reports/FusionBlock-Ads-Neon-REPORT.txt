@@ -1,23 +1,23 @@
 == 输入
-   域名规则 480491 / 路径规则 18469 / 例外 13953 / 元素隐藏 80274 / 原样保留 10895
-   载入阶段：{'重复行': 526244, '域名归一': 70, 'scriptlet丢弃': 4203, '注释杂项': 4888, 'uBO过程丢弃': 1660, '超长丢弃': 39, 'scriptlet未映射': 2252, 'scriptlet转换': 2706, 'wildcard归一': 302848, 'hosts归一': 98642, 'uBO过程转换': 650}
+   域名规则 481210 / 路径规则 18472 / 例外 13953 / 元素隐藏 80296 / 原样保留 10895
+   载入阶段：{'重复行': 526636, '域名归一': 70, 'scriptlet丢弃': 4204, '注释杂项': 4888, 'uBO过程丢弃': 1660, '超长丢弃': 39, 'scriptlet未映射': 2252, 'scriptlet转换': 2706, 'wildcard归一': 303338, 'hosts归一': 98642, 'uBO过程转换': 650}
 
 == 优化
-   祖先覆盖   -64770
-   修饰符冗余  -10106
-   例外覆盖   -49
+   祖先覆盖   -64757
+   修饰符冗余  -10108
+   例外覆盖   -48
    危险宽泛   -35
    微信保护   -8
-   合计删除 74968，保留网络规则 423992（85.0%，压缩前）
+   合计删除 74956，保留网络规则 424726（85.0%，压缩前）
 
 == 样例
    [修饰符冗余]
+      ||geniee.jp^$third-party   <-已由 ||geniee.jp^ 覆盖
       ||kastropolites.com^$all   <-已由 ||kastropolites.com^ 覆盖
       ||agentlik.az^$third-party   <-已由 ||agentlik.az^ 覆盖
       ||ipfounder.net^$all   <-已由 ||ipfounder.net^ 覆盖
       ||grandiose-object.com^$third-party   <-已由 ||grandiose-object.com^ 覆盖
       ||heroagigo.com^$all   <-已由 ||heroagigo.com^ 覆盖
-      ||plump-plastic.com^$all   <-已由 ||plump-plastic.com^ 覆盖
    [祖先覆盖]
       ||xhvideo.saawsedge.com^   <-已由 ||saawsedge.com^ 覆盖
       ||xml.pops.gg^   <-已由 ||pops.gg^ 覆盖
@@ -49,20 +49,20 @@
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
    actonservice.com                           2967 条
-   data.adobedc.net                           2634 条
-   pages.dev                                  2224 条
-   web.app                                    2204 条
-   cloudfront.net                             2021 条
-   firebaseapp.com                            1923 条
+   data.adobedc.net                           2638 条
+   pages.dev                                  2300 条
+   web.app                                    2205 条
+   cloudfront.net                             2023 条
+   firebaseapp.com                            1920 条
    112.2o7.net                                1672 条
    com.ssl.sc.omtrdc.net                      1567 条
    actonsoftware.com                          1457 条
-   vercel.app                                 1079 条
-   cdn.optimizely.com                         1072 条
-   eu.cc                                      1060 条
-   r2.dev                                     1051 条
-   weebly.com                                 1045 条
-   com.data.adobedc.net                       1001 条
+   cdn.optimizely.com                         1071 条
+   vercel.app                                 1069 条
+   eu.cc                                      1061 条
+   weebly.com                                 1052 条
+   r2.dev                                     1044 条
+   com.data.adobedc.net                       1005 条
 
 == 产物
-   实际有效条目 498628（压缩后，与 latest.json 一致）
+   实际有效条目 499370（压缩后，与 latest.json 一致）

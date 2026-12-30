@@ -1,12 +1,12 @@
 == 输入
-   域名规则 162189 / 路径规则 23977 / 例外 0 / 元素隐藏 0 / 原样保留 15
-   载入阶段：{'域名归一': 146826, '重复行': 2}
+   域名规则 162028 / 路径规则 23957 / 例外 0 / 元素隐藏 0 / 原样保留 15
+   载入阶段：{'域名归一': 146752, '重复行': 2}
 
 == 优化
-   祖先覆盖   -22144
-   修饰符冗余  -10296
+   祖先覆盖   -22087
+   修饰符冗余  -10221
    危险宽泛   -1
-   合计删除 32441，保留网络规则 153725（82.6%，压缩前）
+   合计删除 32309，保留网络规则 153676（82.6%，压缩前）
 
 == 样例
    [祖先覆盖]
@@ -15,7 +15,7 @@
       ||alebilet.pl-payviaallegro83962864.cfd^$all   <-已由 ||pl-payviaallegro83962864.cfd^ 覆盖
       ||alld.standard.us-east-1.oortstorages.com^$all   <-已由 ||oortstorages.com^ 覆盖
       ||allegro-lokalnie.2388h34h034.surf^$all   <-已由 ||2388h34h034.surf^ 覆盖
-      ||allegro-lokalnie.comon128983984live44.online^$all   <-已由 ||comon128983984live44.online^ 覆盖
+      ||allegro-lokalnie.7586743.lat^$all   <-已由 ||7586743.lat^ 覆盖
    [修饰符冗余]
       ||0002985647.weebly.com^$all   <-已由 ||0002985647.weebly.com^ 覆盖
       ||001k.pro^$all   <-已由 ||001k.pro^ 覆盖
@@ -27,21 +27,21 @@
       ||[::ffff:b2a2:ecde]^$all
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
-   wixstudio.com                              1880 条
-   web.app                                    1853 条
+   wixstudio.com                              1879 条
+   web.app                                    1851 条
    firebaseapp.com                            1816 条
-   pages.dev                                  1778 条
-   eu.cc                                      1262 条
-   r2.dev                                     857 条
-   weebly.com                                 742 条
-   lovable.app                                735 条
-   vercel.app                                 642 条
-   edgeone.dev                                595 条
+   pages.dev                                  1735 条
+   eu.cc                                      1264 条
+   r2.dev                                     855 条
+   weebly.com                                 748 条
+   edgeone.dev                                737 条
+   lovable.app                                734 条
+   vercel.app                                 592 条
    storage.googleapis.com                     448 条
-   blogspot.com                               359 条
-   co.com                                     226 条
-   netlify.app                                225 条
+   blogspot.com                               353 条
+   co.com                                     227 条
    gr.com                                     220 条
+   netlify.app                                220 条
 
 == 产物
-   实际有效条目 153740（压缩后，与 latest.json 一致）
+   实际有效条目 153691（压缩后，与 latest.json 一致）
