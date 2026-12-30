@@ -1,6 +1,6 @@
 ! Title: FusionBlock Annoyance Helium
 ! Description: Annoyance 的域名层轻量版，与 Annoyance-Neon 二选一
-! Version: 2026.12.30.0014
+! Version: 2026.12.30.1307
 ! Expires: 7 days
 ! Homepage: https://fusionblock.gravlens.zh.kg/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -19,7 +19,7 @@
 ||ccm*.hamburg-magazin.de^
 ||widgets.*.webengage.com^
 
-! ===== 元素隐藏 (28314) =====
+! ===== 元素隐藏 (28315) =====
 
 ###-CookieConsentContainer
 ###ACCETTA_COOKIES
@@ -9145,6 +9145,7 @@
 ###social-bookmarks-menu
 ###social-border
 ###social-bottom
+###social-bottom-article
 ###social-box
 ###social-box-home
 ###social-box-vert
@@ -20173,7 +20174,6 @@
 ##.m-Cookie
 ##.m-SocialLinksFresh
 ##.m-alert-banner--cookie
-##.m-amp-social
 ##.m-app-footer--social
 ##.m-article-share
 ##.m-article-share__link
@@ -27851,6 +27851,7 @@
 ##body .shareThis
 ##body .the_champ_sharing_container
 ##body .twitter-share-button
+##body > div#cs_stripe
 ##body div#lgpd-banner
 ##body.page > .popup
 ##body.sliding-popup-processed > #sliding-popup
