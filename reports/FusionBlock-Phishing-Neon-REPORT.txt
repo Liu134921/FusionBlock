@@ -1,12 +1,12 @@
 == 输入
-   域名规则 162042 / 路径规则 23957 / 例外 0 / 元素隐藏 0 / 原样保留 15
-   载入阶段：{'域名归一': 146766, '重复行': 2}
+   域名规则 162123 / 路径规则 23953 / 例外 0 / 元素隐藏 0 / 原样保留 15
+   载入阶段：{'域名归一': 146884, '重复行': 2}
 
 == 优化
-   祖先覆盖   -22092
-   修饰符冗余  -10176
+   祖先覆盖   -22144
+   修饰符冗余  -10177
    危险宽泛   -1
-   合计删除 32269，保留网络规则 153730（82.7%，压缩前）
+   合计删除 32322，保留网络规则 153754（82.6%，压缩前）
 
 == 样例
    [祖先覆盖]
@@ -30,18 +30,18 @@
    wixstudio.com                              1878 条
    web.app                                    1851 条
    firebaseapp.com                            1815 条
-   pages.dev                                  1753 条
+   pages.dev                                  1791 条
    eu.cc                                      1264 条
    r2.dev                                     855 条
-   edgeone.dev                                801 条
    weebly.com                                 749 条
-   lovable.app                                734 条
-   vercel.app                                 585 条
+   lovable.app                                735 条
+   vercel.app                                 623 条
    storage.googleapis.com                     448 条
-   blogspot.com                               353 条
+   blogspot.com                               339 条
+   edgeone.dev                                326 条
    co.com                                     228 条
    gr.com                                     220 条
-   netlify.app                                217 条
+   netlify.app                                216 条
 
 == 产物
-   实际有效条目 153745（压缩后，与 latest.json 一致）
+   实际有效条目 153769（压缩后，与 latest.json 一致）
