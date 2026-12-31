@@ -1,12 +1,12 @@
 == 输入
-   域名规则 162123 / 路径规则 23953 / 例外 0 / 元素隐藏 0 / 原样保留 15
-   载入阶段：{'域名归一': 146884, '重复行': 2}
+   域名规则 161925 / 路径规则 23964 / 例外 0 / 元素隐藏 0 / 原样保留 15
+   载入阶段：{'域名归一': 146711, '重复行': 2}
 
 == 优化
-   祖先覆盖   -22144
-   修饰符冗余  -10177
+   祖先覆盖   -22115
+   修饰符冗余  -10207
    危险宽泛   -1
-   合计删除 32322，保留网络规则 153754（82.6%，压缩前）
+   合计删除 32323，保留网络规则 153566（82.6%，压缩前）
 
 == 样例
    [祖先覆盖]
@@ -18,30 +18,30 @@
       ||allegro-lokalnie.7586743.lat^$all   <-已由 ||7586743.lat^ 覆盖
    [修饰符冗余]
       ||0002985647.weebly.com^$all   <-已由 ||0002985647.weebly.com^ 覆盖
-      ||001k.pro^$all   <-已由 ||001k.pro^ 覆盖
       ||008963466.weebly.com^$all   <-已由 ||008963466.weebly.com^ 覆盖
       ||009-8777.weebly.com^$all   <-已由 ||009-8777.weebly.com^ 覆盖
       ||00loo0j.weebly.com^$all   <-已由 ||00loo0j.weebly.com^ 覆盖
       ||00nvk529ieyf-pages-dev.translate.goog^$all   <-已由 ||00nvk529ieyf-pages-dev.translate.goog^ 覆盖
+      ||019386coinbase.com^$all   <-已由 ||019386coinbase.com^ 覆盖
    [危险宽泛]
       ||[::ffff:b2a2:ecde]^$all
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
-   wixstudio.com                              1878 条
+   wixstudio.com                              1876 条
    web.app                                    1851 条
-   firebaseapp.com                            1815 条
-   pages.dev                                  1791 条
-   eu.cc                                      1264 条
-   r2.dev                                     855 条
-   weebly.com                                 749 条
-   lovable.app                                735 条
-   vercel.app                                 623 条
+   firebaseapp.com                            1814 条
+   pages.dev                                  1760 条
+   eu.cc                                      1263 条
+   r2.dev                                     851 条
+   weebly.com                                 744 条
+   lovable.app                                734 条
+   vercel.app                                 584 条
+   edgeone.dev                                516 条
    storage.googleapis.com                     448 条
-   blogspot.com                               339 条
-   edgeone.dev                                326 条
+   blogspot.com                               352 条
    co.com                                     228 条
    gr.com                                     220 条
    netlify.app                                216 条
 
 == 产物
-   实际有效条目 153769（压缩后，与 latest.json 一致）
+   实际有效条目 153581（压缩后，与 latest.json 一致）
