@@ -1,10 +1,10 @@
 == 输入
-   域名规则 139418 / 路径规则 0 / 例外 0 / 元素隐藏 0 / 原样保留 0
+   域名规则 139372 / 路径规则 0 / 例外 0 / 元素隐藏 0 / 原样保留 0
 
 == 优化
-   修饰符冗余  -10205
+   修饰符冗余  -10155
    危险宽泛   -1
-   合计删除 10206，保留网络规则 129212（92.7%，压缩前）
+   合计删除 10156，保留网络规则 129216（92.7%，压缩前）
 
 == 样例
    [修饰符冗余]
@@ -13,26 +13,26 @@
       ||009-8777.weebly.com^$all   <-已由 ||009-8777.weebly.com^ 覆盖
       ||00loo0j.weebly.com^$all   <-已由 ||00loo0j.weebly.com^ 覆盖
       ||00nvk529ieyf-pages-dev.translate.goog^$all   <-已由 ||00nvk529ieyf-pages-dev.translate.goog^ 覆盖
-      ||019386coinbase.com^$all   <-已由 ||019386coinbase.com^ 覆盖
+      ||02ip.ru^$all   <-已由 ||02ip.ru^ 覆盖
    [危险宽泛]
       ||[::ffff:b2a2:ecde]^$all
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
-   wixstudio.com                              1876 条
+   wixstudio.com                              1875 条
    web.app                                    1851 条
    firebaseapp.com                            1814 条
-   pages.dev                                  1760 条
-   eu.cc                                      1263 条
-   r2.dev                                     851 条
-   weebly.com                                 744 条
+   pages.dev                                  1779 条
+   eu.cc                                      1265 条
+   r2.dev                                     848 条
+   weebly.com                                 741 条
    lovable.app                                734 条
-   vercel.app                                 584 条
-   edgeone.dev                                516 条
+   vercel.app                                 608 条
+   edgeone.dev                                543 条
    storage.googleapis.com                     448 条
-   blogspot.com                               352 条
+   blogspot.com                               362 条
    co.com                                     228 条
    gr.com                                     220 条
-   netlify.app                                216 条
+   netlify.app                                219 条
 
 == 产物
-   实际有效条目 129212（压缩后，与 latest.json 一致）
+   实际有效条目 129216（压缩后，与 latest.json 一致）
