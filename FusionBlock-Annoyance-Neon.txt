@@ -1,6 +1,6 @@
 ! Title: FusionBlock Annoyance Neon
 ! Description: Cookie 横幅、弹窗、社交按钮
-! Version: 2027.01.01.1334
+! Version: 2027.01.02.0023
 ! Expires: 7 days
 ! Homepage: https://fusionblock.gravlens.zh.kg/
 ! Issues: https://github.com/Liu134921/FusionBlock/issues
@@ -8,7 +8,7 @@
 
 ! ===== 例外规则 (2885) =====
 
-@@*$to=1point3acres.com|apkcube.com|archiveteam.org|aternos.org|cx30-forum.de|dailyprogress.com|docs.qq.com|fontawesome.com|geo.de|github.com|github.io|ifttt.com|inforum.com|journalstar.com|kurs.com.ua|leo.org|login.csdisco.com|luzernerzeitung.ch|marca.com|meteomedia.com|my101.me|namechk.com|oneman.gr|portsmouth.co.uk|postandcourier.com|restream.io|richmond.com|shedevrum.ai|shieldsgazette.com|switching.software|telefon-treff.de|thehouseofportable.com|thestar.co.uk|tldrify.com|translate.googleusercontent.com|zeit.de|zeplin.io,generichide
+@@*$to=1point3acres.com|apkcube.com|archiveteam.org|aternos.org|cx30-forum.de|dailyprogress.com|docs.qq.com|fontawesome.com|geo.de|github.com|github.io|ifttt.com|inforum.com|journalstar.com|komiku.to|kurs.com.ua|leo.org|login.csdisco.com|luzernerzeitung.ch|marca.com|meteomedia.com|my101.me|namechk.com|oneman.gr|portsmouth.co.uk|postandcourier.com|restream.io|richmond.com|shedevrum.ai|shieldsgazette.com|switching.software|telefon-treff.de|thehouseofportable.com|thestar.co.uk|tldrify.com|translate.googleusercontent.com|zeit.de|zeplin.io,generichide
 @@*$to=aedns.weixin.qq.com|amap-aos-info-nogw.amap.com|android.push.126.net|api.jr.mi.com|api.open.oppomobile.com|apsrgeo.amap.com|as.weixin.qq.com|cookieconsent.insites.com|coral.coralproject.net|dns.jd.com|dns.weixin.qq.com.cn|gvideo.qpic.cn|httpdns.bilivideo.com|httpdns.music.163.com|httpdns.ocloud.oppomobile.com|httpdns.push.oppomobile.com|img1.126.net|img2.126.net|img2.360buyimg.com|img3.126.net|img6.126.net|imgsize.ph.126.net|inflight.pacwisp.net|ipv4.music.163.com|ipv6.music.163.com|login.alibaba.com|login.alipay.com|login.bytedance.com|login.taobao.com|login.tmall.com|mimg.126.net|mivideo.g.mi.com|mmgame.qpic.cn|omes-sec.heytapmobi.com|passport.alibaba.com|passport.bytedance.com|smartcard.apps.coloros.com|sns.qzone.qq.com|sso.bytedance.com|static-alias-1.360buyimg.com|virusinfo-cloudscan-cn.heytapmobi.com|vpic.video.qq.com
 @@*$to=animeland.us|myaccounts.capitalone.com|novelgames.com|track.tagesanzeiger.ch,script,1p
 @@*$to=animepahe.com|bsdex.de|calcioefinanza.it|caradisiac.com|cibng.ibanking-services.com|fhi.no|geo.dailymotion.com|herz-fuer-tiere.de|hog.tv|ing.pl|ksr-research.com|lequipe.fr|lubin.pl|m.faz.net|names.org|open.spotify.com|pch.com|plantuml.com|player.fm|ppl.ibanking-services.com|science-et-vie.com|serieslatinoamerica.tv|shahid.mbc.net|tili.sanoma.fi|video.repubblica.it|wordcounter.icu|xozilla.com,cname
@@ -7565,7 +7565,7 @@
 ||zx123.cn/templates/zx123cs/theme-2015/js/right_xh.js
 ||zyratalk.com/contractorschatbot/$media
 
-! ===== 元素隐藏 (67724) =====
+! ===== 元素隐藏 (67728) =====
 
 ###-CookieConsentContainer
 ###ACCETTA_COOKIES
@@ -42132,7 +42132,7 @@ blick.ch###article-flyin-container, .igrtpV, .social-sharing--bottom, .social-sh
 blick.ch,lhv.ee#$#body[style*="overflow"] { overflow: auto !important; }
 blick.ch,nove.tv#%#//scriptlet('trusted-click-element', '#onetrust-banner-sdk #onetrust-pc-btn-handler, #onetrust-consent-sdk .onetrust-close-btn-handler')
 blick.de###share-Buttons, .article__content > .article-appendix:has(> p > a.button--cta)
-blick.de,eurogamer.net,fandom.com,gsmarena.com,ign.com,interia.pl,jbpress.ismedia.jp,net.hr,news.ntv.co.jp,otonano-shumatsu.com,sapo.pt,shiftdelete.net,theportugalnews.com,torquenews.com,zakzak.co.jp##.preferred-source
+blick.de,eurogamer.net,fandom.com,gsmarena.com,ign.com,interia.pl,jbpress.ismedia.jp,net.hr,news.ntv.co.jp,novyny.live,otonano-shumatsu.com,sapo.pt,shiftdelete.net,theportugalnews.com,torquenews.com,zakzak.co.jp##.preferred-source
 blickers.com,blindewandplanken.nl,businessoffashion.com,ionos.com,naiin.com##.tw-bottom-0
 blindtyping.com#%#//scriptlet('trusted-set-local-storage-item', 'BLINDTYPING.accepted-cookies', '{"essential":true,"analytics":false,"marketing":false}')
 blista.de#%#//scriptlet('set-cookie', 'cookieconsent_essential', 'yes')
@@ -50501,7 +50501,7 @@ flixhd.cc,flixhq.to,fmovies.*,fmoviesto.*,fmovieszz.lol,freemoviesfull.com,fresh
 flixway.ru#%#//scriptlet('trusted-set-local-storage-item', 'flixway-community-popup-last-shown', '9999999999999')
 flo.com.tr##div.flex-container > div.js-product-vertical:has(> a[href^="https://app.adjust.com/"])
 flocktory.com##.sc-CookiesNotification
-floodlightnews.org##.flp-overlay
+floodlightnews.org###townhall, .fl-cta, .flp-overlay, .fy-bar, .fy-pop
 floodlit.org#%#//scriptlet('set-cookie', 'pum-937', 'true')
 flooringfirst.co.uk,flooringsuppliescentre.co.uk###gdpr_cookie-mainWrapp
 floragard.de,olerum.de#%#//scriptlet('set-cookie', 'gs.ocs.cookiemessageagreeed', '0')
@@ -54998,6 +54998,9 @@ inteligentnyinwestor.pl###main > .popup
 intelligent.com##.right-content:has(> div.icon-set > div[data-network="facebook"])
 intelligentinsurer.com##.privacyLaw
 intellij-support.jetbrains.com##.g-row > .margin-bottom-vertical-unit-half:not(.g-col)
+intellinews.com##.inas-fab, .news-newsletter-widget-without-border
+intellinews.com#$##inn-consent { display: none !important; }
+intellinews.com#$#.inn-consent-open { overflow: auto !important; }
 intellipaat.com##.recmnd-cours, .tutorial-cta-wrapper
 intent.msn.com,microsoft.com,outlook.live.com##div[id^="msccBanner"]
 inter-edu.com##.cf:has(> .facebook-btn)
@@ -64721,6 +64724,7 @@ power.mhi.com#%#//scriptlet('trusted-click-element', 'div.cookie_consent-toggle-
 powercolor.com,telehit.com,televisa.com,vogue.com.cn##.Privacy
 powerreviews.com##.prd-wrap
 powerup-gaming.com,prenota.humanitas.it,prolocotarquinia.it,protos.com,pulltaps.com,raoul-follereau.org,raymond-weil.com,ribescasals.com,safehaven.io,serramenti-milano.it,serverprofis.de,sk-nic.sk,soulbounce.com,steamdeckhq.com,sumsub.com,swnsdigital.com,tampereenratikka.fi,taskus.com,techfundingnews.com,timhortons.co.th,toyota.co.uk,turcolegal.com,ukbrewerytours.com,underground-england.com,uvetgbt.com,vert.eco,wide-angle.nl,worldairlineawards.com,worldcupchampionships.com,wtsenergy.com,xymogen-sa.co.za,zurzeit.at#%#//scriptlet('set-cookie', 'viewed_cookie_policy', 'yes', '', 'reload', '1')
+powerupgaming.co.uk##.pug-newsletter, .pug-share, .pug-social
 powerwatch.jp,super-groupies.com,suzuri.jp#%#//scriptlet('trusted-click-element', '#zigzag-worldshopping-checkout >>> div[class*="BannerCookieConsent__buttons-container"] > button#zigzag-test__cookie-banner-settings, #zigzag-worldshopping-checkout >>> div[class*="CookieConsentConfig__footer"] > #zigzag-test__cookie-settings-save', '', '500')
 powys.gov.uk##.dialog--cookie-consent-prompt
 poynter.org##.newsletter-nav, .support-message, .support-message-panel, .wdm-share-container
@@ -68868,7 +68872,7 @@ stackoverflow.com###divQuestionFollowFeaturePopover, #hireme, #overlay-header
 stackshare.io##[id^="HeaderNotice-"], div[id^="Cta_stackbot"]
 stackshare.io#%#//scriptlet('remove-cookie', 'pageViews')
 stacksocial.com#$#html[class]:not(#style_important) { overflow: visible !important; }
-stadt-bremerhaven.de###ab-hinweis, .caschy-hinweis, iframe.wp-embedded-content
+stadt-bremerhaven.de###ab-hinweis, .caschy-hinweis, .cb-leser-notiz, iframe.wp-embedded-content
 stadtapotheke-zell.de,standaardboekhandel.be,starclassifieds.com,stardance.at,startfrei.at,steirerjobs.at,strana.one,strana.today,studentenwerk-dresden.de,suedtirol.live,suedtirolerjobs.it,surgestaffing.com,synchrone.be,szucstermekek.com,tabletteslorraines.fr,tamarine.com.br,taravoyages.com,targetmedia.eu,targetpay.com,targetsms.nl,tarifcheck.de,taschen.com,tchibo.de,tea4you.de,teamaretuza.com,teamreal.at,tecsa.es,ter-as.pt,thebrick.com,thechillidoctor.cz,thechillidoctor.sk,thecradle.co,thedp.com,thefoodmaker.com,themisbar.com,theodorkoernerfonds.at,thepostmillennial.com,therealestate.at,ticx.fr,tinysociety.co##.modal
 stadtwerke-weilburg.de#%#//scriptlet('set-cookie', 'cookiehinweis', '2')
 stadtwerke-weilburg.de#@##cookiehinweis

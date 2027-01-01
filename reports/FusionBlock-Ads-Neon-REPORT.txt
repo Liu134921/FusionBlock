@@ -1,14 +1,14 @@
 == 输入
-   域名规则 482123 / 路径规则 18473 / 例外 13953 / 元素隐藏 80287 / 原样保留 10903
-   载入阶段：{'重复行': 529781, '域名归一': 70, 'scriptlet丢弃': 4205, '注释杂项': 4888, 'uBO过程丢弃': 1661, '超长丢弃': 40, 'scriptlet未映射': 2253, 'scriptlet转换': 2704, 'wildcard归一': 304415, 'hosts归一': 99035, 'uBO过程转换': 652}
+   域名规则 478810 / 路径规则 18474 / 例外 13953 / 元素隐藏 80303 / 原样保留 10903
+   载入阶段：{'重复行': 524373, '域名归一': 70, 'scriptlet丢弃': 4205, '注释杂项': 4888, 'uBO过程丢弃': 1661, '超长丢弃': 40, 'scriptlet未映射': 2253, 'scriptlet转换': 2704, 'wildcard归一': 297152, 'hosts归一': 99035, 'uBO过程转换': 652}
 
 == 优化
-   祖先覆盖   -63652
-   修饰符冗余  -10112
+   祖先覆盖   -63633
+   修饰符冗余  -10111
    例外覆盖   -48
    危险宽泛   -35
    微信保护   -8
-   合计删除 73855，保留网络规则 426741（85.2%，压缩前）
+   合计删除 73835，保留网络规则 423449（85.2%，压缩前）
 
 == 样例
    [修饰符冗余]
@@ -49,20 +49,20 @@
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
    actonservice.com                           2967 条
-   data.adobedc.net                           2640 条
-   pages.dev                                  2375 条
-   web.app                                    2205 条
-   cloudfront.net                             2024 条
-   firebaseapp.com                            1918 条
+   data.adobedc.net                           2638 条
+   pages.dev                                  2275 条
+   web.app                                    2206 条
+   cloudfront.net                             2023 条
+   firebaseapp.com                            1917 条
    112.2o7.net                                1671 条
    com.ssl.sc.omtrdc.net                      1567 条
    actonsoftware.com                          1457 条
    cdn.optimizely.com                         1066 条
-   weebly.com                                 1054 条
-   r2.dev                                     1043 条
-   vercel.app                                 1020 条
+   weebly.com                                 1048 条
+   vercel.app                                 1037 条
+   r2.dev                                     1037 条
    eu.cc                                      1009 条
    com.data.adobedc.net                       1005 条
 
 == 产物
-   实际有效条目 501390（压缩后，与 latest.json 一致）
+   实际有效条目 498103（压缩后，与 latest.json 一致）
