@@ -124,67 +124,80 @@ def _download(url: str, etag: str | None, last_modified: str | None,
         return e.code, dict(e.headers or {}), body
 
 
+def candidate_urls(src: Source) -> list[str]:
+    """直连优先；GitHub raw 失败时自动再走一次 v4 镜像兜底。"""
+    raw_url = src.expanded_url
+    forced = os.environ.get('GH_FALLBACK', '0') in ('1', 'true', 'yes')
+    if forced:
+        return [mirror(raw_url)]
+    urls = [raw_url]
+    if raw_url.startswith(RAW_PREFIX):
+        urls.append(GH_MIRROR + raw_url)
+    return urls
+
+
 def fetch_one(src: Source, lists: Path, cache: dict,
               timeout: int, retries: int) -> FetchResult:
-    url = mirror(src.expanded_url)
     dst = lists / src.file
     cached = cache.get(src.file) or {}
-    same_url = cached.get('url') == url
-    etag = cached.get('etag') if same_url else None
-    last_modified = cached.get('last_modified') if same_url else None
-
     last_detail = ''
-    for attempt in range(1, retries + 1):
-        try:
-            status, headers, data = _download(url, etag, last_modified, timeout)
-        except Exception as e:  # 网络错误 / 超时 / TLS
-            last_detail = '%s: %s' % (type(e).__name__, e)
-            time.sleep(min(3 * attempt, 10))
-            continue
 
-        if status == 304:
-            if dst.is_file():
-                local = dst.read_bytes()
-                ok, why = _validate(local, src)
-                if ok:
-                    entry = dict(cached)
-                    entry.update(url=url, size=len(local),
-                                 sha256=hashlib.sha256(local).hexdigest())
-                    cache[src.file] = entry
-                    return FetchResult(src.name, src.file, src.group, 'cached',
-                                       len(local), 304, '304 未变化')
-                last_detail = '304 但本地副本不合法：%s' % why
-                etag = last_modified = None   # 下一轮无条件重拉
+    for url in candidate_urls(src):
+        same_url = cached.get('url') == url
+        etag = cached.get('etag') if same_url else None
+        last_modified = cached.get('last_modified') if same_url else None
+
+        for attempt in range(1, retries + 1):
+            try:
+                status, headers, data = _download(url, etag, last_modified, timeout)
+            except Exception as e:  # 网络错误 / 超时 / TLS
+                last_detail = '%s: %s' % (type(e).__name__, e)
+                time.sleep(min(3 * attempt, 10))
                 continue
-            last_detail = '304 但本地没有副本'
-            etag = last_modified = None
-            continue
 
-        if status != 200:
-            last_detail = 'HTTP %s' % status
-            # 4xx 不重试，5xx / 429 重试
-            if status < 500 and status != 429:
-                break
-            time.sleep(min(3 * attempt, 10))
-            continue
+            if status == 304:
+                if dst.is_file():
+                    local = dst.read_bytes()
+                    ok, why = _validate(local, src)
+                    if ok:
+                        entry = dict(cached)
+                        entry.update(url=url, size=len(local),
+                                     sha256=hashlib.sha256(local).hexdigest())
+                        cache[src.file] = entry
+                        return FetchResult(src.name, src.file, src.group, 'cached',
+                                           len(local), 304, '304 未变化')
+                    last_detail = '304 但本地副本不合法：%s' % why
+                    etag = last_modified = None   # 下一轮无条件重拉
+                    continue
+                last_detail = '304 但本地没有副本'
+                etag = last_modified = None
+                continue
 
-        ok, why = _validate(data, src)
-        if not ok:
-            last_detail = why
-            # 内容不合法通常不是瞬时问题，但可能命中缓存错误页，重试一次
-            time.sleep(1)
-            continue
+            if status != 200:
+                last_detail = 'HTTP %s' % status
+                # 4xx 不重试，5xx / 429 重试
+                if status < 500 and status != 429:
+                    break
+                time.sleep(min(3 * attempt, 10))
+                continue
 
-        tmp = lists / ('.%s.part' % src.file)
-        with open(tmp, 'wb') as fh:
-            fh.write(data)
-        os.replace(tmp, dst)
-        cache[src.file] = {'url': url, 'etag': headers.get('ETag'),
-                           'last_modified': headers.get('Last-Modified'),
-                           'size': len(data),
-                           'sha256': hashlib.sha256(data).hexdigest()}
-        return FetchResult(src.name, src.file, src.group, 'ok', len(data), status,
-                           '%dB' % len(data))
+            ok, why = _validate(data, src)
+            if not ok:
+                last_detail = why
+                # 内容不合法通常不是瞬时问题，但可能命中缓存错误页，重试一次
+                time.sleep(1)
+                continue
+
+            tmp = lists / ('.%s.part' % src.file)
+            with open(tmp, 'wb') as fh:
+                fh.write(data)
+            os.replace(tmp, dst)
+            cache[src.file] = {'url': url, 'etag': headers.get('ETag'),
+                               'last_modified': headers.get('Last-Modified'),
+                               'size': len(data),
+                               'sha256': hashlib.sha256(data).hexdigest()}
+            return FetchResult(src.name, src.file, src.group, 'ok', len(data), status,
+                               '%dB' % len(data))
 
     return FetchResult(src.name, src.file, src.group, 'fail', 0, 0, last_detail or '未知错误')
 
