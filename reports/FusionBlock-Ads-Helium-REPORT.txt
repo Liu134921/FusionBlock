@@ -1,20 +1,20 @@
 == 输入
-   域名规则 124581 / 路径规则 0 / 例外 124 / 元素隐藏 0 / 原样保留 0
+   域名规则 124609 / 路径规则 0 / 例外 140 / 元素隐藏 0 / 原样保留 0
 
 == 优化
-   例外覆盖   -19
+   例外覆盖   -22
    修饰符冗余  -8
    微信保护   -5
-   合计删除 32，保留网络规则 124549（100.0%，压缩前）
+   合计删除 35，保留网络规则 124574（100.0%，压缩前）
 
 == 样例
    [例外覆盖]
       ||content.ingbank.pl^   <-被 @@||content.ingbank.pl^ 豁免
       ||omes-sec.heytapmobi.com^   <-被 @@||omes-sec.heytapmobi.com^ 豁免
       ||httpdns.bilivideo.com^   <-被 @@||httpdns.bilivideo.com^ 豁免
+      ||msite.baidu.com^   <-被 @@||msite.baidu.com^ 豁免
+      ||sfp.safe.baidu.com^   <-被 @@||sfp.safe.baidu.com^ 豁免
       ||apsrgeo.amap.com^   <-被 @@||apsrgeo.amap.com^ 豁免
-      ||a8cv.cpi.ad.jp^   <-被 @@||ad.jp^ 豁免
-      ||a8cv.secure.sakura.ad.jp^   <-被 @@||ad.jp^ 豁免
    [微信保护]
       ||badjs.weixinbridge.com^
       ||wxa.wxs.qq.com^
@@ -47,4 +47,4 @@
    b-cdn.net                                  28 条
 
 == 产物
-   实际有效条目 124673（压缩后，与 latest.json 一致）
+   实际有效条目 124714（压缩后，与 latest.json 一致）

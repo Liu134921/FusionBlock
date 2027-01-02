@@ -1,10 +1,10 @@
 == 输入
-   域名规则 147545 / 路径规则 0 / 例外 0 / 元素隐藏 0 / 原样保留 0
+   域名规则 147651 / 路径规则 0 / 例外 0 / 元素隐藏 0 / 原样保留 0
 
 == 优化
-   修饰符冗余  -10160
+   修饰符冗余  -10144
    危险宽泛   -1
-   合计删除 10161，保留网络规则 137384（93.1%，压缩前）
+   合计删除 10145，保留网络规则 137506（93.1%，压缩前）
 
 == 样例
    [修饰符冗余]
@@ -18,21 +18,21 @@
       ||[::ffff:b2a2:ecde]^$all
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
-   pages.dev                                  1877 条
-   wixstudio.com                              1875 条
-   web.app                                    1846 条
+   wixstudio.com                              1874 条
+   web.app                                    1845 条
    firebaseapp.com                            1813 条
+   pages.dev                                  1710 条
    eu.cc                                      1267 条
-   r2.dev                                     846 条
+   r2.dev                                     844 条
    lovable.app                                734 条
-   weebly.com                                 725 条
-   vercel.app                                 563 条
+   weebly.com                                 722 条
+   vercel.app                                 560 条
+   edgeone.dev                                488 条
    storage.googleapis.com                     448 条
-   edgeone.dev                                406 条
    blogspot.com                               349 条
    co.com                                     228 条
    gr.com                                     220 条
-   netlify.app                                216 条
+   netlify.app                                214 条
 
 == 产物
-   实际有效条目 137384（压缩后，与 latest.json 一致）
+   实际有效条目 137506（压缩后，与 latest.json 一致）
