@@ -85,7 +85,7 @@ function urlParts(url) {
 
       <article class="il-item il-script">
         <header class="il-head">
-          <span class="il-name">代理地址</span>
+          <span class="il-name">Adguard扩展/脚本</span>
           <span class="il-side">
             <button
               type="button"
