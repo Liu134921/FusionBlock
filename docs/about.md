@@ -1,6 +1,6 @@
 # 关于项目
 
-FusionBlock 把 31 份公开上游合并成 5 份 AdGuard / Adblock 列表。
+FusionBlock 把 35 份公开上游合并成 5 份 AdGuard / Adblock 列表。
 
 - [安装](/install)
 - [GitHub 仓库](https://github.com/Liu134921/FusionBlock)

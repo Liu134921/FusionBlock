@@ -1,6 +1,6 @@
 # FusionBlock
 
-> AdGuard 广告拦截规则，31 份上游并成 5 份，每 8 小时重建。
+> AdGuard 广告拦截规则，35 份上游并成 5 份，每 8 小时重建。
 
 [![Build FusionBlock](https://github.com/Liu134921/FusionBlock/actions/workflows/build.yml/badge.svg)](https://github.com/Liu134921/FusionBlock/actions/workflows/build.yml)
 [![最新构建](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLiu134921%2FFusionBlock%2Fmain%2Flatest.json&label=%E6%9C%80%E6%96%B0%E6%9E%84%E5%BB%BA&query=%24.version)](https://github.com/Liu134921/FusionBlock/blob/main/latest.json)
@@ -87,7 +87,7 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 
 ## 上游源
 
-31 份上游：
+35 份上游：
 
 * [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) — Base / Mobile / Chinese / Social Media / Cookie / Popups / Mobile App Banners / Other Annoyances / Widgets
 * [EasyList](https://easylist.to/) — 国际主规则
@@ -107,6 +107,10 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 * [malware-filter](https://gitlab.com/malware-filter/phishing-filter) — phishing
 * [URLhaus](https://urlhaus.abuse.ch/) — 恶意软件分发主机（malware-filter hosts 导出）
 * [Phishing Army](https://phishing.army/) — 钓鱼域名（AdGuard HostlistsRegistry 收录）
+* [MetaMask ETH Phishing Detect](https://github.com/MetaMask/eth-phishing-detect) — 加密钱包钓鱼站点
+* [Spam404](https://github.com/Spam404/lists) — 垃圾推广、欺诈与恶意下载站
+* [Geoffrey Frogeye First-party Trackers](https://hostfiles.frogeye.fr/) — 第一方追踪与统计端点
+* [Matomo Referrer Spam List](https://github.com/matomo-org/referrer-spam-list) — 垃圾引荐来源
 * [DurableNapkin Scam Blocklist](https://github.com/durablenapkin/scamblocklist) — 诈骗站点（AdGuard filter 256）
 * [StevenBlack hosts](https://github.com/StevenBlack/hosts) — 通用 hosts 汇总
 * [Dan Pollock's List](https://someonewhocares.org/hosts/zero/hosts) — 经典 hosts 广告与追踪域名（AdGuard HostlistsRegistry 收录）

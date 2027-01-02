@@ -157,6 +157,30 @@
       "group": "恶意软件",
       "note": "URLhaus 恶意主机 hosts（malware-filter 导出），每 12 小时更新"
     },
+    "eth_phishing_detect": {
+      "url": "raw://MetaMask/eth-phishing-detect/master/src/hosts.txt",
+      "file": "eth_phishing_detect.txt",
+      "group": "安全补充",
+      "note": "MetaMask ETH Phishing Detect：针对加密钱包钓鱼站点的 hosts 列表"
+    },
+    "spam404": {
+      "url": "raw://Spam404/lists/master/main-blacklist.txt",
+      "file": "spam404.txt",
+      "group": "安全补充",
+      "note": "Spam404 主黑名单：垃圾推广、欺诈与恶意下载站"
+    },
+    "gfrogeye_trackers": {
+      "url": "https://hostfiles.frogeye.fr/firstparty-trackers.txt",
+      "file": "gfrogeye_trackers.txt",
+      "group": "隐私追踪",
+      "note": "Geoffrey Frogeye First-party Trackers：第一方追踪与统计端点域名"
+    },
+    "matomo_spammers": {
+      "url": "raw://matomo-org/referrer-spam-list/master/spammers.txt",
+      "file": "matomo_spammers.txt",
+      "group": "隐私追踪",
+      "note": "Matomo Referrer Spam List：统计与日志里的垃圾引荐来源"
+    },
     "adguard_cookie": {
       "url": "https://filters.adtidy.org/android/filters/18_optimized.txt",
       "file": "adguard_cookie.txt",
@@ -231,6 +255,8 @@
         "EasyPrivacy",
         "ublock_privacy",
         "shadowwhisperer_tracking",
+        "gfrogeye_trackers",
+        "matomo_spammers",
         "privacy_protect"
       ],
       "check": true
@@ -242,7 +268,9 @@
       "sources": [
         "Phishing",
         "phishing_army",
-        "adguard_scam"
+        "adguard_scam",
+        "eth_phishing_detect",
+        "spam404"
       ],
       "check": true
     },
@@ -308,6 +336,8 @@
         "EasyPrivacy",
         "ublock_privacy",
         "shadowwhisperer_tracking",
+        "gfrogeye_trackers",
+        "matomo_spammers",
         "privacy_protect"
       ],
       "check": true
@@ -319,7 +349,9 @@
       "sources": [
         "Phishing",
         "phishing_army",
-        "adguard_scam"
+        "adguard_scam",
+        "eth_phishing_detect",
+        "spam404"
       ],
       "check": true
     },
