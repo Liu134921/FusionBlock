@@ -13,11 +13,7 @@ function urlParts(url) {
 <template>
   <div class="il-wrap">
     <section class="il" aria-label="Neon 五份">
-      <header class="il-group">
-        <span class="il-group-name il-group-neon">
-          Neon
-        </span><span class="il-group-sub">完整版</span>
-      </header>
+      <h2>Neon 完整版</h2>
 
       <article
         v-for="id in ADBLOCK"
@@ -28,18 +24,20 @@ function urlParts(url) {
         <header class="il-head">
           <span class="il-dot" aria-hidden="true"></span>
           <span class="il-name">{{ NEON[id].name }}</span>
-          <span v-if="meta(NEON[id])" class="il-meta">{{ meta(NEON[id]) }}</span>
+          <span class="il-side">
+            <span v-if="meta(NEON[id])" class="il-meta">{{ meta(NEON[id]) }}</span>
+            <button
+              type="button"
+              class="il-copy"
+              :class="{ done: copied === NEON[id].url }"
+              :aria-label="'复制 ' + NEON[id].name + ' 地址'"
+              @click="copy(NEON[id].url)"
+            >{{ copied === NEON[id].url ? '已复制' : '复制' }}</button>
+          </span>
         </header>
 
         <div class="il-url">
           <code class="il-url-text"><template v-for="(part, i) in urlParts(NEON[id].url)" :key="i">{{ part }}<wbr></template></code>
-          <button
-            type="button"
-            class="il-copy"
-            :class="{ done: copied === NEON[id].url }"
-            :aria-label="'复制 ' + NEON[id].name + ' 地址'"
-            @click="copy(NEON[id].url)"
-          >{{ copied === NEON[id].url ? '已复制' : '复制' }}</button>
         </div>
 
         <a class="il-add" :href="subscribeUrl(NEON[id])">
@@ -49,11 +47,7 @@ function urlParts(url) {
     </section>
 
     <section class="il il-helium-group" aria-label="Helium 五份">
-      <header class="il-group">
-        <span class="il-group-name il-group-helium">
-          Helium
-        </span><span class="il-group-sub">轻量稳定</span>
-      </header>
+      <h2>Helium 轻量稳定</h2>
 
       <article
         v-for="id in ADBLOCK"
@@ -64,18 +58,20 @@ function urlParts(url) {
         <header class="il-head">
           <span class="il-dot" aria-hidden="true"></span>
           <span class="il-name">{{ HELIUM[id].name }}</span>
-          <span v-if="meta(HELIUM[id])" class="il-meta">{{ meta(HELIUM[id]) }}</span>
+          <span class="il-side">
+            <span v-if="meta(HELIUM[id])" class="il-meta">{{ meta(HELIUM[id]) }}</span>
+            <button
+              type="button"
+              class="il-copy"
+              :class="{ done: copied === HELIUM[id].url }"
+              :aria-label="'复制 ' + HELIUM[id].label + ' 地址'"
+              @click="copy(HELIUM[id].url)"
+            >{{ copied === HELIUM[id].url ? '已复制' : '复制' }}</button>
+          </span>
         </header>
 
         <div class="il-url">
           <code class="il-url-text"><template v-for="(part, i) in urlParts(HELIUM[id].url)" :key="i">{{ part }}<wbr></template></code>
-          <button
-            type="button"
-            class="il-copy"
-            :class="{ done: copied === HELIUM[id].url }"
-            :aria-label="'复制 ' + HELIUM[id].label + ' 地址'"
-            @click="copy(HELIUM[id].url)"
-          >{{ copied === HELIUM[id].url ? '已复制' : '复制' }}</button>
         </div>
 
         <a class="il-add" :href="subscribeUrl(HELIUM[id])">
@@ -85,22 +81,25 @@ function urlParts(url) {
     </section>
 
     <section class="il" aria-label="脚本">
+      <h2>{{ SCRIPT.name }}</h2>
+
       <article class="il-item il-script">
         <header class="il-head">
-          <span class="il-name">{{ SCRIPT.name }}</span>
+          <span class="il-name">代理地址</span>
+          <span class="il-side">
+            <button
+              type="button"
+              class="il-copy"
+              :class="{ done: copied === SCRIPT.proxy }"
+              :aria-label="'复制脚本代理地址'"
+              @click="copy(SCRIPT.proxy)"
+            >{{ copied === SCRIPT.proxy ? '已复制' : '复制' }}</button>
+          </span>
         </header>
 
         <div class="il-url">
           <code class="il-url-text"><template v-for="(part, i) in urlParts(SCRIPT.proxy)" :key="i">{{ part }}<wbr></template></code>
-          <button
-            type="button"
-            class="il-copy"
-            :class="{ done: copied === SCRIPT.proxy }"
-            :aria-label="'复制脚本代理地址'"
-            @click="copy(SCRIPT.proxy)"
-          >{{ copied === SCRIPT.proxy ? '已复制' : '复制' }}</button>
         </div>
-
       </article>
     </section>
   </div>
@@ -108,40 +107,13 @@ function urlParts(url) {
 
 <style scoped>
 .il-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  margin: 20px 0 8px;
+  margin: 0 0 8px;
 }
 
 .il {
   --il-code-bg: var(--vp-c-bg);
   --il-code-border: var(--vp-c-divider);
   margin: 0;
-}
-
-.il-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px;
-  padding: 0 2px 10px;
-}
-
-.il-group-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--vp-font-family-mono);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--vp-c-text-1);
-}
-
-.il-group-sub {
-  font-size: 12px;
-  color: var(--vp-c-text-3);
 }
 
 .il-item {
@@ -212,8 +184,14 @@ function urlParts(url) {
   color: var(--vp-c-text-1);
 }
 
-.il-meta {
+.il-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-left: auto;
+}
+
+.il-meta {
   font-family: var(--vp-font-family-mono);
   font-size: 10.5px;
   color: var(--vp-c-text-3);
@@ -223,9 +201,8 @@ function urlParts(url) {
 .il-url {
   display: flex;
   align-items: center;
-  gap: 8px;
   margin-top: 9px;
-  padding: 5px 5px 5px 12px;
+  padding: 9px 12px;
   border: 1px solid var(--il-code-border);
   border-radius: 10px;
   background: var(--il-code-bg);
@@ -246,15 +223,19 @@ function urlParts(url) {
 
 .il-copy {
   flex: none;
-  min-width: 54px;
-  height: 28px;
-  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--vp-c-bg);
   color: var(--vp-c-text-2);
   font-size: 11px;
   font-weight: 650;
+  line-height: 1;
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
@@ -321,10 +302,6 @@ function urlParts(url) {
     border-radius: 12px;
   }
 
-  .il-wrap {
-    gap: 20px;
-  }
-
   .il-item + .il-item {
     margin-top: 9px;
   }
@@ -339,9 +316,9 @@ function urlParts(url) {
     line-height: 1.45;
   }
   .il-copy {
-    min-width: 48px;
+    min-width: 30px;
     height: 30px;
-    padding: 0 9px;
+    padding: 0 6px;
   }
   .il-add {
     min-height: 30px;
