@@ -399,7 +399,7 @@ function urlParts(url) {
     <Transition name="il-panel" mode="out-in">
       <section v-if="mode === 'neon'" key="neon" class="il-panel" aria-label="Neon 列表">
         <ul class="il-list">
-          <li v-for="(id, idx) in ADBLOCK" :key="'neon-' + id" class="il-row" :style="{ '--i': idx }">
+          <li v-for="(id, idx) in ADBLOCK" :key="'neon-' + id" class="il-row" :class="'il-' + id.toLowerCase()" :style="{ '--i': idx }">
             <div class="il-row-head">
               <h3 class="il-name">{{ NEON[id].name }}</h3>
               <span v-if="meta(NEON[id])" class="il-meta">{{ meta(NEON[id]) }}</span>
@@ -423,7 +423,7 @@ function urlParts(url) {
 
       <section v-else key="helium" class="il-panel" aria-label="Helium 列表">
         <ul class="il-list">
-          <li v-for="(id, idx) in ADBLOCK" :key="'helium-' + id" class="il-row" :style="{ '--i': idx }">
+          <li v-for="(id, idx) in ADBLOCK" :key="'helium-' + id" class="il-row" :class="'il-' + id.toLowerCase()" :style="{ '--i': idx }">
             <div class="il-row-head">
               <h3 class="il-name">{{ HELIUM[id].name }}</h3>
               <span v-if="meta(HELIUM[id])" class="il-meta">{{ meta(HELIUM[id]) }}</span>
@@ -707,6 +707,10 @@ function urlParts(url) {
 /* 列表 */
 .il-panel {
   margin-top: 14px;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+  background: var(--vp-c-bg-soft);
   transform-origin: 50% 0;
 }
 
@@ -732,34 +736,98 @@ function urlParts(url) {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--vp-c-divider);
 }
 
 .il-row {
+  --il-accent: var(--vp-c-brand-1);
+  --il-soft: var(--vp-c-brand-soft);
   margin: 0;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
+  padding: 15px 18px 15px 17px;
+  border-left: 3px solid var(--il-accent);
+  background: linear-gradient(90deg, var(--il-soft), transparent 30%);
   animation: il-row-in 380ms var(--ease-open) both;
   animation-delay: calc(var(--i, 0) * 32ms);
 }
 
+.il-row + .il-row {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.il-row.il-ads {
+  --il-accent: var(--vp-c-brand-1);
+  --il-soft: var(--vp-c-brand-soft);
+}
+
+.il-row.il-privacy {
+  --il-accent: #179299;
+  --il-soft: rgba(23, 146, 153, 0.1);
+}
+
+.il-row.il-phishing {
+  --il-accent: #df8e1d;
+  --il-soft: rgba(223, 142, 29, 0.1);
+}
+
+.il-row.il-malware {
+  --il-accent: #e64553;
+  --il-soft: rgba(230, 69, 83, 0.1);
+}
+
+.il-row.il-annoyance {
+  --il-accent: #8839ef;
+  --il-soft: rgba(136, 57, 239, 0.09);
+}
+
+.dark .il-row.il-privacy {
+  --il-accent: var(--ctp-mocha-teal);
+  --il-soft: hsla(189, 71%, 73%, 0.12);
+}
+
+.dark .il-row.il-phishing {
+  --il-accent: var(--ctp-mocha-yellow);
+  --il-soft: hsla(41, 86%, 83%, 0.12);
+}
+
+.dark .il-row.il-malware {
+  --il-accent: var(--ctp-mocha-red);
+  --il-soft: hsla(343, 81%, 75%, 0.12);
+}
+
+.dark .il-row.il-annoyance {
+  --il-accent: var(--ctp-mocha-mauve);
+  --il-soft: hsla(267, 84%, 81%, 0.12);
+}
+
 .il-row-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 7px;
+  margin-bottom: 9px;
 }
 
 .il-row-head .il-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
   padding: 0;
   border: 0;
   font-family: var(--vp-font-family-base);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
   color: var(--vp-c-text-1);
+}
+
+.il-row-head .il-name::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--il-accent);
+  box-shadow: 0 0 0 3px var(--il-soft);
 }
 
 .il-meta {
@@ -783,14 +851,14 @@ function urlParts(url) {
   display: block;
   min-width: 0;
   margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  padding: 8px 11px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 9px;
+  background: var(--vp-c-bg);
   color: var(--vp-c-text-2);
   font-family: var(--vp-font-family-mono);
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.55;
   white-space: normal;
   overflow-wrap: anywhere;
   word-break: normal;
@@ -872,9 +940,19 @@ function urlParts(url) {
 
 /* 脚本 */
 .il-script {
-  margin-top: 30px;
-  padding-top: 24px;
-  border-top: 1px solid var(--vp-c-divider);
+  --il-accent: #1e66f5;
+  --il-soft: rgba(30, 102, 245, 0.08);
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-left: 3px solid var(--il-accent);
+  border-radius: 14px;
+  background: linear-gradient(90deg, var(--il-soft), transparent 30%), var(--vp-c-bg-soft);
+}
+
+.dark .il-script {
+  --il-accent: var(--ctp-mocha-blue);
+  --il-soft: hsla(217, 92%, 76%, 0.12);
 }
 
 .il-script-head {
@@ -931,6 +1009,14 @@ function urlParts(url) {
     min-height: 56px;
     padding: 9px 11px;
     gap: 8px;
+  }
+
+  .il-row {
+    padding: 13px 13px 13px 12px;
+  }
+
+  .il-script {
+    padding: 14px;
   }
 
   .il-row-body {
