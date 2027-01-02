@@ -31,22 +31,6 @@ export default defineConfig({
       { text: '打赏', link: '/support' },
       { text: '许可', link: '/license' }
     ],
-    sidebar: [
-      {
-        text: '文档',
-        items: [
-          { text: '安装', link: '/install' },
-          { text: '关于项目', link: '/about' }
-        ]
-      },
-      {
-        text: '项目',
-        items: [
-          { text: '打赏', link: '/support' },
-          { text: '许可与致谢', link: '/license' }
-        ]
-      }
-    ],
     socialLinks: [
       { icon: 'github', link: 'https://github.com/Liu134921/FusionBlock' }
     ],
@@ -80,7 +64,7 @@ export default defineConfig({
       }
     },
     footer: {
-      message: '五份 AdGuard 列表 · 每 8 小时由 CI 重建 · 主题 Catppuccin',
+      message: '五类 AdGuard 列表 · 每 8 小时重建',
       copyright: '脚本部分 MIT · 规则版权归各上游作者'
     }
   }

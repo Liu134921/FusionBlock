@@ -1,7 +1,7 @@
 import { ref } from 'vue'
 import { latestSnapshot } from './useLatest'
 
-/* 地址与列表元数据只在这里写一遍，安装页、列表页、首页都从这里取。
+/* 地址与列表元数据只在这里写一遍，安装页、首页构建状态都从这里取。
    规模在构建时从 latest.json 内联，静态值只做兜底。 */
 const RAW = 'https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/'
 
@@ -11,46 +11,34 @@ export const NEON = {
     label: 'FusionBlock Ads Neon',
     url: RAW + 'FusionBlock-Ads-Neon.txt',
     key: 'Ads-Neon',
-    role: '广告拦截主列表',
-    best: '全平台',
   },
   Privacy: {
     name: '隐私',
     label: 'FusionBlock Privacy Neon',
     url: RAW + 'FusionBlock-Privacy-Neon.txt',
     key: 'Privacy-Neon',
-    role: '隐私与追踪',
-    best: '跨站追踪明显',
   },
   Phishing: {
     name: '钓鱼',
     label: 'FusionBlock Phishing Neon',
     url: RAW + 'FusionBlock-Phishing-Neon.txt',
     key: 'Phishing-Neon',
-    role: '钓鱼与仿冒',
-    best: '有仿冒风险',
   },
   Malware: {
     name: '恶意软件',
     label: 'FusionBlock Malware Neon',
     url: RAW + 'FusionBlock-Malware-Neon.txt',
     key: 'Malware-Neon',
-    role: '恶意软件与风险下载',
-    best: '下载站与破解站',
   },
   Annoyance: {
     name: '骚扰',
     label: 'FusionBlock Annoyance Neon',
     url: RAW + 'FusionBlock-Annoyance-Neon.txt',
     key: 'Annoyance-Neon',
-    role: '页面骚扰元素',
-    best: '桌面端为主',
   }
 }
 
-/* Helium：每份 Neon 列表各配一份对应的轻量版。同一份的 Neon 与 Helium 二选一、
-   不叠加——Neon 已经包含它的 Helium 的全部内容，混装只是同一个域拦两遍。
-   安装页上 Neon 五张卡和 Helium 五张卡中间隔开一段空白。 */
+/* Helium：每份 Neon 各配一份轻量版，同名二选一，不叠加。 */
 export const HELIUM = {
   Ads: {
     name: '广告 Helium',
@@ -90,6 +78,7 @@ export const ADBLOCK = ['Ads', 'Privacy', 'Phishing', 'Malware', 'Annoyance']
 export const SCRIPT = {
   name: '脚本 Lithium',
   meta: '用户脚本',
+  desc: '拆反拦截遮罩，拦无手势弹窗和跨域跳转，清 Cookie 横幅，补清残留广告位和信息流广告卡片，删掉知乎、CSDN 这类文章页的侧栏和推荐，顺手抹掉 utm_* 跟踪参数。原站配色不动，实际效果因站点而异。',
   url: 'https://fusionblock.gravlens.zh.kg/enhance.user.js',
   /* 站点在有些网络下打不开，这份走订阅同一条代理 */
   proxy: 'https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/docs/public/enhance.user.js'

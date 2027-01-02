@@ -4,6 +4,8 @@ import { ADBLOCK, NEON, HELIUM, SCRIPT, subscribeUrl, useCopy, useLive } from '.
 
 const { meta } = useLive()
 const { copied, copy } = useCopy()
+const mode = ref('neon')
+
 const neonCloud = ref(null)
 const heliumCloud = ref(null)
 const scriptCloud = ref(null)
@@ -307,309 +309,286 @@ function urlParts(url) {
 </script>
 
 <template>
-  <div class="il-wrap">
-    <section class="il" aria-label="Neon 五份">
-      <header class="il-group">
-        <span class="il-group-name il-group-neon">
-          <span class="il-atom il-atom-neon" aria-hidden="true">
-            <canvas ref="neonCloud" class="atom-cloud" width="72" height="72"></canvas>
-            <svg class="atom-nucleus nucleus-neon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <defs>
-                <radialGradient id="fb-ne-a" cx="34%" cy="28%" r="72%">
-                  <stop offset="0" stop-color="var(--nuc-a-hi)"/>
-                  <stop offset=".48" stop-color="var(--nuc-a)"/>
-                  <stop offset="1" stop-color="var(--nuc-a-lo)"/>
-                </radialGradient>
-                <radialGradient id="fb-ne-b" cx="34%" cy="28%" r="72%">
-                  <stop offset="0" stop-color="var(--nuc-b-hi)"/>
-                  <stop offset=".48" stop-color="var(--nuc-b)"/>
-                  <stop offset="1" stop-color="var(--nuc-b-lo)"/>
-                </radialGradient>
-                <clipPath id="fb-ne-clip">
-                  <circle cx="5.2" cy="6.1" r="4.5"/>
-                  <circle cx="10.6" cy="6.0" r="4.4"/>
-                  <circle cx="7.8" cy="10.4" r="4.6"/>
-                </clipPath>
-              </defs>
-              <g clip-path="url(#fb-ne-clip)">
-                <circle cx="5.2" cy="6.1" r="4.5" fill="url(#fb-ne-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
-                <circle cx="10.6" cy="6.0" r="4.4" fill="url(#fb-ne-b)" stroke="var(--nuc-b-lo)" stroke-opacity=".22" stroke-width=".28"/>
-                <circle cx="7.8" cy="10.4" r="4.6" fill="url(#fb-ne-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
-                <g class="nucleus-mark" style="font-size: 6.6px">
-                  <text x="8.22" y="10.55" text-anchor="middle" class="mark-lip">Ne</text>
-                  <text x="8" y="10.25" text-anchor="middle" class="mark-ink">Ne</text>
-                </g>
-              </g>
-            </svg>
-          </span>
-          Neon
-        </span><span class="il-group-sub">完整版</span>
-      </header>
-
-      <article
-        v-for="id in ADBLOCK"
-        :key="'n-' + id"
-        class="il-item"
-        :class="'il-' + id.toLowerCase()"
+  <div class="fb-install">
+    <div class="il-tabs" role="group" aria-label="选择列表版本">
+      <button
+        type="button"
+        class="il-tab"
+        :aria-pressed="mode === 'neon'"
+        @click="mode = 'neon'"
       >
-        <header class="il-head">
-          <span class="il-dot" aria-hidden="true"></span>
-          <span class="il-name">{{ NEON[id].name }}</span>
-          <span v-if="meta(NEON[id])" class="il-meta">{{ meta(NEON[id]) }}</span>
-        </header>
+        <span class="il-atom il-atom-neon" aria-hidden="true">
+          <canvas ref="neonCloud" class="atom-cloud"></canvas>
+          <svg class="atom-nucleus nucleus-neon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="fb-ne-a" cx="34%" cy="28%" r="72%">
+                <stop offset="0" stop-color="var(--nuc-a-hi)"/>
+                <stop offset=".48" stop-color="var(--nuc-a)"/>
+                <stop offset="1" stop-color="var(--nuc-a-lo)"/>
+              </radialGradient>
+              <radialGradient id="fb-ne-b" cx="34%" cy="28%" r="72%">
+                <stop offset="0" stop-color="var(--nuc-b-hi)"/>
+                <stop offset=".48" stop-color="var(--nuc-b)"/>
+                <stop offset="1" stop-color="var(--nuc-b-lo)"/>
+              </radialGradient>
+              <clipPath id="fb-ne-clip">
+                <circle cx="5.2" cy="6.1" r="4.5"/>
+                <circle cx="10.6" cy="6.0" r="4.4"/>
+                <circle cx="7.8" cy="10.4" r="4.6"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#fb-ne-clip)">
+              <circle cx="5.2" cy="6.1" r="4.5" fill="url(#fb-ne-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
+              <circle cx="10.6" cy="6.0" r="4.4" fill="url(#fb-ne-b)" stroke="var(--nuc-b-lo)" stroke-opacity=".22" stroke-width=".28"/>
+              <circle cx="7.8" cy="10.4" r="4.6" fill="url(#fb-ne-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
+              <g class="nucleus-mark" style="font-size: 6.6px">
+                <text x="8.22" y="10.55" text-anchor="middle" class="mark-lip">Ne</text>
+                <text x="8" y="10.25" text-anchor="middle" class="mark-ink">Ne</text>
+              </g>
+            </g>
+          </svg>
+        </span>
+        <span class="il-tab-text">
+          <span class="il-tab-name">Neon</span>
+          <span class="il-tab-sub">完整版</span>
+        </span>
+      </button>
 
-        <div class="il-url">
-          <code class="il-url-text"><template v-for="(part, i) in urlParts(NEON[id].url)" :key="i">{{ part }}<wbr></template></code>
-          <button
-            type="button"
-            class="il-copy"
-            :class="{ done: copied === NEON[id].url }"
-            :aria-label="'复制 ' + NEON[id].name + ' 地址'"
-            @click="copy(NEON[id].url)"
-          >{{ copied === NEON[id].url ? '已复制' : '复制' }}</button>
-        </div>
+      <button
+        type="button"
+        class="il-tab"
+        :aria-pressed="mode === 'helium'"
+        @click="mode = 'helium'"
+      >
+        <span class="il-atom il-atom-helium" aria-hidden="true">
+          <canvas ref="heliumCloud" class="atom-cloud"></canvas>
+          <svg class="atom-nucleus nucleus-helium" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="fb-he-a" cx="34%" cy="28%" r="72%">
+                <stop offset="0" stop-color="var(--nuc-a-hi)"/>
+                <stop offset=".48" stop-color="var(--nuc-a)"/>
+                <stop offset="1" stop-color="var(--nuc-a-lo)"/>
+              </radialGradient>
+              <radialGradient id="fb-he-b" cx="34%" cy="28%" r="72%">
+                <stop offset="0" stop-color="var(--nuc-b-hi)"/>
+                <stop offset=".48" stop-color="var(--nuc-b)"/>
+                <stop offset="1" stop-color="var(--nuc-b-lo)"/>
+              </radialGradient>
+              <clipPath id="fb-he-clip">
+                <circle cx="5.2" cy="6.1" r="4.5"/>
+                <circle cx="10.6" cy="6.0" r="4.4"/>
+                <circle cx="7.8" cy="10.4" r="4.6"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#fb-he-clip)">
+              <circle cx="5.2" cy="6.1" r="4.5" fill="url(#fb-he-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
+              <circle cx="10.6" cy="6.0" r="4.4" fill="url(#fb-he-b)" stroke="var(--nuc-b-lo)" stroke-opacity=".22" stroke-width=".28"/>
+              <circle cx="7.8" cy="10.4" r="4.6" fill="url(#fb-he-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
+              <g class="nucleus-mark" style="font-size: 6.1px">
+                <text x="8.22" y="10.42" text-anchor="middle" class="mark-lip">He</text>
+                <text x="8" y="10.1" text-anchor="middle" class="mark-ink">He</text>
+              </g>
+            </g>
+          </svg>
+        </span>
+        <span class="il-tab-text">
+          <span class="il-tab-name">Helium</span>
+          <span class="il-tab-sub">轻量稳定</span>
+        </span>
+      </button>
+    </div>
 
-        <a class="il-add" :href="subscribeUrl(NEON[id])">
-          一键添加至 AdGuard <span aria-hidden="true">↗</span>
-        </a>
-      </article>
+    <p class="il-note">同一类列表的 Neon 和 Helium 二选一，别叠加。</p>
+
+    <section v-show="mode === 'neon'" class="il-panel" aria-label="Neon 列表">
+      <p class="il-lead">完整版：域名、路径、元素隐藏和例外规则都保留。</p>
+      <ul class="il-list">
+        <li v-for="id in ADBLOCK" :key="'neon-' + id" class="il-row">
+          <div class="il-row-head">
+            <h3 class="il-name">{{ NEON[id].name }}</h3>
+            <span v-if="meta(NEON[id])" class="il-meta">{{ meta(NEON[id]) }}</span>
+          </div>
+          <div class="il-row-body">
+            <code class="il-url"><template v-for="(part, i) in urlParts(NEON[id].url)" :key="i">{{ part }}<wbr></template></code>
+            <div class="il-actions">
+              <button
+                type="button"
+                class="il-copy"
+                :class="{ done: copied === NEON[id].url }"
+                :aria-label="'复制 ' + NEON[id].name + ' 地址'"
+                @click="copy(NEON[id].url)"
+              >{{ copied === NEON[id].url ? '已复制' : '复制' }}</button>
+              <a class="il-add" :href="subscribeUrl(NEON[id])">添加到 AdGuard <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </li>
+      </ul>
     </section>
 
-    <section class="il il-helium-group" aria-label="Helium 五份">
-      <header class="il-group">
-        <span class="il-group-name il-group-helium">
-          <span class="il-atom il-atom-helium" aria-hidden="true">
-            <canvas ref="heliumCloud" class="atom-cloud" width="72" height="72"></canvas>
-            <svg class="atom-nucleus nucleus-helium" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <defs>
-                <radialGradient id="fb-he-a" cx="34%" cy="28%" r="72%">
-                  <stop offset="0" stop-color="var(--nuc-a-hi)"/>
-                  <stop offset=".48" stop-color="var(--nuc-a)"/>
-                  <stop offset="1" stop-color="var(--nuc-a-lo)"/>
-                </radialGradient>
-                <radialGradient id="fb-he-b" cx="34%" cy="28%" r="72%">
-                  <stop offset="0" stop-color="var(--nuc-b-hi)"/>
-                  <stop offset=".48" stop-color="var(--nuc-b)"/>
-                  <stop offset="1" stop-color="var(--nuc-b-lo)"/>
-                </radialGradient>
-                <clipPath id="fb-he-clip">
-                  <circle cx="5.2" cy="6.1" r="4.5"/>
-                  <circle cx="10.6" cy="6.0" r="4.4"/>
-                  <circle cx="7.8" cy="10.4" r="4.6"/>
-                </clipPath>
-              </defs>
-              <g clip-path="url(#fb-he-clip)">
-                <circle cx="5.2" cy="6.1" r="4.5" fill="url(#fb-he-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
-                <circle cx="10.6" cy="6.0" r="4.4" fill="url(#fb-he-b)" stroke="var(--nuc-b-lo)" stroke-opacity=".22" stroke-width=".28"/>
-                <circle cx="7.8" cy="10.4" r="4.6" fill="url(#fb-he-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
-                <g class="nucleus-mark" style="font-size: 6.1px">
-                  <text x="8.22" y="10.42" text-anchor="middle" class="mark-lip">He</text>
-                  <text x="8" y="10.1" text-anchor="middle" class="mark-ink">He</text>
-                </g>
-              </g>
-            </svg>
-          </span>
-          Helium
-        </span><span class="il-group-sub">轻量稳定</span>
-      </header>
-
-      <article
-        v-for="id in ADBLOCK"
-        :key="'l-' + id"
-        class="il-item il-helium"
-        :class="'il-' + id.toLowerCase()"
-      >
-        <header class="il-head">
-          <span class="il-dot" aria-hidden="true"></span>
-          <span class="il-name">{{ HELIUM[id].name }}</span>
-          <span v-if="meta(HELIUM[id])" class="il-meta">{{ meta(HELIUM[id]) }}</span>
-        </header>
-
-        <div class="il-url">
-          <code class="il-url-text"><template v-for="(part, i) in urlParts(HELIUM[id].url)" :key="i">{{ part }}<wbr></template></code>
-          <button
-            type="button"
-            class="il-copy"
-            :class="{ done: copied === HELIUM[id].url }"
-            :aria-label="'复制 ' + HELIUM[id].label + ' 地址'"
-            @click="copy(HELIUM[id].url)"
-          >{{ copied === HELIUM[id].url ? '已复制' : '复制' }}</button>
-        </div>
-
-        <a class="il-add" :href="subscribeUrl(HELIUM[id])">
-          一键添加至 AdGuard <span aria-hidden="true">↗</span>
-        </a>
-      </article>
+    <section v-show="mode === 'helium'" class="il-panel" aria-label="Helium 列表">
+      <p class="il-lead">轻量版：只留域名层，骚扰列表保留通用元素隐藏。</p>
+      <ul class="il-list">
+        <li v-for="id in ADBLOCK" :key="'helium-' + id" class="il-row">
+          <div class="il-row-head">
+            <h3 class="il-name">{{ HELIUM[id].name }}</h3>
+            <span v-if="meta(HELIUM[id])" class="il-meta">{{ meta(HELIUM[id]) }}</span>
+          </div>
+          <div class="il-row-body">
+            <code class="il-url"><template v-for="(part, i) in urlParts(HELIUM[id].url)" :key="i">{{ part }}<wbr></template></code>
+            <div class="il-actions">
+              <button
+                type="button"
+                class="il-copy"
+                :class="{ done: copied === HELIUM[id].url }"
+                :aria-label="'复制 ' + HELIUM[id].name + ' 地址'"
+                @click="copy(HELIUM[id].url)"
+              >{{ copied === HELIUM[id].url ? '已复制' : '复制' }}</button>
+              <a class="il-add" :href="subscribeUrl(HELIUM[id])">添加到 AdGuard <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </li>
+      </ul>
     </section>
 
-    <section class="il" aria-label="脚本">
-      <article class="il-item il-script">
-        <header class="il-head">
-          <span class="il-atom il-atom-script" aria-hidden="true">
-            <canvas ref="scriptCloud" class="atom-cloud" width="72" height="72"></canvas>
-            <svg class="atom-nucleus nucleus-lithium" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <defs>
-                <radialGradient id="fb-li-a" cx="34%" cy="28%" r="72%">
-                  <stop offset="0" stop-color="var(--nuc-a-hi)"/>
-                  <stop offset=".48" stop-color="var(--nuc-a)"/>
-                  <stop offset="1" stop-color="var(--nuc-a-lo)"/>
-                </radialGradient>
-                <radialGradient id="fb-li-b" cx="34%" cy="28%" r="72%">
-                  <stop offset="0" stop-color="var(--nuc-b-hi)"/>
-                  <stop offset=".48" stop-color="var(--nuc-b)"/>
-                  <stop offset="1" stop-color="var(--nuc-b-lo)"/>
-                </radialGradient>
-                <clipPath id="fb-li-clip">
-                  <circle cx="5.2" cy="6.1" r="4.5"/>
-                  <circle cx="10.6" cy="6.0" r="4.4"/>
-                  <circle cx="7.8" cy="10.4" r="4.6"/>
-                </clipPath>
-              </defs>
-              <g clip-path="url(#fb-li-clip)">
-                <circle cx="5.2" cy="6.1" r="4.5" fill="url(#fb-li-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
-                <circle cx="10.6" cy="6.0" r="4.4" fill="url(#fb-li-b)" stroke="var(--nuc-b-lo)" stroke-opacity=".22" stroke-width=".28"/>
-                <circle cx="7.8" cy="10.4" r="4.6" fill="url(#fb-li-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
-                <g class="nucleus-mark" style="font-size: 6.6px">
-                  <text x="8.22" y="10.55" text-anchor="middle" class="mark-lip">Li</text>
-                  <text x="8" y="10.25" text-anchor="middle" class="mark-ink">Li</text>
-                </g>
+    <section class="il-script" aria-labelledby="script-title">
+      <header class="il-script-head">
+        <span class="il-atom il-atom-script" aria-hidden="true">
+          <canvas ref="scriptCloud" class="atom-cloud"></canvas>
+          <svg class="atom-nucleus nucleus-lithium" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="fb-li-a" cx="34%" cy="28%" r="72%">
+                <stop offset="0" stop-color="var(--nuc-a-hi)"/>
+                <stop offset=".48" stop-color="var(--nuc-a)"/>
+                <stop offset="1" stop-color="var(--nuc-a-lo)"/>
+              </radialGradient>
+              <radialGradient id="fb-li-b" cx="34%" cy="28%" r="72%">
+                <stop offset="0" stop-color="var(--nuc-b-hi)"/>
+                <stop offset=".48" stop-color="var(--nuc-b)"/>
+                <stop offset="1" stop-color="var(--nuc-b-lo)"/>
+              </radialGradient>
+              <clipPath id="fb-li-clip">
+                <circle cx="5.2" cy="6.1" r="4.5"/>
+                <circle cx="10.6" cy="6.0" r="4.4"/>
+                <circle cx="7.8" cy="10.4" r="4.6"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#fb-li-clip)">
+              <circle cx="5.2" cy="6.1" r="4.5" fill="url(#fb-li-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
+              <circle cx="10.6" cy="6.0" r="4.4" fill="url(#fb-li-b)" stroke="var(--nuc-b-lo)" stroke-opacity=".22" stroke-width=".28"/>
+              <circle cx="7.8" cy="10.4" r="4.6" fill="url(#fb-li-a)" stroke="var(--nuc-a-lo)" stroke-opacity=".22" stroke-width=".28"/>
+              <g class="nucleus-mark" style="font-size: 6.6px">
+                <text x="8.22" y="10.55" text-anchor="middle" class="mark-lip">Li</text>
+                <text x="8" y="10.25" text-anchor="middle" class="mark-ink">Li</text>
               </g>
-            </svg>
-          </span>
-          <span class="il-name">{{ SCRIPT.name }}</span>
-          <span class="il-meta">{{ SCRIPT.meta }}</span>
-        </header>
+            </g>
+          </svg>
+        </span>
+        <div class="il-script-copy">
+          <div class="il-script-title-row">
+            <h2 id="script-title" class="il-script-title">{{ SCRIPT.name }}</h2>
+            <span class="il-meta">{{ SCRIPT.meta }}</span>
+          </div>
+          <p class="il-script-desc">{{ SCRIPT.desc }}</p>
+        </div>
+      </header>
 
-        <div class="il-url">
-          <code class="il-url-text"><template v-for="(part, i) in urlParts(SCRIPT.url)" :key="i">{{ part }}<wbr></template></code>
+      <div class="il-script-links">
+        <div class="il-link-row">
+          <span class="il-link-label">脚本地址</span>
+          <code class="il-url"><template v-for="(part, i) in urlParts(SCRIPT.url)" :key="i">{{ part }}<wbr></template></code>
           <button
             type="button"
             class="il-copy"
             :class="{ done: copied === SCRIPT.url }"
-            :aria-label="'复制脚本地址'"
+            aria-label="复制脚本地址"
             @click="copy(SCRIPT.url)"
           >{{ copied === SCRIPT.url ? '已复制' : '复制' }}</button>
         </div>
-
-        <div class="il-url">
-          <code class="il-url-text"><template v-for="(part, i) in urlParts(SCRIPT.proxy)" :key="i">{{ part }}<wbr></template></code>
+        <div class="il-link-row">
+          <span class="il-link-label">备用地址</span>
+          <code class="il-url"><template v-for="(part, i) in urlParts(SCRIPT.proxy)" :key="i">{{ part }}<wbr></template></code>
           <button
             type="button"
             class="il-copy"
             :class="{ done: copied === SCRIPT.proxy }"
-            :aria-label="'复制脚本代理地址'"
+            aria-label="复制脚本备用地址"
             @click="copy(SCRIPT.proxy)"
           >{{ copied === SCRIPT.proxy ? '已复制' : '复制' }}</button>
         </div>
+      </div>
 
-        <div class="il-acts">
-          <a class="il-add" :href="SCRIPT.url">安装 <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
+      <div class="il-script-actions">
+        <a class="il-add" :href="SCRIPT.url">安装脚本 <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
   </div>
 </template>
 
 <style scoped>
-.il-wrap {
-  margin: 20px 0 8px;
+.fb-install {
+  margin: 22px 0 8px;
 }
 
-.il {
-  --il-code-bg: var(--vp-code-block-bg);
-  --il-code-border: var(--vp-c-divider);
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
-  background: var(--vp-c-bg-soft);
+/* 版本切换 */
+.il-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
-.il + .il {
-  margin-top: 16px;
-}
-
-.il-group {
+.il-tab {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  padding: 11px 18px;
-  border-bottom: 1px solid var(--vp-c-divider);
+  min-height: 58px;
+  padding: 10px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
 }
 
-.il-group-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.il-tab:hover {
+  border-color: var(--vp-c-text-3);
+}
+
+.il-tab[aria-pressed="true"] {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.il-tab:focus-visible,
+.il-copy:focus-visible,
+.il-add:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.il-tab-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.il-tab-name {
   font-family: var(--vp-font-family-mono);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  line-height: 1.35;
   color: var(--vp-c-text-1);
 }
 
-.il-group-neon .il-atom {
-  color: var(--ctp-latte-yellow);
-  --nuc-a-hi: #fff0bd;
-  --nuc-a: #e99a16;
-  --nuc-a-lo: #8a4b00;
-  --nuc-b-hi: #fff8de;
-  --nuc-b: #f1c052;
-  --nuc-b-lo: #a46b11;
-  --nuc-ink: #4d2700;
-}
-.il-group-helium .il-atom {
-  color: var(--ctp-latte-teal);
-  --nuc-a-hi: #c2faf5;
-  --nuc-a: #0f9496;
-  --nuc-a-lo: #07595c;
-  --nuc-b-hi: #e2fffc;
-  --nuc-b: #2abdb4;
-  --nuc-b-lo: #0b7574;
-  --nuc-ink: #033c3f;
-}
-.dark .il-group-neon .il-atom {
-  color: var(--ctp-mocha-yellow);
-  --nuc-a-hi: #fff2c8;
-  --nuc-a: #e6b450;
-  --nuc-a-lo: #96600f;
-  --nuc-b-hi: #fffae8;
-  --nuc-b: #f2cd70;
-  --nuc-b-lo: #b2791c;
-  --nuc-ink: #3c2000;
-}
-.dark .il-group-helium .il-atom {
-  color: var(--ctp-mocha-teal);
-  --nuc-a-hi: #d5fffa;
-  --nuc-a: #4fc9bc;
-  --nuc-a-lo: #1a7a75;
-  --nuc-b-hi: #edfffc;
-  --nuc-b: #74ddd2;
-  --nuc-b-lo: #2c978e;
-  --nuc-ink: #063a3c;
-}
-.il-script .il-atom {
-  color: var(--ctp-latte-blue);
-  --nuc-a-hi: #dbe7ff;
-  --nuc-a: #3b6fe8;
-  --nuc-a-lo: #1d43ad;
-  --nuc-b-hi: #eef4ff;
-  --nuc-b: #7098f8;
-  --nuc-b-lo: #3059ca;
-  --nuc-ink: #0d2365;
-}
-.dark .il-script .il-atom {
-  color: var(--ctp-mocha-blue);
-  --nuc-a-hi: #e2ecff;
-  --nuc-a: #6c8ef5;
-  --nuc-a-lo: #3654c4;
-  --nuc-b-hi: #f4f8ff;
-  --nuc-b: #93adff;
-  --nuc-b-lo: #4c6ddc;
-  --nuc-ink: #0a1c55;
+.il-tab-sub {
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--vp-c-text-3);
 }
 
+/* 原子图标 */
 .il-atom {
   position: relative;
   display: inline-block;
@@ -682,200 +661,313 @@ function urlParts(url) {
   opacity: 0.9;
 }
 
-.il-group-sub {
+.il-atom-neon {
+  color: var(--ctp-latte-yellow);
+  --nuc-a-hi: #fff0bd;
+  --nuc-a: #e99a16;
+  --nuc-a-lo: #8a4b00;
+  --nuc-b-hi: #fff8de;
+  --nuc-b: #f1c052;
+  --nuc-b-lo: #a46b11;
+  --nuc-ink: #4d2700;
+}
+
+.il-atom-helium {
+  color: var(--ctp-latte-teal);
+  --nuc-a-hi: #c2faf5;
+  --nuc-a: #0f9496;
+  --nuc-a-lo: #07595c;
+  --nuc-b-hi: #e2fffc;
+  --nuc-b: #2abdb4;
+  --nuc-b-lo: #0b7574;
+  --nuc-ink: #033c3f;
+}
+
+.il-atom-script {
+  color: var(--ctp-latte-blue);
+  --nuc-a-hi: #dbe7ff;
+  --nuc-a: #3b6fe8;
+  --nuc-a-lo: #1d43ad;
+  --nuc-b-hi: #eef4ff;
+  --nuc-b: #7098f8;
+  --nuc-b-lo: #3059ca;
+  --nuc-ink: #0d2365;
+}
+
+.dark .il-atom-neon {
+  color: var(--ctp-mocha-yellow);
+  --nuc-a-hi: #fff2c8;
+  --nuc-a: #e6b450;
+  --nuc-a-lo: #96600f;
+  --nuc-b-hi: #fffae8;
+  --nuc-b: #f2cd70;
+  --nuc-b-lo: #b2791c;
+  --nuc-ink: #3c2000;
+}
+
+.dark .il-atom-helium {
+  color: var(--ctp-mocha-teal);
+  --nuc-a-hi: #d5fffa;
+  --nuc-a: #4fc9bc;
+  --nuc-a-lo: #1a7a75;
+  --nuc-b-hi: #edfffc;
+  --nuc-b: #74ddd2;
+  --nuc-b-lo: #2c978e;
+  --nuc-ink: #063a3c;
+}
+
+.dark .il-atom-script {
+  color: var(--ctp-mocha-blue);
+  --nuc-a-hi: #e2ecff;
+  --nuc-a: #6c8ef5;
+  --nuc-a-lo: #3654c4;
+  --nuc-b-hi: #f4f8ff;
+  --nuc-b: #93adff;
+  --nuc-b-lo: #4c6ddc;
+  --nuc-ink: #0a1c55;
+}
+
+/* 列表 */
+.il-note {
+  margin: 9px 2px 0;
   font-size: 12px;
+  line-height: 1.6;
   color: var(--vp-c-text-3);
 }
 
-.il-item {
-  --il-accent: var(--vp-c-brand-1);
-  --il-soft: var(--vp-c-brand-soft);
-  padding: 15px 18px 13px;
-  border-left: 3px solid var(--il-accent);
-  background: linear-gradient(90deg, var(--il-soft), transparent 22%);
+.il-panel {
+  margin-top: 14px;
 }
 
-.il-item + .il-item {
+.il-lead {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+.il-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   border-top: 1px solid var(--vp-c-divider);
 }
 
-.il-ads {
-  --il-accent: var(--vp-c-brand-1);
-  --il-soft: var(--vp-c-brand-soft);
+.il-row {
+  margin: 0;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
 }
-.il-privacy {
-  --il-accent: #179299;
-  --il-soft: rgba(23, 146, 153, 0.1);
-}
-.il-phishing {
-  --il-accent: #df8e1d;
-  --il-soft: rgba(223, 142, 29, 0.1);
-}
-.il-malware {
-  --il-accent: #e64553;
-  --il-soft: rgba(230, 69, 83, 0.1);
-}
-.il-annoyance {
-  --il-accent: #8839ef;
-  --il-soft: rgba(136, 57, 239, 0.09);
-}
-.il-tip {
-  margin: 0 0 12px;
-  padding: 0 2px;
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--vp-c-text-2);
-}
-.il-script {
-  --il-accent: #1e66f5;
-  --il-soft: rgba(30, 102, 245, 0.08);
-}
-.il-head {
+
+.il-row-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
 }
 
-.il-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--il-accent);
-  box-shadow: 0 0 0 3px var(--il-soft);
-}
-
-.il-name {
-  font-family: var(--vp-font-family-mono);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+.il-row-head .il-name {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--vp-font-family-base);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
   color: var(--vp-c-text-1);
 }
 
 .il-meta {
-  margin-left: auto;
+  flex: none;
   font-family: var(--vp-font-family-mono);
-  font-size: 10.5px;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--vp-c-text-3);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.il-row-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 14px;
 }
 
 .il-url {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--vp-c-text-3);
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  user-select: all;
+}
+
+.il-actions {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 9px;
-  padding: 5px 5px 5px 10px;
-  border: 1px solid var(--il-code-border);
-  border-radius: 9px;
-  background: var(--il-code-bg);
-}
-
-.il .il-url-text {
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--vp-c-text-2);
-  font-family: var(--vp-font-family-mono);
-  font-size: 10.5px;
-  line-height: 1.5;
-  overflow-wrap: break-word;
-  user-select: all;
 }
 
 .il-copy {
   flex: none;
-  min-width: 50px;
-  height: 28px;
-  padding: 0 9px;
+  min-width: 58px;
+  height: 32px;
+  padding: 0 11px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--vp-c-bg);
   color: var(--vp-c-text-2);
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
 
 .il-copy:hover {
-  border-color: var(--il-accent);
-  color: var(--il-accent);
+  border-color: var(--vp-c-text-3);
+  color: var(--vp-c-text-1);
 }
 
 .il-copy.done {
-  border-color: var(--il-accent);
-  background: var(--il-soft);
-  color: var(--il-accent);
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
 }
 
 .il-add {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  margin-top: 7px;
-  color: var(--vp-c-text-3);
-  font-size: 11px;
-  font-weight: 500;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--vp-c-brand-1);
+  color: #11111b;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1;
   text-decoration: none;
-}
-
-.il-acts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; }
-.il-add-plain {
-  color: var(--vp-c-text-3);
+  white-space: nowrap;
+  transition: background 0.15s;
 }
 
 .il-add:hover {
-  color: var(--il-accent);
+  background: var(--vp-c-brand-2);
 }
 
-.dark .il-privacy {
-  --il-accent: var(--ctp-mocha-teal);
-  --il-soft: hsla(189, 71%, 73%, 0.12);
-}
-.dark .il-phishing {
-  --il-accent: var(--ctp-mocha-yellow);
-  --il-soft: hsla(41, 86%, 83%, 0.12);
-}
-.dark .il-annoyance {
-  --il-accent: var(--ctp-mocha-mauve);
-  --il-soft: hsla(267, 84%, 81%, 0.12);
+/* 脚本 */
+.il-script {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--vp-c-divider);
 }
 
-.dark .il-script {
-  --il-accent: var(--ctp-mocha-blue);
-  --il-soft: hsla(217, 92%, 76%, 0.12);
+.il-script-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.il-script-copy {
+  min-width: 0;
+}
+
+.il-script-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.il-script-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+}
+
+.il-script-desc {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.il-script-links {
+  margin-top: 14px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.il-link-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.il-link-label {
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+  white-space: nowrap;
+}
+
+.il-script-actions {
+  margin-top: 14px;
 }
 
 @media (max-width: 640px) {
-  .il-wrap {
-    margin-top: 16px;
+  .fb-install {
+    margin-top: 18px;
   }
-  .il-item {
-    padding: 13px 13px 11px;
+
+  .il-tab {
+    min-height: 54px;
+    padding: 9px 11px;
+    gap: 8px;
   }
-  .il-name {
-    font-size: 13px;
+
+  .il-tab-name {
+    font-size: 14px;
   }
-  .il-meta {
-    font-size: 10px;
+
+  .il-row-body {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .il .il-url-text {
-    font-size: 10.5px;
-    line-height: 1.45;
+
+  .il-actions {
+    justify-content: flex-end;
   }
-  .il-copy {
-    min-width: 48px;
-    height: 30px;
-    padding: 0 9px;
-  }
+
+  .il-copy,
   .il-add {
-    min-height: 30px;
-    margin-top: 3px;
-    padding: 5px 0 2px;
-    font-size: 11.5px;
+    height: 36px;
+  }
+
+  .il-link-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 10px;
+  }
+
+  .il-link-label {
+    grid-column: 1 / -1;
   }
 }
 </style>
