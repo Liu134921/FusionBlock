@@ -16,16 +16,16 @@ function urlParts(url) {
   <div class="fb-install">
     <svg class="fb-atom-defs" aria-hidden="true" focusable="false">
       <symbol id="fb-neon" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18h6M10 21h4"/>
-          <path d="M8.4 14.8a6.2 6.2 0 1 1 7.2 0c-.6.5-1 1.3-1.1 2.2H9.5c-.1-.9-.5-1.7-1.1-2.2Z"/>
-        </g>
+        <rect x="4.2" y="4.2" width="6.8" height="6.8" rx="1.7" fill="currentColor"/>
+        <rect x="13" y="4.2" width="6.8" height="6.8" rx="1.7" fill="currentColor"/>
+        <rect x="4.2" y="13" width="6.8" height="6.8" rx="1.7" fill="currentColor"/>
+        <rect x="13" y="13" width="6.8" height="6.8" rx="1.7" fill="currentColor"/>
       </symbol>
       <symbol id="fb-helium" viewBox="0 0 24 24">
         <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3.2a6 6 0 0 0-6 6.1c0 3 2.2 5.5 5.2 6.5h1.6c3-1 5.2-3.5 5.2-6.5a6 6 0 0 0-6-6.1Z"/>
-          <path d="M10.4 16 12 17.6l1.6-1.6"/>
-          <path d="M12 17.6c0 1.5-1.5 1.7-1.5 3s1.5 1.4 1.5 2.2"/>
+          <path d="M12.7 19a2 2 0 0 0 1.4-.6l6.2-6.2a6 6 0 0 0-8.5-8.5L5.6 9.9A2 2 0 0 0 5 11.3V18a1 1 0 0 0 1 1z"/>
+          <path d="M16 8 2 22"/>
+          <path d="M17.5 15H9"/>
         </g>
       </symbol>
       <symbol id="fb-lithium" viewBox="0 0 24 24">
@@ -43,7 +43,7 @@ function urlParts(url) {
         :aria-pressed="mode === 'neon'"
         @click="mode = 'neon'"
       >
-        <span class="il-atom" aria-hidden="true"><svg class="atom-svg" viewBox="0 0 24 24" focusable="false"><use href="#fb-neon"/></svg></span>
+        <span class="il-atom il-atom-neon" aria-hidden="true"><svg class="atom-svg" viewBox="0 0 24 24" focusable="false"><use href="#fb-neon"/></svg></span>
         <span class="il-tab-text">
           <span class="il-tab-name">Neon</span>
         </span>
@@ -55,7 +55,7 @@ function urlParts(url) {
         :aria-pressed="mode === 'helium'"
         @click="mode = 'helium'"
       >
-        <span class="il-atom" aria-hidden="true"><svg class="atom-svg" viewBox="0 0 24 24" focusable="false"><use href="#fb-helium"/></svg></span>
+        <span class="il-atom il-atom-helium" aria-hidden="true"><svg class="atom-svg" viewBox="0 0 24 24" focusable="false"><use href="#fb-helium"/></svg></span>
         <span class="il-tab-text">
           <span class="il-tab-name">Helium</span>
         </span>
@@ -114,7 +114,7 @@ function urlParts(url) {
 
     <section class="il-script" aria-labelledby="script-title">
       <header class="il-script-head">
-        <span class="il-atom" aria-hidden="true"><svg class="atom-svg" viewBox="0 0 24 24" focusable="false"><use href="#fb-lithium"/></svg></span>
+        <span class="il-atom il-atom-lithium" aria-hidden="true"><svg class="atom-svg" viewBox="0 0 24 24" focusable="false"><use href="#fb-lithium"/></svg></span>
         <h2 id="script-title" class="il-script-title">{{ SCRIPT.name }}</h2>
       </header>
 
@@ -223,6 +223,30 @@ function urlParts(url) {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.il-atom-neon {
+  color: var(--ctp-latte-peach);
+}
+
+.il-atom-helium {
+  color: var(--ctp-latte-teal);
+}
+
+.il-atom-lithium {
+  color: var(--ctp-latte-blue);
+}
+
+.dark .il-atom-neon {
+  color: var(--ctp-mocha-peach);
+}
+
+.dark .il-atom-helium {
+  color: var(--ctp-mocha-teal);
+}
+
+.dark .il-atom-lithium {
+  color: var(--ctp-mocha-blue);
 }
 
 /* 列表 */
