@@ -18,6 +18,8 @@
 /* Catppuccin：浅色 Latte / 深色 Mocha（官方调色板，accent 用 green）。 */
 
 :root {
+  --ease-open: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-close: cubic-bezier(0.55, 0.055, 0.675, 0.19);
   --vp-badge-tip-bg: hsla(109, 58%, 40%, 0.20);
 
   --vp-c-brand-1: #40a02b;
@@ -344,4 +346,13 @@
   border: 1px solid var(--vp-c-divider);
   border-radius: 14px;
   background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

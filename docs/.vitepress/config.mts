@@ -31,6 +31,22 @@ export default defineConfig({
       { text: '打赏', link: '/support' },
       { text: '许可', link: '/license' }
     ],
+    sidebar: [
+      {
+        text: '文档',
+        items: [
+          { text: '安装', link: '/install' },
+          { text: '关于项目', link: '/about' }
+        ]
+      },
+      {
+        text: '项目',
+        items: [
+          { text: '打赏', link: '/support' },
+          { text: '许可与致谢', link: '/license' }
+        ]
+      }
+    ],
     socialLinks: [
       { icon: 'github', link: 'https://github.com/Liu134921/FusionBlock' }
     ],
