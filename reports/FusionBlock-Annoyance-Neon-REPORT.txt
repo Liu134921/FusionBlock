@@ -5,9 +5,17 @@
 == 优化
    修饰符冗余  -23
    祖先覆盖   -13
-   合计删除 36，保留网络规则 5173（99.3%，压缩前）
+   路径冗余   -9
+   合计删除 45，保留网络规则 5164（99.1%，压缩前）
 
 == 样例
+   [路径冗余]
+      ||cmp.quantcast.com/choice/*/www.themoneytizer.com/choice.js   <-已由 ||cmp.quantcast.com^ 整域覆盖
+      ||privacy.advancelocal.com/fides.js   <-已由 ||privacy.advancelocal.com^ 整域覆盖
+      ||cookies.truecaller.com/consent/$script,~third-party   <-已由 ||cookies.truecaller.com^ 整域覆盖
+      ||cookies.teraz.sk/main.js   <-已由 ||cookies.teraz.sk^ 整域覆盖
+      ||voorkeuren.tvgids.nl/js/v*/osb-cmp.min.mjs   <-已由 ||voorkeuren.tvgids.nl^ 整域覆盖
+      ||truyoproductionuscdn.truyo.com/static/cookie-plugin.js   <-已由 ||truyoproductionuscdn.truyo.com^ 整域覆盖
    [修饰符冗余]
       ||gdpr-legal-cookie.com^$third-party   <-已由 ||gdpr-legal-cookie.com^ 覆盖
       ||privacy-center.org^$third-party   <-已由 ||privacy-center.org^ 覆盖
@@ -27,4 +35,4 @@
    无
 
 == 产物
-   实际有效条目 78423（压缩后，与 latest.json 一致）
+   实际有效条目 50062（压缩后，与 latest.json 一致）

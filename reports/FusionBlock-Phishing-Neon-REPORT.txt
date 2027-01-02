@@ -5,8 +5,9 @@
 == 优化
    祖先覆盖   -22565
    修饰符冗余  -10124
+   路径冗余   -354
    危险宽泛   -1
-   合计删除 32690，保留网络规则 161614（83.2%，压缩前）
+   合计删除 33044，保留网络规则 161260（83.0%，压缩前）
 
 == 样例
    [祖先覆盖]
@@ -25,6 +26,13 @@
       ||0112020.com^$all   <-已由 ||0112020.com^ 覆盖
    [危险宽泛]
       ||[::ffff:b2a2:ecde]^$all
+   [路径冗余]
+      ||aachen-webdesign.de/verzet/indiv.php?lang=en&ID=879%22%2F%3E%3Cimg+src%3D%22https%3A%2F%2Fgoogle.com%2FvQhDoiwkyrFLTRH4.jpg%22+onerror%3D%22window.location%3DdecodeURIComponent%28atob%28%27Njg3NDc0NzA3MzNhMmYyZjczNzA3MjJkNzA3NTczNjgyZDc0MmQ2MTJkNmUyZTY5NmQyZjZmNmU2YzY5NmU2NTJm%27%29.replace%28%2F%28..%29%2Fg%2C+%27%25%241%27%29%29%3B%22%3E^$all   <-已由 ||aachen-webdesign.de^ 整域覆盖
+      ||allbio.link/hhuj^$all   <-已由 ||allbio.link^ 整域覆盖
+      ||allmy.bio/adminnotification^$all   <-已由 ||allmy.bio^ 整域覆盖
+      ||apkder.com/ru/app/bank.waldensavings.imobile^$all   <-已由 ||apkder.com^ 整域覆盖
+      ||automagazin.rs/sport.php?tip=%22%2F%3E%3Cimg%20src%3D%22https%3A%2F%2Fgoogle.com%2FfnOVzfsDxVZEf.jpg%22%20onerror%3D%22window.location%3DdecodeURIComponent%28atob%28%27Njg3NDc0NzA3MzNhMmYyZjc2Njk2ZjcxNzcyZTczNzA2MTcyNmI2MTczNzM2NTJlNzc2NTYyNzM2OTc0NjU%3D%27%29.replace%28%2F%28..%29%2Fg%2C%20%27%25%241%27%29%29%3B%22%3E^$all   <-已由 ||automagazin.rs^ 整域覆盖
+      ||awscfdns.com/ref=nav_logo^$all   <-已由 ||awscfdns.com^ 整域覆盖
 
 == 合并候选（父域下纯子域规则 >=8 条，只建议不改动）
    wixstudio.com                              1874 条
@@ -44,4 +52,4 @@
    netlify.app                                214 条
 
 == 产物
-   实际有效条目 161629（压缩后，与 latest.json 一致）
+   实际有效条目 161275（压缩后，与 latest.json 一致）

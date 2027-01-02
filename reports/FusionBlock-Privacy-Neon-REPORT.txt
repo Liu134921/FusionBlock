@@ -5,8 +5,9 @@
 == 优化
    祖先覆盖   -12037
    修饰符冗余  -1233
+   路径冗余   -376
    例外覆盖   -3
-   合计删除 13273，保留网络规则 177563（93.0%，压缩前）
+   合计删除 13649，保留网络规则 177187（92.8%，压缩前）
 
 == 样例
    [修饰符冗余]
@@ -23,6 +24,13 @@
       ||config.parsely.com^$third-party   <-已由 ||parsely.com^ 覆盖
       ||gc.zgo.at^$third-party   <-已由 ||zgo.at^ 覆盖
       ||js.clickrank.ai^$third-party   <-已由 ||clickrank.ai^ 覆盖
+   [路径冗余]
+      ||a.klaviyo.com/forms/api/v3/geo-ip   <-已由 ||a.klaviyo.com^ 整域覆盖
+      ||adobedc.net/collector/   <-已由 ||adobedc.net^ 整域覆盖
+      ||alpharank.io/api/pixel/   <-已由 ||alpharank.io^ 整域覆盖
+      ||apester.com/event^   <-已由 ||apester.com^ 整域覆盖
+      ||api.iterable.com/api/events/   <-已由 ||api.iterable.com^ 整域覆盖
+      ||app.carnow.com/dealers/track_visitor   <-已由 ||app.carnow.com^ 整域覆盖
    [例外覆盖]
       ||sfp.safe.baidu.com^   <-被 @@||sfp.safe.baidu.com^ 豁免
       ||amap.com^   <-被 @@||amap.com^ 豁免
@@ -46,4 +54,4 @@
    uscluster.com                              244 条
 
 == 产物
-   实际有效条目 183343（压缩后，与 latest.json 一致）
+   实际有效条目 182947（压缩后，与 latest.json 一致）

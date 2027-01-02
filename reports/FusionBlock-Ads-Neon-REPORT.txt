@@ -1,14 +1,15 @@
 == 输入
-   域名规则 404845 / 路径规则 18478 / 例外 13969 / 元素隐藏 80308 / 原样保留 10885
+   域名规则 404852 / 路径规则 18478 / 例外 13969 / 元素隐藏 80308 / 原样保留 10885
    载入阶段：{'重复行': 458722, '域名归一': 70, 'scriptlet丢弃': 4205, '注释杂项': 4889, 'uBO过程丢弃': 1661, '超长丢弃': 40, 'scriptlet未映射': 2253, 'scriptlet转换': 2704, 'wildcard归一': 211504, 'hosts归一': 99036, 'uBO过程转换': 652}
 
 == 优化
    祖先覆盖   -54241
    修饰符冗余  -9560
+   路径冗余   -1037
    例外覆盖   -63
    危险宽泛   -35
    微信保护   -8
-   合计删除 63907，保留网络规则 359416（84.9%，压缩前）
+   合计删除 143462，保留网络规则 279868（66.1%，压缩前）
 
 == 样例
    [修饰符冗余]
@@ -32,6 +33,13 @@
       ||app.adjust.com^$app=com.easybrain.nonogram|ru.pikabu.android|com.maroieqrwlk.unpin|com.touchtao.soccerkinggoogle|com.mobirix.zumaking2|com.mobirix.swipebrick2|com.mobirix.mahjongking2|com.mobirix.hit7.casino.slots|com.mobirix.gmm|com.mobirix.fishingchampionship|com.mobirix.airhockey|com.mobirix.abmon|com.mobirix.MultiplyWar|com.UCMobile.intl|kz.kolesa|uz.avtoelon|kz.krisha|com.loomgames.pixelflow|com.ebay.kleinanzeigen   <-被 @@||app.adjust.com^ 豁免
       ||omes-sec.heytapmobi.com^   <-被 @@||omes-sec.heytapmobi.com^ 豁免
       ||img1.126.net^   <-被 @@||img1.126.net^ 豁免
+   [路径冗余]
+      ||romgoc.net/*/adblock_fuck.js   <-已由 ||romgoc.net^ 整域覆盖
+      ||fundingchoicesmessages.google.com/$script,domain=dicoall.com   <-已由 ||fundingchoicesmessages.google.com^ 整域覆盖
+      ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=noopjs,domain=gaystream.pw|vidplayer.live   <-已由 ||imasdk.googleapis.com^ 整域覆盖
+      ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima3,important,domain=urochsunloath.com|35volitantplimsoles5.com|antecoxalbobbing1010.com|cyamidpulverulence530.com|guidon40hyporadius9.com|housecardsummerbutton.com|un-block-voe.net|voeunblk.com|voeunbl0ck.com|voeunblock2.com|voeunblock.com|voe-unblock.*|voe.sx|phenomenalityuniform.com|kathleenmemberhistory.com|paulkitchendark.com|edwardarriveoften.com|lukecomparetwo.com|kennethofficialitem.com|jamiesamewalk.com|johntryopen.com|morganoperationface.com|jayservicestuff.com|heatherdiscussionwhen.com|robertplacespace.com|alleneconomicmatter.com|josephseveralconcern.com|donaldlineelse.com|bethshouldercan.com|lisatrialidea.com|jessicaglassauthor.com|evelynthankregion.com|lorimuchbenefit.com|susanhavekeep.com|thomasalthoughhear.com|zacharycollectionmight.com|richardstorehalf.com|kimberlyonlocal.com|toddpartneranimal.com|jamessoundcost.com|brittneystandardwestern.com|sandratableother.com|robertordercharacter.com|maxfinishseveral.com|alejandrocenturyoil.com|heatherwholeinvolve.com|kristiesoundsimply.com|adrianmissionminute.com|nathanfromsubject.com|jennifercertaindevelopment.com|richardsignfish.com|sarahnewspaperbeat.com|diananatureforeign.com|jonathansociallike.com|mariatheserepublican.com|johnalwayssame.com|kellywhatcould.com|jilliandescribecompany.com|lukesitturn.com|mikaylaarealike.com|christopheruntilpoint.com|walterprettytheir.com|crystaltreatmenteast.com|lauradaydo.com|lancewhosedifficult.com|dianaavoidthey.com|jefferycontrolmodel.com|jessicaclearout.com|marissasharecareer.com|ianrequireadult.com|charlestoughrace.com|timmaybealready.com|richardquestionbuilding.com|charlessheimprove.com|brittanyaheadnew.com|maryspecialwatch.com|benjaminreducecommunity.com|nicholasbreakplan.com|rebeccasciencestreet.com|claireguessthousand.com|brittanytotalunder.com   <-已由 ||imasdk.googleapis.com^ 整域覆盖
+      ||adex.network/static/js/main.*.chunk.js$replace=/fetch\("https:\/\/tom\.moonicorn\.network\/channel\/list"/fetch("\/"/   <-已由 ||adex.network^ 整域覆盖
+      ||googletagmanager.com/gtm.js^$domain=theweathernetwork.com   <-已由 ||googletagmanager.com^ 整域覆盖
    [微信保护]
       ||badjs.weixinbridge.com^
       ||wxa.wxs.qq.com^
@@ -65,4 +73,4 @@
    co.uk                                      469 条
 
 == 产物
-   实际有效条目 436902（压缩后，与 latest.json 一致）
+   实际有效条目 343659（压缩后，与 latest.json 一致）
