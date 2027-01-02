@@ -65,9 +65,37 @@ fn static_reason(r: &Rule, exset: &HashSet<String>) -> Option<(String, String)> 
     None
 }
 
+// 路径规则只有这些纯拦截修饰符时，被同域整域拦截覆盖才是真冗余。
+// redirect / removeparam / replace / csp / header 等会改变响应或 URL，不能删。
+const PATH_BLOCK_MODS: [&str; 42] = [
+    "all", "script", "image", "stylesheet", "xmlhttprequest", "xhr", "subdocument",
+    "frame", "document", "doc", "css", "font", "media", "mp4", "other", "object",
+    "ping", "popup", "third-party", "first-party", "3p", "1p",
+    "~script", "~image", "~stylesheet", "~xmlhttprequest", "~xhr", "~subdocument",
+    "~frame", "~document", "~doc", "~css", "~font", "~media", "~mp4", "~other",
+    "~object", "~ping", "~third-party", "~first-party", "~3p", "~1p",
+];
+
+fn path_block_only(r: &Rule) -> bool {
+    for m in &r.mods {
+        let low = m.to_ascii_lowercase();
+        if PATH_BLOCK_MODS.contains(&low.as_str()) {
+            continue;
+        }
+        if low.starts_with("domain=") || low.starts_with("app=") {
+            continue;
+        }
+        return false;
+    }
+    true
+}
+
 fn covered_reason(r: &Rule, cov: &HashSet<String>) -> Option<(String, String)> {
     if r.kind == Kind::Net && !r.mods.is_empty() && cov.contains(&r.domain) {
         return Some(("修饰符冗余".into(), format!("{}   <-已由 ||{}^ 覆盖", r.raw, r.domain)));
+    }
+    if r.kind == Kind::Path && cov.contains(&r.domain) && path_block_only(r) {
+        return Some(("路径冗余".into(), format!("{}   <-已由 ||{}^ 整域覆盖", r.raw, r.domain)));
     }
     if let Some(hit) = hit_parent(&r.domain, cov) {
         return Some(("祖先覆盖".into(), format!("{}   <-已由 ||{}^ 覆盖", r.raw, hit)));

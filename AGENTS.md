@@ -244,8 +244,9 @@ done
 6. **`merge_candidates()` 只出报告不动手。** 子域合并成父域属于**扩大拦截范围**，会误杀。量化依据见下节。
 7. **手写例外文件里只能有 `@@`**，出现拦截规则就是 bug —— 它会被当普通规则拦进去，扩大拦截范围。`tests/test_manifest.py` 和 `tests/test_pipeline.py` 盯着「例外进产物例外段」这条链路。
 8. **`compress.py` 的 `$to` 打包必须保持逐规则等价。** 只打包原始文本为 `||domain^` / `@@||domain^$suffix` 的纯 ASCII 域名规则；被 `$badfilter` 指向的域名不参与打包（否则 `$badfilter` 取消不了改名后的规则）；含 `$denyallow` 等不能与 `$to` 同用的修饰符不打包；单行不超过 `MAXLEN = 8000`，超长拆块。兼容性：AdGuard CoreLibs 1.12+、浏览器扩展 TSUrlFilter 2.1.3+ 支持 `$to`，旧版客户端或其它实现不保证识别。
-9. **`cosmetic.py` 只合并普通 CSS 的 `##` 选择器列表。** `#@#` 例外保持单词选择器写法；任何在 `#@#` 里出现过的选择器不得并入正选择器列表（TSUrlFilter 按整条选择器匹配例外，合并后例外会失效）。含扩展伪类、`+js(`、`{...}`（如 `{remove:true;}`）的选择器原样保留。同域跨域合并仍受 `MAX_DOMAINS = 40` 与 `MAXLEN = 8000` 限制。
-10. **统计口径分两套。** 报告和构建日志里的网络/例外/元素隐藏数字是压缩前的语义规则数；`latest.json` 的 `rules` 读产物实际行数（压缩后）。两者不同属预期。改压缩逻辑后先跑 pytest，再同 `--stamp` 各跑一遍 Python / Rust 做 `cmp`，最后用 `@adguard/tsurlfilter` 核对转换错误为 0、抽样请求与旧产物无差异。
+9. **`cosmetic.py` 只合并普通 CSS 的 `##` 选择器列表。** `#@#` 例外保持单词选择器写法；任何在 `#@#` 里出现过的选择器不得并入正选择器列表（TSUrlFilter 按整条选择器匹配例外，合并后例外会失效）。含扩展伪类、`+js(`、`{...}`（如 `{remove:true;}`）的选择器原样保留。通用 `##` 只合并简单纯 CSS 选择器，被通用同选择器覆盖的域名专用规则直接删。同域跨域合并仍受 `MAX_DOMAINS = 40` 与 `MAXLEN = 8000` 限制。
+10. **跨列表去重只删 Ads 里的安全类重复域名。** 只处理 Ads 中仅由混合源（`oisd_big` / `hagezi_pro` / `stevenblack`）带入、且同版本 Phishing/Malware 实际保留的纯域名；Ads 专用源也声明过的保留，视为同时有广告和其他类型流量。Helium 按同版本安全列表判断，不拿 Neon 的安全集去砍 Helium。
+11. **统计口径分两套。** 报告和构建日志里的网络/例外/元素隐藏数字是压缩前的语义规则数；`latest.json` 的 `rules` 读产物实际行数（压缩后）。两者不同属预期。改压缩逻辑后先跑 pytest，再同 `--stamp` 各跑一遍 Python / Rust 做 `cmp`，最后用 `@adguard/tsurlfilter` 核对转换错误为 0、抽样请求与旧产物无差异。
 
 ### `exset` 那个坑（已修，别再改回去）
 

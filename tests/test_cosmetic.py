@@ -74,3 +74,29 @@ def test_exception_selectors_not_combined():
     assert 'a.com#@#.x' in out
     assert 'a.com#@#.y' in out
     assert 'a.com#@#.x, .y' not in out
+
+
+def test_generic_simple_selectors_merge():
+    out = merge(['###ad', '##.banner', '##div.sponsor'])
+    assert out == ['###ad, .banner, div.sponsor']
+
+
+def test_generic_unsafe_selector_kept_alone():
+    lines = ['##.ad', '##.fixed:has(> b) {remove:true;}', '##+js(x)']
+    out = merge(lines)
+    assert '##.ad' in out
+    assert '##.fixed:has(> b) {remove:true;}' in out
+    assert '##+js(x)' in out
+    assert len(out) == 3
+
+
+def test_domain_rule_covered_by_generic_is_removed():
+    out = merge(['##.ad', 'a.com##.ad', 'b.com##.ad'])
+    assert out == ['##.ad']
+
+
+def test_generic_selector_with_exception_not_merged_or_deleted():
+    out = merge(['##.ad', 'a.com##.ad', 'b.com#@#.ad'])
+    assert '##.ad' in out
+    assert 'a.com##.ad' in out
+    assert 'b.com#@#.ad' in out

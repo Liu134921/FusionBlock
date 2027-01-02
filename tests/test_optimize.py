@@ -180,3 +180,25 @@ def test_path_rule_keeps_important_modifier():
     p = parse_text('||speedtest.net^*/speedtest-config.php?x=$replace=/a/b/,important\n')
     rule = p.net[0]
     assert rule.has('important')
+
+
+def test_path_rule_redundant_under_same_domain_block():
+    p = parse_text('||a.com^\n'
+                   '||a.com/ad.js\n'
+                   '||a.com/ad.js$script\n'
+                   '||a.com/ad.js$third-party,domain=x.com\n')
+    res = optimize(p)
+    assert [r.raw for r in res.kept] == ['||a.com^']
+    assert res.stats['路径冗余'] == 3
+
+
+def test_important_and_response_modifying_path_rules_survive_domain_block():
+    p = parse_text('||a.com^\n'
+                   '||a.com/ad.js$important\n'
+                   '||a.com/ad.js$redirect=noopjs\n'
+                   '||a.com/ad.js$removeparam=x\n')
+    kept = [r.raw for r in optimize(p).kept]
+    assert '||a.com^' in kept
+    assert '||a.com/ad.js$important' in kept
+    assert '||a.com/ad.js$redirect=noopjs' in kept
+    assert '||a.com/ad.js$removeparam=x' in kept

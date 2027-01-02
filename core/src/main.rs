@@ -11,7 +11,7 @@ mod render;
 mod rules;
 mod syntax;
 
-use rules::{Parsed, Rule};
+use rules::{Kind, Parsed, Rule};
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 use std::fs;
@@ -158,6 +158,74 @@ fn parse_inputs(man: &Manifest, srcs: &[String], lite: bool) -> Parsed {
         }
     }
     p.parsed
+}
+
+
+fn is_pure_block(r: &Rule) -> bool {
+    r.kind == Kind::Net && (r.mods.is_empty() || r.mods.iter().all(|m| m == "all"))
+}
+
+fn mixed_files(man: &Manifest, pkg_name: &str, helium: bool) -> HashSet<String> {
+    let mut out = HashSet::new();
+    let pkg = match man.packages.get(pkg_name) {
+        Some(p) => p,
+        None => return out,
+    };
+    for key in ["oisd_big", "hagezi_pro", "stevenblack"] {
+        if !pkg.sources.iter().any(|s| s == key) {
+            continue;
+        }
+        if let Some(path) = man.resolve(key, helium) {
+            if let Some(name) = path.file_name() {
+                out.insert(name.to_string_lossy().to_string());
+            }
+        }
+    }
+    out
+}
+
+fn security_domains(man: &Manifest, helium: bool) -> HashSet<String> {
+    let suffix = if helium { "-Helium" } else { "-Neon" };
+    let mut out: HashSet<String> = HashSet::new();
+    for base in ["Phishing", "Malware"] {
+        let suffixed = format!("{}{}", base, suffix);
+        let name = if man.packages.contains_key(&suffixed) {
+            suffixed
+        } else if man.packages.contains_key(base) {
+            base.to_string()
+        } else {
+            continue;
+        };
+        let pkg = &man.packages[&name];
+        let parsed = parse_inputs(man, &pkg.sources, helium);
+        let work: Parsed = if helium {
+            helium::build_helium(&parsed, None, false).0
+        } else {
+            parsed
+        };
+        let res = optimize::optimize(&work);
+        for idx in res.kept {
+            let r = &work.net[idx];
+            if is_pure_block(r) {
+                out.insert(r.domain.clone());
+            }
+        }
+    }
+    out
+}
+
+fn mixed_only(work: &Parsed, domain: &str, mixed: &HashSet<String>) -> bool {
+    let mask = match work.domain_sources.get(domain) {
+        Some(m) if *m != 0 => *m,
+        _ => return false,
+    };
+    for (i, name) in work.source_names.iter().enumerate() {
+        let bit = 1u64 << i;
+        if mask & bit != 0 && !mixed.contains(name) {
+            return false;
+        }
+    }
+    true
 }
 
 fn main() {
@@ -377,6 +445,16 @@ fn main() {
             Vec::new()
         };
         let same_inputs = w_norm && w_helium && norm_paths == helium_paths;
+        let sec_helium = if base == "Ads" && w_helium && he_pkg.is_some() {
+            Some(security_domains(&man, true))
+        } else {
+            None
+        };
+        let sec_neon = if base == "Ads" && w_norm && normal.is_some() {
+            Some(security_domains(&man, false))
+        } else {
+            None
+        };
 
         let parsed_norm: Option<Parsed> = if w_norm {
             let tp = std::time::Instant::now();
@@ -424,13 +502,13 @@ fn main() {
                     helium_name, lstat.core, lstat.dedicated, lstat.consensus, lstat.adword, lstat.ancestor
                 );
                 eprintln!("   候选规则 {}（含例外 {}）", lp.net.len(), lstat.exc);
-                finish(&man, &helium_name, pkg, lp, &stamp, &mut summary);
+                finish(&man, &helium_name, pkg, lp, &stamp, &mut summary, sec_helium.as_ref());
             }
         }
 
         if let Some(pkg) = normal {
             if w_norm {
-                finish(&man, &normal_name, pkg, parsed_norm.unwrap(), &stamp, &mut summary);
+                finish(&man, &normal_name, pkg, parsed_norm.unwrap(), &stamp, &mut summary, sec_neon.as_ref());
             }
         }
         if timing {
@@ -456,10 +534,35 @@ fn finish(
     work: Parsed,
     stamp: &str,
     summary: &mut Vec<Value>,
+    security: Option<&HashSet<String>>,
 ) {
     let timing = std::env::var("FB_TIMING").is_ok();
     let t0 = std::time::Instant::now();
-    let result = optimize::optimize(&work);
+    let mut result = optimize::optimize(&work);
+    if let Some(sec) = security {
+        if !sec.is_empty() {
+            let mixed = mixed_files(man, name, name.ends_with("-Helium"));
+            let kept_new: Vec<usize> = result
+                .kept
+                .iter()
+                .copied()
+                .filter(|i| {
+                    let r = &work.net[*i];
+                    !(is_pure_block(r)
+                        && sec.contains(&r.domain)
+                        && mixed_only(&work, &r.domain, &mixed))
+                })
+                .collect();
+            let removed = result.kept.len() - kept_new.len();
+            if removed > 0 {
+                eprintln!(
+                    "    跨列表去重：删除 {} 条 Ads 中仅混合源带来的安全类重复域名",
+                    removed
+                );
+            }
+            result.kept = kept_new;
+        }
+    }
     if timing {
         eprintln!("[t] optimize {} {:.2}s", name, t0.elapsed().as_secs_f64());
     }

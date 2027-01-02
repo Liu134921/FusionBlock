@@ -1,4 +1,5 @@
-//! 元素隐藏规则归并：同一选择器跨域合并，以及同一批域上的普通 CSS 选择器合并。
+//! 元素隐藏规则归并：同一选择器跨域合并、同批域选择器合并、通用简单选择器合并。
+//! 语义与 fusionblock/cosmetic.py 保持逐字节一致。
 
 use regex::Regex;
 use std::collections::{HashMap, HashSet};
@@ -16,7 +17,12 @@ const EXT_PSEUDO: [&str; 20] = [
 
 fn split_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^([^#]+?)(#@?[$?%]*#)(.+)$").unwrap())
+    RE.get_or_init(|| Regex::new(r"^([^#]*?)(#@?[$?%]*#)(.+)$").unwrap())
+}
+
+fn simple_generic_re() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| Regex::new(r"^(?:[A-Za-z][A-Za-z0-9_-]*)?(?:[.#][A-Za-z0-9_-]+)+$").unwrap())
 }
 
 pub struct MergeStats {
@@ -41,6 +47,7 @@ fn safe_selector(sep: &str, right: &str) -> bool {
 
 pub fn merge_cosmetic(lines: &[String]) -> (Vec<String>, MergeStats) {
     let mut per_selector: HashMap<(String, String), HashSet<String>> = HashMap::new();
+    let mut generic_lines: Vec<(String, String)> = Vec::new();
     let mut passthrough: Vec<String> = Vec::new();
     let mut except_selectors: HashSet<String> = HashSet::new();
 
@@ -62,12 +69,20 @@ pub fn merge_cosmetic(lines: &[String]) -> (Vec<String>, MergeStats) {
             .filter(|d| !d.is_empty())
             .map(|d| d.to_string())
             .collect();
-        if domains.is_empty() || domains.iter().any(|d| d.starts_with('~')) || right.is_empty() {
-            passthrough.push(s.to_string());
-            continue;
-        }
         if sep == "#@#" {
             except_selectors.insert(right.trim().to_string());
+        }
+        if domains.is_empty() {
+            if sep == "##" && !right.is_empty() {
+                generic_lines.push((s.to_string(), right.trim().to_string()));
+            } else {
+                passthrough.push(s.to_string());
+            }
+            continue;
+        }
+        if domains.iter().any(|d| d.starts_with('~')) || right.is_empty() {
+            passthrough.push(s.to_string());
+            continue;
         }
         let entry = per_selector
             .entry((sep.to_string(), right.to_string()))
@@ -77,12 +92,40 @@ pub fn merge_cosmetic(lines: &[String]) -> (Vec<String>, MergeStats) {
         }
     }
 
+    let generic_all: HashSet<String> = generic_lines.iter().map(|(_, r)| r.clone()).collect();
+    let mut generic_mergeable: Vec<String> = generic_lines
+        .iter()
+        .filter(|(_, right)| {
+            !except_selectors.contains(right) && simple_generic_re().is_match(right)
+        })
+        .map(|(_, right)| right.clone())
+        .collect();
+    generic_mergeable.sort();
+    generic_mergeable.dedup();
+    let mut unmerged_generic: Vec<String> = generic_lines
+        .iter()
+        .filter(|(_, right)| {
+            except_selectors.contains(right) || !simple_generic_re().is_match(right)
+        })
+        .map(|(s, _)| s.clone())
+        .collect();
+    unmerged_generic.sort();
+    unmerged_generic.dedup();
+
     let mut per_left: HashMap<(String, Vec<String>), HashSet<String>> = HashMap::new();
     let mut out: Vec<String> = passthrough;
+    out.extend(unmerged_generic);
     let mut selector_groups = 0usize;
     let keys: Vec<(String, String)> = per_selector.keys().cloned().collect();
     for key in keys {
         let doms = &per_selector[&key];
+        let right_s = key.1.trim();
+        if key.0 == "##"
+            && generic_all.contains(right_s)
+            && !except_selectors.contains(right_s)
+        {
+            continue;
+        }
         let mut ordered: Vec<String> = doms.iter().cloned().collect();
         ordered.sort();
         if ordered.len() > 1 {
@@ -92,7 +135,7 @@ pub fn merge_cosmetic(lines: &[String]) -> (Vec<String>, MergeStats) {
         // 否则引擎按整条选择器匹配例外时会失效（实测 TSUrlFilter 如此）。
         let safe = key.0 == "##"
             && safe_selector(&key.0, &key.1)
-            && !except_selectors.contains(key.1.trim());
+            && !except_selectors.contains(right_s);
         for chunk in ordered.chunks(MAX_DOMAINS) {
             if safe {
                 per_left
@@ -126,6 +169,24 @@ pub fn merge_cosmetic(lines: &[String]) -> (Vec<String>, MergeStats) {
         if !cur.is_empty() {
             out.push(format!("{}{}", prefix, cur.join(", ")));
         }
+    }
+
+    // 通用 ## 简单选择器按逗号列表合并，单行不超过 MAXLEN。
+    let mut cur: Vec<String> = Vec::new();
+    let mut cur_len = 2usize;
+    for right in generic_mergeable {
+        let add = right.chars().count() + if cur.is_empty() { 0 } else { 2 };
+        if !cur.is_empty() && cur_len + add > MAXLEN {
+            out.push(format!("##{}", cur.join(", ")));
+            cur.clear();
+            cur_len = 2;
+        }
+        let was_empty = cur.is_empty();
+        cur_len += right.chars().count() + if was_empty { 0 } else { 2 };
+        cur.push(right);
+    }
+    if !cur.is_empty() {
+        out.push(format!("##{}", cur.join(", ")));
     }
 
     let input = lines.len();

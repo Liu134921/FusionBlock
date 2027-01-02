@@ -103,12 +103,41 @@ def _static_reason(rule: Rule, exset: set[str]) -> tuple[str, str] | None:
     return None
 
 
+# 路径规则只有这些纯拦截修饰符时，被同域整域拦截覆盖才是真冗余。
+# redirect / removeparam / replace / csp / header 等会改变响应或 URL，不能删。
+_PATH_BLOCK_MODS = frozenset({
+    'all', 'script', 'image', 'stylesheet', 'xmlhttprequest', 'xhr', 'subdocument',
+    'frame', 'document', 'doc', 'css', 'font', 'media', 'mp4', 'other', 'object',
+    'ping', 'popup', 'third-party', 'first-party', '3p', '1p',
+    '~script', '~image', '~stylesheet', '~xmlhttprequest', '~xhr', '~subdocument',
+    '~frame', '~document', '~doc', '~css', '~font', '~media', '~mp4', '~other',
+    '~object', '~ping', '~third-party', '~first-party', '~3p', '~1p',
+})
+
+
+def _path_block_only(rule: Rule) -> bool:
+    """路径规则只做拦截、没有改响应/URL 的修饰符。"""
+    for m in rule.modifiers:
+        low = m.lower()
+        if low in _PATH_BLOCK_MODS:
+            continue
+        if low.startswith('domain=') or low.startswith('app='):
+            continue
+        return False
+    return True
+
+
 def _covered_reason(rule: Rule, cov: set[str]) -> tuple[str, str] | None:
-    """被更短的规则接管：修饰符冗余 / 祖先覆盖。"""
+    """被更短的规则接管：修饰符冗余 / 路径冗余 / 祖先覆盖。"""
     d, l = rule.domain, rule.raw
 
     if rule.kind is Kind.NET and rule.modifiers and d in cov:
         return '修饰符冗余', '%s   <-已由 ||%s^ 覆盖' % (l, d)
+
+    # 同域已经有整域拦截，纯拦截路径规则不会多拦任何请求。
+    # $important 能盖过 @@，改响应/URL 的修饰符不能删，都跳过。
+    if rule.kind is Kind.PATH and d in cov and _path_block_only(rule):
+        return '路径冗余', '%s   <-已由 ||%s^ 整域覆盖' % (l, d)
 
     hit = _hit_parent(d, cov)
     if hit:

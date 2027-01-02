@@ -20,6 +20,7 @@ from pathlib import Path
 from . import check as check_mod
 from . import latest as latest_mod
 from .cosmetic import merge_cosmetic
+from .dedupe import filter_ads, mixed_files, security_domains
 from .helium import build_helium
 from .fetch import run_fetch
 from .manifest import Manifest, ManifestError
@@ -87,6 +88,23 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
     """
     outcomes: dict[str, dict] = {}
     errors: list[str] = []
+    security_cache: dict[str, set[str]] = {}
+
+    def apply_dedupe(pkg_name: str, parsed: Parsed, result):
+        fam = family(pkg_name)
+        if fam != 'Ads':
+            return result
+        edition = 'Helium' if pkg_name.endswith('-Helium') else 'Neon'
+        if edition not in security_cache:
+            security_cache[edition] = security_domains(man, edition)
+        sec = security_cache[edition]
+        if not sec:
+            return result
+        kept, removed = filter_ads(parsed, result.kept, sec, mixed_files(man, pkg_name))
+        if removed:
+            print('    跨列表去重：删除 %d 条 Ads 中仅混合源带来的安全类重复域名' % removed)
+            result.kept = kept
+        return result
 
     # 同名 Helium 紧跟在 Neon 后面构建：解析结果能直接复用，不用把同一批上游再读一遍
     def family(n: str) -> str:
@@ -132,10 +150,10 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
                   % (lstats['域名'], lstats['专用源域名'], lstats['跨源共识'],
                      lstats['广告词域'], lstats['祖先覆盖']))
             print('   候选规则 %d（含例外 %d）' % (len(parsed.net), lstats['例外']))
-            result = optimize(parsed)
+            result = apply_dedupe(name, parsed, optimize(parsed))
             _print_report(name, parsed, result)
         else:
-            result = optimize(parsed)
+            result = apply_dedupe(name, parsed, optimize(parsed))
             _print_report(name, parsed, result)
         if dry:
             continue

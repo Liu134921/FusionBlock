@@ -131,5 +131,6 @@ pub fn build_helium(
     out.exc = exc;
     out.cosmetic = cosmetic;
     out.domain_sources = parsed.domain_sources.clone();
+    out.source_names = parsed.source_names.clone();
     (out, st)
 }
