@@ -17,22 +17,22 @@ function urlParts(url) {
     <svg class="fb-atom-defs" aria-hidden="true" focusable="false">
       <symbol id="fb-neon" viewBox="0 0 24 24">
         <rect x="4.2" y="4.2" width="6.8" height="6.8" rx="1.7" fill="currentColor"/>
-        <rect x="13" y="4.2" width="6.8" height="6.8" rx="1.7" fill="currentColor"/>
-        <rect x="4.2" y="13" width="6.8" height="6.8" rx="1.7" fill="currentColor"/>
-        <rect x="13" y="13" width="6.8" height="6.8" rx="1.7" fill="currentColor"/>
+        <rect x="12.8" y="4.2" width="6.8" height="6.8" rx="1.7" fill="currentColor"/>
+        <rect x="4.2" y="12.8" width="6.8" height="6.8" rx="1.7" fill="currentColor"/>
+        <rect x="12.8" y="12.8" width="6.8" height="6.8" rx="1.7" fill="currentColor"/>
       </symbol>
       <symbol id="fb-helium" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(12.2 11.7) scale(.96) translate(-11.15 -13.5)">
           <path d="M12.7 19a2 2 0 0 0 1.4-.6l6.2-6.2a6 6 0 0 0-8.5-8.5L5.6 9.9A2 2 0 0 0 5 11.3V18a1 1 0 0 0 1 1z"/>
           <path d="M16 8 2 22"/>
           <path d="M17.5 15H9"/>
         </g>
       </symbol>
       <symbol id="fb-lithium" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2.8" y="7.5" width="16.2" height="9" rx="2.2"/>
-          <path d="M19 10.5h1.3a.9.9 0 0 1 .9.9v1.2a.9.9 0 0 1-.9.9H19"/>
-          <path d="M7 11v2M10.5 11v2M14 11v2"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.8" y="6.3" width="16.2" height="11.4" rx="2.6"/>
+          <path d="M19 9.8h1.2a1.1 1.1 0 0 1 1.1 1.1v2.2a1.1 1.1 0 0 1-1.1 1.1H19"/>
+          <path d="M7 10.4v3.2M10.5 10.4v3.2M14 10.4v3.2"/>
         </g>
       </symbol>
     </svg>
@@ -71,17 +71,17 @@ function urlParts(url) {
               <span v-if="meta(NEON[id])" class="il-meta">{{ meta(NEON[id]) }}</span>
             </div>
             <div class="il-row-body">
-              <code class="il-url"><template v-for="(part, i) in urlParts(NEON[id].url)" :key="i">{{ part }}<wbr></template></code>
-              <div class="il-actions">
-                <button
-                  type="button"
-                  class="il-copy"
-                  :class="{ done: copied === NEON[id].url }"
-                  :aria-label="'复制 ' + NEON[id].name + ' 地址'"
-                  @click="copy(NEON[id].url)"
-                >{{ copied === NEON[id].url ? '已复制' : '复制' }}</button>
-                <a class="il-add" :href="subscribeUrl(NEON[id])">添加到 AdGuard <span aria-hidden="true">↗</span></a>
+              <div class="il-url-box">
+                <code class="il-url"><template v-for="(part, i) in urlParts(NEON[id].url)" :key="i">{{ part }}<wbr></template></code>
+  <button
+                    type="button"
+                    class="il-copy"
+                    :class="{ done: copied === NEON[id].url }"
+                    :aria-label="'复制 ' + NEON[id].name + ' 地址'"
+                    @click="copy(NEON[id].url)"
+                  >{{ copied === NEON[id].url ? '已复制' : '复制' }}</button>
               </div>
+  <a class="il-add" :href="subscribeUrl(NEON[id])">添加到 AdGuard <span aria-hidden="true">↗</span></a>
             </div>
           </li>
         </ul>
@@ -95,17 +95,17 @@ function urlParts(url) {
               <span v-if="meta(HELIUM[id])" class="il-meta">{{ meta(HELIUM[id]) }}</span>
             </div>
             <div class="il-row-body">
-              <code class="il-url"><template v-for="(part, i) in urlParts(HELIUM[id].url)" :key="i">{{ part }}<wbr></template></code>
-              <div class="il-actions">
-                <button
-                  type="button"
-                  class="il-copy"
-                  :class="{ done: copied === HELIUM[id].url }"
-                  :aria-label="'复制 ' + HELIUM[id].name + ' 地址'"
-                  @click="copy(HELIUM[id].url)"
-                >{{ copied === HELIUM[id].url ? '已复制' : '复制' }}</button>
-                <a class="il-add" :href="subscribeUrl(HELIUM[id])">添加到 AdGuard <span aria-hidden="true">↗</span></a>
+              <div class="il-url-box">
+                <code class="il-url"><template v-for="(part, i) in urlParts(HELIUM[id].url)" :key="i">{{ part }}<wbr></template></code>
+  <button
+                    type="button"
+                    class="il-copy"
+                    :class="{ done: copied === HELIUM[id].url }"
+                    :aria-label="'复制 ' + HELIUM[id].name + ' 地址'"
+                    @click="copy(HELIUM[id].url)"
+                  >{{ copied === HELIUM[id].url ? '已复制' : '复制' }}</button>
               </div>
+  <a class="il-add" :href="subscribeUrl(HELIUM[id])">添加到 AdGuard <span aria-hidden="true">↗</span></a>
             </div>
           </li>
         </ul>
@@ -326,20 +326,31 @@ function urlParts(url) {
 }
 
 .il-row-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 
-.il-url {
-  display: block;
+.il-url-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
-  margin: 0;
-  padding: 8px 11px;
+  padding: 5px 5px 5px 11px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 9px;
   background: var(--vp-c-bg);
+}
+
+.il-url {
+  flex: 1;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--vp-c-text-2);
   font-family: var(--vp-font-family-mono);
   font-size: 13px;
@@ -350,26 +361,20 @@ function urlParts(url) {
   user-select: all;
 }
 
-.il-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .il-copy {
   flex: none;
-  min-width: 62px;
-  height: 34px;
-  padding: 0 12px;
+  min-width: 54px;
+  height: 30px;
+  padding: 0 10px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  background: var(--vp-c-bg);
+  border-radius: 7px;
+  background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-2);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 650;
   line-height: 1;
   cursor: pointer;
-  transition: transform 180ms var(--ease-open), opacity 180ms var(--ease-open);
+  transition: border-color 150ms var(--ease-open), color 150ms var(--ease-open), transform 180ms var(--ease-open);
 }
 
 .il-copy.done {
@@ -382,19 +387,16 @@ function urlParts(url) {
 .il-add {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  height: 34px;
-  padding: 0 13px;
-  border-radius: 8px;
-  background: var(--vp-c-brand-1);
-  color: #11111b;
-  font-size: 13px;
-  font-weight: 650;
-  line-height: 1;
+  align-self: flex-start;
+  gap: 3px;
+  margin-top: 8px;
+  color: var(--vp-c-text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 180ms var(--ease-open), opacity 180ms var(--ease-open);
+  transition: color 150ms var(--ease-open);
 }
 
 @media (hover: hover) {
@@ -405,12 +407,10 @@ function urlParts(url) {
   .il-copy:hover {
     border-color: var(--vp-c-text-3);
     color: var(--vp-c-text-1);
-    transform: translateY(-1px);
   }
 
   .il-add:hover {
-    background: var(--vp-c-brand-2);
-    transform: translateY(-1px);
+    color: var(--vp-c-brand-1);
   }
 }
 
@@ -449,21 +449,27 @@ function urlParts(url) {
 }
 
 .il-script-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin-top: 14px;
+  padding-top: 14px;
   border-top: 1px solid var(--vp-c-divider);
 }
 
 .il-link-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 5px 5px 11px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 9px;
+  background: var(--vp-c-bg);
 }
 
 .il-script-actions {
-  margin-top: 14px;
+  margin-top: 9px;
 }
 
 @keyframes il-row-in {
@@ -496,17 +502,8 @@ function urlParts(url) {
     padding: 14px;
   }
 
-  .il-row-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .il-actions {
-    justify-content: flex-end;
-  }
-
-  .il-copy,
-  .il-add {
-    height: 38px;
+  .il-copy {
+    height: 32px;
   }
 }
 
