@@ -744,7 +744,7 @@ function urlParts(url) {
   margin: 0;
   padding: 15px 18px 15px 17px;
   border-left: 3px solid var(--il-accent);
-  background: linear-gradient(90deg, var(--il-soft), transparent 30%);
+  background: transparent;
   animation: il-row-in 380ms var(--ease-open) both;
   animation-delay: calc(var(--i, 0) * 32ms);
 }
@@ -947,7 +947,7 @@ function urlParts(url) {
   border: 1px solid var(--vp-c-divider);
   border-left: 3px solid var(--il-accent);
   border-radius: 14px;
-  background: linear-gradient(90deg, var(--il-soft), transparent 30%), var(--vp-c-bg-soft);
+  background: var(--vp-c-bg-soft);
 }
 
 .dark .il-script {
