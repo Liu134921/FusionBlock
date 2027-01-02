@@ -1,5 +1,5 @@
 体检对象: FusionBlock-Ads-Helium.txt
-纯域名拦截 124573 个 / 路径类规则 0 条（路径类不参与判定）
+纯域名拦截 124640 个 / 路径类规则 0 条（路径类不参与判定）
 
 == 严重：整个域名被拦 (0)
    无
@@ -16,12 +16,17 @@
         ||ads-union.jd.com^
         ||cactus.jd.com^
    [B站] bilibili.com  <- 1
-        ||data.bilibili.com^
+        ||data.bilibili.com^$media,redirect=noopmp4-1s
+        ||data.bilibili.com^$script,redirect=noopjs
+        ||data.bilibili.com^$stylesheet,redirect=noopcss
    [抖音] byteimg.com  <- 2
-        ||p*-ad-sign.byteimg.com^
-        ||p3-ad-sign.byteimg.com^
+        ||p*-ad-sign.byteimg.com^$media,redirect=noopmp4-1s
+        ||p*-ad-sign.byteimg.com^$script,redirect=noopjs
+        ||p*-ad-sign.byteimg.com^$stylesheet,redirect=noopcss
    [抖音] amemv.com  <- 1
-        ||log0-misc-hl.amemv.com^
+        ||log0-misc-hl.amemv.com^$media,redirect=noopmp4-1s
+        ||log0-misc-hl.amemv.com^$script,redirect=noopjs
+        ||log0-misc-hl.amemv.com^$stylesheet,redirect=noopcss
    [网易云] music.163.com  <- 2
         ||netapm.music.163.com^
         ||sentry.music.163.com^

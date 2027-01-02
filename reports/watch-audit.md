@@ -17,9 +17,9 @@
 | 淘宝天猫 | `taobao.com` | 76 | 118 | 1 | 5 |
 | 淘宝天猫 | `alicdn.com` | 22 | 32 | 0 | 32 |
 | 京东 | `jd.com` | 43 | 49 | 1 | 5 |
-| B站 | `bilibili.com` | 6 | 32 | 0 | 0 |
-| 抖音 | `byteimg.com` | 4 | 4 | 0 | 4 |
-| 抖音 | `amemv.com` | 15 | 16 | 0 | 0 |
+| B站 | `bilibili.com` | 6 | 68 | 0 | 4 |
+| 抖音 | `byteimg.com` | 4 | 40 | 0 | 40 |
+| 抖音 | `amemv.com` | 15 | 160 | 0 | 16 |
 | 网易云 | `music.163.com` | 2 | 8 | 3 | 0 |
 | 网易云 | `126.net` | 11 | 18 | 7 | 3 |
 | 高德地图 | `amap.com` | 7 | 8 | 2 | 8 |
@@ -33,7 +33,7 @@
 | vivo | `vivo.com.cn` | 35 | 36 | 0 | 19 |
 | 荣耀 | `hihonor.com` | 6 | 6 | 0 | 0 |
 
-合计：被拦子域 660，已在保护里的 26，启发式嫌疑 130
+合计：被拦子域 876，已在保护里的 26，启发式嫌疑 186
 
 ## 需要人工确认的子域（已处理 = 已在 cn_protect 里）
 
@@ -99,11 +99,71 @@
 - `||mapi.m.jd.com^`  [未判定]
 - `||dd-static.jd.com^$image,domain=subaibai.com`  [未判定]
 
+### B站 / `bilibili.com`
+- `||data.bilibili.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||interface.bilibili.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||miniapp.bilibili.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||tracker.chat.bilibili.com^$media,redirect=noopmp4-1s`  [未判定]
+
 ### 抖音 / `byteimg.com`
-- `||p1-feedback.byteimg.com^`  [未判定]
-- `||p3-ad-sign.byteimg.com^`  [未判定]
-- `||*-ad-sign.byteimg.com^`  [未判定]
-- `||p*-ad-sign.byteimg.com^`  [未判定]
+- `||*-ad-sign.byteimg.com^$document,redirect=empty`  [未判定]
+- `||*-ad-sign.byteimg.com^$font,redirect=empty`  [未判定]
+- `||*-ad-sign.byteimg.com^$image,redirect=1x1-transparent.gif`  [未判定]
+- `||*-ad-sign.byteimg.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||*-ad-sign.byteimg.com^$other,redirect=empty`  [未判定]
+- `||*-ad-sign.byteimg.com^$ping,redirect=empty`  [未判定]
+- `||*-ad-sign.byteimg.com^$script,redirect=noopjs`  [未判定]
+- `||*-ad-sign.byteimg.com^$stylesheet,redirect=noopcss`  [未判定]
+- `||*-ad-sign.byteimg.com^$subdocument,redirect=noopframe`  [未判定]
+- `||*-ad-sign.byteimg.com^$xmlhttprequest,redirect=noopjson`  [未判定]
+- `||p*-ad-sign.byteimg.com^$document,redirect=empty`  [未判定]
+- `||p*-ad-sign.byteimg.com^$font,redirect=empty`  [未判定]
+- `||p*-ad-sign.byteimg.com^$image,redirect=1x1-transparent.gif`  [未判定]
+- `||p*-ad-sign.byteimg.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||p*-ad-sign.byteimg.com^$other,redirect=empty`  [未判定]
+- `||p*-ad-sign.byteimg.com^$ping,redirect=empty`  [未判定]
+- `||p*-ad-sign.byteimg.com^$script,redirect=noopjs`  [未判定]
+- `||p*-ad-sign.byteimg.com^$stylesheet,redirect=noopcss`  [未判定]
+- `||p*-ad-sign.byteimg.com^$subdocument,redirect=noopframe`  [未判定]
+- `||p*-ad-sign.byteimg.com^$xmlhttprequest,redirect=noopjson`  [未判定]
+- `||p1-feedback.byteimg.com^$document,redirect=empty`  [未判定]
+- `||p1-feedback.byteimg.com^$font,redirect=empty`  [未判定]
+- `||p1-feedback.byteimg.com^$image,redirect=1x1-transparent.gif`  [未判定]
+- `||p1-feedback.byteimg.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||p1-feedback.byteimg.com^$other,redirect=empty`  [未判定]
+- `||p1-feedback.byteimg.com^$ping,redirect=empty`  [未判定]
+- `||p1-feedback.byteimg.com^$script,redirect=noopjs`  [未判定]
+- `||p1-feedback.byteimg.com^$stylesheet,redirect=noopcss`  [未判定]
+- `||p1-feedback.byteimg.com^$subdocument,redirect=noopframe`  [未判定]
+- `||p1-feedback.byteimg.com^$xmlhttprequest,redirect=noopjson`  [未判定]
+- `||p3-ad-sign.byteimg.com^$document,redirect=empty`  [未判定]
+- `||p3-ad-sign.byteimg.com^$font,redirect=empty`  [未判定]
+- `||p3-ad-sign.byteimg.com^$image,redirect=1x1-transparent.gif`  [未判定]
+- `||p3-ad-sign.byteimg.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||p3-ad-sign.byteimg.com^$other,redirect=empty`  [未判定]
+- `||p3-ad-sign.byteimg.com^$ping,redirect=empty`  [未判定]
+- `||p3-ad-sign.byteimg.com^$script,redirect=noopjs`  [未判定]
+- `||p3-ad-sign.byteimg.com^$stylesheet,redirect=noopcss`  [未判定]
+- `||p3-ad-sign.byteimg.com^$subdocument,redirect=noopframe`  [未判定]
+- `||p3-ad-sign.byteimg.com^$xmlhttprequest,redirect=noopjson`  [未判定]
+
+### 抖音 / `amemv.com`
+- `||log*-misc-lf.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||log*-misc-lq.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||log.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||log0-misc-alinc2.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||log0-misc-hl.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||log0-misc-lf.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||log0-misc-lq.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||log3-misc-lf.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||log3-misc-lq.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||log5-misc-hl.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||log5-misc-lf.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||log5-misc-lq.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||logbk.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||rtlog3-applog-hl.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||rtlog3-applog-lf.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
+- `||rtlog3-applog-lq.amemv.com^$media,redirect=noopmp4-1s`  [未判定]
 
 ### 网易云 / `126.net`
 - `||iadmusicmatvideo.music.126.net^`  [未判定]

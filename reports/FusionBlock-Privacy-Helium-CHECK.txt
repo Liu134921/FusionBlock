@@ -20,10 +20,13 @@
         ||gia.jd.com^
         ||hermes.jd.com^
    [B站] bilibili.com  <- 2
-        ||data.bilibili.com^
-        ||live-trace.bilibili.com^
+        ||data.bilibili.com^$media,redirect=noopmp4-1s
+        ||data.bilibili.com^$script,redirect=noopjs
+        ||data.bilibili.com^$stylesheet,redirect=noopcss
    [B站] hdslb.com  <- 1
-        ||s2.hdslb.com^
+        ||s2.hdslb.com^$media,redirect=noopmp4-1s
+        ||s2.hdslb.com^$script,redirect=noopjs
+        ||s2.hdslb.com^$stylesheet,redirect=noopcss
    [网易云] music.163.com  <- 1
         ||sentry.music.163.com^
    [网易云] 126.net  <- 1

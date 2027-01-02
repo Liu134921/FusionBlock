@@ -1,5 +1,5 @@
 体检对象: FusionBlock-Ads-Neon.txt
-纯域名拦截 339974 个 / 路径类规则 18483 条（路径类不参与判定）
+纯域名拦截 339998 个 / 路径类规则 18788 条（路径类不参与判定）
 
 == 严重：整个域名被拦 (0)
    无
@@ -27,17 +27,17 @@
         ||ads-union.jd.com^
         ||blackhole-m.m.jd.com^
    [B站] bilibili.com  <- 6
-        ||data.bilibili.com^
-        ||interface.bilibili.com^
-        ||live.bilibili.com^$removeparam=broadcast_type
+        ||data.bilibili.com^$media,redirect=noopmp4-1s
+        ||data.bilibili.com^$script,redirect=noopjs
+        ||data.bilibili.com^$stylesheet,redirect=noopcss
    [抖音] byteimg.com  <- 4
-        ||*-ad-sign.byteimg.com^
-        ||p*-ad-sign.byteimg.com^
-        ||p1-feedback.byteimg.com^
+        ||*-ad-sign.byteimg.com^$media,redirect=noopmp4-1s
+        ||*-ad-sign.byteimg.com^$script,redirect=noopjs
+        ||*-ad-sign.byteimg.com^$stylesheet,redirect=noopcss
    [抖音] amemv.com  <- 15
-        ||log*-misc-lf.amemv.com^
-        ||log*-misc-lq.amemv.com^
-        ||log0-misc-alinc2.amemv.com^
+        ||log*-misc-lf.amemv.com^$media,redirect=noopmp4-1s
+        ||log*-misc-lf.amemv.com^$script,redirect=noopjs
+        ||log*-misc-lf.amemv.com^$stylesheet,redirect=noopcss
    [网易云] music.163.com  <- 2
         ||netapm.music.163.com^
         ||sentry.music.163.com^
