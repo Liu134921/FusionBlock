@@ -91,17 +91,6 @@ function urlParts(url) {
         </header>
 
         <div class="il-url">
-          <code class="il-url-text"><template v-for="(part, i) in urlParts(SCRIPT.url)" :key="i">{{ part }}<wbr></template></code>
-          <button
-            type="button"
-            class="il-copy"
-            :class="{ done: copied === SCRIPT.url }"
-            :aria-label="'复制脚本地址'"
-            @click="copy(SCRIPT.url)"
-          >{{ copied === SCRIPT.url ? '已复制' : '复制' }}</button>
-        </div>
-
-        <div class="il-url">
           <code class="il-url-text"><template v-for="(part, i) in urlParts(SCRIPT.proxy)" :key="i">{{ part }}<wbr></template></code>
           <button
             type="button"
@@ -112,9 +101,6 @@ function urlParts(url) {
           >{{ copied === SCRIPT.proxy ? '已复制' : '复制' }}</button>
         </div>
 
-        <div class="il-acts">
-          <a class="il-add" :href="SCRIPT.url">安装 <span aria-hidden="true">↗</span></a>
-        </div>
       </article>
     </section>
   </div>
@@ -122,30 +108,24 @@ function urlParts(url) {
 
 <style scoped>
 .il-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   margin: 20px 0 8px;
 }
 
 .il {
-  --il-code-bg: var(--vp-code-block-bg);
+  --il-code-bg: var(--vp-c-bg);
   --il-code-border: var(--vp-c-divider);
   margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
-  background: var(--vp-c-bg-soft);
-}
-
-.il + .il {
-  margin-top: 16px;
 }
 
 .il-group {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
-  padding: 11px 18px;
-  border-bottom: 1px solid var(--vp-c-divider);
+  padding: 0 2px 10px;
 }
 
 .il-group-name {
@@ -167,13 +147,15 @@ function urlParts(url) {
 .il-item {
   --il-accent: var(--vp-c-brand-1);
   --il-soft: var(--vp-c-brand-soft);
-  padding: 15px 18px 13px;
-  border-left: 3px solid var(--il-accent);
-  background: linear-gradient(90deg, var(--il-soft), transparent 22%);
+  margin: 0;
+  padding: 16px 18px 14px;
+  border-radius: 14px;
+  background: var(--vp-c-bg-soft);
+  box-shadow: 0 1px 2px rgba(76, 79, 105, 0.08), 0 2px 6px rgba(76, 79, 105, 0.05);
 }
 
 .il-item + .il-item {
-  border-top: 1px solid var(--vp-c-divider);
+  margin-top: 10px;
 }
 
 .il-ads {
@@ -243,9 +225,9 @@ function urlParts(url) {
   align-items: center;
   gap: 8px;
   margin-top: 9px;
-  padding: 5px 5px 5px 10px;
+  padding: 5px 5px 5px 12px;
   border: 1px solid var(--il-code-border);
-  border-radius: 9px;
+  border-radius: 10px;
   background: var(--il-code-bg);
 }
 
@@ -264,11 +246,11 @@ function urlParts(url) {
 
 .il-copy {
   flex: none;
-  min-width: 50px;
+  min-width: 54px;
   height: 28px;
-  padding: 0 9px;
+  padding: 0 12px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 7px;
+  border-radius: 999px;
   background: var(--vp-c-bg);
   color: var(--vp-c-text-2);
   font-size: 11px;
@@ -326,12 +308,25 @@ function urlParts(url) {
   --il-soft: hsla(217, 92%, 76%, 0.12);
 }
 
+.dark .il-item {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
 @media (max-width: 640px) {
   .il-wrap {
     margin-top: 16px;
   }
   .il-item {
-    padding: 13px 13px 11px;
+    padding: 14px 14px 12px;
+    border-radius: 12px;
+  }
+
+  .il-wrap {
+    gap: 20px;
+  }
+
+  .il-item + .il-item {
+    margin-top: 9px;
   }
   .il-name {
     font-size: 13px;

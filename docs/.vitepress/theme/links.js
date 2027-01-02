@@ -77,7 +77,6 @@ export const ADBLOCK = ['Ads', 'Privacy', 'Phishing', 'Malware', 'Annoyance']
 /* 配套用户脚本，兼容 AdGuard 内置脚本扩展、Via 浏览器和 Tampermonkey 等加载器 */
 export const SCRIPT = {
   name: '脚本 Lithium',
-  url: 'https://fusionblock.gravlens.zh.kg/enhance.user.js',
   /* 站点在有些网络下打不开，这份走订阅同一条代理 */
   proxy: 'https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/docs/public/enhance.user.js'
 }
