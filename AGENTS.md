@@ -15,7 +15,7 @@ FusionBlock 是一套面向中文环境的 AdGuard 广告拦截规则集。它**
 ## Critical Rules
 
 1. 不要手改 `FusionBlock-*.txt`、`latest.json` 和 `reports/`，它们是 CI 产物。
-2. **产物文件名和位置是对外契约**：订阅地址写在 README、用户的 AdGuard 里也存着，路径一律不许动。四份产物 + `latest.json` 永远在仓库根目录，重构时也不要"顺手"挪进 `dist/` 之类的目录。
+2. **产物文件名和位置是对外契约**：订阅地址写在 README、用户的 AdGuard 里也存着，路径一律不许动。五份产物 + `latest.json` 永远在仓库根目录，重构时也不要"顺手"挪进 `dist/` 之类的目录。
 3. 加/换上游源：只改 `tools/manifest.json` 一处。拉取清单、缺失检查、各包输入全部由它推导；漏配会被 `Manifest.load()` 直接拒绝，`tests/test_manifest.py` 也会挡。
 4. **不要用"体检报告的「关注」条目数"作为改动目标。** 为了把报告数字压下去而加白名单是错误方向 —— 图片/日志/统计类子域（`img2.360buyimg.com`、`cactus.jd.com` 这类）实测就是广告资源。加白必须走 [Domain Verification Protocol](#domain-verification-protocol) 拿证据。
 5. 手写例外只写在 `tools/data/whitelist.txt` / `tools/data/cn_protect.txt`，作为源喂进拦截包。已经**不再单独出一份 `FusionBlock-Whitelist.txt`**（内容本来就重复），也别把它加回来；同理 `FusionBlock-Extra-CN.txt` 已下线。
@@ -61,7 +61,7 @@ python3 -m fusionblock fetch
                             每条源独立校验（HTTP/体积/非 HTML/规则样行），缺源即中止
    ↓
 python3 -m fusionblock all --no-fetch
-   ├─ build              ── 八个包（四份 Neon + 各自对应的 -Helium）+ reports/*-REPORT.txt，
+   ├─ build              ── 十个包（五份 Neon + 各自对应的 -Helium）+ reports/*-REPORT.txt，
    │                        全部由 manifest 的 packages 驱动；`builder: helium` 走 fusionblock/helium.py
    │                        手写例外（whitelist + cn_protect）作为源并进「例外规则」段；
    │                        各上游自带的 @@ 同样归到那一段，不另出独立白名单订阅
@@ -74,7 +74,7 @@ python3 -m fusionblock all --no-fetch
 产物组合不在本文档里抄一份 —— 它就是 `tools/manifest.json` 的 `packages` 段，要看在终端：
 
 ```bash
-python3 -m fusionblock manifest packages                  # 四个包
+python3 -m fusionblock manifest packages                  # 五个包
 python3 -m fusionblock manifest args Ads | paste -sd' ' -  # Ads 包吃哪些源
 ```
 
@@ -188,7 +188,7 @@ python3 -m pytest tests/ -q
 
 2. **判断格式**：`fusionblock/rules.py` 直接消化四种写法 —— hosts 格式（`0.0.0.0 domain`，含行尾注释）、`||domain^`、纯域名（`a.com`）、通配符（`*.a.com`）与 dnsmasq（`address=/a.com/b.com/`），纯 `#` 注释行自动跳过。新源**不需要**任何预处理。注意通配符归一会把拦截范围扩到裸域（HaGeZi wildcard 语义即「域及子域」，视为等价），报告里有样例可查。
 
-3. 判断该进哪个包：含 `##` 元素隐藏的进 `Annoyance`；混合的内容规则进 `Ads`；纯域名列表也并入 `Ads`，不再单独出 DNS 包。
+3. 判断该进哪个包：含 `##` 元素隐藏的进 `Annoyance`；广告/追踪规则分别进 `Ads` / `Privacy`；钓鱼和诈骗进 `Phishing`；恶意软件、木马和风险下载站进 `Malware`。
 4. 加进 `tools/manifest.json`：`sources` 里写 name / url / file / group（GitHub 的地址一律写成 `raw://owner/repo/...`，由 `fusionblock/fetch.py` 的 `mirror()` 处理），再到目标包的 `sources` 数组里加上这个名字。缺失检查清单自动跟着变，不需要另外维护。写漏了会被 `tests/test_manifest.py` 拦下。
 5. 跑一次构建 + 体检，**对比关注项的新增**，误杀增量走 [Domain Verification Protocol](#domain-verification-protocol) 处理。
 
@@ -262,7 +262,7 @@ exset = {r.domain for r in exc if r.kind is Kind.NET}                       # �
 
 - **报告里的"保留 N 条"只统计网络规则（net）**，不含例外、元素隐藏、未解析。写"总行数"不能用它，以 `wc -l` / `stat -c%s` 为准。
 - **纯域名列表源不需要预处理**：`fusionblock/rules.py` 直接归一。注意 URL 判定不能用「以 `http` 开头」，那是 v3 遗留 bug，会把 `httpdns.*` 这类域名整批打进未解析段 —— 现在的判定要求 `://`，并且有回归测试盯着。
-- **`##` 元素隐藏规则不参与体检判定**，`fusionblock/check.py` 会直接跳过它们。Annoyance 包现在也进体检（`manifest.json` 里四份都标了 `check`），但它的数字只反映网络规则那部分，元素隐藏拦了多少不看。
+- **`##` 元素隐藏规则不参与体检判定**，`fusionblock/check.py` 会直接跳过它们。五个包现在都进体检（`manifest.json` 里五份都标了 `check`），但 Annoyance 的数字只反映网络规则那部分，元素隐藏拦了多少不看。
 - **`fusionblock/check.py` 的 `ADWORD` 是整段启发式**（`(^|\.)(ad|stat|track|log|…)(\.|$)`，结尾必须锚定，否则 `login` 会被 `log` 命中、`static` 被 `stat` 命中），词中嵌入关键词的国内厂商日志/监控网关（`clientlog` / `openmonitor` / `loggw` 这类）由 `FUNC_RE` 单列「已知功能域」，不再混进关注/轻微误导读者。KEY 已覆盖 OPPO 系 + 小米 / vivo / 荣耀。
 - **体检闸门在 `cli.py` 的 `cmd_all` 里**：任何一份产物的 `severe > 0` 就以退出码 3 结束，`build.yml` 后续的 Commit / Push 自动跳过。改体检或改 `KEY` 时要想到这层：加一条 `||mi.com^$app=…` 不会被误判（severe 只认不带修饰符的规则），加一条 `||mi.com^` 会直接把 CI 卡住。
 - **`DANGER` 是硬编码小集合**（`fusionblock/optimize.py`），覆盖不了新的宽泛写法。`fusionblock/check.py` 的 `KEY` 同样是手写的服务清单（以文件为准，别在文档里抄），新增国产源时顺手把当季常用服务补进去 —— 体检只覆盖列出来的那些。

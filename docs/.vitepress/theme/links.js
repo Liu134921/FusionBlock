@@ -30,6 +30,14 @@ export const NEON = {
     role: '钓鱼与仿冒',
     best: '有仿冒风险',
   },
+  Malware: {
+    name: '恶意软件',
+    label: 'FusionBlock Malware Neon',
+    url: RAW + 'FusionBlock-Malware-Neon.txt',
+    key: 'Malware-Neon',
+    role: '恶意软件与风险下载',
+    best: '下载站与破解站',
+  },
   Annoyance: {
     name: '骚扰',
     label: 'FusionBlock Annoyance Neon',
@@ -42,7 +50,7 @@ export const NEON = {
 
 /* Helium：每份 Neon 列表各配一份对应的轻量版。同一份的 Neon 与 Helium 二选一、
    不叠加——Neon 已经包含它的 Helium 的全部内容，混装只是同一个域拦两遍。
-   安装页上 Neon 四张卡和 Helium 四张卡中间隔开一段空白。 */
+   安装页上 Neon 五张卡和 Helium 五张卡中间隔开一段空白。 */
 export const HELIUM = {
   Ads: {
     name: '广告 Helium',
@@ -62,6 +70,12 @@ export const HELIUM = {
     url: RAW + 'FusionBlock-Phishing-Helium.txt',
     key: 'Phishing-Helium',
   },
+  Malware: {
+    name: '恶意软件 Helium',
+    label: 'FusionBlock Malware Helium',
+    url: RAW + 'FusionBlock-Malware-Helium.txt',
+    key: 'Malware-Helium',
+  },
   Annoyance: {
     name: '骚扰 Helium',
     label: 'FusionBlock Annoyance Helium',
@@ -70,7 +84,7 @@ export const HELIUM = {
   }
 }
 
-export const ADBLOCK = ['Ads', 'Privacy', 'Phishing', 'Annoyance']
+export const ADBLOCK = ['Ads', 'Privacy', 'Phishing', 'Malware', 'Annoyance']
 
 /* 配套用户脚本，兼容 AdGuard 内置脚本扩展、Via 浏览器和 Tampermonkey 等加载器 */
 export const SCRIPT = {

@@ -1,8 +1,8 @@
 {
- "version": "2027.01.02.1324",
+ "version": "2027.01.02.1457",
  "files": {
   "Ads-Neon": {
-   "rules": 433749,
+   "rules": 433809,
    "mb": 12.58
   },
   "Privacy-Neon": {
@@ -12,6 +12,10 @@
   "Phishing-Neon": {
    "rules": 152894,
    "mb": 3.86
+  },
+  "Malware-Neon": {
+   "rules": 7925,
+   "mb": 0.21
   },
   "Annoyance-Neon": {
    "rules": 78335,
@@ -28,6 +32,10 @@
   "Phishing-Helium": {
    "rules": 128726,
    "mb": 2.56
+  },
+  "Malware-Helium": {
+   "rules": 4287,
+   "mb": 0.09
   },
   "Annoyance-Helium": {
    "rules": 28856,
@@ -50,6 +58,11 @@
    "watch": 0,
    "known_func": 0
   },
+  "Malware-Neon": {
+   "severe": 0,
+   "watch": 0,
+   "known_func": 0
+  },
   "Annoyance-Neon": {
    "severe": 0,
    "watch": 1,
@@ -66,6 +79,11 @@
    "known_func": 0
   },
   "Phishing-Helium": {
+   "severe": 0,
+   "watch": 0,
+   "known_func": 0
+  },
+  "Malware-Helium": {
    "severe": 0,
    "watch": 0,
    "known_func": 0

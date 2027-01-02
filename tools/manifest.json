@@ -145,6 +145,18 @@
       "group": "安全补充",
       "note": "AdGuard Scam Blocklist by DurableNapkin（filter 256）"
     },
+    "ublock_badware": {
+      "url": "raw://uBlockOrigin/uAssets/master/filters/badware.txt",
+      "file": "ublock_badware.txt",
+      "group": "恶意软件",
+      "note": "uBlock Origin Badware risks：有证据的恶意软件与风险下载站"
+    },
+    "urlhaus": {
+      "url": "https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-hosts.txt",
+      "file": "urlhaus_hosts.txt",
+      "group": "恶意软件",
+      "note": "URLhaus 恶意主机 hosts（malware-filter 导出），每 12 小时更新"
+    },
     "adguard_cookie": {
       "url": "https://filters.adtidy.org/android/filters/18_optimized.txt",
       "file": "adguard_cookie.txt",
@@ -234,6 +246,16 @@
       ],
       "check": true
     },
+    "Malware-Neon": {
+      "builder": "optimize",
+      "title": "FusionBlock Malware Neon",
+      "desc": "恶意软件、木马和风险下载站",
+      "sources": [
+        "ublock_badware",
+        "urlhaus"
+      ],
+      "check": true
+    },
     "Annoyance-Neon": {
       "builder": "optimize",
       "title": "FusionBlock Annoyance Neon",
@@ -301,6 +323,16 @@
       ],
       "check": true
     },
+    "Malware-Helium": {
+      "builder": "helium",
+      "title": "FusionBlock Malware Helium",
+      "desc": "Malware 的域名层轻量版，与 Malware-Neon 二选一",
+      "sources": [
+        "ublock_badware",
+        "urlhaus"
+      ],
+      "check": true
+    },
     "Annoyance-Helium": {
       "builder": "helium",
       "title": "FusionBlock Annoyance Helium",
@@ -334,7 +366,7 @@
     "adgk  上游最后提交 2023-03-23，停更两年以上，已移出（保留记录，勿再加回）",
     "adwars  上游最后提交 2023-11-18，停更两年以上，已移出（保留记录，勿再加回）",
     "goodbye_ads  上游最后提交 2024-11-22，停更两年以上，已移出（保留记录，勿再加回）",
-    "onehosts_lite  1Hosts Lite 上游最后提交 2026-09-03；带 1144 个父域整域规则，会吞掉其他源约 19834 条子域规则（等于替项目做父域合并），已移出",
+    "onehosts_lite  1Hosts Lite 上游最后提交 2026-09-03（2027-01 复核仍未更新）；带 1144 个父域整域规则，会吞掉其他源约 19834 条子域规则（等于替项目做父域合并），且混合广告/追踪/恶意软件，已移出（勿再加回）",
     "easylistchina  AdGuard Chinese 已包含 EasyList China，独立引入只多 3 个裸域、0 条独有元素隐藏/路径规则；已移出",
     "fanboy_cookie  Fanboy Annoyances 已包含 EasyList Cookie，独立引入只剩 43 条独有元素隐藏；已移出",
     "hagezi_light  与 hagezi_pro 指向的 HaGeZi Light 是同一份；2027-01 起 hagezi_pro 直接用 Light（原 Pro 完整版带 *.cc.cd 整域通配，会误杀免费子域名）",

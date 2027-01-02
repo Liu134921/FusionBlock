@@ -308,7 +308,7 @@ function urlParts(url) {
 
 <template>
   <div class="il-wrap">
-    <section class="il" aria-label="Neon 四份">
+    <section class="il" aria-label="Neon 五份">
       <header class="il-group">
         <span class="il-group-name il-group-neon">
           <span class="il-atom il-atom-neon" aria-hidden="true">
@@ -375,7 +375,7 @@ function urlParts(url) {
       </article>
     </section>
 
-    <section class="il il-helium-group" aria-label="Helium 四份">
+    <section class="il il-helium-group" aria-label="Helium 五份">
       <header class="il-group">
         <span class="il-group-name il-group-helium">
           <span class="il-atom il-atom-helium" aria-hidden="true">
@@ -710,6 +710,10 @@ function urlParts(url) {
 .il-phishing {
   --il-accent: #df8e1d;
   --il-soft: rgba(223, 142, 29, 0.1);
+}
+.il-malware {
+  --il-accent: #e64553;
+  --il-soft: rgba(230, 69, 83, 0.1);
 }
 .il-annoyance {
   --il-accent: #8839ef;

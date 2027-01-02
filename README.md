@@ -1,17 +1,17 @@
 # FusionBlock
 
-> AdGuard 广告拦截规则，29 份上游并成 4 份，每 8 小时重建。
+> AdGuard 广告拦截规则，31 份上游并成 5 份，每 8 小时重建。
 
 [![Build FusionBlock](https://github.com/Liu134921/FusionBlock/actions/workflows/build.yml/badge.svg)](https://github.com/Liu134921/FusionBlock/actions/workflows/build.yml)
 [![最新构建](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLiu134921%2FFusionBlock%2Fmain%2Flatest.json&label=%E6%9C%80%E6%96%B0%E6%9E%84%E5%BB%BA&query=%24.version)](https://github.com/Liu134921/FusionBlock/blob/main/latest.json)
 
 ## 简介
 
-四份：广告、隐私、钓鱼、骚扰。每份分 Neon（完整版）和 Helium（轻量、稳定）。
+五份：广告、隐私、钓鱼、恶意软件、骚扰。每份分 Neon（完整版）和 Helium（轻量、稳定）。
 
 ## 内容
 
-拦广告、追踪、钓鱼和页面骚扰元素。只提供 **AdGuard / Adblock 语法**，分 Neon 和 Helium 两档。
+拦广告、追踪、钓鱼、恶意软件和页面骚扰元素。只提供 **AdGuard / Adblock 语法**，分 Neon 和 Helium 两档。
 
 ## 安装
 
@@ -35,6 +35,12 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 
 ```
 https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Phishing-Neon.txt
+```
+
+#### 恶意软件 Neon
+
+```
+https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Malware-Neon.txt
 ```
 
 #### 骚扰 Neon
@@ -63,6 +69,12 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Phishing-Helium.txt
 ```
 
+#### 恶意软件 Helium
+
+```
+https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/main/FusionBlock-Malware-Helium.txt
+```
+
 #### 骚扰 Helium
 
 ```
@@ -75,7 +87,7 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 
 ## 上游源
 
-29 份上游：
+31 份上游：
 
 * [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) — Base / Mobile / Chinese / Social Media / Cookie / Popups / Mobile App Banners / Other Annoyances / Widgets
 * [EasyList](https://easylist.to/) — 国际主规则
@@ -86,13 +98,14 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 * [xinggsf/Adblock-Plus-Rule](https://github.com/xinggsf/Adblock-Plus-Rule) — 乘风规则
 * [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) — AWAvenue 秋风广告规则，国内 App 开屏与 SDK 广告
 * [cjx82630/cjxlist](https://github.com/cjx82630/cjxlist) — CJX Annoyance
-* [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets) — Privacy / Unbreak
+* [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets) — Privacy / Unbreak / Badware
 * [OISD](https://oisd.nl/) — big
 * [anti-AD](https://anti-ad.net/) — AdGuard 专用中文补充，重点域名层
 * [HalfLife](https://github.com/sbwml/halflife-list) — 国内合并规则（乘风视频 / EasyList China / CJX）
 * [Cats-Team/AdRules](https://github.com/Cats-Team/AdRules) — 国内补充：国内 App 广告 SDK（含 Pangle 主域）+ 大量元素隐藏，每日更新
 * [Fanboy](https://secure.fanboy.co.nz/) — Annoyance
 * [malware-filter](https://gitlab.com/malware-filter/phishing-filter) — phishing
+* [URLhaus](https://urlhaus.abuse.ch/) — 恶意软件分发主机（malware-filter hosts 导出）
 * [Phishing Army](https://phishing.army/) — 钓鱼域名（AdGuard HostlistsRegistry 收录）
 * [DurableNapkin Scam Blocklist](https://github.com/durablenapkin/scamblocklist) — 诈骗站点（AdGuard filter 256）
 * [StevenBlack hosts](https://github.com/StevenBlack/hosts) — 通用 hosts 汇总

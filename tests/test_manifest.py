@@ -14,8 +14,8 @@ from fusionblock.manifest import Manifest, ManifestError
 
 def test_real_manifest_is_consistent():
     man = Manifest.load()
-    assert set(man.packages) == {'Ads-Neon', 'Privacy-Neon', 'Phishing-Neon', 'Annoyance-Neon',
-                             'Ads-Helium', 'Privacy-Helium', 'Phishing-Helium', 'Annoyance-Helium'}
+    assert set(man.packages) == {'Ads-Neon', 'Privacy-Neon', 'Phishing-Neon', 'Malware-Neon', 'Annoyance-Neon',
+                             'Ads-Helium', 'Privacy-Helium', 'Phishing-Helium', 'Malware-Helium', 'Annoyance-Helium'}
     assert man.unused_sources() == []
     # 每个包的每个引用都能解析成路径
     for name in man.packages:
@@ -68,8 +68,8 @@ def test_legacy_manifest_cli_still_works():
     r = subprocess.run([sys.executable, 'tools/manifest.py', 'packages'],
                        capture_output=True, text=True, cwd=root)
     assert r.returncode == 0, r.stderr
-    assert r.stdout.split() == ['Ads-Neon', 'Privacy-Neon', 'Phishing-Neon', 'Annoyance-Neon',
-                               'Ads-Helium', 'Privacy-Helium', 'Phishing-Helium', 'Annoyance-Helium']
+    assert r.stdout.split() == ['Ads-Neon', 'Privacy-Neon', 'Phishing-Neon', 'Malware-Neon', 'Annoyance-Neon',
+                               'Ads-Helium', 'Privacy-Helium', 'Phishing-Helium', 'Malware-Helium', 'Annoyance-Helium']
 
     r = subprocess.run([sys.executable, 'tools/manifest.py', 'args', 'Ads-Neon'],
                        capture_output=True, text=True, cwd=root)
