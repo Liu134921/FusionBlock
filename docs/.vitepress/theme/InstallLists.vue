@@ -39,7 +39,7 @@ function urlParts(url) {
     <div class="il-tabs" role="group" aria-label="选择列表版本">
       <button
         type="button"
-        class="il-tab"
+        class="il-tab il-tab-neon"
         :aria-pressed="mode === 'neon'"
         @click="mode = 'neon'"
       >
@@ -51,7 +51,7 @@ function urlParts(url) {
 
       <button
         type="button"
-        class="il-tab"
+        class="il-tab il-tab-helium"
         :aria-pressed="mode === 'helium'"
         @click="mode = 'helium'"
       >
@@ -65,7 +65,7 @@ function urlParts(url) {
     <Transition name="il-panel" mode="out-in">
       <section v-if="mode === 'neon'" key="neon" class="il-panel" aria-label="Neon 列表">
         <ul class="il-list">
-          <li v-for="(id, idx) in ADBLOCK" :key="'neon-' + id" class="il-row" :style="{ '--i': idx }">
+          <li v-for="(id, idx) in ADBLOCK" :key="'neon-' + id" class="il-row" :class="'il-' + id.toLowerCase()" :style="{ '--i': idx }">
             <div class="il-row-head">
               <h3 class="il-name">{{ NEON[id].name }}</h3>
               <span v-if="meta(NEON[id])" class="il-meta">{{ meta(NEON[id]) }}</span>
@@ -89,7 +89,7 @@ function urlParts(url) {
 
       <section v-else key="helium" class="il-panel" aria-label="Helium 列表">
         <ul class="il-list">
-          <li v-for="(id, idx) in ADBLOCK" :key="'helium-' + id" class="il-row" :style="{ '--i': idx }">
+          <li v-for="(id, idx) in ADBLOCK" :key="'helium-' + id" class="il-row" :class="'il-' + id.toLowerCase()" :style="{ '--i': idx }">
             <div class="il-row-head">
               <h3 class="il-name">{{ HELIUM[id].name }}</h3>
               <span v-if="meta(HELIUM[id])" class="il-meta">{{ meta(HELIUM[id]) }}</span>
@@ -161,6 +161,8 @@ function urlParts(url) {
 }
 
 .il-tab {
+  --il-tab-accent: var(--vp-c-brand-1);
+  --il-tab-soft: var(--vp-c-brand-soft);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -172,12 +174,32 @@ function urlParts(url) {
   color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: transform 200ms var(--ease-open), opacity 200ms var(--ease-open);
+  transition: transform 200ms var(--ease-open), opacity 200ms var(--ease-open), border-color 150ms var(--ease-open), background-color 150ms var(--ease-open);
+}
+
+.il-tab-neon {
+  --il-tab-accent: var(--ctp-latte-blue);
+  --il-tab-soft: rgba(30, 102, 245, 0.12);
+}
+
+.il-tab-helium {
+  --il-tab-accent: var(--ctp-latte-teal);
+  --il-tab-soft: rgba(23, 146, 153, 0.12);
+}
+
+.dark .il-tab-neon {
+  --il-tab-accent: var(--ctp-mocha-blue);
+  --il-tab-soft: rgba(137, 180, 250, 0.16);
+}
+
+.dark .il-tab-helium {
+  --il-tab-accent: var(--ctp-mocha-teal);
+  --il-tab-soft: rgba(148, 226, 213, 0.16);
 }
 
 .il-tab[aria-pressed="true"] {
-  border-color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
+  border-color: var(--il-tab-accent);
+  background: var(--il-tab-soft);
 }
 
 .il-tab:focus-visible,
@@ -226,7 +248,7 @@ function urlParts(url) {
 }
 
 .il-atom-neon {
-  color: var(--ctp-latte-peach);
+  color: var(--ctp-latte-blue);
 }
 
 .il-atom-helium {
@@ -238,7 +260,7 @@ function urlParts(url) {
 }
 
 .dark .il-atom-neon {
-  color: var(--ctp-mocha-peach);
+  color: var(--ctp-mocha-blue);
 }
 
 .dark .il-atom-helium {
@@ -303,7 +325,65 @@ function urlParts(url) {
   margin-bottom: 9px;
 }
 
+.il-row {
+  --il-dot: var(--ctp-latte-green);
+  --il-dot-soft: rgba(64, 160, 43, 0.18);
+}
+
+.il-row.il-ads {
+  --il-dot: var(--ctp-latte-green);
+  --il-dot-soft: rgba(64, 160, 43, 0.18);
+}
+
+.il-row.il-privacy {
+  --il-dot: var(--ctp-latte-teal);
+  --il-dot-soft: rgba(23, 146, 153, 0.18);
+}
+
+.il-row.il-phishing {
+  --il-dot: var(--ctp-latte-yellow);
+  --il-dot-soft: rgba(223, 142, 29, 0.18);
+}
+
+.il-row.il-malware {
+  --il-dot: var(--ctp-latte-red);
+  --il-dot-soft: rgba(210, 15, 57, 0.18);
+}
+
+.il-row.il-annoyance {
+  --il-dot: var(--ctp-latte-mauve);
+  --il-dot-soft: rgba(136, 57, 239, 0.18);
+}
+
+.dark .il-row.il-ads {
+  --il-dot: var(--ctp-mocha-green);
+  --il-dot-soft: rgba(166, 227, 161, 0.18);
+}
+
+.dark .il-row.il-privacy {
+  --il-dot: var(--ctp-mocha-teal);
+  --il-dot-soft: rgba(148, 226, 213, 0.18);
+}
+
+.dark .il-row.il-phishing {
+  --il-dot: var(--ctp-mocha-yellow);
+  --il-dot-soft: rgba(249, 226, 175, 0.18);
+}
+
+.dark .il-row.il-malware {
+  --il-dot: var(--ctp-mocha-red);
+  --il-dot-soft: rgba(243, 139, 168, 0.18);
+}
+
+.dark .il-row.il-annoyance {
+  --il-dot: var(--ctp-mocha-mauve);
+  --il-dot-soft: rgba(203, 166, 247, 0.18);
+}
+
 .il-row-head .il-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -314,6 +394,16 @@ function urlParts(url) {
   color: var(--vp-c-text-1);
 }
 
+
+.il-row-head .il-name::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--il-dot);
+  box-shadow: 0 0 0 3px var(--il-dot-soft), 0 0 9px var(--il-dot-soft);
+}
 
 .il-meta {
   flex: none;
