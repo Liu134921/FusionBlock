@@ -15,14 +15,25 @@ function urlParts(url) {
 <template>
   <div class="fb-install">
     <svg class="fb-atom-defs" aria-hidden="true" focusable="false">
-      <symbol id="fb-atom" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <ellipse cx="12" cy="12" rx="9.2" ry="3.9" transform="rotate(45 12 12)"/>
-          <ellipse cx="12" cy="12" rx="9.2" ry="3.9" transform="rotate(-45 12 12)"/>
+      <symbol id="fb-neon" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18h6M10 21h4"/>
+          <path d="M8.4 14.8a6.2 6.2 0 1 1 7.2 0c-.6.5-1 1.3-1.1 2.2H9.5c-.1-.9-.5-1.7-1.1-2.2Z"/>
         </g>
-        <circle cx="12" cy="12" r="2.1" fill="currentColor"/>
-        <circle cx="17.6" cy="16.9" r="1.4" fill="currentColor"/>
-        <circle cx="6.4" cy="7.1" r="1.4" fill="currentColor"/>
+      </symbol>
+      <symbol id="fb-helium" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.2a6 6 0 0 0-6 6.1c0 3 2.2 5.5 5.2 6.5h1.6c3-1 5.2-3.5 5.2-6.5a6 6 0 0 0-6-6.1Z"/>
+          <path d="M10.4 16 12 17.6l1.6-1.6"/>
+          <path d="M12 17.6c0 1.5-1.5 1.7-1.5 3s1.5 1.4 1.5 2.2"/>
+        </g>
+      </symbol>
+      <symbol id="fb-lithium" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.8" y="7.5" width="16.2" height="9" rx="2.2"/>
+          <path d="M19 10.5h1.3a.9.9 0 0 1 .9.9v1.2a.9.9 0 0 1-.9.9H19"/>
+          <path d="M7 11v2M10.5 11v2M14 11v2"/>
+        </g>
       </symbol>
     </svg>
     <div class="il-tabs" role="group" aria-label="选择列表版本">
@@ -32,7 +43,7 @@ function urlParts(url) {
         :aria-pressed="mode === 'neon'"
         @click="mode = 'neon'"
       >
-        <span class="il-atom" aria-hidden="true"><svg class="atom-svg" viewBox="0 0 24 24" focusable="false"><use href="#fb-atom"/></svg></span>
+        <span class="il-atom" aria-hidden="true"><svg class="atom-svg" viewBox="0 0 24 24" focusable="false"><use href="#fb-neon"/></svg></span>
         <span class="il-tab-text">
           <span class="il-tab-name">Neon</span>
         </span>
@@ -44,7 +55,7 @@ function urlParts(url) {
         :aria-pressed="mode === 'helium'"
         @click="mode = 'helium'"
       >
-        <span class="il-atom" aria-hidden="true"><svg class="atom-svg" viewBox="0 0 24 24" focusable="false"><use href="#fb-atom"/></svg></span>
+        <span class="il-atom" aria-hidden="true"><svg class="atom-svg" viewBox="0 0 24 24" focusable="false"><use href="#fb-helium"/></svg></span>
         <span class="il-tab-text">
           <span class="il-tab-name">Helium</span>
         </span>
@@ -103,7 +114,7 @@ function urlParts(url) {
 
     <section class="il-script" aria-labelledby="script-title">
       <header class="il-script-head">
-        <span class="il-atom" aria-hidden="true"><svg class="atom-svg" viewBox="0 0 24 24" focusable="false"><use href="#fb-atom"/></svg></span>
+        <span class="il-atom" aria-hidden="true"><svg class="atom-svg" viewBox="0 0 24 24" focusable="false"><use href="#fb-lithium"/></svg></span>
         <h2 id="script-title" class="il-script-title">{{ SCRIPT.name }}</h2>
       </header>
 
