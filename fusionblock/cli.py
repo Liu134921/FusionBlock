@@ -24,6 +24,7 @@ from .helium import build_helium
 from .fetch import run_fetch
 from .manifest import Manifest, ManifestError
 from .optimize import optimize
+from .redirect import convert_rules
 from .output import atomic_write, render_product
 from .report import render_optimize
 from .rules import Parsed, parse_files
@@ -150,7 +151,8 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
         if not cstats['saved']:
             out.cosmetic = parsed.cosmetic
 
-        product = render_product(pkg, out, result.kept, stamp)
+        kept_rules = convert_rules(result.kept)
+        product = render_product(pkg, out, kept_rules, stamp)
         out_path = man.root / man.out_name(name)
         atomic_write(out_path, product)
 
@@ -162,18 +164,18 @@ def build_packages(man: Manifest, names: list[str], stamp: str,
         atomic_write(report_dir / ('%s-REPORT.txt' % out_path.stem), report_text + '\n')
 
         if views is not None:
-            views[name] = Parsed(net=list(result.kept), exc=out.exc,
+            views[name] = Parsed(net=list(kept_rules), exc=out.exc,
                                  cosmetic=out.cosmetic, raw=out.raw)
         outcomes[name] = {
             'rules': actual_rules,
-            'net': len(result.kept),
+            'net': len(kept_rules),
             'exc': len(parsed.exc),
             'cosmetic': len(parsed.cosmetic),
             'raw': len(parsed.raw),
             'mb': out_path.stat().st_size / 1048576,
         }
         print('=== %s 完成：网络规则 %d / 例外 %d / 元素隐藏 %d / 原样保留 %d，%.2f MB'
-              % (name, len(result.kept), len(parsed.exc), len(parsed.cosmetic),
+              % (name, len(kept_rules), len(parsed.exc), len(parsed.cosmetic),
                  len(parsed.raw), outcomes[name]['mb']))
     return outcomes, errors
 

@@ -20,7 +20,7 @@ def test_products_match(tmp_path):
     (tmp_path / 'tools').mkdir()
     (tmp_path / 'lists').mkdir()
     (tmp_path / 'lists' / 'a.txt').write_text(
-        '||ads.example^\n||cdn.example^\n@@||ads.example^\n||img1.126.net^\n',
+        '||ads.example^\n||cdn.example^\n@@||ads.example^\n||img1.126.net^\n||p3-ad-sign.byteimg.com^\n',
         encoding='utf-8')
     (tmp_path / 'tools' / 'whitelist.txt').write_text('@@||keep.example^\n',
                                                       encoding='utf-8')
@@ -51,7 +51,7 @@ def test_products_match(tmp_path):
     from fusionblock.latest import count_rules
     counted = subprocess.check_output(
         [str(CORE), 'count', str(tmp_path / 'FusionBlock-Ads.txt')], text=True)
-    assert int(counted.split('\t', 1)[0]) == count_rules(tmp_path / 'FusionBlock-Ads.txt') == 4
+    assert int(counted.split('\t', 1)[0]) == count_rules(tmp_path / 'FusionBlock-Ads.txt') == 14
 
 
 @pytest.mark.skipif(not CORE.is_file(), reason='没编 Rust 核心')

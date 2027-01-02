@@ -15,7 +15,7 @@ pub fn render_product(
     pkg_title: &str,
     pkg_desc: &str,
     parsed: &Parsed,
-    kept: &[usize],
+    kept: &[crate::rules::Rule],
     cosmetic: &[String],
     stamp: &str,
 ) -> String {

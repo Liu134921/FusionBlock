@@ -6,6 +6,7 @@ mod compress;
 mod cosmetic;
 mod helium;
 mod optimize;
+mod redirect;
 mod render;
 mod rules;
 mod syntax;
@@ -463,6 +464,7 @@ fn finish(
         eprintln!("[t] optimize {} {:.2}s", name, t0.elapsed().as_secs_f64());
     }
     let kept: &[usize] = &result.kept;
+    let kept_rules = redirect::expand(&work, kept);
 
     let report = render::render_optimize(&work, &result);
 
@@ -485,7 +487,7 @@ fn finish(
     };
 
     let t1 = std::time::Instant::now();
-    let product = render::render_product(&pkg.title, &pkg.desc, &work, kept, &merged, stamp);
+    let product = render::render_product(&pkg.title, &pkg.desc, &work, &kept_rules, &merged, stamp);
     if timing {
         eprintln!("[t] render {} {:.2}s", name, t1.elapsed().as_secs_f64());
     }
@@ -513,7 +515,7 @@ fn finish(
     let mut entry = serde_json::Map::new();
     entry.insert("name".into(), Value::String(name.to_string()));
     entry.insert("rules".into(), Value::from(rules));
-    entry.insert("net".into(), Value::from(kept.len()));
+    entry.insert("net".into(), Value::from(kept_rules.len()));
     entry.insert("exc".into(), Value::from(work.exc.len()));
     entry.insert("cosmetic".into(), Value::from(merged.len()));
     entry.insert("raw".into(), Value::from(work.raw.len()));
@@ -521,7 +523,7 @@ fn finish(
 
     if pkg.check {
         let tc = std::time::Instant::now();
-        let refs: Vec<&Rule> = kept.iter().map(|i| &work.net[*i]).collect();
+        let refs: Vec<&Rule> = kept_rules.iter().collect();
         let res = check::inspect(&refs, &work.raw);
         if timing {
             eprintln!("[t] check {} {:.2}s", name, tc.elapsed().as_secs_f64());

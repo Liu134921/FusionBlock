@@ -324,3 +324,41 @@ def test_clean_mode_keeps_functional_areas_and_scopes_host_rules():
     for s in ('html.fb-clean-mode.fb-clean-zhihu', 'html.fb-clean-mode.fb-clean-csdn',
               'html.fb-clean-mode.fb-clean-weixin', 'data-fb-clean-noise'):
         assert s in css, s
+
+
+def run_eco_cases(cases):
+    src = SRC.read_text(encoding='utf-8')
+    parts = [
+        _slice(src, 'var ECO_SUFFIXES = [', 'function isEcoHost'),
+        _slice(src, 'function isEcoHost', 'function parseEcoUrl'),
+    ]
+    js = """
+    %s
+    var cases = %s;
+    var out = cases.map(function (c) { return isEcoAdUrl(new URL(c)); });
+    process.stdout.write(JSON.stringify(out));
+    """ % ('\n'.join(parts), json.dumps(cases))
+    return _run(js)
+
+
+def test_eco_ad_url_matching():
+    cases = [
+        'https://p3-ad-sign.byteimg.com/x',
+        'https://api.bilibili.com/x/ad/list',
+        'https://hdslb.com/bfs/ad/foo.jpg',
+        'https://data.bilibili.com/v2/log/web',
+        'https://www.douyin.com/aweme/v1/web/solution/resource/list/abc_banner&x=1',
+        'https://log0-normal-lq.toutiaoapi.com/x',
+        'https://api.bilibili.com/x/web-interface/view',
+        'https://www.bilibili.com/video/BV1',
+        'https://hdslb.com/bfs/face/avatar.jpg',
+        'https://upos-sz-mirrorcos.bilivideo.com/x',
+        'https://www.douyin.com/aweme/v1/web/feed',
+        'https://s.search.bilibili.com/x',
+        'https://partner.toutiao.com/api',
+        'https://example.com/ad/x',
+    ]
+    assert run_eco_cases(cases) == [
+        True, True, True, True, True, True,
+        False, False, False, False, False, False, False, False,
+    ]

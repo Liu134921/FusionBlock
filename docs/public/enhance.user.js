@@ -2,8 +2,8 @@
 // @name         FusionBlock 脚本 Lithium
 // @name:zh-CN   FusionBlock 脚本 Lithium
 // @namespace    https://fusionblock.gravlens.zh.kg/
-// @version      2.6.2
-// @description  拆反广告拦截遮罩、拦无手势弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、补清残留广告位、隐藏信息流广告卡片并收拢空白广告位、提供精简网页干扰元素的界面优化、抹掉跟踪参数。适配 AdGuard 内置脚本扩展、Via 浏览器、Tampermonkey、Violentmonkey 等加载器。
+// @version      2.7.0
+// @description  拆反广告拦截遮罩、拦无手势弹窗与自动跳转、还原 AMP 页面、清掉 Cookie 横幅和固定广告条、补清残留广告位、隐藏信息流广告卡片并收拢空白广告位、提供精简网页干扰元素的界面优化、抹掉跟踪参数；字节/B站广告请求被拦时补空响应。适配 AdGuard 内置脚本扩展、Via 浏览器、Tampermonkey、Violentmonkey 等加载器。
 // @author       Gravlens
 // @homepageURL  https://fusionblock.gravlens.zh.kg/
 // @updateURL    https://fusionblock.gravlens.zh.kg/enhance.user.js
@@ -251,6 +251,230 @@
 
   function on(el, type, fn, cap) {
     try { el.addEventListener(type, fn, cap || false); } catch (e) { /* 忽略 */ }
+  }
+
+
+  /* ================= 0. 字节系 / B 站系空资源兜底 ================= */
+
+  // 与规则层保持一致：这些域名的广告请求被拦时，脚本返回空响应，别让页面报错卡死
+  var ECO_SUFFIXES = [
+    'bytedance.com', 'bytedance.net', 'bytedance.org', 'bytedance.im',
+    'bytedns.net', 'bytednsdoc.com',
+    'byteimg.com', 'bytecdn.cn', 'bytegoofy.com', 'bytescm.com', 'byteicdn.com',
+    'byteoversea.com', 'bytetos.com', 'ibytedtos.com', 'ibytecdn.cn', 'ibytecdn.com',
+    'pstatp.com', 'ipstatp.com', 'snssdk.com', 'isnssdk.com', 'sgsnssdk.com',
+    'toutiao.com', 'toutiaostatic.com', 'toutiaoimg.com', 'toutiaoapi.com', 'toutiaoyule.com',
+    'douyin.com', 'douyincdn.com', 'douyinstatic.com', 'douyinvod.com', 'douyinpic.com',
+    'ixigua.com', 'ixiguavideo.com', 'zjcdn.com', 'fqnovel.com',
+    'amemv.com', 'zijieapi.com',
+    'pglstatp-toutiao.com', 'pangolin-sdk-toutiao.com', 'pangle.io',
+    'pangolin-sdk-toutiao1.com', 'pangolin-sdk-toutiao2.com',
+    'pangolin-sdk-toutiao3.com', 'pangolin-sdk-toutiao4.com',
+    'pangolin-sdk-toutiao5.com', 'pangolin-sdk-toutiao-b.com',
+    'tiktokpangle.us', 'tiktokpangle-cdn-us.com',
+    'bilibili.com', 'bilibili.cn', 'bilivideo.com', 'bilivideo.cn',
+    'hdslb.com', 'biliapi.com', 'biliapi.net', 'biliimg.com',
+    'biliapp.com', 'biliapp.net', 'bilicdn.com', 'biligame.com', 'b23.tv'
+  ];
+  var ECO_AD_HOST_RE = /(^|[.-])(ad|ads|advert|adverts|advertisement|advertising|adserver|adservice|analytics|log|logs|mon|monitor|mssdk|pangolin|pangle|tiktokpangle|tracker|track|impression|dataflow|stat|stats|collect|pixel|beacon|report|abtest|frontier|sdfp|dm|data|interface|miniapp|pcdn|polaris|tnc|applog|rtlog|mcs|gecko|ipstatp)[0-9]*([.-]|$)/i;
+  var ECO_AD_PATH_RE = /(\/ad\/|\/ads\/|\/advert|\/banner|\/bannersdk|\/web_ads\/|\/pixel|\/log\/|\/action_log|\/user_log|\/at\/log|\/monitor|\/analytics|\/collect|\/impression|\/tracker|\/fingerprint|\/bili-collect|\/cm-sdk\/|\/bfs\/ad\/|\/html\/ads-index|\/x\/ad\/|\/res\/locs|\/getpcbanner|\/recommend\?aid=|\/reads-sdk|\/partner_recommend|\/picment\.|\/bfd\.js|\/push\.js|\/raven\.js|\/ttstatistics\.|\/captcha\/report|\/special\/recommend|\/user-fingerprint|ads-index|_banner|bonus_)/i;
+  // 1 秒空白视频，给不认 $redirect 的加载器兜底
+  var BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+  var BLANK_MP4 = 'data:video/mp4;base64,' + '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';
+
+  function isEcoHost(h) {
+    h = String(h || '').toLowerCase();
+    for (var i = 0; i < ECO_SUFFIXES.length; i++) {
+      var s = ECO_SUFFIXES[i];
+      if (h === s || h.slice(-(s.length + 1)) === '.' + s) return true;
+    }
+    return false;
+  }
+
+  function isEcoAdUrl(u) {
+    if (!u || !u.hostname || !isEcoHost(u.hostname)) return false;
+    if (ECO_AD_HOST_RE.test(u.hostname)) return true;
+    return ECO_AD_PATH_RE.test(String(u.pathname || '') + String(u.search || ''));
+  }
+
+  function parseEcoUrl(url) {
+    try { return new W.URL(String(url), W.location.href); } catch (e) { return null; }
+  }
+
+  function emptyBody(xhr, u) {
+    var text = '{}';
+    var resp = text;
+    try {
+      if (xhr.responseType === 'json') resp = {};
+      else if (xhr.responseType === 'blob' && W.Blob) {
+        try { resp = new W.Blob([text], {type: 'application/json'}); } catch (e) { resp = text; }
+      } else if (xhr.responseType === 'arraybuffer' && W.TextEncoder) {
+        try { resp = new W.TextEncoder().encode(text).buffer; } catch (e) { resp = text; }
+      }
+      Object.defineProperty(xhr, 'readyState', {value: 4, configurable: true});
+      Object.defineProperty(xhr, 'status', {value: 200, configurable: true});
+      Object.defineProperty(xhr, 'statusText', {value: 'OK', configurable: true});
+    } catch (e) { return false; }
+    try { Object.defineProperty(xhr, 'responseText', {value: text, configurable: true}); } catch (e) { /* 忽略 */ }
+    try { Object.defineProperty(xhr, 'response', {value: resp, configurable: true}); } catch (e) { /* 忽略 */ }
+    try { Object.defineProperty(xhr, 'responseURL', {value: u ? u.href : '', configurable: true}); } catch (e) { /* 忽略 */ }
+    return true;
+  }
+
+  function fireXhr(xhr, type) {
+    try {
+      xhr.dispatchEvent(new W.Event(type));
+      return;
+    } catch (e) { /* 退回直接调用回调 */ }
+    var h = xhr['on' + type];
+    if (typeof h === 'function') {
+      try { h.call(xhr, {type: type, target: xhr}); } catch (e) { /* 忽略 */ }
+    }
+  }
+
+  function patchXhr() {
+    var XP = W.XMLHttpRequest && W.XMLHttpRequest.prototype;
+    if (!XP || XP.__fb) return;
+    var nativeOpen = XP.open;
+    var nativeSend = XP.send;
+    if (typeof nativeOpen !== 'function' || typeof nativeSend !== 'function') return;
+    var opened = function (method, url) {
+      try { this.__fbUrl = String(url); } catch (e) { /* 忽略 */ }
+      return nativeOpen.apply(this, arguments);
+    };
+    var sent = function () {
+      var xhr = this;
+      var u = null;
+      try { u = parseEcoUrl(xhr.__fbUrl || ''); } catch (e) { /* 忽略 */ }
+      if (u && isEcoAdUrl(u) && emptyBody(xhr, u)) {
+        setTimeout(function () {
+          fireXhr(xhr, 'readystatechange');
+          fireXhr(xhr, 'load');
+          fireXhr(xhr, 'loadend');
+        }, 0);
+        return;
+      }
+      return nativeSend.apply(this, arguments);
+    };
+    opened.__fb = true;
+    sent.__fb = true;
+    try { XP.open = opened; XP.send = sent; XP.__fb = true; } catch (e) { /* 忽略 */ }
+  }
+
+  function patchFetch() {
+    var nativeFetch = W.fetch;
+    if (typeof nativeFetch !== 'function' || nativeFetch.__fb) return;
+    var NativeResponse = W.Response;
+    function emptyResponse() {
+      try {
+        if (typeof NativeResponse === 'function') {
+          return new NativeResponse('{}', {
+            status: 200, statusText: 'OK',
+            headers: {'Content-Type': 'application/json'}
+          });
+        }
+      } catch (e) { /* 忽略 */ }
+      return null;
+    }
+    var wrapped = function (input, init) {
+      var url = '';
+      try {
+        if (typeof input === 'string') url = input;
+        else if (input && typeof input.url === 'string') url = input.url;
+        else if (input && typeof input.href === 'string') url = input.href;
+      } catch (e) { /* 忽略 */ }
+      var u = parseEcoUrl(url);
+      if (u && isEcoAdUrl(u)) {
+        var r = emptyResponse();
+        if (r) return Promise.resolve(r);
+      }
+      var p = nativeFetch.apply(this, arguments);
+      if (!u || !isEcoHost(u.hostname)) return p;
+      return p.catch(function (err) {
+        try { if (err && err.name === 'AbortError') return Promise.reject(err); } catch (e) { /* 忽略 */ }
+        var r2 = emptyResponse();
+        if (r2) return r2;
+        return Promise.reject(err);
+      });
+    };
+    wrapped.__fb = true;
+    try { wrapped.toString = function () { return 'function fetch() { [native code] }'; }; } catch (e) { /* 忽略 */ }
+    try { W.fetch = wrapped; } catch (e) { /* 忽略 */ }
+  }
+
+  function patchBeacon() {
+    try {
+      var nav = W.navigator;
+      if (!nav || typeof nav.sendBeacon !== 'function' || nav.sendBeacon.__fb) return;
+      var nativeBeacon = nav.sendBeacon;
+      var patched = function (url) {
+        var u = parseEcoUrl(url);
+        if (u && isEcoAdUrl(u)) return true;
+        return nativeBeacon.apply(this, arguments);
+      };
+      patched.__fb = true;
+      nav.sendBeacon = patched;
+    } catch (e) { /* 忽略 */ }
+  }
+
+  // 图片被拦后补 1x1 透明图，别留破图
+  function patchImage() {
+    on(D, 'error', function (ev) {
+      var el = ev && ev.target;
+      if (!el || el.tagName !== 'IMG' || el.__fbBlank) return;
+      var src = el.currentSrc || el.src || '';
+      var u = parseEcoUrl(src);
+      if (!u || !isEcoAdUrl(u)) return;
+      el.__fbBlank = true;
+      try { el.src = BLANK_GIF; } catch (e) { /* 忽略 */ }
+    }, true);
+  }
+
+  // 不认 $redirect 时视频广告会直接触发 error，换成 1 秒空白视频让它走完流程
+  function isEcoMediaAd(u) {
+    if (!u || !u.hostname || !isEcoHost(u.hostname)) return false;
+    if (isEcoAdUrl(u)) return true;
+    // 正常视频 CDN 出错别乱换；其余字节/B站域名上的失败媒体按广告兜底
+    var h = u.hostname.toLowerCase();
+    var normal = ['bilivideo.com', 'bilivideo.cn', 'douyinvod.com', 'douyincdn.com',
+      'ixiguavideo.com', 'zjcdn.com'];
+    for (var i = 0; i < normal.length; i++) {
+      var s = normal[i];
+      if (h === s || h.slice(-(s.length + 1)) === '.' + s) return false;
+    }
+    return true;
+  }
+
+  function patchMedia() {
+    on(D, 'error', function (ev) {
+      var el = ev && ev.target;
+      if (!el) return;
+      if (el.tagName === 'SOURCE' && el.parentNode) el = el.parentNode;
+      if (!el || (el.tagName !== 'VIDEO' && el.tagName !== 'AUDIO')) return;
+      if (el.__fbBlank) return;
+      var src = el.currentSrc || el.src || '';
+      if (!src && el.querySelectorAll) {
+        var ss = el.querySelectorAll('source');
+        if (ss && ss.length) src = ss[ss.length - 1].src || '';
+      }
+      var u = parseEcoUrl(src);
+      if (!isEcoMediaAd(u)) return;
+      el.__fbBlank = true;
+      try {
+        el.src = BLANK_MP4;
+        if (typeof el.load === 'function') el.load();
+        var pr = typeof el.play === 'function' ? el.play() : null;
+        if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+      } catch (e) { /* 忽略 */ }
+    }, true);
+  }
+
+  function initEmptyRedirect() {
+    patchFetch();
+    patchXhr();
+    patchBeacon();
+    patchImage();
+    patchMedia();
   }
 
   /* ================= 1. 反广告拦截 ================= */
@@ -977,6 +1201,7 @@
   function boot() {
     if (disabledHere()) return;
 
+    initEmptyRedirect();
     stubAdsByGoogle();
     guardOpen();
     rewriteLinks(D);

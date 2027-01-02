@@ -117,12 +117,11 @@ fn badfilter_domains(parsed: &Parsed) -> (HashSet<String>, HashSet<String>) {
     (bad_net, bad_exc)
 }
 
-pub fn compress_network_lines(parsed: &Parsed, kept: &[usize]) -> Vec<String> {
+pub fn compress_network_lines(parsed: &Parsed, kept: &[Rule]) -> Vec<String> {
     let (bad_net, _) = badfilter_domains(parsed);
     let mut batched: Vec<String> = Vec::new();
     let mut out: Vec<String> = Vec::new();
-    for &i in kept {
-        let rule: &Rule = &parsed.net[i];
+    for rule in kept {
         let exact = format!("||{}^", rule.domain);
         if rule.kind == Kind::Net
             && rule.mods.is_empty()
