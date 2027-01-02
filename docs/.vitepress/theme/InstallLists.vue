@@ -116,6 +116,10 @@ function urlParts(url) {
   margin: 0;
 }
 
+.il h2 {
+  color: var(--vp-c-text-3);
+}
+
 .il-item {
   --il-accent: var(--vp-c-brand-1);
   --il-soft: var(--vp-c-brand-soft);
@@ -182,6 +186,10 @@ function urlParts(url) {
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--vp-c-text-1);
+}
+
+.dark .il-name {
+  color: #e6e9ef;
 }
 
 .il-side {
