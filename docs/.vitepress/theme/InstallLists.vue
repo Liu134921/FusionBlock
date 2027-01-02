@@ -16,15 +16,13 @@ function urlParts(url) {
   <div class="fb-install">
     <svg class="fb-atom-defs" aria-hidden="true" focusable="false">
       <symbol id="fb-atom" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-          <ellipse cx="12" cy="12" rx="9" ry="3.5"/>
-          <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/>
-          <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <ellipse cx="12" cy="12" rx="9.2" ry="3.9" transform="rotate(45 12 12)"/>
+          <ellipse cx="12" cy="12" rx="9.2" ry="3.9" transform="rotate(-45 12 12)"/>
         </g>
         <circle cx="12" cy="12" r="2.1" fill="currentColor"/>
-        <circle cx="19.2" cy="9.9" r="1.35" fill="currentColor"/>
-        <circle cx="6.9" cy="8.8" r="1.35" fill="currentColor"/>
-        <circle cx="7.0" cy="14.7" r="1.35" fill="currentColor"/>
+        <circle cx="17.6" cy="16.9" r="1.4" fill="currentColor"/>
+        <circle cx="6.4" cy="7.1" r="1.4" fill="currentColor"/>
       </symbol>
     </svg>
     <div class="il-tabs" role="group" aria-label="选择列表版本">
