@@ -37,6 +37,13 @@ KEY = {
     'vivo': ['vivo.com', 'vivo.com.cn'],
     '荣耀': ['honor.com', 'hihonor.com'],
     '支付': ['tenpay.com', 'unionpay.com'],
+    '百度': ['open.baidu.com', 'ai.baidu.com', 'cloud.baidu.com', 'bce.baidu.com',
+             'console.bce.baidu.com', 'g.baidu.com', 'lbsyun.baidu.com', 'passport.baidu.com',
+             'aip.baidubce.com', 'qianfan.baidubce.com', 'static.tieba.baidu.com',
+             'libs.baidu.com', 'anti-bot.baidu.com', 'sfp.safe.baidu.com',
+             'httpdns.baidu.com', 'httpsdns.baidu.com', 'msite.baidu.com',
+             'isite.baidu.com', 'qiao.baidu.com', 'anquan.baidu.com', 'shadu.baidu.com',
+             'feed-image.baidu.com', 'paimgcdn-feed.baidu.com', 'suggestion.baidu.com'],
 }
 ADWORD = re.compile(
     r'(^|\.)(ad|ads|advert|adserver|adservice|stat|stats|track|tracker|log|logs|report|'

@@ -66,3 +66,31 @@
 ! 2026-12 实测：无响应（000），qpic.cn 是腾讯图片池（头像、表情、游戏素材），
 ! 按“拦它换不到广告收益”处理，标预防性
 @@||mmgame.qpic.cn^
+
+! 百度服务：上游把多个功能、平台域当广告整域拦了（2027-01 实测）
+! 百度智能云 / AI 开放平台：bce.baidu.com 302 到 cloud.baidu.com，console.bce.baidu.com/ai/ 跳登录控制台
+! 百度游戏开放平台：g.baidu.com 200，标题「百度游戏开放平台」
+! 百度安全服务平台：anquan.baidu.com / shadu.baidu.com 200，标题「百度安全服务平台」
+! 百家号：msite.baidu.com 200 跳百家号；商桥：qiao.baidu.com 5xx 但服务域；智能建站：isite.baidu.com CNAME shopc.e.shifen.com
+! 百度公共库 CDN：libs.baidu.com 仍提供 jquery 1.9.1/2.1.4（200），拦了会带崩第三方站点
+! 贴吧静态资源：static.tieba.baidu.com（CNAME post.n.shifen.com），拦了贴吧静态资源裂
+! Feed 图片 CDN：feed-image.baidu.com / paimgcdn-feed.baidu.com，拦了信息流图片裂
+! 风控验证 / 安全指纹：anti-bot.baidu.com 200 验证服务；sfp.safe.baidu.com 根路径 404（服务在），拦了登录验证可能卡住
+! HTTPDNS：httpdns.baidu.com 503、httpsdns.baidu.com 404（服务在），拦了 App 解析会退化
+! 搜索建议：suggestion.baidu.com 200，拦了搜索联想消失
+@@||bce.baidu.com^
+@@||g.baidu.com^
+@@||msite.baidu.com^
+@@||isite.baidu.com^
+@@||qiao.baidu.com^
+@@||anquan.baidu.com^
+@@||shadu.baidu.com^
+@@||static.tieba.baidu.com^
+@@||libs.baidu.com^
+@@||feed-image.baidu.com^
+@@||paimgcdn-feed.baidu.com^
+@@||anti-bot.baidu.com^
+@@||sfp.safe.baidu.com^
+@@||httpdns.baidu.com^
+@@||httpsdns.baidu.com^
+@@||suggestion.baidu.com^
