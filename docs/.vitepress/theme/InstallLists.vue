@@ -63,7 +63,7 @@ function urlParts(url) {
     </div>
 
     <Transition name="il-panel" mode="out-in">
-      <section v-if="mode === 'neon'" key="neon" class="il-panel" aria-label="Neon 列表">
+      <section v-if="mode === 'neon'" key="neon" class="il-panel il-panel-neon" aria-label="Neon 列表">
         <ul class="il-list">
           <li v-for="(id, idx) in ADBLOCK" :key="'neon-' + id" class="il-row" :class="'il-' + id.toLowerCase()" :style="{ '--i': idx }">
             <div class="il-row-head">
@@ -87,7 +87,7 @@ function urlParts(url) {
         </ul>
       </section>
 
-      <section v-else key="helium" class="il-panel" aria-label="Helium 列表">
+      <section v-else key="helium" class="il-panel il-panel-helium" aria-label="Helium 列表">
         <ul class="il-list">
           <li v-for="(id, idx) in ADBLOCK" :key="'helium-' + id" class="il-row" :class="'il-' + id.toLowerCase()" :style="{ '--i': idx }">
             <div class="il-row-head">
@@ -200,6 +200,10 @@ function urlParts(url) {
 .il-tab[aria-pressed="true"] {
   border-color: var(--il-tab-accent);
   background: var(--il-tab-soft);
+}
+
+.il-tab[aria-pressed="true"] .il-tab-name {
+  color: var(--il-tab-accent);
 }
 
 .il-tab:focus-visible,
@@ -325,59 +329,104 @@ function urlParts(url) {
   margin-bottom: 9px;
 }
 
-.il-row {
-  --il-dot: var(--ctp-latte-green);
-  --il-dot-soft: rgba(64, 160, 43, 0.18);
-}
-
-.il-row.il-ads {
-  --il-dot: var(--ctp-latte-green);
-  --il-dot-soft: rgba(64, 160, 43, 0.18);
-}
-
-.il-row.il-privacy {
-  --il-dot: var(--ctp-latte-teal);
-  --il-dot-soft: rgba(23, 146, 153, 0.18);
-}
-
-.il-row.il-phishing {
-  --il-dot: var(--ctp-latte-yellow);
-  --il-dot-soft: rgba(223, 142, 29, 0.18);
-}
-
-.il-row.il-malware {
+.il-panel-neon .il-row.il-ads {
   --il-dot: var(--ctp-latte-red);
-  --il-dot-soft: rgba(210, 15, 57, 0.18);
+  --il-dot-soft: rgba(210, 15, 57, 0.22);
 }
 
-.il-row.il-annoyance {
+.il-panel-neon .il-row.il-privacy {
+  --il-dot: var(--ctp-latte-peach);
+  --il-dot-soft: rgba(254, 100, 11, 0.22);
+}
+
+.il-panel-neon .il-row.il-phishing {
+  --il-dot: var(--ctp-latte-yellow);
+  --il-dot-soft: rgba(223, 142, 29, 0.24);
+}
+
+.il-panel-neon .il-row.il-malware {
+  --il-dot: var(--ctp-latte-pink);
+  --il-dot-soft: rgba(234, 118, 203, 0.22);
+}
+
+.il-panel-neon .il-row.il-annoyance {
   --il-dot: var(--ctp-latte-mauve);
-  --il-dot-soft: rgba(136, 57, 239, 0.18);
+  --il-dot-soft: rgba(136, 57, 239, 0.22);
 }
 
-.dark .il-row.il-ads {
-  --il-dot: var(--ctp-mocha-green);
-  --il-dot-soft: rgba(166, 227, 161, 0.18);
+.il-panel-helium .il-row.il-ads {
+  --il-dot: var(--ctp-latte-blue);
+  --il-dot-soft: rgba(30, 102, 245, 0.22);
 }
 
-.dark .il-row.il-privacy {
-  --il-dot: var(--ctp-mocha-teal);
-  --il-dot-soft: rgba(148, 226, 213, 0.18);
+.il-panel-helium .il-row.il-privacy {
+  --il-dot: var(--ctp-latte-sky);
+  --il-dot-soft: rgba(4, 165, 229, 0.22);
 }
 
-.dark .il-row.il-phishing {
-  --il-dot: var(--ctp-mocha-yellow);
-  --il-dot-soft: rgba(249, 226, 175, 0.18);
+.il-panel-helium .il-row.il-phishing {
+  --il-dot: var(--ctp-latte-teal);
+  --il-dot-soft: rgba(23, 146, 153, 0.22);
 }
 
-.dark .il-row.il-malware {
+.il-panel-helium .il-row.il-malware {
+  --il-dot: var(--ctp-latte-green);
+  --il-dot-soft: rgba(64, 160, 43, 0.22);
+}
+
+.il-panel-helium .il-row.il-annoyance {
+  --il-dot: var(--ctp-latte-lavender);
+  --il-dot-soft: rgba(114, 135, 253, 0.22);
+}
+
+.dark .il-panel-neon .il-row.il-ads {
   --il-dot: var(--ctp-mocha-red);
-  --il-dot-soft: rgba(243, 139, 168, 0.18);
+  --il-dot-soft: rgba(243, 139, 168, 0.24);
 }
 
-.dark .il-row.il-annoyance {
+.dark .il-panel-neon .il-row.il-privacy {
+  --il-dot: var(--ctp-mocha-peach);
+  --il-dot-soft: rgba(250, 179, 135, 0.24);
+}
+
+.dark .il-panel-neon .il-row.il-phishing {
+  --il-dot: var(--ctp-mocha-yellow);
+  --il-dot-soft: rgba(249, 226, 175, 0.24);
+}
+
+.dark .il-panel-neon .il-row.il-malware {
+  --il-dot: var(--ctp-mocha-pink);
+  --il-dot-soft: rgba(245, 194, 231, 0.24);
+}
+
+.dark .il-panel-neon .il-row.il-annoyance {
   --il-dot: var(--ctp-mocha-mauve);
-  --il-dot-soft: rgba(203, 166, 247, 0.18);
+  --il-dot-soft: rgba(203, 166, 247, 0.24);
+}
+
+.dark .il-panel-helium .il-row.il-ads {
+  --il-dot: var(--ctp-mocha-blue);
+  --il-dot-soft: rgba(137, 180, 250, 0.24);
+}
+
+.dark .il-panel-helium .il-row.il-privacy {
+  --il-dot: var(--ctp-mocha-sky);
+  --il-dot-soft: rgba(137, 220, 235, 0.24);
+}
+
+.dark .il-panel-helium .il-row.il-phishing {
+  --il-dot: var(--ctp-mocha-teal);
+  --il-dot-soft: rgba(148, 226, 213, 0.24);
+}
+
+.dark .il-panel-helium .il-row.il-malware {
+  --il-dot: var(--ctp-mocha-green);
+  --il-dot-soft: rgba(166, 227, 161, 0.24);
+}
+
+.dark .il-panel-helium .il-row.il-annoyance {
+  --il-dot: var(--ctp-mocha-lavender);
+  --il-dot-soft: rgba(180, 190, 254, 0.24);
 }
 
 .il-row-head .il-name {
@@ -397,12 +446,12 @@ function urlParts(url) {
 
 .il-row-head .il-name::before {
   content: '';
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   flex: none;
   border-radius: 50%;
   background: var(--il-dot);
-  box-shadow: 0 0 0 3px var(--il-dot-soft), 0 0 9px var(--il-dot-soft);
+  box-shadow: 0 0 0 3px var(--il-dot-soft), 0 0 12px 2px var(--il-dot-soft);
 }
 
 .il-meta {
