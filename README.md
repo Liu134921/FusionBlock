@@ -81,7 +81,7 @@ https://v4.gh-proxy.org/https://raw.githubusercontent.com/Liu134921/FusionBlock/
 * [EasyList](https://easylist.to/) — 国际主规则
 * [EasyPrivacy](https://easylist.to/) — 隐私与追踪
 * [ShadowWhisperer Tracking List](https://github.com/ShadowWhisperer/BlockLists) — 统计、诊断、位置与公网 IP 探测域
-* [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists) — Multi PRO（Helium 用 Light）
+* [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists) — Multi PRO 的 Light 轻量版
 * [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)
 * [xinggsf/Adblock-Plus-Rule](https://github.com/xinggsf/Adblock-Plus-Rule) — 乘风规则
 * [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) — AWAvenue 秋风广告规则，国内 App 开屏与 SDK 广告
